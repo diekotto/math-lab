@@ -39,3 +39,24 @@ Python 3.15.3, OR-Tools 10.0.0rc1. `reproducir.py` devuelve `OPTIMAL` y los diez
 **Qué queda probado.** Dos construcciones del grafo y dos modelos coinciden con la ficha para n = 1…10. Las cotas inferiores siguen dependiendo de un único solver, salvo n ≤ 2.
 
 **Dudas abiertas.** Los atajos de `reproducir.py` ya no hacen falta para estos tamaños. Una versión candidata del solver no basta para defender el óptimo de n = 11.
+
+## ¿Cuál es el mínimo en 11 × 11?
+
+Partíamos de la cota 162. En 30 segundos, con cuatro hilos y una marca fija, CP-SAT encontró una construcción de 165 y dio cota inferior 164. Dos intentos directos de excluir 164 con restricciones de simetría y parejas terminaron en `UNKNOWN` tras 20 y 15 segundos. Esos intentos no demuestran la exclusión.
+
+La primera fila del testigo permite construir todo el tablero por desplazamientos. En el patrón simplificado, 473 vértices tienen un vecino marcado y 11 tienen dos. La suma de coberturas es 495 = 3 × 165.
+
+El cambio decisivo fue contar parejas vacías en lugar de elegir vértices. La [demostración](proofs/once.md) justifica por qué basta buscar 78 parejas vacías y cómo cerrar las filas al cruzar el borde.
+
+Desde la carpeta del problema, con Python 3.15.3 y OR-Tools 10.0.0rc1 para el contraste:
+
+```bash
+.venv/bin/python -I -S experiments/once.py
+.venv/bin/python experiments/contraste_once.py
+```
+
+La primera ejecución, sin paquetes externos, excluyó los 247 perfiles. CP-SAT generó el mismo conjunto y declaró los 247 inviables con el grafo geométrico. Ambos métodos aceptan el perfil de 165. También comprobamos que el verificador rechaza quitar la marca N del primer cuadrado, moverla al sur o sacarla del tablero.
+
+**Resultado local.** El mínimo es 165 para la red definida. La revisión de la reducción matemática y la comprobación de novedad siguen abiertas.
+
+**Siguiente pregunta.** ¿Podría una solución con dos marcas opuestas en un cuadrado escapar a nuestra reducción? Revisar ese paso antes de proponer el término a OEIS.
