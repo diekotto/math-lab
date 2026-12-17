@@ -60,3 +60,9 @@ La primera ejecución, sin paquetes externos, excluyó los 247 perfiles. CP-SAT 
 **Resultado local.** El mínimo es 165 para la red definida. La revisión de la reducción matemática y la comprobación de novedad siguen abiertas.
 
 **Siguiente pregunta.** ¿Podría una solución con dos marcas opuestas en un cuadrado escapar a nuestra reducción? Revisar ese paso antes de proponer el término a OEIS.
+
+## 17 de diciembre de 2026 · ¿Se sostiene la auditoría?
+
+La [segunda revisión interna](review/2026-12-17-contraste-auditoria.md) reproduce el mínimo 165 con el modelo directo sin parejas y con la enumeración. Se contrastaron además n = 8 y n = 9. La restricción n ≥ 3 del comentario sobre el intercambio es innecesaria y el número de trabajadores del solver es automático. Ninguna observación cambia el resultado para 11.
+
+**Siguiente pregunta.** ¿Hay una referencia o propuesta previa para el término 11 fuera de la revisión pública 5 de A394109?
