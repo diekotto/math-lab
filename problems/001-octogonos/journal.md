@@ -66,3 +66,21 @@ La primera ejecución, sin paquetes externos, excluyó los 247 perfiles. CP-SAT 
 La [segunda revisión interna](review/2026-12-17-contraste-auditoria.md) reproduce el mínimo 165 con el modelo directo sin parejas y con la enumeración. Se contrastaron además n = 8 y n = 9. La restricción n ≥ 3 del comentario sobre el intercambio es innecesaria y el número de trabajadores del solver es automático. Ninguna observación cambia el resultado para 11.
 
 **Siguiente pregunta.** ¿Hay una referencia o propuesta previa para el término 11 fuera de la revisión pública 5 de A394109?
+
+## 17 de diciembre de 2026 · ¿Estamos ya en el punto de Lean y de publicar?
+
+La [tercera revisión](review/2026-12-17-tercera-revision.md) da por buena la segunda y añade dos comprobaciones. SCIP y HiGHS resuelven el modelo directo y dan 165 para n = 11, igual que CP-SAT. Sin el giro ni la traslación quedan 1815 perfiles y ninguno admite cierre.
+
+**Qué queda probado.** Tres solvers de familias distintas y dos implementaciones de la enumeración coinciden en 165. La política de OEIS no exige Lean para añadir un término. Exige un autor humano que lo entienda y lo verifique.
+
+**Dudas abiertas.** Lean no está instalado y el plan no estima el esfuerzo de formalizar la reducción. No hemos visto los borradores pendientes de A394109.
+
+**Siguiente comprobación.** Repaso humano del modelo directo y de `directo_milp.py`. Después, decidir si Lean entra en esta partida o queda como reto aparte.
+
+## 17 de diciembre de 2026 · ¿Se conocía el 165 bajo otro nombre?
+
+La [búsqueda bibliográfica](literature.md) identifica nuestro tablero con el nanotoro romboidal $TRC_4C_8(R)[11,11]$. El resultado más cercano sobre dominación total usa una partición en grupos de seis, imposible con 484 vértices. No encontramos una referencia que determine el mínimo para este caso. La prioridad sigue abierta.
+
+**Comprobación reproducible.** Desde esta carpeta, ejecutar `.venv/bin/python experiments/contraste_nanotoro.py`. Coinciden los vecinos de los 484 vértices y las 726 aristas con los modelos geométrico y por fórmula. Con la banda de 165 marcas, 473 vértices tienen un vecino marcado y 11 tienen dos. El recuento da $473+2\cdot11=495=3\cdot165$. La optimalidad depende de la [exclusión de 164](proofs/once.md).
+
+**Siguiente comprobación.** Repasar a mano el modelo directo y seguir una hipotética solución de 164 marcas hasta su perfil y el cierre de la última fila. ¿Podría perderse alguna solución en el intercambio de parejas o al cerrar el toro?

@@ -9,13 +9,14 @@
 - [x] 2026-12-17 · Excluir 164 marcas o menos por [enumeración de 247 perfiles](experiments/once.py).
 - [x] 2026-12-17 · Confirmar el óptimo con [CP-SAT sobre el grafo original](review/2026-12-17-auditoria.md), sin la reducción a parejas.
 - [x] 2026-12-17 · [Repetir la auditoría interna](review/2026-12-17-contraste-auditoria.md) y contrastar el cierre de filas.
+- [x] 2026-12-17 · Confirmar el óptimo con [SCIP y HiGHS](review/2026-12-17-tercera-revision.md) sobre el modelo directo.
 
 ## 2. Determinar qué aportamos
 
 - [x] 2026-12-17 · Comprobar el [historial público de A394109](literature.md). La revisión 5 termina en 138 para n = 10.
-- [ ] **Siguiente jugada** · Buscar el valor 165 y cotas que lo impliquen bajo otros nombres del grafo. Registrar en [literature.md](literature.md) las consultas, el antecedente más próximo y si usa los mismos bordes y la misma definición de dominación.
-- [ ] Revisar a mano el modelo, la eliminación de parejas dobles y la exhaustividad del cierre. Anotar objeciones y respuestas en `review/`.
-- [ ] Explicar por separado qué se conocía del valor, de la construcción y del método de exclusión.
+- [x] 2026-12-17 · [Buscar el valor 165 y cotas que lo impliquen](literature.md) bajo otros nombres del grafo. Comprobada la [equivalencia con el nanotoro romboidal](experiments/contraste_nanotoro.py).
+- [x] 2026-12-17 · [Distinguir los antecedentes del valor, la construcción y el método de exclusión](literature.md#construcción-y-exclusión). La prioridad sigue abierta.
+- [ ] **Siguiente jugada** · Revisar a mano el [modelo directo](experiments/directo_milp.py), la eliminación de parejas dobles y la exhaustividad del [cierre](proofs/once.md). Anotar objeciones y respuestas en `review/`.
 
 ## 3. Explorar la familia de tableros
 
@@ -28,6 +29,7 @@ Esta línea puede avanzar en paralelo a la propuesta para OEIS.
 ## 4. Formalizar en Lean
 
 - [x] 2026-12-17 · Estimar el trabajo de cierre. De las [61 clases](review/2026-12-17-lean-publicacion.md), seis necesitaron comprobar el regreso al origen.
+- [x] 2026-12-17 · Comprobar que la exclusión [no necesita el giro ni la traslación](experiments/sin_simetria.py). Quedan 1815 perfiles sin cierre.
 - [ ] Fijar versiones, formalizar el tablero y verificar la construcción de 165.
 - [ ] Demostrar que cualquier solución menor conduce a uno de los perfiles examinados.
 - [ ] Certificar la exclusión, compilar el teorema completo y auditar sus axiomas.
