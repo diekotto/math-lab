@@ -1,0 +1,48 @@
+# Partida 001 · Hoja de ruta
+
+**Resultado local:** 165 marcas. Queda por determinar qué aporta la prueba frente a lo publicado.
+
+## 1. Resolver el tablero de 11 × 11
+
+- [x] 2026-12-17 · Reproducir los diez valores conocidos con [dos modelos](journal.md).
+- [x] 2026-12-17 · Construir una [banda de 165 marcas](proofs/once.md) y comprobar la cobertura de los 484 vértices.
+- [x] 2026-12-17 · Excluir 164 marcas o menos por [enumeración de 247 perfiles](experiments/once.py).
+- [x] 2026-12-17 · Confirmar el óptimo con [CP-SAT sobre el grafo original](review/2026-12-17-auditoria.md), sin la reducción a parejas.
+- [x] 2026-12-17 · [Repetir la auditoría interna](review/2026-12-17-contraste-auditoria.md) y contrastar el cierre de filas.
+
+## 2. Determinar qué aportamos
+
+- [x] 2026-12-17 · Comprobar el [historial público de A394109](literature.md). La revisión 5 termina en 138 para n = 10.
+- [ ] **Siguiente jugada** · Buscar el valor 165 y cotas que lo impliquen bajo otros nombres del grafo. Registrar en [literature.md](literature.md) las consultas, el antecedente más próximo y si usa los mismos bordes y la misma definición de dominación.
+- [ ] Revisar a mano el modelo, la eliminación de parejas dobles y la exhaustividad del cierre. Anotar objeciones y respuestas en `review/`.
+- [ ] Explicar por separado qué se conocía del valor, de la construcción y del método de exclusión.
+
+## 3. Explorar la familia de tableros
+
+Esta línea puede avanzar en paralelo a la propuesta para OEIS.
+
+- [ ] Escribir y comprobar la construcción por bloques para $n=6k+5$, con $k\geq 0$, que propone una cota superior de $n(4n+1)/3$ marcas.
+- [ ] Intentar refutar la optimalidad en 17 × 17 buscando una configuración de 390 marcas o menos. Registrar el presupuesto y el alcance si la búsqueda se interrumpe.
+- [ ] Comparar el resultado con la literatura y decidir si merece la pena buscar una prueba general.
+
+## 4. Formalizar en Lean
+
+- [x] 2026-12-17 · Estimar el trabajo de cierre. De las [61 clases](review/2026-12-17-lean-publicacion.md), seis necesitaron comprobar el regreso al origen.
+- [ ] Fijar versiones, formalizar el tablero y verificar la construcción de 165.
+- [ ] Demostrar que cualquier solución menor conduce a uno de los perfiles examinados.
+- [ ] Certificar la exclusión, compilar el teorema completo y auditar sus axiomas.
+
+## 5. Proponer el término a OEIS si sigue pendiente
+
+- [ ] Preparar una nota reproducible y comprobar que el autor puede explicar cada paso.
+- [ ] Revisar la ficha, las ediciones pendientes y las normas de contribución y uso de IA.
+- [ ] Con autorización, proponer la ampliación y registrar el envío.
+- [ ] Atender las observaciones y enlazar la revisión pública que incorpore el término, si se acepta.
+
+## 6. Publicar un artículo si hay una aportación suficiente
+
+- [ ] Justificar el interés del resultado, elegir revista y revisar su política antes de difundir materiales.
+- [ ] Redactar el manuscrito y reproducir los cálculos desde un entorno limpio.
+- [ ] Con autorización, enviar el artículo y registrar los dictámenes y las respuestas.
+- [ ] Registrar la aceptación cuando llegue la confirmación editorial.
+- [ ] Comprobar la publicación y enlazar la referencia definitiva y los materiales reproducibles.

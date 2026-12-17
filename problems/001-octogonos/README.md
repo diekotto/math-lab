@@ -35,4 +35,4 @@ deactivate                          # vuelve al Python del sistema
 
 Con el entorno activo, `python` y `pip` son los de `.venv` y el prompt muestra `(.venv)`. Sin activarlo se puede llamar a `.venv/bin/python` directamente. Tras instalar o actualizar un paquete, regenera el fichero con `pip freeze > requirements.txt`.
 
-[Diario](journal.md) · [Fuentes y revisión editorial](literature.md)
+[Hoja de ruta](roadmap.md) · [Diario](journal.md) · [Fuentes y revisión editorial](literature.md)

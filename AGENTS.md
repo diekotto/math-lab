@@ -15,7 +15,7 @@ La dirección de la investigación y la responsabilidad científica y editorial 
 
 Comprueba el estado del repositorio e interpreta lo que se pide sin exigir palabras exactas. No hace falta recitar el conjuro entero.
 
-1. **Retomar.** Con «empezamos» o «seguimos», si hay partida en curso en `research/active.md`, lee la última entrada del diario y sus referencias. Comprueba qué ha cambiado y ejecuta el paso pendiente. Si no hay partida activa, abre la selección.
+1. **Retomar.** Con «empezamos» o «seguimos», si hay partida en curso en `research/active.md`, lee su hoja de ruta, la última entrada del diario y sus referencias. Comprueba qué ha cambiado y ejecuta la siguiente jugada. Si no hay partida activa, abre la selección.
 2. **Elegir.** Con «nueva partida», muestra la [selección](research/candidates.md) sin sustituir la partida activa. Si falta o te piden otros tres, consulta las [fuentes](research/sources.md) y prepara tres opciones A, B y C. Revisa su vigencia, recomienda una y espera la elección. Si te proponen un problema, evalúalo directamente. Consulta `research/discarded.md` si existe antes de reabrir una línea.
 3. **Jugar.** Una vez elegido el reto por letra o nombre, comprueba hasta donde sea posible si la pregunta exacta sigue abierta. Si ya hay respuesta, muéstrala con su fuente y ofrece otra opción. En caso contrario, registra la pausa de la partida anterior si la había. Copia la ficha elegida al siguiente directorio libre `problems/NNN-nombre/`, enlázalo desde `research/active.md` y ejecuta la primera jugada. Anota el resultado en el diario. Conserva los demás candidatos para otra ocasión.
 
@@ -64,6 +64,8 @@ Mantén separadas la evidencia experimental, la demostración matemática, la ve
 
 ## Continuidad entre sesiones
 
-Actualiza `research/active.md` con la línea activa, su fase, enlaces al trabajo, bloqueos y la próxima acción concreta. En `journal.md` del problema registra fecha, pregunta, intentos, evidencia reproducible, qué queda probado y bajo qué hipótesis, dudas abiertas y siguiente comprobación. Si descartas el problema, resume el motivo en `research/discarded.md` y conserva el diario.
+Al abrir una partida, crea `roadmap.md` en la carpeta del problema con una lista de hitos verificables. Enlázala desde su `README.md` y desde `research/active.md`. Al cerrar cada sesión, marca con `[x]` solo los hitos comprobados, añade la fecha y un enlace a la evidencia, y señala una única **Siguiente jugada** entre los pendientes.
+
+Actualiza `research/active.md` con la línea activa, un enlace a la fase actual y los bloqueos. En `journal.md` del problema registra fecha, pregunta, intentos, evidencia reproducible, qué queda probado y bajo qué hipótesis, dudas abiertas y siguiente comprobación. Si descartas el problema, resume el motivo en `research/discarded.md` y conserva el diario y la hoja de ruta.
 
 No des por cerrada la investigación al obtener una salida del programa, compilar una prueba, publicar un preprint o recibir un rechazo. Si hace falta una decisión externa, anota qué queda pendiente y cuándo corresponde revisarlo.
