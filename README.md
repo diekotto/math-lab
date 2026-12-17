@@ -11,7 +11,9 @@ Por las cosquillas cerebrales de pensar «¿y si probamos esto?». Nos divierte 
 
 ## Cómo se juega
 
-Di «empezamos» para elegir entre tres retos de nuestro [catálogo de fuentes](research/sources.md) o retomar la partida pendiente. También puedes proponer uno propio. Diego elige la partida. Codex estima la dificultad y propone una primera jugada. Los dos podemos poner en duda cualquier idea.
+- **«Nueva partida»** abre la [selección de retos](research/candidates.md). Codex contrasta las [fuentes](research/sources.md), estima la dificultad y recomienda uno. Puedes pedir «otros tres» o proponer el tuyo.
+- **«Jugamos al B»** elige el reto B de esa selección. Fijamos la pregunta y cómo comprobar la victoria, abrimos el diario y probamos la primera idea.
+- **«Seguimos»** retoma la [partida activa](research/active.md). **«Empezamos»** hace lo mismo si hay partida activa y en caso contrario abre la selección.
 
 Antes de jugar fijamos qué cuenta como victoria. Por ejemplo, si conocemos una forma de cubrir todas las parejas de personas con 20 grupos de cinco, podemos retarnos a hacerlo con 19. Basta mostrar los grupos y comprobar todas las parejas. Para afirmar que 19 es el mínimo también tendríamos que descartar cualquier solución con 18 o menos.
 

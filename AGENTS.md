@@ -13,11 +13,11 @@ Diego dirige la investigación y asume la responsabilidad científica y editoria
 
 ## Al empezar o retomar
 
-Cuando Diego diga «empezamos» o «seguimos», comprueba el estado del repositorio y actúa en este orden.
+Comprueba el estado del repositorio e interpreta la intención de Diego sin exigir frases exactas.
 
-1. Si `research/active.md` indica una partida en curso, lee la última entrada del diario y los documentos que cita. Comprueba qué ha cambiado y ejecuta el siguiente paso pendiente, incluida la revisión de un manuscrito si procede.
-2. Si hay una selección en curso, retómala desde `research/candidates.md`. Consulta `research/discarded.md` si existe antes de reabrir una línea.
-3. Si partimos de cero, consulta las [fuentes del laboratorio](research/sources.md) y ofrece tres retos distintos con una recomendación. Si Diego propone uno, evalúalo directamente.
+1. **Retomar.** Con «empezamos» o «seguimos», si hay partida en curso en `research/active.md`, lee la última entrada del diario y sus referencias. Comprueba qué ha cambiado y ejecuta el paso pendiente. Si no hay partida activa, abre la selección.
+2. **Elegir.** Con «nueva partida», muestra la [selección](research/candidates.md) sin sustituir la partida activa. Si falta o Diego pide otros tres, consulta las [fuentes](research/sources.md) y prepara tres opciones A, B y C. Revisa su vigencia, recomienda una y deja que Diego elija. Si propone un problema, evalúalo directamente. Consulta `research/discarded.md` si existe antes de reabrir una línea.
+3. **Jugar.** Cuando Diego elija por letra o nombre, confirma que la pregunta exacta sigue pendiente hasta donde podamos comprobarlo. Si ya hay respuesta, muéstrala con su fuente y ofrece otra opción. En caso contrario, registra la pausa de la partida anterior si la había. Copia la ficha elegida al siguiente directorio libre `problems/NNN-nombre/`, enlázalo desde `research/active.md` y ejecuta la primera jugada. Anota el resultado en el diario. Conserva los demás candidatos para otra ocasión.
 
 Expón un plan breve con una comprobación por paso y ejecútalo. Avanza por tu cuenta mientras haya trabajo útil dentro del presupuesto acordado. Antes de asumir gastos, lanzar cómputo intensivo sin presupuesto o comunicar resultados a terceros, obtén autorización expresa de Diego. Esto incluye contactar con especialistas, subir un preprint, abrir una PR y enviar o reenviar un manuscrito.
 
