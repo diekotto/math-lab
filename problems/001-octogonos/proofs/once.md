@@ -22,11 +22,22 @@ Esto incluye el paso de la última entrada a la primera. También se puede compr
 
 ## Por qué basta excluir 164 sin parejas dobles
 
-Supongamos que existe una solución de tamaño a lo sumo 164. Si una pareja tiene sus dos vértices marcados, quitemos una de esas marcas. Los dos vecinos interiores siguen cubiertos por la otra. El único vértice que puede perder cobertura es el vecino exterior de la marca retirada.
+En un tablero de $n\times n$ con $n\ge 1$, los vértices se reparten en $2n^2$ parejas de opuestos. Un conjunto de marcas $T$ es **dominante total** si todo vértice tiene algún vecino en $T$. Llamamos **doble** a una pareja con ambos vértices en $T$ y escribimos $d(T)$ para el número de parejas dobles.
 
-Si la pierde, marcamos uno de sus dos vecinos interiores. Ambos estaban sin marcar, por lo que la nueva marca no completa una pareja doble. En cualquier caso disminuye el número de parejas dobles sin aumentar el total de marcas. Repetimos hasta eliminarlas.
+**Lema de intercambio.** Si $T$ es dominante total y $d(T)\ge 1$, existe un conjunto dominante total $T'$ con $|T'|\le |T|$ y $d(T')=d(T)-1$.
 
-Hay 242 parejas. Si quedan menos de 164 marcas, añadimos una marca en cada una de tantas parejas vacías como hagan falta para llegar a 164. La cobertura se conserva. Basta, por tanto, excluir configuraciones con **164 marcas en parejas distintas**, o lo que es lo mismo, 78 parejas vacías.
+**Demostración.** Elijamos una pareja doble $\{v,w\}$. Ambos vértices tienen los mismos dos vecinos interiores, los de la otra pareja de su cuadrado. Sea $u$ el tercer vecino de $v$. Para $n=1$ se tiene $u=w$.
+
+Retiramos $v$ y escribimos $T_1=T\setminus\{v\}$. Solo los vecinos de $v$ pueden perder cobertura. Los dos interiores siguen cubiertos por $w$, así que solo $u$ podría quedar descubierto.
+
+- Si $u$ sigue cubierto, tomamos $T'=T_1$.
+- Si $u$ queda descubierto, sus dos vecinos interiores $x$ e $y$ están fuera de $T_1$. Como forman una pareja vacía, podemos tomar $T'=T_1\cup\{x\}$ sin crear una pareja doble. Ahora $x$ cubre a $u$. El propio $x$ ya tenía un vecino en $T_1$, pues el único vértice descubierto era $u$.
+
+En ambos casos $T'$ es dominante total. Retiramos una marca y añadimos a lo sumo una. La única pareja que deja de ser doble es $\{v,w\}$ y ninguna pasa a serlo. Esto prueba el lema.
+
+Volvamos al tablero de 11 × 11. Supongamos que existe una solución $T$ con a lo sumo 164 marcas. Tras $d(T)$ intercambios obtenemos una solución $S$ sin parejas dobles y con $|S|\le |T|\le 164$.
+
+Como cada marca de $S$ ocupa una pareja distinta, quedan $242-|S|$ parejas vacías. Solo necesitamos $164-|S|$ de ellas para llegar a 164 marcas. Añadimos una marca en cada una de las elegidas. Así conservamos la cobertura sin crear parejas dobles y quedan exactamente $242-164=78$ parejas vacías. Basta, por tanto, excluir configuraciones con **164 marcas en parejas distintas**.
 
 ## Lo que obliga a hacer una pareja vacía
 

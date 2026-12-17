@@ -16,7 +16,9 @@
 - [x] 2026-12-17 · Comprobar el [historial público de A394109](literature.md). La revisión 5 termina en 138 para n = 10.
 - [x] 2026-12-17 · [Buscar el valor 165 y cotas que lo impliquen](literature.md) bajo otros nombres del grafo. Comprobada la [equivalencia con el nanotoro romboidal](experiments/contraste_nanotoro.py).
 - [x] 2026-12-17 · [Distinguir los antecedentes del valor, la construcción y el método de exclusión](literature.md#construcción-y-exclusión). La prioridad sigue abierta.
-- [ ] **Siguiente jugada** · Revisar a mano el [modelo directo](experiments/directo_milp.py), la eliminación de parejas dobles y la exhaustividad del [cierre](proofs/once.md). Anotar objeciones y respuestas en `review/`.
+- [x] 2026-12-17 · [Revisar paso a paso](review/2026-12-17-paso-a-paso.md) el modelo directo, la eliminación de parejas dobles y la exhaustividad del cierre. Revisión interna del asistente.
+- [x] 2026-12-17 · Revisar juntos la [fila 0](review/2026-12-17-paso-a-paso.md), el [lema de intercambio y el relleno](proofs/once.md#por-qué-basta-excluir-164-sin-parejas-dobles). Registrar el alcance de las [comprobaciones](journal.md).
+- [ ] **Siguiente jugada** · Explicar por qué el [cierre de las once filas](review/2026-12-17-paso-a-paso.md) exige recuperar las mismas columnas en las dos filas iniciales.
 
 ## 3. Explorar la familia de tableros
 

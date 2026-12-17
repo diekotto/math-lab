@@ -8,4 +8,4 @@ En curso desde el 17 de diciembre de 2026 · [F · 14/100](../problems/001-octog
 
 **Fase actual.** [Determinar qué aportamos](../problems/001-octogonos/roadmap.md#2-determinar-qué-aportamos). La [búsqueda por otros nombres](../problems/001-octogonos/literature.md) identificó el mismo tablero en la literatura sobre nanotori. No encontramos un valor previo para 11. La prioridad sigue abierta y no hemos hecho ningún envío.
 
-**Próxima comprobación.** Revisar a mano el modelo directo y comprobar que la reducción a parejas y el cierre de filas conservan toda posible solución de 164 marcas.
+**Próxima comprobación.** Revisar juntos el [cierre de las once filas](../problems/001-octogonos/review/2026-12-17-paso-a-paso.md). ¿Por qué hay que recuperar las mismas columnas de las dos filas iniciales aunque coincidan las cantidades?
