@@ -17,14 +17,14 @@
 - [x] 2026-12-17 · [Buscar el valor 165 y cotas que lo impliquen](literature.md) bajo otros nombres del grafo. Comprobada la [equivalencia con el nanotoro romboidal](experiments/contraste_nanotoro.py).
 - [x] 2026-12-17 · [Distinguir los antecedentes del valor, la construcción y el método de exclusión](literature.md#construcción-y-exclusión). La prioridad sigue abierta.
 - [x] 2026-12-17 · [Revisar paso a paso](review/2026-12-17-paso-a-paso.md) el modelo directo, la eliminación de parejas dobles y la exhaustividad del cierre. Revisión interna del asistente.
-- [x] 2026-12-17 · Revisar juntos la [fila 0](review/2026-12-17-paso-a-paso.md), el [lema de intercambio y el relleno](proofs/once.md#por-qué-basta-excluir-164-sin-parejas-dobles). Registrar el alcance de las [comprobaciones](journal.md).
-- [ ] **Siguiente jugada** · Explicar por qué el [cierre de las once filas](review/2026-12-17-paso-a-paso.md) exige recuperar las mismas columnas en las dos filas iniciales.
+- [x] 2026-12-17 · Revisar la [fila 0](review/2026-12-17-paso-a-paso.md), el [lema de intercambio y el relleno](proofs/once.md#por-qué-basta-excluir-164-sin-parejas-dobles). Registrar el alcance de las [comprobaciones](journal.md).
+- [x] 2026-12-17 · Justificar el cierre de las once filas y comprobar un [recorrido que recupera B₀ pero cambia B₁₀](review/2026-12-17-paso-a-paso.md).
 
 ## 3. Explorar la familia de tableros
 
 Esta línea puede avanzar en paralelo a la propuesta para OEIS.
 
-- [ ] Escribir y comprobar la construcción por bloques para $n=6k+5$, con $k\geq 0$, que propone una cota superior de $n(4n+1)/3$ marcas.
+- [ ] **Siguiente jugada** · Escribir y comprobar la construcción por bloques para $n=6k+5$, con $k\geq 0$, que propone una cota superior de $n(4n+1)/3$ marcas.
 - [ ] Intentar refutar la optimalidad en 17 × 17 buscando una configuración de 390 marcas o menos. Registrar el presupuesto y el alcance si la búsqueda se interrumpe.
 - [ ] Comparar el resultado con la literatura y decidir si merece la pena buscar una prueba general.
 

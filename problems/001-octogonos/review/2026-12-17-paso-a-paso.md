@@ -64,6 +64,44 @@ Suma 41 verticales y 37 horizontales. En la fila 2 se necesitan 2 × 3 + 5 = 11 
 2. **Posiciones.** En la fila i basta conocer B anterior y B actual. Se prueban todos los A actuales que respetan la tabla y todos los B siguientes que completan su segunda línea. Ninguna otra fila utiliza ese A. Por tanto, si existiera una solución, sus elecciones aparecerían entre los sucesores en cada paso.
 3. **Vuelta al inicio.** Si empezamos por la fila 0, el par inicial es (B₁₀, B₀). Tras procesar la fila 0 tenemos (B₀, B₁). Tras once pasos hay que recuperar exactamente (B₁₀, B₀), con las mismas columnas. El programa empieza por una fila con a máximo, lo que solo cambia el punto de partida.
 
+## ¿Qué falla si solo comprobamos que vuelve B₀?
+
+En cada paso guardamos dos conjuntos de columnas. Para pasar de $(B_{i-1},B_i)$ a $(B_i,B_{i+1})$ hay que comprobar, entre otras cosas, que $B_{i-1}$ y $B_{i+1}$ sean disjuntos. El conjunto $A_i$ se puede olvidar una vez comprobada la fila. El par inicial se guarda aparte para comparar al final.
+
+En el toro, cada fila tiene un único conjunto de columnas con la pareja horizontal vacía. El siguiente recorrido con 78 parejas vacías pasa las once comprobaciones locales y recupera B₀, pero da dos versiones de B₁₀.
+
+| Momento | B₁₀ | B₀ |
+|---|---|---|
+| Antes de procesar la fila 0 | {2, 3, 7, 8} | {3, 8, 9} |
+| Después de procesar la fila 10 | {1, 2, 4, 7} | {3, 8, 9} |
+
+Miremos el vértice S de la fila 10, columna 1. La segunda versión de B₁₀ deja sin marcar a sus vecinos interiores E y O. Su tercer vecino es N de la fila 0, columna 1, que también está sin marcar porque 1 pertenece a A₀. Al pegar los bordes, S queda descubierto.
+
+Se puede comprobar el recorrido desde la carpeta del problema con Python sin optimizaciones. Cada entrada de A o B da las columnas de una fila. En B se incluye la fila anterior al comienzo y la siguiente al final.
+
+```python
+from experiments.once import perfiles, siguientes
+
+A = [{0,1,5,6}, {1,2,6,7}, {2,7,8}, {3,8,9}, {4,9,10}, {0,4,5,10},
+     {0,1,5,6}, {1,2,6,7}, {2,3,7,8}, {3,8,9}, {4,7,10}]
+B = list(map(frozenset, [
+    {2,3,7,8}, {3,8,9}, {4,9,10}, {0,4,5,10}, {0,1,3,5,6}, {1,2,6,7},
+    {2,7,8}, {3,8,9}, {4,9,10}, {0,5,10}, {0,1,5,6}, {1,2,4,7}, {3,8,9}
+]))
+a, b = tuple(map(len, A)), tuple(map(len, B[1:-1]))
+assert sum(a) + sum(b) == 78 and (a, b) in perfiles()
+for i, fila in enumerate(A):
+    p, q, r = B[i:i+3]
+    lados = {(j + d) % 11 for j in fila for d in (-1, 1)}
+    assert len(lados) == 2 * len(fila) and not lados & q
+    assert not (p & fila or p & r or fila & r)
+    assert r in siguientes(p, q, a[i], b[(i+1) % 11])
+assert B[1] == B[-1] and B[0] != B[-2]
+assert B[-2] & A[0] == {1}
+```
+
+El ejemplo muestra un falso positivo si se compara solo B₀. La exhaustividad se justifica en sentido inverso. Toda solución real determina un único B por fila y sus once transiciones se encuentran entre las enumeradas. Por tanto, rechazar los recorridos que cambian de par al cerrar conserva todas las soluciones reales.
+
 ## Comprobaciones del 17 de diciembre de 2026
 
 Desde la carpeta del problema, con el entorno del [README](../README.md) activo.
@@ -75,4 +113,4 @@ python experiments/sin_simetria.py
 
 La primera ejecución cubrió los 484 vértices con 165 marcas y excluyó los 247 perfiles normalizados. La segunda excluyó los 1815 perfiles sin giro ni traslación. Como control, el cierre acepta el perfil de 165 con cuatro parejas verticales y tres horizontales vacías por fila. También se comprobó que los vecinos del modelo geométrico coinciden con los del modelo por fórmula para 11 × 11.
 
-Esto completa la revisión interna del argumento. Quedan pendientes la comprobación por Diego de que puede reconstruir los pasos, la revisión externa y la formalización.
+Se han reconstruido el intercambio y el cierre. Quedan pendientes la revisión externa y la formalización.

@@ -24,7 +24,7 @@ El solver devolvió `OPTIMAL` para los diez tamaños, con valores 2, 8, 12, 24, 
 
 ## ¿Aguanta la reproducción un entorno y un modelo distintos?
 
-Diego fija Python 3.15 y el entorno en la carpeta del problema. OR-Tools 9.15.6755 no publica paquete para 3.15. La única versión instalable es 10.0.0rc1, una candidata a versión.
+Se fija la versión de Python en 3.15 y se configura el entorno en la carpeta del problema. OR-Tools 9.15.6755 no publica paquete para 3.15. La única versión instalable es 10.0.0rc1, una candidata a versión.
 
 ```bash
 cd problems/001-octogonos
@@ -89,11 +89,11 @@ La [búsqueda bibliográfica](literature.md) identifica nuestro tablero con el n
 
 La [revisión paso a paso](review/2026-12-17-paso-a-paso.md) sigue la cobertura de la primera fila, el intercambio de una marca doble y un perfil de 78 parejas vacías que cumple las desigualdades pero falla al colocar las parejas. Repetidos `once.py` y `sin_simetria.py`, quedan excluidos los 247 perfiles normalizados y los 1815 sin normalizar. El perfil de 165 sí cierra.
 
-**Siguiente comprobación.** Repasar juntos el ejemplo de la fila 0. Queda por comprobar que Diego puede reconstruir el intercambio y explicar por qué la vuelta exige las mismas columnas.
+**Siguiente comprobación.** Repasar el ejemplo de la fila 0, reconstruir el intercambio y explicar por qué la vuelta exige las mismas columnas.
 
 ## 17 de diciembre de 2026 · ¿Aguanta el lema de intercambio tal como está escrito?
 
-Diego propuso y revisó el [lema de intercambio](proofs/once.md), válido para n ≥ 1. En el primer paso de cada conjunto con parejas dobles, [intercambio.py](experiments/intercambio.py) prueba todas las elecciones de pareja doble, de vértice retirado y de vértice añadido. Después sigue una sola trayectoria hasta eliminar las parejas dobles. En cada intercambio comprueba que el resultado domina, no tiene más marcas y tiene exactamente una pareja doble menos.
+Se propuso y revisó el [lema de intercambio](proofs/once.md), válido para n ≥ 1. En el primer paso de cada conjunto con parejas dobles, [intercambio.py](experiments/intercambio.py) prueba todas las elecciones de pareja doble, de vértice retirado y de vértice añadido. Después sigue una sola trayectoria hasta eliminar las parejas dobles. En cada intercambio comprueba que el resultado domina, no tiene más marcas y tiene exactamente una pareja doble menos.
 
 ```bash
 .venv/bin/python experiments/intercambio.py    # 30 s
@@ -104,3 +104,9 @@ Diego propuso y revisó el [lema de intercambio](proofs/once.md), válido para n
 **Relleno aclarado.** Tras los intercambios, la solución $S$ deja $242-|S|$ parejas vacías. Al ocupar $164-|S|$ de ellas quedan exactamente 78.
 
 **Siguiente comprobación.** Explicar por qué al cerrar las once filas deben coincidir las columnas de las dos filas iniciales, incluso si ya coinciden sus cantidades.
+
+## 17 de diciembre de 2026 · ¿Qué pasa si solo coincide una fila al cerrar?
+
+Se reconstruyeron las dos ventanas que cruzan el borde y se justificó por qué todo tablero válido vuelve al mismo par de conjuntos. El ejemplo inicial era hipotético. En la [revisión paso a paso](review/2026-12-17-paso-a-paso.md) queda un recorrido comprobado con 39 parejas vacías de cada orientación. Sus once pasos son válidos y recupera B₀, pero cambia B₁₀. Al cerrar queda descubierto S de la fila 10, columna 1.
+
+**Siguiente comprobación.** ¿Se puede repetir el bloque de seis entradas de la banda y terminar con cinco, conservando la cobertura incluso al volver al principio?

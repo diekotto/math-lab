@@ -38,4 +38,4 @@ El vértice $v^t_{j,i}$ ocupa nuestra celda $(i-1,j-1)$. Los índices $t=0,1,2,3
 
 ## Antes de proponer el término 11
 
-Conservar la construcción, el verificador y la prueba de optimalidad. Diego debe poder explicar y comprobar cada paso. Revisar la [política sobre IA](https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions) y las [instrucciones de contribución](https://oeis.org/Submit.html) antes de proponer una edición de la ficha existente. Diego redactará los comentarios y respuestas editoriales. La aceptación de una edición en OEIS y la publicación de un artículo en una revista son hitos distintos.
+Conservar la construcción, el verificador y la prueba de optimalidad. Quien proponga la ampliación debe poder explicar y comprobar cada paso. Revisar la [política sobre IA](https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions) y las [instrucciones de contribución](https://oeis.org/Submit.html) antes de proponer una edición de la ficha existente. La persona responsable de la propuesta redactará los comentarios y las respuestas editoriales. La aceptación de una edición en OEIS y la publicación de un artículo en una revista son hitos distintos.
