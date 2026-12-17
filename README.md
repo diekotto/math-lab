@@ -1,48 +1,48 @@
 # Math Lab
 
-## Por qué jugamos
+## Por qué jugar
 
-Por las cosquillas cerebrales de pensar «¿y si probamos esto?». Nos divierte resolver puzles y queremos que la respuesta sirva a alguien más. Elegimos preguntas pendientes por curiosidad, con independencia de que haya premio.
+Por las cosquillas cerebrales de pensar «¿y si basta con una marca menos?». Aquí se eligen puzles matemáticos que siguen abiertos y dan ganas de sacar papel cuadriculado o escribir un programa. Si hay premio o no, da igual.
 
-## Qué queremos conseguir
+## Qué cuenta como victoria
 
-- **En cada partida**, responder una pregunta concreta y dejar una forma de comprobar la respuesta. Vale una idea a lápiz, un contraejemplo diminuto o una automatización que descubra algo verificable.
-- **A largo plazo**, aportar conocimiento original. Cuando un resultado lo merezca, queremos convertirlo en un artículo, defenderlo ante revisores y conseguir su aceptación y publicación.
+- **En cada partida**, responder una pregunta concreta y dejar una forma de comprobar la respuesta. Vale una idea a lápiz, un contraejemplo diminuto o un programa que encuentre algo verificable.
+- **A largo plazo**, aportar conocimiento original. Si el resultado da para un artículo, el reto se alarga hasta defenderlo ante revisores y conseguir su aceptación y publicación.
 
 ## Cómo se juega
 
-- **«Nueva partida»** abre la [selección de retos](research/candidates.md). Codex contrasta las [fuentes](research/sources.md), estima la dificultad y recomienda uno. Puedes pedir «otros tres» o proponer el tuyo.
-- **«Jugamos al B»** elige el reto B de esa selección. Fijamos la pregunta y cómo comprobar la victoria, abrimos el diario y probamos la primera idea.
-- **«Seguimos»** retoma la [partida activa](research/active.md). **«Empezamos»** hace lo mismo si hay partida activa y en caso contrario abre la selección.
+- **«Nueva partida»** abre la [selección de retos](research/candidates.md). El asistente contrasta las [fuentes](research/sources.md), estima la dificultad y recomienda un reto. También vale pedir «otros tres» o proponer un puzle por libre.
+- **«A por el B»** selecciona el reto B. Toca fijar la pregunta y la condición de victoria, abrir el diario y probar la primera idea.
+- **«Seguimos»** retoma la [partida activa](research/active.md). **«Empezamos»** hace lo mismo. Si no hay partida activa, ambas frases abren la selección.
 
-Antes de jugar fijamos qué cuenta como victoria. Por ejemplo, si conocemos una forma de cubrir todas las parejas de personas con 20 grupos de cinco, podemos retarnos a hacerlo con 19. Basta mostrar los grupos y comprobar todas las parejas. Para afirmar que 19 es el mínimo también tendríamos que descartar cualquier solución con 18 o menos.
+La letra pequeña importa. Imagina que con 20 grupos de cinco personas ya se consigue que cada pareja coincida al menos una vez. ¿Bastan 19? Para demostrar que sí, basta con enseñar los 19 grupos y comprobar todas las parejas. ¿Es 19 el mínimo? Ahí toca descartar también cualquier solución con 18 o menos.
 
-## Qué podemos esperar
+## Qué esperar de una partida
 
-Podemos pasar varias sesiones sin resolver nada. Descartar una hipótesis, descubrir que alguien se nos adelantó o entender por qué falla un algoritmo también es avanzar. Dejamos constancia de lo aprendido y de lo que sigue abierto. Nadie garantiza un descubrimiento ni la aceptación de un artículo.
+Pueden pasar varias sesiones sin resolver el puzle. Tumbar una hipótesis, descubrir que la idea brillante ya estaba en un artículo de hace medio siglo o entender por qué falla un algoritmo también es avanzar. Al diario van tanto los hallazgos como las preguntas abiertas. No hay garantía de descubrimiento ni de publicación.
 
 ## Límites
 
-- Jugamos a nuestro ritmo, sin cuotas ni fechas de entrega por defecto. Podemos pausar una partida o cambiar de puzle en cualquier momento.
-- Una búsqueda solo responde por los casos que hemos comprobado. Si encontramos algo interesante fuera del objetivo, lo registramos por separado y mantenemos la pregunta original.
-- Empezamos con pruebas pequeñas. Gastar dinero, lanzar cálculos intensivos fuera de lo acordado o compartir resultados con terceros requiere autorización de Diego.
+- Cada partida lleva su ritmo, sin cuotas ni fechas de entrega por defecto. Se puede pausar o cambiar de puzle en cualquier momento.
+- Una búsqueda solo responde por los casos comprobados. Si aparece algo interesante por el camino, se anota por separado y se conserva la pregunta original.
+- Primero, pruebas pequeñas. Hace falta autorización expresa para gastar dinero, lanzar cálculos intensivos fuera de lo acordado o compartir resultados con terceros.
 
 ## Dificultad del 1 al 100
 
-Codex pone el nivel a ojo según lo difícil que nos parezca dar con la idea y verificarla. Credibilidad científica de la escala, cero. Los premios, la fama y el potencial de publicación no suman puntos.
+El asistente pone el nivel a ojo según lo difícil que parezca dar con la idea y verificarla. Credibilidad científica de la escala, cero. Los premios, la fama y el potencial de publicación no suman puntos.
 
-| Nivel | Qué nos espera |
+| Nivel | Qué hay por delante |
 |---|---|
 | 1–10 | En cuanto dibujas el ejemplo adecuado, lo ves. |
 | 11–25 | Hay un truco escondido o una búsqueda pequeña que diseñar. |
 | 26–40 | Hay que inventar una construcción o una forma mejor de buscar. |
-| 41–60 | La fuerza bruta se queda corta. Necesitamos entender la estructura. |
-| 61–80 | Sabemos por dónde atacar, pero falta una idea que nadie parece tener. |
+| 41–60 | La fuerza bruta se queda corta. Toca entender la estructura. |
+| 61–80 | Hay una vía de ataque, pero falta una idea que nadie parece tener. |
 | 81–89 | Hasta encontrar una buena vía de ataque sería un avance. |
 | 90 | Una hazaña de calibre Nobel o equivalente. |
 | 91–99 | Después de la idea de nivel 90 aún queda otra montaña. |
-| 100 | Hoy ni siquiera sabemos imaginar qué herramienta nos falta. |
+| 100 | Hoy resulta imposible hasta imaginar qué herramienta falta. |
 
-Puntuamos el objetivo concreto. Mejorar una cota en una unidad y demostrar el óptimo pueden ser dos partidas muy distintas. Si cambia nuestra impresión, revisamos el nivel y contamos por qué.
+El nivel corresponde al objetivo concreto. Mejorar una cota en una unidad y demostrar el óptimo pueden ser dos partidas muy distintas. Si cambia la estimación, se actualiza el nivel y se cuenta por qué.
 
-El [protocolo de investigación](AGENTS.md) explica cómo comprobamos las soluciones, documentamos lo nuevo y preparamos un artículo cuando merece la pena.
+El [protocolo de investigación](AGENTS.md) explica cómo comprobar las soluciones, documentar lo nuevo y preparar un artículo cuando merece la pena.
