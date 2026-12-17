@@ -84,3 +84,17 @@ La [búsqueda bibliográfica](literature.md) identifica nuestro tablero con el n
 **Comprobación reproducible.** Desde esta carpeta, ejecutar `.venv/bin/python experiments/contraste_nanotoro.py`. Coinciden los vecinos de los 484 vértices y las 726 aristas con los modelos geométrico y por fórmula. Con la banda de 165 marcas, 473 vértices tienen un vecino marcado y 11 tienen dos. El recuento da $473+2\cdot11=495=3\cdot165$. La optimalidad depende de la [exclusión de 164](proofs/once.md).
 
 **Siguiente comprobación.** Repasar a mano el modelo directo y seguir una hipotética solución de 164 marcas hasta su perfil y el cierre de la última fila. ¿Podría perderse alguna solución en el intercambio de parejas o al cerrar el toro?
+
+## 17 de diciembre de 2026 · ¿Aguanta el lema de intercambio tal como está escrito?
+
+Diego propuso y revisó el [lema de intercambio](proofs/once.md), válido para n ≥ 1. En el primer paso de cada conjunto con parejas dobles, [intercambio.py](experiments/intercambio.py) prueba todas las elecciones de pareja doble, de vértice retirado y de vértice añadido. Después sigue una sola trayectoria hasta eliminar las parejas dobles. En cada intercambio comprueba que el resultado domina, no tiene más marcas y tiene exactamente una pareja doble menos.
+
+```bash
+.venv/bin/python experiments/intercambio.py    # 30 s
+```
+
+**Qué queda probado.** Exhaustivo para n = 1 (11 conjuntos dominantes totales) y n = 2 (14 161). Para n = 3, 4, 5 y 11, 200 conjuntos al azar por tamaño, con hasta 207 parejas dobles, reducidos hasta cero sin ningún fallo. La demostración escrita no depende de este muestreo.
+
+**Relleno aclarado.** Tras los intercambios, la solución $S$ deja $242-|S|$ parejas vacías. Al ocupar $164-|S|$ de ellas quedan exactamente 78.
+
+**Siguiente comprobación.** Explicar por qué al cerrar las once filas deben coincidir las columnas de las dos filas iniciales, incluso si ya coinciden sus cantidades.
