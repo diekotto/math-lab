@@ -6,8 +6,15 @@ Por las cosquillas cerebrales de pensar «¿y si basta con una marca menos?». A
 
 ## Qué cuenta como victoria
 
-- **En cada partida**, responder una pregunta concreta y dejar una forma de comprobar la respuesta. Vale una idea a lápiz, un contraejemplo diminuto o un programa que encuentre algo verificable.
-- **A largo plazo**, aportar conocimiento original. Si el resultado da para un artículo, el reto se alarga hasta defenderlo ante revisores y conseguir su aceptación y publicación.
+**Ganamos una partida** cuando respondemos su pregunta y dejamos una forma de comprobar la respuesta. Vale una idea a lápiz, un contraejemplo diminuto o un programa que encuentre algo verificable.
+
+**La meta de Math Lab es ampliar el conocimiento humano y publicar formalmente lo que aportemos.** Puede ser un descubrimiento, una automatización, una validación o una refutación. La pregunta clave es qué puede saber, comprobar o hacer ahora otra persona gracias a nuestro trabajo.
+
+1. **Comprobada.** La respuesta se sostiene y otros pueden comprobarla con una demostración, un certificado o un experimento reproducible.
+2. **Publicada.** Explicamos qué añade al conocimiento previo y la difundimos mediante un registro público o una revista científica. La versión queda accesible, fechada y citable, con la evidencia necesaria para verificarla.
+3. **Incorporada.** Otros especialistas la usan en su trabajo, la integran en una tabla o biblioteca de referencia o la aceptan tras revisión por pares.
+
+**El éxito científico empieza en el nivel 2.** Podemos alcanzarlo con un avance parcial aunque el puzle siga abierto. Por ejemplo, si quedan tres valores posibles para un máximo y demostramos que uno es imposible, ya hay algo nuevo que publicar. La revisión por pares es una vía para alcanzar el nivel 3.
 
 ## Cómo se juega
 

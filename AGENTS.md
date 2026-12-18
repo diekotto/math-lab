@@ -1,6 +1,8 @@
 # Math Lab · Investigación matemática
 
-Aquí se juega por curiosidad. Busca preguntas abiertas que inviten a probar una idea y cuya respuesta aporte conocimiento verificable. Una construcción, una demostración, un contraejemplo o una automatización que resuelva una pregunta concreta pueden ganar la partida. Si el resultado merece un artículo, la meta es llevarlo hasta su aceptación y publicación en una revista con revisión por pares.
+Aquí se juega por curiosidad. Busca preguntas abiertas que inviten a probar una idea y cuya respuesta aporte conocimiento verificable. Una construcción, una demostración, un contraejemplo o una automatización que resuelva una pregunta concreta pueden ganar la partida.
+
+La meta de Math Lab es ampliar el conocimiento humano mediante aportaciones publicadas formalmente. Distingue la victoria de cada partida del [éxito científico](README.md#qué-cuenta-como-victoria), que empieza en el nivel 2 y puede lograrse con un avance parcial.
 
 La dirección de la investigación y la responsabilidad científica y editorial son humanas. Como asistente, investiga, programa, demuestra, busca errores y prepara el manuscrito. Trabaja en español y cuestiona todas las conclusiones, sobre todo las tuyas.
 
@@ -55,6 +57,16 @@ Mantén separadas la evidencia experimental, la demostración matemática, la ve
 - **Lean.** Prioriza formalizar el teorema central y los pasos más delicados en `lean/`. Fija las versiones, compara hipótesis y conclusión con el texto, compila el proyecto y comprueba que incluye los teoremas finales. Ejecuta `#print axioms` para cada uno. Rechaza `sorry`, `admit`, `sorryAx` y axiomas que presupongan el resultado. Documenta las dependencias de confianza y marca lo que quede sin verificar.
 - **Revisión adversarial.** Relee desde cero el argumento como un revisor que intenta rechazarlo. Busca circularidad, casos omitidos, cambios de dominio y usos incorrectos de resultados previos. Registra en `review/` las objeciones, respuestas y comprobaciones. Pide autorización expresa antes de solicitar una revisión especializada.
 - **Novedad.** Repite la búsqueda bibliográfica con el teorema exacto antes de anunciarlo o enviarlo. Compara hipótesis y conclusiones con el antecedente más próximo. Comprueba si se deduce como corolario inmediato. Explicita los límites de la búsqueda y evita afirmar prioridad sin respaldo.
+
+## Niveles de éxito científico
+
+Para cada descubrimiento, automatización, validación o refutación, registra en el diario el nivel más alto acreditado, la fecha y el enlace a la evidencia. Los niveles son acumulativos.
+
+1. **Comprobada.** Especifica qué se ha demostrado o reproducido, bajo qué hipótesis y cómo puede comprobarlo otra persona. Atribuye los resultados conocidos y separa la reproducción de lo que aporta el laboratorio.
+2. **Publicada.** Identifica el avance frente al antecedente más próximo. Para una validación o automatización, explica qué incertidumbre resuelve o qué comprobación hace posible. Prepara una versión reproducible para un registro público o una publicación científica. Obtén autorización expresa antes de enviarla y verifica que la versión publicada sea accesible, fechada y citable. Un identificador por sí solo no acredita novedad.
+3. **Incorporada.** Documenta el uso por terceros, la integración en una referencia de la disciplina o la aceptación tras revisión por pares. Distingue la verificación automática de la revisión por especialistas.
+
+Un registro público que cumpla los criterios del nivel 2 basta para alcanzarlo sin revisión por pares. Si la aportación merece un artículo, sigue la vía editorial.
 
 ## Del resultado al artículo
 

@@ -2,7 +2,7 @@
 
 **¿Podemos conservar 1533 de las 2304 aristas del hipercubo de dimensión 9 sin dejar un solo cuadrado completo?**
 
-Partida G · 18 de diciembre de 2026 · [Hoja de ruta](roadmap.md) · [Diario](journal.md) · [Fuentes](literature.md)
+Partida G · 18 de diciembre de 2026 · [Hoja de ruta y seis objetivos científicos](roadmap.md) · [Diario](journal.md) · [Fuentes](literature.md)
 
 ## Tablero
 
@@ -28,6 +28,6 @@ python3 experiments/mitades.py
 python3 experiments/contraste.py
 ```
 
-**Resultado inicial.** [Los nueve cortes](journal.md) ya tienen todos los puentes que admiten. Vamos a [recolocar una mitad](hypotheses.md).
+**Resultado inicial.** [Los nueve cortes](journal.md) ya tienen todos los puentes que admiten. Al retomar, seguiremos la [ruta A para construir 1533](rutas/construir-1533.md).
 
 🧩 **Automatizable con Lean** · [Palomar](https://palomar-registry.org/about) puede registrar una prueba formal tras comprobarla y superar su revisión automática. Adaptar 1532 a [SqueezeBench](https://github.com/leansolving/SqueezeBench/tree/main/SqueezeBench/Problems/HypercubeC4) sería otra partida.
