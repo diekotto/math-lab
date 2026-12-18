@@ -1,10 +1,12 @@
 #include <algorithm>
-#include <array>
+#include <charconv>
+#include <cstring>
 #include <iostream>
 
-constexpr int k = 16;
+int k = 16;
+long long emitidos = 0;
 bool arista[256][256], dentro[256], fuera[256];
-int grado[256], cola[k];
+int grado[256], cola[256];
 
 void invertir(int x) {
     for (int i = 0; i < 8; ++i) {
@@ -18,16 +20,23 @@ void invertir(int x) {
 
 // Una vez procesado un vértice, los cambios futuros solo pueden bajarle el grado.
 void buscar(int n, int frente, int bit) {
+    int faltan[2] = {};
     for (int j = 0; j < n; ++j) {
         int v = cola[j];
-        if (grado[v] < 5 && (j < frente || grado[v] + k-n < 5)) return;
+        if (grado[v] >= 5) continue;
+        if (j < frente) return;
+        // Déficits de lados opuestos necesitan incorporaciones distintas.
+        int lado = __builtin_parity(v);
+        faltan[lado] = std::max(faltan[lado], 5-grado[v]);
+        if (faltan[0] + faltan[1] > k-n) return;
     }
     if (n == k) {
-        std::array<int, k> t;
-        std::copy_n(cola, k, t.begin());
-        std::sort(t.begin(), t.end());
+        int t[256];
+        std::copy_n(cola, k, t);
+        std::sort(t, t+k);
         for (int i = 0; i < k; ++i) std::cout << (i ? " " : "") << t[i];
         std::cout << '\n';
+        ++emitidos;
         return;
     }
     while (frente < n) {
@@ -51,7 +60,20 @@ void buscar(int n, int frente, int bit) {
     }
 }
 
-int main() {
+bool entero(const char *s, int &valor) {
+    const char *fin = s + std::strlen(s);
+    auto resultado = std::from_chars(s, fin, valor);
+    return resultado.ec == std::errc{} && resultado.ptr == fin;
+}
+
+int main(int argc, char **argv) {
+    // Sin argumentos se conserva la reproducción original de dieciséis.
+    int primero = 0, fin = 256;
+    if (argc == 3) {
+        if (!entero(argv[1], k) || k < 8 || k > 128 ||
+            !entero(argv[2], primero) || primero < 0 || primero >= 256) return 1;
+        fin = primero+1;
+    } else if (argc != 1) return 1;
     int u, v, aristas = 0;
     while (std::cin >> u >> v) {
         if (u < 0 || u >= v || v >= 512 || ((u ^ v) & ((u ^ v)-1))) return 1;
@@ -66,11 +88,13 @@ int main() {
         }
     }
     if (!std::cin.eof() || aristas != 682) return 1;
-    for (int x = 0; x < 256; ++x) {
+    std::fill_n(fuera, primero, true);
+    for (int x = primero; x < fin; ++x) {
         cola[0] = x;
         invertir(x);
         buscar(1, 0, 0);
         invertir(x);
         fuera[x] = true;
     }
+    if (argc == 3) std::cout << "fin " << k << ' ' << primero << ' ' << emitidos << '\n';
 }

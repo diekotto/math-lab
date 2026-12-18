@@ -514,3 +514,9 @@ lake build
 El núcleo acepta la longitud, los extremos, el orden, la coherencia de las máscaras y la ausencia de cuadrados según el predicado implementado. El recuento de ciclos, el no isomorfismo y la cobertura del barrido se justifican fuera de Lean. [Revisión interna](review/2026-12-18-corte-dieciseis.md).
 
 **[Siguiente jugada](roadmap.md#2-recolocar-una-mitad).** En diecisiete posiciones hay $4\cdot240-1=959$ extensiones distintas. Las filas 2 y 3 comparten la unión al añadir 203 o 75 respectivamente. Estudiar los repartos 6 + 11, 7 + 10 y 8 + 9. El segundo testigo queda disponible como otra base para buscar 1533.
+
+## 18 de diciembre de 2026 · Preparación del barrido desatendido
+
+¿Podemos deducir los repartos y continuar automáticamente entre tamaños? Se ha preparado un [ejecutor por bloques](experiments/ruta_a.md) que separa extensiones, uniones y conjuntos conexos. Guarda resultados por tamaño y mínimo y se detiene ante un error. La terminal muestra un mensaje copiable y el repositorio conserva el diagnóstico.
+
+Antes de la petición de preparar sin ejecutar, una prueba temporal del motor con tamaño 16 y mínimo cero devolvió 22 conjuntos. Después, una ejecución local hasta 25 registró el cierre de 17 con cinco certificados y un máximo de 159 puentes, e inició 18. Es una salida preliminar pendiente de contraste independiente. Los bloques y registros locales quedan fuera de Git. La [siguiente jugada](roadmap.md#2-recolocar-una-mitad) incluye revisar los [controles de reanudación](experiments/test_ruta_a.py).
