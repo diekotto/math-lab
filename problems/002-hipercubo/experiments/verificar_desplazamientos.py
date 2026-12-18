@@ -50,12 +50,16 @@ def verificar(filas, original):
     return maximos
 
 
-if __name__ == "__main__":
-    raiz = Path(__file__).parent
-    datos = (raiz / "bil812/edges_q9_1532.txt").read_bytes()
+def leer_original():
+    datos = (Path(__file__).parent / "bil812/edges_q9_1532.txt").read_bytes()
     if sha256(datos).hexdigest() != "88a2a3b414126043547fb30fda18729a44a238bc5b5a2ea9889a5b18351b6d1d":
         raise ValueError("La lista de Bil812 ha cambiado")
-    original = {tuple(map(int, linea.split())) for linea in datos.splitlines()}
+    return {tuple(map(int, linea.split())) for linea in datos.splitlines()}
+
+
+if __name__ == "__main__":
+    raiz = Path(__file__).parent
+    original = leer_original()
     maximos = verificar((raiz / "desplazamientos.txt").read_text().splitlines(), original)
     print("Máximo de puentes → número de desplazamientos", dict(sorted(Counter(maximos).items())))
     print("Identidad", maximos[0])

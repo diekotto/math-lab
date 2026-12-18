@@ -124,3 +124,43 @@ python3 experiments/controles_desplazamientos.py    # 1,5 s
 ```
 
 El nivel 1 se mantiene con el mismo alcance. Son 256 de las 10 321 920 transformaciones relativas de una pareja de mitades. [Corregimos los controles](review/2026-12-18-desplazamientos.md#controles-de-regresión) y separamos el coste de generación del de verificación. La [siguiente jugada](roadmap.md#2-recolocar-una-mitad) no cambia.
+
+## 18 de diciembre de 2026 · Segunda revisión de los desplazamientos
+
+¿Son ciertas las correcciones de `eb1aafb`? Sí. La [segunda revisión](review/2026-12-18-desplazamientos.md#segunda-revisión--commit-eb1aafb) reproduce la máscara negativa y los pares de prueba. [omisiones_desplazamientos.py](experiments/omisiones_desplazamientos.py) desactiva por separado siete comprobaciones de cada programa y confirma que los controles notan las catorce omisiones.
+
+```bash
+python3 experiments/omisiones_desplazamientos.py    # 7,4 s
+```
+
+Sin cambios en el resultado ni en su alcance. La [siguiente jugada](roadmap.md#2-recolocar-una-mitad) no cambia.
+
+## 18 de diciembre de 2026 · Los 28 intercambios
+
+**Ruta A · ¿Caben 169 puentes al intercambiar dos direcciones de la mitad alta y desplazarla?** No. De las 7168 posiciones, una sola alcanza 144 puentes. Intercambia los bits 2 y 6 y después aplica XOR con 207. Conserva $682+682+144=1508$ aristas. El emparejamiento de 112 aristas comunes disjuntas certifica que no cabe otro puente en esa posición.
+
+| Máximo de puentes | 128 | 130 | 132 | 134 | 136 | 138 | 140 | 142 | 144 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Posiciones | 2821 | 2740 | 1189 | 296 | 95 | 18 | 6 | 2 | 1 |
+
+**Cobertura.** Quitamos el bit 0 del corte y numeramos los ocho restantes desde el menos significativo. Para cada $0 \le i < j < 8$ y cada $0 \le t < 256$, aplicamos $P_{ij}(x) \oplus t$ a los dos extremos de cada arista de la mitad alta. Elegimos los puentes de nuevo. El [generador](experiments/intercambios.py) debía parar al alcanzar 169 o agotar el dominio. Terminó los 28 bloques de 256 sin podas. Las traslaciones sin intercambio se comprobaron aparte.
+
+**Evidencia.** El [resumen por intercambio](experiments/intercambios.tsv) conserva los máximos, las máscaras que los alcanzan, el histograma y el SHA-256 de cada bloque. Los certificados completos se regeneran en el mismo orden y con el [formato anterior](#18-de-diciembre-de-2026--los-256-desplazamientos), precedido por los índices de los dos bits. Dos ejecuciones dieron archivos idénticos.
+
+Desde esta carpeta con Python 3.15.3 y la biblioteca estándar, sin azar, la generación tardó 3,2 s, la verificación 3,6 s y el contraste por flujo 6,1 s.
+
+```bash
+set -euo pipefail
+datos="$(mktemp)"
+trap 'rm -f "$datos"' EXIT
+python3 experiments/intercambios.py > "$datos"
+python3 experiments/verificar_intercambios.py < "$datos" | cmp - experiments/intercambios.tsv
+python3 experiments/contraste_intercambios.py < "$datos"
+python3 experiments/controles_intercambios.py < "$datos"
+```
+
+El [verificador](experiments/verificar_intercambios.py) permuta las coordenadas en cadenas de nueve bits y comprueba los pares y los 4608 cuadrados de cada construcción. El [contraste](experiments/contraste_intercambios.py) busca los lados comunes en la mitad alta original mediante la inversa $P_{ij}(x \oplus t)$ y calcula el flujo máximo. Coinciden fila por fila. Un primer intento de contraste transformaba también los puentes antiguos y produjo una arista inválida (3, 4). Se descartó y se repitió el cálculo completo usando solo las aristas internas y los puentes nuevos.
+
+Los [controles](experiments/controles_intercambios.py) revisan las imágenes de los 256 vértices para cada intercambio y comprueban que ambos programas rechazan cinco alteraciones. En el mejor caso, ninguna de las 130816 parejas tiene dos vecinos comunes.
+
+**Nivel 1 · Exclusión local.** Entre las 7424 transformaciones probadas de esta pareja, solo la identidad conserva 1532 aristas. Siguen abiertas otras permutaciones y otras parejas. No se ha establecido novedad. [Próxima comparación](roadmap.md#2-recolocar-una-mitad).

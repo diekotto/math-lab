@@ -10,6 +10,10 @@ En el corte 0 ambas mitades tienen 682 aristas. ¿Existe una máscara de ocho bi
 
 Los [256 certificados](journal.md#18-de-diciembre-de-2026--los-256-desplazamientos) dan 88 pares para la identidad y al menos 118 para cualquier otro desplazamiento. El máximo de puentes cae de 168 a 138 o menos.
 
-## 3. Intercambiar dos direcciones · Pendiente
+## 3. Intercambiar dos direcciones · Refutada para el corte 0 de Bil812
 
-¿Alguno de los 28 intercambios de dos bits de la mitad alta, seguido de un desplazamiento, deja sitio para 169 puentes? Cambiar las direcciones modifica qué aristas pueden coincidir. Si ninguna de estas posiciones mejora el ejemplo, seguirán abiertas las permutaciones más generales y otras parejas de mitades, incluidas las de 682 y 681.
+¿Alguno de los 28 intercambios de dos bits de la mitad alta, seguido de un desplazamiento, deja sitio para 169 puentes? El [máximo entre las 7168 posiciones](journal.md#18-de-diciembre-de-2026--los-28-intercambios) es 144. Las permutaciones más generales siguen abiertas.
+
+## 4. Cambiar la mitad alta · Pendiente
+
+¿Puede la mitad baja del corte 0 admitir 169 puentes con una de las ocho caras de 682 aristas de los cortes 1 a 8? Para comparar, borrar en cada cara el bit fijo, mantener el orden de los otros ocho y probar los 256 desplazamientos. Un fracaso solo excluiría esas ocho elecciones con esa identificación de direcciones.

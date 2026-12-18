@@ -30,13 +30,21 @@ def generar(aristas):
     comprobar(aristas)
     baja = {(u >> 1, v >> 1) for u, v in aristas if u % 2 == v % 2 == 0}
     alta = {(u >> 1, v >> 1) for u, v in aristas if u % 2 == v % 2 == 1}
+    for t, puentes, pares in desplazar(baja, alta):
+        yield certificado(t, puentes, pares)
+
+
+def desplazar(baja, alta):
     for t in range(256):
         desplazada = {tuple(sorted((u ^ t, v ^ t))) for u, v in alta}
         comunes = baja & desplazada
         pares = emparejar(comunes)
-        puentes = puentes_optimos(comunes, pares)
-        mascara = sum(1 << x for x in puentes)
-        yield f"{t} {mascara:064x} " + " ".join(f"{u}-{v}" for u, v in sorted(pares))
+        yield t, puentes_optimos(comunes, pares), pares
+
+
+def certificado(t, puentes, pares):
+    mascara = sum(1 << x for x in puentes)
+    return f"{t} {mascara:064x} " + " ".join(f"{u}-{v}" for u, v in sorted(pares))
 
 
 if __name__ == "__main__":

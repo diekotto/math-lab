@@ -4,7 +4,7 @@
 
 **¿Caben 1533 aristas sin cuadrados en el hipercubo de dimensión nueve?** Comprobadas 1532. En los nueve cortes del ejemplo, cambiar solo los puentes no basta. En el corte 0 las dos mitades tienen 682 aristas y admiten 168 puentes. Falta uno.
 
-**Ruta A en curso** · De [los 256 desplazamientos](../problems/002-hipercubo/journal.md#18-de-diciembre-de-2026--los-256-desplazamientos), solo la posición original admite 168 puentes. Las demás admiten a lo sumo 138. Queda por [intercambiar dos direcciones de la mitad alta](../problems/002-hipercubo/roadmap.md#2-recolocar-una-mitad).
+**Ruta A en curso** · Solo la identidad admite 168 puentes entre las 7424 transformaciones probadas. Los [28 intercambios con sus desplazamientos](../problems/002-hipercubo/journal.md#18-de-diciembre-de-2026--los-28-intercambios) llegan a 144 como máximo. Queda por [probar otras ocho mitades altas](../problems/002-hipercubo/roadmap.md#2-recolocar-una-mitad).
 
 ## En pausa · 001 · Calentamiento con octógonos
 

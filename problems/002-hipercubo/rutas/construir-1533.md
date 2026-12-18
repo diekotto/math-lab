@@ -6,9 +6,10 @@
 
 - [x] 2026-12-18 · [Comprobar los nueve cortes de Bil812](../journal.md). En el corte 0 hay 682 aristas en cada mitad. Las 88 aristas comunes disjuntas limitan los puentes a 168 y el ejemplo ya los usa todos.
 - [x] 2026-12-18 · [Probar y certificar los 256 desplazamientos por XOR](../journal.md#18-de-diciembre-de-2026--los-256-desplazamientos). La máscara cero reproduce los 88 pares y 168 puentes. Las otras 255 dan al menos 118 pares.
-- [ ] Probar los [28 intercambios de dos bits](../hypotheses.md) con 256 desplazamientos cada uno. Son 7168 posiciones. Al [ritmo medido](../review/2026-12-18-desplazamientos.md) estimamos 3,6 s para generar los certificados y 4,2 s para verificarlos en un proceso local, sin incluir el contraste por flujo. Parar al hallar 169 puentes o agotar esas posiciones y registrar el dominio cubierto.
+- [x] 2026-12-18 · [Probar los 28 intercambios de dos bits](../journal.md#18-de-diciembre-de-2026--los-28-intercambios) con 256 desplazamientos cada uno. Máximo de 144 puentes entre las 7168 posiciones.
+- [ ] [Cambiar la mitad alta](../hypotheses.md#4-cambiar-la-mitad-alta--pendiente) por las ocho caras de 682 aristas de los otros cortes. Comparar máximos y tiempos con los intercambios. Estimación local para 8 × 256 posiciones al ritmo del último ensayo, unos 2 s de generación y verificación más 2 s de contraste. Parar al hallar 169 puentes o agotar las 2048 posiciones.
 - [ ] Si el emparejamiento **máximo** tiene tamaño 87 o menos, obtener una cubierta mínima de vértices. Usar su complemento para elegir 169 puentes y reconstruir las aristas de las dos mitades y los puentes en nueve bits. [Por qué funciona](../proofs/mitades.md).
-- [ ] Si fallan los intercambios, comparar su coste y resultados con una muestra de otras mitades antes de ampliar la búsqueda. También sirven 682 y 681 aristas con 170 puentes.
+- [ ] Si falla la muestra, valorar las permutaciones restantes y las parejas de 682 y 681 con 170 puentes antes de ampliar la búsqueda.
 
 ## Cuándo hemos terminado
 
