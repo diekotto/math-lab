@@ -4,7 +4,7 @@
 
 Esto incluye todos los cambios $B\triangle\delta T$ del corte inicial, con cualquier tamaño, con pérdidas interiores y con cualquier mezcla de puentes. Queda abierta la posibilidad de que **en cada dirección** haya al menos una cara con un cuadrado de cero o dos lados.
 
-**Dependencias.** Usamos el [teorema 1.4 de Wang](https://arxiv.org/abs/2611.14906) para la familia de cuadrados impares, también [demostrado aquí](cuadrados-impares.md), y el [teorema 1.2 de Zhou y colaboradores](https://arxiv.org/abs/2611.27284v3) para caras arbitrarias de dimensión ocho. Este último solo interviene en la desigualdad (4). No se presupone que una cara extrema sea de cuadrados impares.
+**Dependencias.** Basta el [teorema 1.4 de Wang](https://arxiv.org/abs/2611.14906) para la familia de cuadrados impares, con una [prueba elemental en el repositorio](cuadrados-impares.md). La cota de 682 que usamos en estas dos caras se deduce allí de la ortogonalidad. No necesitamos la cota para caras arbitrarias ni una búsqueda por ordenador.
 
 ## 1. Dos extensiones auxiliares
 
@@ -46,11 +46,6 @@ Al sumar en $x\in I$ las aristas presentes en una sola cara se cancelan. Resulta
 
 $$[(4I_{256}+M_A)u_A+(4I_{256}+M_B)u_B]_x=2z_x.\tag{3}$$
 
-Para cada una de las ocho coordenadas libres $i$, tomemos uno de sus semicubos $S_i\subseteq Q_8$. En $G$ esto corresponde a una cara de dimensión ocho, incluyendo las dos copias de $S_i$. Si sus aristas interiores y las de la cara opuesta suman respectivamente $e_i,e'_i$, entonces
-$\sum_{x\in S_i}(u_A(x)+u_B(x))=3+e'_i-e_i$. Ambas cifras son a lo sumo 682 por Zhou y colaboradores. El déficit de las 18 caras es $18\cdot682-8\cdot1533=12$. Por tanto, para cualquier elección de los lados,
-
-$$\sum_{i=1}^{8}\left|3-\sum_{x\in S_i}(u_A(x)+u_B(x))\right|\le12.\tag{4}$$
-
 ## 3. Restricciones sobre los soportes
 
 **Paridad.** Cada soporte corta las dos clases de paridad de $Q_8$. En cada clase $P$ se tiene $\sum_{x\in P}(d_X(x)-4)^2=256$, por la ortogonalidad de las filas de la matriz de signos entre las dos clases. De ahí
@@ -76,14 +71,52 @@ Para 3, 5, 7, 8, 9 y 11 vértices las aristas negativas son a lo sumo 2, 4, 7, 9
 
 Por (1), si $a_X\ge9$ ya tenemos $f_X\ge7$. Así ambas caras tienen $f_X\ge4$ y por (2) ambas tienen $f_X\le8$. En todos los casos anteriores en que sería necesaria una estrella con centro de peso 2, la otra cara tiene $f\le4$ y por tanto $a=3$. Las entradas impares de la estrella están en una sola paridad, mientras que los tres unos de la otra cara ocupan ambas. La diferencia en la paridad del centro tendría entre una y tres posiciones, imposible por la restricción módulo dos.
 
-## 4. Últimos casos
+## 4. Reducción a dos estrellas iguales
 
-Quedan soportes con pesos unitarios. Por (2), salvo intercambiar caras, sus tamaños solo pueden ser $(3,3),(3,5),(3,7),(5,5)$.
+Quedan soportes con pesos unitarios. Por (2), salvo intercambiar caras, sus tamaños solo pueden ser $(3,3),(3,5),(3,7),(5,5)$. Un grado excepcional solo puede ser cuatro en $I$ o siete fuera de $I$. En cada clase de paridad hay $(2048-3|X|)/2$ grados excepcionales. Si $|X|\le680$ harían falta al menos ocho en total. Como $|X|$ es par, ambas caras tienen 682 aristas, hay una excepción en cada paridad, $p=169$ y $\sum u_X=3$. En particular las sumas de $u_A$ y $u_B$ en cada paridad coinciden, porque en una clase $P$ ambas suman $768-682-|P\cap I|$.
 
-Si los soportes son distintos, su diferencia simétrica tiene al menos ocho puntos en una misma paridad. Cada soporte tiene al menos uno en la otra paridad. Por tanto los tamaños suman diez, hay un único punto común en la otra paridad y los ocho puntos restantes son distintos. En cada soporte todas las aristas inciden en el punto común, así que hay a lo sumo ocho aristas entre los dos. Por (2) hacen falta al menos $2\cdot10-12=8$ aristas negativas. Los ocho vértices son por tanto los ocho vecinos del punto común. En cada dirección el lado que evita el centro contiene exactamente uno de ellos. La suma allí es $1$ o $-1$. El lado izquierdo de (4) es al menos 16, imposible.
+**Soportes distintos.** Su diferencia simétrica tiene al menos ocho puntos en una misma paridad y cada soporte tiene al menos uno en la otra. Así los tamaños suman diez, hay un único punto común en la otra paridad y los ocho puntos restantes son distintos. Todas las aristas de los soportes inciden en el punto común $c$. Por (2) hacen falta al menos $2\cdot10-12=8$ aristas negativas. Son, pues, dos estrellas con centro $c$ y hojas que se reparten sus ocho vecinos. Además $z=0$.
 
-Si los soportes coinciden y tienen tamaño cinco, el árbol necesario en cada cara usa a lo sumo cuatro direcciones. En al menos cuatro coordenadas se puede tomar un lado vacío de soporte, lo que ya consume las doce unidades de (4). En cada coordenada restante la suma es par, pues en el soporte se suman dos signos, y el 3 de (4) es impar. Otra contradicción.
+Ninguna hoja está en $I$. Si lo estuviera, en (3) la cara que la contiene aportaría $\pm3$ y la otra $\pm1$, imposible. Cada cara necesita una excepción en la paridad de las hojas, luego tiene una hoja negativa. La suma tres descarta el soporte de tres. Ambas estrellas tienen cuatro hojas, una negativa, y $u_A(c)=u_B(c)=1$. La excepción en la paridad del centro exige $c\in I$ y grado cuatro en cada cara.
 
-Por último, con el mismo soporte de tamaño tres, las seis entradas son positivas porque suman $2(1536-1533)=6$. En cada cara los grados excepcionales solo pueden ser cuatros, situados en $I$. Por el recuento por paridad son $(2048-3|X|)/2$ por clase. Como solo hay tres posiciones, ambas caras tienen 682 aristas y hay dos posiciones comunes del soporte en $I$. En cada una, cada sumando de (3) vale al menos $4-2=2$. Por tanto ambas posiciones tienen $z_x\ge2$ y $z\ge3$ al poder compartir a lo sumo una arista. Esto contradice $z\le2$ de (2).
+Podemos invertir las ocho aristas en $c$ en una sola cara. Se conservan el número de aristas, la paridad de los cuadrados interiores y la admisibilidad de los puentes, pues ningún vecino de $c$ tiene puente. En esa cara $u_X(c)$ no cambia y en cada vecino $x$ se añade $M_X(c,x)$ a $u_X(x)$. Las hojas se anulan, ya que las aristas eran negativas para la forma. Aparecen cuatro hojas en los demás vecinos. Hemos reducido el caso a soportes iguales de tamaño cinco.
 
-Queda probada la proposición. En particular, para dos mitades de 682 con cuadrados impares, el [criterio de puentes mixtos](cuadrados-impares.md#4-consecuencia-para-los-puentes) nunca alcanza 169.
+**Soportes iguales.** Si tienen tamaño tres, las seis entradas son positivas. Las dos excepciones por cara son los dos puntos del soporte en $I$. En cada uno, cada sumando de (3) vale al menos $4-2=2$. Así ambos tienen $z_x\ge2$ y $z\ge3$ al poder compartir a lo sumo una arista. Esto contradice $z\le2$ de (2).
+
+Si tienen tamaño cinco, en ambas caras se exige $f_X=6$. Por tanto $z=0$ y el soporte induce un árbol con todas las aristas negativas para la forma. Cada cara tiene una sola entrada negativa, y las dos están en la misma paridad por la igualdad de sumas por clase. En la otra paridad hay una excepción, necesariamente un vértice $c\in I$ con las dos entradas positivas. Cada sumando de (3) vale allí cuatro menos el grado de $c$ en el árbol. Así ese grado es cuatro. El árbol es una estrella y el centro tiene grado interno cuatro en cada cara.
+
+## 5. Contradicción en tres pasos desde el centro
+
+Traslademos el centro a cero. Denotaremos por $i,ij,ijk$ los vértices obtenidos al cambiar las coordenadas indicadas, siempre distintas. Sean $S$ las cuatro direcciones de las hojas y $R$ las otras cuatro. Escribamos $b_i,b_{ij},b_{ijk}$ para los indicadores de puente. En cada cara $X$ ponemos
+
+$$\alpha_i^X=M_X(0,i),\qquad T_{ij}^X=\alpha_i^X M_X(i,ij),\qquad U_{ijk}^X=T_{ij}^X M_X(ij,ijk).$$
+
+Son productos de signos por un camino desde cero. Intercambiar dos pasos consecutivos cambia el signo, por el cuadrado impar que recorren. En particular $T$ es antisimétrica y $U$ alternante. Una barra denotará la media de ambas caras.
+
+En $S$ se tiene $u_X(i)=-\alpha_i^X$, de modo que solo una de las cuatro $\alpha_i^X$ es positiva. En $R$ se tiene $u_X(i)=0$ y solo una $\alpha_i^X$ es negativa, pues el centro tiene grado cuatro. En cualquier dirección $b_i\bar\alpha_i=0$ porque $0\in I$ y $z=0$.
+
+Multiplicamos la identidad puntual de una cara, $(4I_{256}+M_X)u_X=4(\mathbf1-b)-M_Xb$, en $i$ por $\alpha_i^X$. Separando el vecino cero resulta
+
+$$\sum_{j\ne i} b_{ij} T_{ij}^X=4(1-b_i)\alpha_i^X+
+\begin{cases}2&i\in S,\\-2&i\in R.\end{cases}\tag{4}$$
+
+En $ij$ con $i\in S$ y $j\in R$, la única contribución a $(M_Xu_X)_{ij}$ viene de $i$ y vale $-T_{ij}^X$. Si $b_{ij}=1$, por (3) resulta $\bar T_{ij}=0$. Por tanto en la media de (4) solo contribuyen pares del mismo grupo.
+
+En $S$ las posiciones de los signos positivos de las dos caras son distintas. Si coincidiesen, en esa fila la media de (4) valdría seis y solo hay tres sumandos del mismo grupo. Por el mismo argumento las dos posiciones negativas en $R$ son distintas. Dentro de cada grupo llamemos distinguidas a esas dos posiciones. En $S$ las filas distinguidas suman dos en la media de (4) y las otras dos suman menos dos. En $R$ sucede al revés. Sumemos las dos filas distinguidas de un grupo. El par entre ellas se cancela y los cuatro términos hacia las otras dos posiciones han de sumar $4$ o $-4$. En particular **cada dirección $i$ tiene en su grupo dos compañeras $h$ con $b_{ih}=1$ y $T_{ih}^A=T_{ih}^B$**.
+
+Fijemos de nuevo $i\in S$, $j\in R$. La identidad puntual en $ij$, multiplicada por $T_{ij}^X$, da
+
+$$\sum_{k\ne i,j} b_{ijk} U_{ijk}^X
+=4(1-b_{ij})T_{ij}^X+1-b_i\alpha_i^X+b_j\alpha_j^X.\tag{5}$$
+
+Cuatro de los seis términos se anulan al tomar la media. En efecto, sea $k$ una de las dos compañeras de $i$. Si $b_{ijk}=1$, la arista de $ik$ a $ijk$ tiene signos opuestos en las dos caras, dado que $b_{ik}=1$ y $z=0$. Como $T_{ik}^A=T_{ik}^B$, la media de $U_{ikj}$ se anula y también la de $U_{ijk}$ por alternancia. Lo mismo vale para las dos compañeras de $j$.
+
+Así $|4(1-b_{ij})\bar T_{ij}+1|\le2$. Si $b_{ij}=0$ esto obliga a $\bar T_{ij}=0$, pues solo puede valer $-1,0,1$. Ya teníamos la misma conclusión si $b_{ij}=1$.
+
+Finalmente, en cada cara y para $i\in S$, el grado de la hoja da
+
+$$\sum_{j\ne i} T_{ij}^X=\alpha_i^X(2d_X(i)-8)-1=2(2-b_i)\alpha_i^X+1.$$
+
+Al sumar sobre $S$ y tomar la media, los pares internos se cancelan. Como $\sum_{i\in S}\bar\alpha_i=-2$ y $b_i\bar\alpha_i=0$, queda $\sum_{i\in S,j\in R}\bar T_{ij}=-4$. Acabamos de probar que cada término es cero. Esta contradicción completa la prueba.
+
+En particular, para dos mitades de 682 con cuadrados impares, el [criterio de puentes mixtos](cuadrados-impares.md#4-consecuencia-para-los-puentes) nunca alcanza 169.

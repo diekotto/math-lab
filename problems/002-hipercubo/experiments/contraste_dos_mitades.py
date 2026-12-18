@@ -1,5 +1,6 @@
 """Contrasta las identidades de dos-mitades-impares.md en ejemplos y cortes mixtos."""
 
+from itertools import permutations
 from pathlib import Path
 from random import Random
 
@@ -14,6 +15,42 @@ CUBO = {(x, x + (1 << i)) for x in V for i in range(8) if not x >> i & 1}
 
 def signo(x, y, aristas):
     return 1 if (min(x, y), max(x, y)) in aristas else -1
+
+
+def caminos(aristas, puentes, u, centro):
+    pasos = [1 << i for i in range(8)]
+
+    def s(x, i):
+        return signo(x, x ^ i, aristas)
+
+    def w(x):
+        return 4*u[x] + sum(s(x, i)*u[x ^ i] for i in pasos)
+
+    def t(i, j):
+        return s(centro, i)*s(centro ^ i, j)
+
+    def triple(i, j, k):
+        return t(i, j)*s(centro ^ i ^ j, k)
+
+    for i in pasos:
+        x = centro ^ i
+        fila = sum(t(i, j) for j in pasos if j != i and x ^ j in puentes)
+        if fila != s(centro, i)*(4*(x not in puentes) - w(x)) - (centro in puentes):
+            raise ValueError("Identidad de dos pasos incorrecta")
+    for i, j in permutations(pasos, 2):
+        x = centro ^ i ^ j
+        fila = 0
+        for k in pasos:
+            if k in (i, j):
+                continue
+            v = triple(i, j, k)
+            if v != -triple(j, i, k) or v != -triple(i, k, j):
+                raise ValueError("El producto del camino no es alternante")
+            if x ^ k in puentes:
+                fila += v
+        borde = s(centro, i)*(centro ^ i in puentes) - s(centro, j)*(centro ^ j in puentes)
+        if fila + borde != t(i, j)*(4*(x not in puentes) - w(x)):
+            raise ValueError("Identidad de tres pasos incorrecta")
 
 
 def contraste(a, b, puentes):
@@ -34,6 +71,7 @@ def contraste(a, b, puentes):
         for x, y in mitad:
             u[x] -= 1
             u[y] -= 1
+        caminos(mitad, puentes, u, max(V, key=lambda x: abs(u[x])))
         norma = sum(z*z for z in u)
         forma = 3*norma + 2*sum(signo(x, y, mitad)*u[x]*u[y] for x, y in CUBO)
         if forma != 1536 - len(auxiliar) or (forma + norma) % 2:
@@ -83,3 +121,4 @@ if __name__ == "__main__":
             contraste(a, b, mixto)
     print("Cotas bipartitas:", cotas)
     print("Identidades global y puntual en 72 configuraciones, incluidas 18 con un puente menos")
+    print("Productos de signos de dos y tres pasos en 144 mitades")

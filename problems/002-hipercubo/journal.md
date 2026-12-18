@@ -562,3 +562,11 @@ Con Python 3.15.3, `python3 -B experiments/contraste_cuadrados_impares.py` dio 7
 ¿Basta mezclar puentes? La [prueba](proofs/dos-mitades-impares.md) da como máximo 1532 si existe una dirección con ambas mitades de cuadrados impares. Permite cualquier número de aristas internas, cualquier mezcla de puentes y cualquier distancia al corte. Queda cerrada la hipótesis 6, incluso si se pierden aristas. Nivel 1 por prueba escrita y [revisión interna](review/2026-12-18-dos-mitades-impares.md), bajo la cota general de Zhou y colaboradores para $Q_8$. Novedad pendiente. El [contraste](experiments/contraste_dos_mitades.py) reproduce las identidades en 72 configuraciones.
 
 **Siguiente comprobación.** Buscar una pareja con cuadrados pares en al menos una mitad. La revisión conserva una cara de 682 que cumple esa condición. No hace falta seguir aumentando el tamaño de los cambios de corte.
+
+## 18 de diciembre de 2026 · Prueba sin la cota general de ocho dimensiones
+
+¿Depende la exclusión de los certificados de Zhou y colaboradores? En la [versión revisada](proofs/dos-mitades-impares.md#4-reducción-a-dos-estrellas-iguales) los soportes restantes se reducen a una estrella con cuatro hojas. Los productos de signos por caminos de tres pasos fuerzan una suma que debería valer a la vez cero y menos cuatro. Solo necesitamos la cota para cuadrados impares, con [demostración elemental](proofs/cuadrados-impares.md). La [segunda lectura](review/2026-12-18-dos-mitades-impares.md#segunda-lectura-de-los-casos-de-tamaño-total-diez) revisa las condiciones de la reducción. Nivel 1. No se ha establecido prioridad.
+
+El control `python3 -B experiments/contraste_dos_mitades.py` comprueba además la alternancia y los términos de borde en 144 mitades. Durante la exploración se usaron modelos locales de programación lineal y SAT para sugerir patrones. La prueba final no usa sus respuestas.
+
+**Siguiente comprobación.** Acotar qué configuraciones de cuadrados pares podrían quedar en una construcción de 1533 fuera de esta familia.
