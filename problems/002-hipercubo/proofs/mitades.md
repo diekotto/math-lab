@@ -394,3 +394,51 @@ Si $f_x>0$, toda terminación válida debe añadir al menos $f_x$ vecinos de $x$
 Si todos los déficits son cero y faltan posiciones, la conexión garantiza una arista desde $U$ hacia $T\setminus U$. Probamos todos los vecinos exteriores disponibles. Por inducción, toda solución tiene una rama que la alcanza. No hace falta una cota para $s$ ni distinguir ciclos o caminos de unión.
 
 Al llegar a catorce se deduplican los conjuntos y se cuentan directamente las aristas tras el cambio. De los 134 conjuntos conexos que cumplen la condición local, 56 dejan 678 aristas y 78 dejan 680. Los [dos recorridos](../journal.md#18-de-diciembre-de-2026--catorce-vértices) coinciden. El máximo de puentes de cada extensión válida se acredita mediante [pares disjuntos y puentes compatibles](#con-las-mitades-fijas). Queda abierta la posibilidad de compensar pérdidas interiores con más puentes.
+
+## Cambios de quince vértices
+
+**Resultado para el corte 0 de Bil812.** Fijada la mitad baja, exactamente cuatro cambios de quince posiciones dejan al menos 682 aristas en la mitad alta. Todos dejan exactamente 682, tienen reparto 7 + 8 y admiten 157 puentes. Cada [certificado](../experiments/corte_quince.txt) contiene 99 aristas comunes disjuntas y 157 puestos compatibles. Como $256-99=157$, ambos testigos [certifican el máximo](#con-las-mitades-fijas).
+
+### Extensiones y repartos de quince
+
+Las [siete filas de catorce](../experiments/corte_catorce.txt) admiten 242 extensiones cada una. Solo dos pares de filas comparten trece posiciones. Las filas 3 y 4 dan una unión con 680 aristas, y las filas 6 y 7 otra con 682. Quedan $7\cdot242-2=1692$ extensiones distintas. El recuento por inversión del corte coincide con el de grados exteriores. Cuatro extensiones conservan 682 y las demás pierden al menos dos aristas.
+
+Supongamos que otro $T$ alcanza al menos 682. Al retirar cualquier vértice quedan a lo sumo 680, por la [clasificación de catorce](#cambios-de-catorce-vértices) y la paridad del tamaño. Con la [notación anterior](#extensiones-y-condición-local) necesitamos
+
+$$p_v-q_v\ge 2+e_v,\qquad m-r\ge15+s.$$
+
+Cada vecindario del lado mayor $Y$ consume al menos una pareja del menor $X$. Repetir una pareja cerraría un cuadrado. Así $15-|X|\le\binom{|X|}2$, lo que deja tres repartos. En 5 + 10 los diez vecindarios deben ser todas las parejas de $X$. Cualquier triángulo da un ciclo de seis cuya [cuerda ausente](#cuánto-cuesta-cambiar-el-corte) tocaría un vértice de $Y$ de grado dos, imposible.
+
+### Dos formas para 6 + 9
+
+Sumando la condición local sobre $Y$ obtenemos $m-r\ge18$. Sobre los seis puntos de $X$ formamos el grafo $F$ de parejas que tienen vecino común en $Y$. Cada vecindario aporta una clique sin repetir aristas. Los nueve vecindarios consumen al menos nueve de las quince parejas. Una terna gasta dos parejas extra y un grupo de cuatro gasta cinco extra. No cabe un grupo de cinco.
+
+**Sin grupos de cuatro.** Con $t$ ternas, $0\le t\le3$, tenemos $m=18+t$, $r\le t$ y $9+2t$ aristas en $F$. Si $t=1,2,3$, faltan respectivamente cuatro, dos o cero aristas de $K_6$. Por el [recuento de triángulos de trece](#reparto-6--7-y-cota-del-exceso) sobreviven al menos 6, 12 o 20 triángulos. Descontando las propias ternas quedan al menos 5, 10 o 17 ciclos de seis. Una cuerda ausente sirve a lo sumo a tres de ellos porque su extremo en $Y$ tiene grado a lo sumo tres. Esto exige más de $t$ cuerdas.
+
+Luego $t=r=0$. El grafo $F$ tiene nueve aristas y ningún triángulo. Si un vértice tuviera grado al menos cuatro, sus vecinos serían independientes y habría a lo sumo ocho aristas. Así todos los grados son tres. Los tres vecinos de un vértice deben unirse a los otros dos puntos, luego $F=K_{3,3}$.
+
+**Con un grupo de cuatro.** Sean $z\in Y$ su vértice, $D$ sus cuatro vecinos y $a,b$ los otros dos puntos de $X$. Los ocho vecindarios restantes son parejas. Si una fuese $ab$, las otras siete cruzarían hacia $D$, forzando un triángulo de parejas, imposible. Por tanto están las ocho parejas cruzadas. Para cada uno de $a,b$, dos de sus parejas y el grupo $D$ forman un ciclo de seis. Su única cuerda posible une ese punto a $z$. Así $r=2$, pues $m=20$ y $m-r\ge18$.
+
+### Comprobación directa de 6 + 9 en el cubo
+
+En la segunda forma los seis puntos de $X$ ya son vecinos de un centro $z$ en el cubo. En la primera también lo son, con $z$ fuera de $T$. Para verlo, representamos los vértices por conjuntos de bits y trasladamos un punto de $K_{3,3}$ al vacío. Sus tres vecinos en $F$ son pares de bits $P_i=\{a_i,b_i\}$ a distancia dos, con $\{a_i\}$ como posición intermedia en $Y$. Los tres $a_i$ son distintos y ninguno aparece en otro $P_j$, ya que $r=0$ y cada posición intermedia tiene exactamente dos vecinos en $X$.
+
+Los otros dos puntos del lado del vacío en $K_{3,3}$ están a distancia dos de cada $P_i$. Cada uno tiene tamaño dos o cuatro. Uno de tamaño cuatro contendría los tres pares, por lo que todos los $b_i$ serían iguales. Cualquier posición intermedia entre ese punto y un par contendría también otro par y tendría un tercer vecino en $X$, imposible. Cada punto de tamaño dos evita todos los $a_i$ para no tocar las posiciones intermedias del vacío. Debe contener cada $b_i$ para cortar cada $P_i$ en un bit. Como son dos puntos distintos, los tres $b_i$ coinciden en un bit $b$. El centro es $z=\{b\}$.
+
+En ambos casos cada pareja cruzada $x,y$ usa como posición intermedia el otro vecino común del cubo, $x\oplus y\oplus z$. Los dos lados del cuadrado que pasan por ella están presentes. Por paridad impar, exactamente uno de $xz,yz$ está presente. Así los seis vecinos del centro se separan en tres presentes y tres ausentes, o cuatro presentes y dos ausentes. En la segunda forma se incluye el centro en $T$.
+
+En ambas formas $p_v-q_v$ vale tres en $X$ y dos en $Y$, de modo que $d_B(v)\le6$ en $X$ y $d_B(v)=5$ en $Y$. Como $m-r=18$, conservar al menos 682 exige $s\le3$. El [control por centros](../experiments/controles_corte_quince.py) prueba las selecciones de seis vecinos de los 256 centros, con las restricciones anteriores. Para tres presentes solo queda una selección con $s=5$. Para cuatro presentes quedan tres con $s=5$ y cuatro con $s=6$. Ninguna sirve.
+
+### Cobertura de los tres repartos de quince
+
+El [generador](../experiments/corte_quince.py) usa la [enumeración por formas](#reparto-6--6-y-enumeración-por-formas) con margen $m-15$ y la [poda de cuerdas](#descartar-formas-por-sus-cuerdas). El filtro recorre exactamente las etiquetas que aparecen en los vecindarios, pues todo vértice de $X$ tiene grado al menos dos. No se presupone conexión al colocar las formas.
+
+| Reparto | Formas | Admiten cuerdas compatibles | Cambios adicionales con al menos 682 |
+|---|---:|---:|---:|
+| 5 + 10 | 1 | 0 | 0 |
+| 6 + 9 | 50 | 2 | 0 |
+| 7 + 8 | 691 | 108 | 0 |
+
+El [contraste](../experiments/verificar_corte_quince.py) recorre los conjuntos conexos por [grados pendientes](#contraste-por-grados-pendientes), sin usar las formas ni la poda de cuerdas. Basta la conexión porque un $B[T]$ inconexo tendría una componente de tamaño a lo sumo siete. Esta perdería al menos dos aristas, el resto de tamaño a lo sumo catorce no ganaría ninguna y cada arista del cubo entre ambos solo aumentaría la pérdida.
+
+De los 111 conjuntos conexos que cumplen la condición local, ocho son de 6 + 9 y reproducen las cuatro pérdidas de cuatro aristas y las cuatro de seis del cálculo por centros. En 7 + 8, 33 pierden cuatro aristas y 70 pierden dos. Así se recuperan únicamente las [cuatro extensiones](../journal.md#18-de-diciembre-de-2026--quince-vértices). Queda sin resolver si un cambio que pierde aristas interiores puede compensarlas con más puentes.

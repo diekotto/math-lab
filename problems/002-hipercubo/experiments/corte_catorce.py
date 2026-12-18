@@ -7,12 +7,11 @@ from corte_doce import generar
 
 
 def admite_cuerdas(grupos):
-    n = 14-len(grupos)
     grados = Counter(x for g in grupos for x in g)
     comun = {tuple(sorted(par)): i for i, g in enumerate(grupos) for par in combinations(g, 2)}
     # Cada triángulo con tres vecinos distintos da un ciclo con una única cuerda ausente.
     ciclos = []
-    for a, b, c in combinations(range(n), 3):
+    for a, b, c in combinations(sorted(grados), 3):
         i, j, k = comun.get((b, c)), comun.get((a, c)), comun.get((a, b))
         if None in (i, j, k) or i == j:
             continue

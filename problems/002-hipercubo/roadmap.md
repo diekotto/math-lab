@@ -2,7 +2,7 @@
 
 # Romper todos los cuadrados · Hoja de ruta
 
-**Ruta A en curso · 18 de diciembre de 2026.** [Último resultado](journal.md#18-de-diciembre-de-2026--catorce-vértices) · [Enunciado](README.md) · [Antecedentes](literature.md)
+**Ruta A en curso · 18 de diciembre de 2026.** [Último resultado](journal.md#18-de-diciembre-de-2026--quince-vértices) · [Enunciado](README.md) · [Antecedentes](literature.md)
 
 ## 1. Elegir una ruta
 
@@ -32,7 +32,8 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 - [x] 2026-12-18 · [Probar las 734 extensiones y los repartos de doce](journal.md#18-de-diciembre-de-2026--doce-vértices). Dos extensiones alcanzan 158 puentes y un tercer cambio de 6 + 6 alcanza 160.
 - [x] 2026-12-18 · [Probar las 732 extensiones y los repartos de trece](journal.md#18-de-diciembre-de-2026--trece-vértices). Seis cambios de 6 + 7 conservan 682 y admiten como máximo 159 puentes.
 - [x] 2026-12-18 · [Probar las 1457 extensiones y los repartos de catorce](journal.md#18-de-diciembre-de-2026--catorce-vértices). Siete extensiones conservan 682 y admiten como máximo 158 puentes.
-- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Con quince vértices, probar las 1692 extensiones distintas y estudiar los repartos 5 + 10, 6 + 9 y 7 + 8.
+- [x] 2026-12-18 · [Probar las 1692 extensiones y los repartos de quince](journal.md#18-de-diciembre-de-2026--quince-vértices). Cuatro extensiones de 7 + 8 conservan 682 y admiten 157 puentes.
+- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Con dieciséis vértices, probar las 964 extensiones distintas y estudiar los repartos 6 + 10, 7 + 9 y 8 + 8.
 
 Al explorar una idea lateral, anotar en el [diario](journal.md) qué paso de la ruta podría resolver y qué observación permitiría decidir si merece la pena seguir. Antes de ampliar el cálculo, estimar recursos con una muestra y proponer un límite de parada.
 

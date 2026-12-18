@@ -44,4 +44,6 @@ La [clasificación](proofs/mitades.md#cambios-de-ocho-vértices) deja dos formas
 
 **Catorce vértices.** Siete de las 1457 extensiones conservan 682. Los [recorridos por formas y por grados](proofs/mitades.md#cambios-de-catorce-vértices) excluyen otros casos. Dos tienen reparto 6 + 8 y cinco tienen 7 + 7. El máximo es 158 puentes.
 
-**Quince vértices.** Probar las 1692 extensiones distintas de las siete filas de catorce. Fuera de ellas, quedan 5 + 10, 6 + 9 y 7 + 8. Sigue sirviendo la prueba de conexión porque una componente pequeña tendría a lo sumo siete vértices y el resto como máximo catorce. Medir el coste del recorrido por grados y de la poda por cuerdas antes de ampliar.
+**Quince vértices.** Cuatro de las 1692 extensiones mantienen 682 y admiten 157 puentes. Todas tienen reparto 7 + 8. El [análisis de los tres repartos](proofs/mitades.md#cambios-de-quince-vértices) excluye otros casos. En 6 + 9 basta estudiar seis vecinos de un mismo centro.
+
+**Dieciséis vértices.** Probar las 964 extensiones distintas y estudiar 6 + 10, 7 + 9 y 8 + 8. Si el grafo inducido en la mitad alta fuera inconexo, una componente de hasta siete vértices obligaría a perder aristas. La única alternativa sería 8 + 8 por componentes. Ambas tendrían que conservar 682 por separado, imposible porque [solo hay un cambio de ocho](proofs/mitades.md#cambios-de-ocho-vértices). Así podemos seguir usando el recorrido por grados. Medir su coste y el de las formas con ocho posiciones por lado antes de ampliar.

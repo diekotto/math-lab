@@ -421,3 +421,40 @@ python3 experiments/controles_corte_catorce.py
 **Alcance.** Los [controles](experiments/controles_corte_catorce.py) reconstruyen los siete grafos desde Bil812. La [revisión interna](review/2026-12-18-corte-catorce.md) detalla las comprobaciones. Es una clasificación computacional local. Siguen abiertas la compensación de pérdidas interiores con más puentes, la formalización y la novedad.
 
 **[Siguiente jugada](roadmap.md#2-recolocar-una-mitad).** Para quince vértices, las siete filas anteriores dan $7\cdot242=1694$ intentos. Las filas 3 y 4 comparten una extensión y las filas 6 y 7 otra. Probar las 1692 distintas y los repartos 5 + 10, 6 + 9 y 7 + 8.
+
+## 18 de diciembre de 2026 · Quince vértices
+
+**Pregunta.** Con la mitad baja del corte 0 de Bil812 fija, ¿podemos cambiar quince posiciones de $\delta S$, conservar 682 aristas en la mitad alta y conseguir los 169 puentes necesarios para llegar a 1533?
+
+**Resultado.** Exactamente cuatro cambios conservan 682 y ninguno aumenta el tamaño interior. Todos tienen reparto 7 + 8 y admiten 157 puentes, para un total de 1521 aristas. En el orden de los [certificados de quince](experiments/corte_quince.txt), cada uno procede de las [filas de catorce](experiments/corte_catorce.txt) indicadas.
+
+| Fila de catorce y posición añadida | Aristas comunes | Pares disjuntos | Máximo de puentes |
+|---|---:|---:|---:|
+| 2 + 30 | 434 | 99 | 157 |
+| 4 + 132 | 428 | 99 | 157 |
+| 3 + 193 | 428 | 99 | 157 |
+| 6 + 243 o 7 + 194 | 436 | 99 | 157 |
+
+**Extensiones.** Hay 1694 intentos y dos duplicados. Añadir 196 a la fila 3 o 192 a la fila 4 da el mismo conjunto con 680 aristas. La otra coincidencia figura en la última fila de la tabla. El [generador](experiments/corte_quince.py) invierte el corte y el [contraste](experiments/verificar_corte_quince.py) usa el grado tras cada cambio de catorce.
+
+| Reparto | 676 aristas | 678 | 680 | 682 | Extensiones distintas |
+|---|---:|---:|---:|---:|---:|
+| 5 + 10 | 0 | 0 | 0 | 0 | 0 |
+| 6 + 9 | 0 | 86 | 154 | 0 | 240 |
+| 7 + 8 | 1 | 500 | 947 | 4 | 1452 |
+| Total | 1 | 586 | 1101 | 4 | 1692 |
+
+**Fuera de las extensiones.** La [prueba de cobertura](proofs/mitades.md#cambios-de-quince-vértices) descarta 5 + 10 y reduce 6 + 9 a dos formas con seis vecinos de un mismo centro. El [control directo](experiments/controles_corte_quince.py) desde los 256 centros recupera ocho selecciones que cumplen la condición local y pierden cuatro o seis aristas. En 7 + 8, de 691 formas, 108 admiten cuerdas compatibles. Ninguna permite conservar 682. El contraste por grados encuentra los mismos recuentos en 6 + 9 y otros 103 conjuntos en 7 + 8, todos con pérdidas.
+
+**Coste y reproducción.** Python 3.15.3 y biblioteca estándar, sin azar. Repetir primero el [ensayo de catorce](#18-de-diciembre-de-2026--catorce-vértices). Las seis formas de muestra de 7 + 8 tardaron entre 0,12 y 0,61 s cada una. Dos muestras de ocho mínimos del contraste tardaron 7,15 y 2,30 s. Con un límite local de 150 s por recorrido, un proceso completó la generación en 63,34 s y el contraste en 63,55 s.
+
+```bash
+set -euo pipefail
+python3 experiments/corte_quince.py | cmp - experiments/corte_quince.txt
+python3 experiments/verificar_corte_quince.py
+python3 experiments/controles_corte_quince.py
+```
+
+**Alcance.** La [revisión interna](review/2026-12-18-corte-quince.md) recoge los controles de cobertura y de los cuatro grafos reconstruidos. El resultado computacional solo cubre la mitad alta del corte 0 con al menos 682 aristas. Quedan abiertas la compensación de pérdidas con puentes, la verificación formal y la novedad.
+
+**[Siguiente jugada](roadmap.md#2-recolocar-una-mitad).** Para dieciséis vértices, las cuatro filas dan $4\cdot241=964$ extensiones distintas. Ningún par comparte más de trece posiciones. Estudiar los repartos 6 + 10, 7 + 9 y 8 + 8, midiendo primero el coste del último.
