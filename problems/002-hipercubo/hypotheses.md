@@ -30,4 +30,6 @@ El [lema local](proofs/mitades.md#cuánto-cuesta-cambiar-el-corte) descarta de u
 
 $$e_B(T)-e_{\bar B}(T)=8+\sum_{v\in T}(d_B(v)-5).$$
 
-Clasificar los casos posibles antes de enumerarlos. Si conservan 682, medir el emparejamiento y certificar los puentes. Si permitimos perder $d$ aristas, el umbral baja a $87-d$. Una respuesta negativa para ocho vértices deja abiertos los cambios mayores y las otras familias de mitades.
+La [clasificación](proofs/mitades.md#cambios-de-ocho-vértices) deja dos formas. El [único cambio de ocho que conserva 682](journal.md#18-de-diciembre-de-2026--ocho-vértices) da 96 pares y 160 puentes. Queda refutada la hipótesis para $|T|\le8$. Si permitimos perder $d$ aristas, el umbral baja a $87-d$ y habría que revisar los cambios descartados por tamaño.
+
+**Nueve vértices.** Separar los conjuntos que contienen la solución de ocho de los demás. En los primeros basta estudiar un cambio individual desde la mitad modificada. En los segundos, si se conservan 682, quitar cualquier vértice deja una pérdida de al menos dos aristas. Usar esa condición para acotar las formas y las direcciones antes de enumerar.

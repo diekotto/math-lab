@@ -213,3 +213,25 @@ python3 experiments/corte_delta.py
 **Auditoría.** Repetidos los 256 desplazamientos, los 7168 intercambios y las 2048 posiciones de las otras caras. Se mantienen los máximos. Los nuevos controles detectan [las 13 omisiones ensayadas](review/2026-12-18-intercambios.md#corrección-y-segunda-comprobación).
 
 **Alcance.** Resultado local con prueba escrita y datos comprobados en Python. Lean sigue comprobando el testigo de 1532. Quedan abiertas la novedad y la posibilidad de compensar pérdidas interiores con más puentes. [Siguiente jugada](roadmap.md#2-recolocar-una-mitad) · Caracterizar los cambios de ocho vértices que podrían conservar las 682 aristas antes de ampliar la búsqueda.
+
+## 18 de diciembre de 2026 · Ocho vértices
+
+**Ruta A · ¿Hay un cambio de ocho vértices que conserve 682 aristas en la mitad alta y admita 169 puentes con la baja original?** No. Un solo conjunto conserva 682 y su máximo es **160 puentes**. Con la numeración de ocho bits tras quitar el bit 0, es $T=\{48,49,52,53,60,61,180,181\}$.
+
+**Qué cambia.** Tres cuadrados comparten la arista ausente 52–53. Sus lados opuestos son 48–49, 60–61 y 180–181. El corte $\delta T$ retira 22 aristas y añade 22. Las comunes pasan de 430 a 432. Al quitar exactamente los ocho puentes de $T$ del ejemplo original quedan 160 compatibles. Los 96 pares comunes disjuntos obligan a omitir al menos 96 de los 256 puentes en cualquier recolocación. El óptimo baja de 1532 a 1524 aristas.
+
+**Cobertura.** La [reducción a dos formas](proofs/mitades.md#cambios-de-ocho-vértices) evita recorrer los 409 663 695 276 000 subconjuntos de ocho vértices. El [generador](experiments/corte_ocho.py) encontró tres ciclos de longitud ocho entre los vértices de grado cinco. Los tres tienen cuerdas en el cubo. Solo apareció una terna de cuadrados válida. El [barrido por caras](experiments/verificar_corte_ocho.py) encontró el mismo conjunto sin aplicar esos filtros. La muestra de 16 caras tardó 0,05 s. El límite local fueron las 1120 caras, unas 3,5 s estimadas. Se agotaron las 14 414 400 pruebas en 3,3 s con un proceso local.
+
+**Reproducción.** Python 3.15.3, biblioteca estándar, sin azar. Cada fila del [certificado](experiments/corte_ocho.txt) empieza con los ocho vértices ordenados separados por comas. Siguen la máscara hexadecimal de puentes y los pares del emparejamiento.
+
+```bash
+set -euo pipefail
+python3 experiments/corte_delta.py
+python3 experiments/corte_ocho.py | cmp - experiments/corte_ocho.txt
+python3 experiments/verificar_corte_ocho.py
+python3 experiments/controles_corte_ocho.py
+```
+
+El verificador contrasta el emparejamiento por flujo y revisa las 130816 parejas de vértices de la construcción en nueve bits. Los [controles](experiments/controles_corte_ocho.py) reconstruyen las 1524 aristas desde Bil812, comprueban los 4608 cuadrados, prueban un ciclo inducido sintético y exigen rechazar seis alteraciones por el motivo previsto. [Objeciones y alcance](review/2026-12-18-corte-ocho.md).
+
+**Exclusión local.** No se han descartado cambios que pierdan aristas interiores y las compensen con puentes. Tampoco se ha establecido novedad ni formalizado este resultado en Lean. [Siguiente jugada](roadmap.md#2-recolocar-una-mitad) · Deducir qué restricciones sobreviven con nueve vértices, distinguiendo los conjuntos que contienen el cambio de ocho ya conocido.

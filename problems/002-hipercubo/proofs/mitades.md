@@ -86,3 +86,31 @@ $$
 La prueba usa el grado mínimo de la mitad de partida y la paridad de sus cuadrados. Para conservar 682 cambiando ocho vértices, $B[T]$ debe ser conexo. Si tuviera varias componentes, aplicaríamos la desigualdad estricta a cada una, y las aristas ausentes entre componentes solo aumentarían la pérdida.
 
 **Alcance.** Para compensar una pérdida de aristas interiores necesitaríamos más puentes. Si $d=682-|B'|$, el [máximo total](#con-las-mitades-fijas) es $1620-d-\nu(A\cap B')$. Llegar a 1533 equivale a $\nu(A\cap B')\le 87-d$. El lema excluye cambios pequeños que mantengan las 682 aristas, sin resolver la pregunta general.
+
+## Cambios de ocho vértices
+
+Fijamos $A$ y cambiamos $B$ por $B'=B\triangle\delta T$ con $|T|=8$. Queremos $|B'|=682$ y $\nu(A\cap B')\le87$. El [lema anterior](#cuánto-cuesta-cambiar-el-corte) da una clasificación para la primera condición.
+
+**Reducción.** Escribimos $m=e_B(T)$, $r=e_{\bar B}(T)$ y $s=\sum_{v\in T}(d_B(v)-5)\ge0$. La igualdad de tamaños equivale a
+
+$$m-r=8+s.$$
+
+Como $m\ge8$, hay un ciclo en $B[T]$. El cubo es bipartito y $B$ no tiene cuadrados completos, de modo que un ciclo mínimo tiene longitud ocho o seis.
+
+1. **Ciclo de ocho.** Si el ciclo mínimo tiene longitud ocho, una cuerda en $B$ produciría un ciclo más corto. Así $m=8$ y $r=s=0$. El ciclo debe ser inducido incluso en el cubo completo y sus ocho vértices deben tener grado cinco en $B$.
+2. **Ciclo de seis.** Por el lema anterior ya falta una cuerda del cubo, luego $r\ge1$. Cada uno de los dos vértices restantes tiene a lo sumo un vecino del ciclo en $B$. Entre ellos hay a lo sumo una arista, así que $m\le6+2+1=9$. Forzosamente $m=9$, $r=1$ y $s=0$. Los dos vértices añaden un camino de longitud tres entre vértices del ciclo.
+
+En el segundo caso, los extremos de ese camino son exactamente los de la cuerda ausente. En efecto, para cada $v\in T$ sean $p_v$ y $q_v$ sus grados dentro de $T$ por aristas presentes y ausentes. Al quitar $v$ del conjunto de cambios quedan siete vértices de grado cinco en $B$. La variación de tamaño respecto a $B$ es entonces $2(8-p_v+q_v-7)$, que debe ser como máximo $-2$. Por tanto $p_v-q_v\ge2$. Los dos extremos de la cuerda necesitan al menos tres aristas presentes cada uno, lo que obliga a conectar a ellos el camino añadido.
+
+Quedan tres caminos de longitud tres entre dos vértices adyacentes del cubo. Cada camino forma un cuadrado con la cuerda. Si la cuerda es $xy$, los caminos son $x,x\oplus h,y\oplus h,y$ para tres máscaras distintas $h$ de un bit distinto del de $xy$. Entre dos de estos caminos no hay más aristas internas porque sus vértices intermedios difieren en al menos dos bits.
+
+**Recíproco.** Un ciclo inducido del primer tipo o tres cuadrados con la misma arista ausente del segundo tipo, siempre con las ocho posiciones de grado cinco en $B$ y todos los lados indicados presentes, cumplen $m-r=8$ y $s=0$. Son suficientes. La operación de corte conserva la paridad de cada cuadrado.
+
+### Dos formas de comprobar la cobertura
+
+- [Enumeración por formas](../experiments/corte_ocho.py). En el grafo de vértices de grado cinco seguimos caminos simples de ocho vértices que cierran un ciclo. Partir del mínimo y ordenar sus dos vecinos evita repetir giros y sentidos. Se comprueba que en el cubo solo haya ocho aristas internas. Para la segunda forma recorremos cada arista ausente entre vértices de grado cinco y cada terna de cuadrados que tienen presentes los otros tres lados y cumplen la condición de grados.
+- [Barrido directo](../experiments/verificar_corte_ocho.py). Hay una justificación de la cobertura que prescinde de identificar la cuerda. Ya sabemos que $B[T]$ es conexo y tiene a lo sumo nueve aristas. Su grado mínimo es al menos dos, pues quitar un vértice de grado interno cero o uno reduciría $m-r$ en como máximo uno y quedaría un conjunto de siete con diferencia al menos siete, imposible por el lema. Ninguna arista puede desconectarlo al borrarla. De hacerlo, cada parte contendría un ciclo (en cada parte a lo sumo un vértice podría tener grado menor que dos), lo que exigiría al menos doce vértices. Por tanto cada arista está en un ciclo y cada dirección usada aparece al menos dos veces. A lo sumo hay cuatro direcciones y $T$ está en alguna cara de dimensión cuatro.
+
+   Fijamos cuatro de los ocho bits y sus valores. En las $\binom84 2^4=1120$ caras probamos los $\binom{16}8=12870$ subconjuntos, sin filtrar por grados ni por formas. Para cada uno invertimos por XOR las aristas incidentes en cada vértice, de modo que las internas se cancelan. Son 14 414 400 pruebas contando repeticiones. Guardamos los conjuntos distintos con 682 aristas.
+
+**Resultado para Bil812.** Los [dos recuentos](../journal.md#18-de-diciembre-de-2026--ocho-vértices) dan únicamente $T=\{48,49,52,53,60,61,180,181\}$. La cuerda ausente es $52$–$53$ y las tres máscaras son $4,8,128$. El [certificado](../experiments/corte_ocho.txt) contiene 96 pares comunes disjuntos y 160 puentes compatibles. Por tanto el máximo exacto es $682+682+160=1524$ para esa pareja. La exclusión se limita a modificar la mitad alta en ocho posiciones y exigir que conserve 682 aristas.

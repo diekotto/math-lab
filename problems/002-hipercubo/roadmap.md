@@ -2,7 +2,7 @@
 
 # Romper todos los cuadrados · Hoja de ruta
 
-**Ruta A en curso · 18 de diciembre de 2026.** [Último resultado](journal.md#18-de-diciembre-de-2026--variar-el-corte) · [Enunciado](README.md) · [Antecedentes](literature.md)
+**Ruta A en curso · 18 de diciembre de 2026.** [Último resultado](journal.md#18-de-diciembre-de-2026--ocho-vértices) · [Enunciado](README.md) · [Antecedentes](literature.md)
 
 ## 1. Elegir una ruta
 
@@ -25,7 +25,8 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 - [x] 2026-12-18 · [Comprobar los 28 intercambios con sus desplazamientos](journal.md#18-de-diciembre-de-2026--los-28-intercambios). El mejor de los 7168 casos solo alcanza 144 puentes.
 - [x] 2026-12-18 · [Probar otras ocho mitades altas](journal.md#18-de-diciembre-de-2026--otras-ocho-mitades). El máximo de las 2048 posiciones fue 141 puentes.
 - [x] 2026-12-18 · [Reconstruir el corte y acotar los cambios pequeños](journal.md#18-de-diciembre-de-2026--variar-el-corte). Cambiar de uno a siete vértices deja como máximo 680 aristas en la mitad alta original.
-- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). ¿Puede un cambio de ocho vértices conservar 682 aristas? Clasificar primero los subgrafos conexos que podrían lograrlo y estimar el coste de probarlos.
+- [x] 2026-12-18 · [Clasificar los cambios de ocho vértices](journal.md#18-de-diciembre-de-2026--ocho-vértices). Solo uno conserva 682 aristas y su máximo es 160 puentes.
+- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). ¿Puede un cambio de nueve vértices conservar 682 y admitir 169 puentes? Acotar las formas posibles y el coste de comprobarlas.
 
 Al explorar una idea lateral, anotar en el [diario](journal.md) qué paso de la ruta podría resolver y qué observación permitiría decidir si merece la pena seguir. Antes de ampliar el cálculo, estimar recursos con una muestra y proponer un límite de parada.
 
