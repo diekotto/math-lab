@@ -2,7 +2,7 @@
 
 # Romper todos los cuadrados · Hoja de ruta
 
-**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--búsqueda-directa-y-giro) · [Enunciado](README.md) · [Antecedentes](literature.md)
+**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--manuscrito-de-las-tres-restricciones) · [Enunciado](README.md) · [Antecedentes](literature.md)
 
 ## 1. Elegir una ruta
 
@@ -46,6 +46,7 @@ Al explorar una idea lateral, anotar en el [diario](journal.md) qué paso de la 
 
 Aplicar estos pasos a cada resultado por separado. Registrar en el diario el nivel acreditado, la fecha y la evidencia.
 
+- [x] 2026-12-19 · Nivel 1 para las [tres restricciones](paper/README.md). [Reproducción desde el paquete](journal.md#19-de-diciembre-de-2026--manuscrito-de-las-tres-restricciones). Sigue pendiente la respuesta general.
 - [ ] **1 · Comprobada.** Contrastar la conclusión con el enunciado, intentar refutarla y reproducir la evidencia desde una copia limpia. Documentar hipótesis y límites.
 - [ ] **2 · Publicada.** Comparar la aportación con los antecedentes más recientes. Explicar qué cambia, acreditar las fuentes y preparar prueba, datos, código y declaración de uso de IA. Elegir registro o revista y comprobar sus normas. Con autorización expresa, enviar y verificar que la versión pública sea reproducible, fechada y citable.
 - [ ] **3 · Incorporada.** Documentar uso por otros investigadores, integración en una referencia o aceptación tras revisión por pares. Si hay dictámenes, responder y repetir las verificaciones afectadas.

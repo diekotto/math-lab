@@ -4,7 +4,7 @@
 
 Esto incluye todos los cambios $B\triangle\delta T$ del corte inicial, con cualquier tamaño, con pérdidas interiores y con cualquier mezcla de puentes. Queda abierta la posibilidad de que **en cada dirección** haya al menos una cara con un cuadrado de cero o dos lados.
 
-**Dependencias.** Basta el [teorema 1.4 de Wang](https://arxiv.org/abs/2611.14906) para la familia de cuadrados impares, con una [prueba elemental en el repositorio](cuadrados-impares.md). La cota de 682 que usamos en estas dos caras se deduce allí de la ortogonalidad. No necesitamos la cota para caras arbitrarias ni una búsqueda por ordenador.
+**Dependencias.** La cota de 682 en las dos caras se deduce de la ortogonalidad. No necesitamos la cota para caras arbitrarias ni una búsqueda por ordenador. El [manuscrito](../paper/nine-cube.tex) y la variante directa de abajo prescinden también del teorema de Wang.
 
 ## 1. Dos extensiones auxiliares
 
@@ -46,6 +46,20 @@ Al sumar en $x\in I$ las aristas presentes en una sola cara se cancelan. Resulta
 
 $$[(4I_{256}+M_A)u_A+(4I_{256}+M_B)u_B]_x=2z_x.\tag{3}$$
 
+### Variante directa sin extensiones auxiliares
+
+La identidad puntual anterior se deduce en cada cara, sin usar la otra. Multiplicando por $u_X^\mathsf{T}/2$ y sustituyendo $u_X=(4I_{256}-M_X)\mathbf1/2-b$ se obtiene directamente la fórmula para $f_X$ y por tanto (2). El argumento de paridad de la sección 3 da $a_X$ impar y al menos tres. Como $M_X^2=8I_{256}$,
+
+$ f_X\ge (2-\sqrt2)a_X. $
+
+Para $a_X\ge7$ esto da $f_X\ge4$. Para tres y cinco basta la cuenta de pesos de la sección 3. De (2) se deduce $f_X\le8$ y, en consecuencia, $a_X\le13$.
+
+Si $a_X=13$, se tiene $Q_X=2f_X-a_X\le3$. Sea $v=(3I_{256}+M_X)u_X$. Por multiplicación,
+
+$\|v\|^2=6Q_X-a_X,\qquad v^\mathsf{T}(3I_{256}-M_X)v=Q_X.$
+
+Por tanto $Q_X=3$ y $\|v\|^2=5$. Cinco pesos unitarios tienen a lo sumo cuatro aristas de contribución negativa, pues $-M_X$ también tiene producto negativo en cada cuadrado. Los pesos 2 y 1 dan como máximo dos de producto. En ambos casos la forma de $v$ vale al menos $15-2\cdot4=7$, imposible. Así $a_X\le11$. Con estas cotas se puede seguir la sección 3 sin usar (1).
+
 ## 3. Restricciones sobre los soportes
 
 **Paridad.** Cada soporte corta las dos clases de paridad de $Q_8$. En cada clase $P$ se tiene $\sum_{x\in P}(d_X(x)-4)^2=256$, por la ortogonalidad de las filas de la matriz de signos entre las dos clases. De ahí
@@ -64,12 +78,12 @@ $$f_X=2a_X-W+W^+.$$
 
 Para 3, 5, 7, 8, 9 y 11 vértices las aristas negativas son a lo sumo 2, 4, 7, 9, 10 y 14. Basta tomar partes de tamaños $b\le c$ y usar $\sum_{i=1}^c\binom{d_i}2\le\binom b2$, pues un par tiene a lo sumo un vecino común. A suma fija, el mínimo de la izquierda se obtiene con grados que difieren a lo sumo en uno. Para once vértices los topes por $b=1,\ldots,5$ son 10, 10, 11, 13 y 14.
 
-- Para $a_X=3$, los pesos son tres unos y $f_X\ge4$. Para $a_X=5$, cinco unos dan $f_X\ge6$ con igualdad solo para un árbol de cuatro aristas negativas. Los pesos 2 y 1 dan $W\le2$.
+- Para $a_X=3$, los pesos son tres unos y $f_X\ge4$. Para $a_X=5$, cinco unos dan $f_X\ge6$ con igualdad solo para un árbol de cuatro aristas negativas. Los pesos 2 y 1 dan $W\le2$, con $f_X\le8$ solo para una estrella de una hoja y centro de peso 2.
 - Para $a_X=7$, siete unos dan $f_X\ge7$. Un 2 y tres unos dan $W\le6$ porque hay a lo sumo tres aristas. En este último caso $f_X\le8$ exige una estrella de tres hojas con el 2 en el centro.
 - Para $a_X=9,11$ y solo unos, $f_X\le8$ exigiría respectivamente 10 y 14 aristas negativas y ninguna positiva. El grafo así inducido carece incluso de ciclos de seis. Una cuerda cerraría un cuadrado y un ciclo inducido de seis en el cubo es el borde de tres cuadrados de un $Q_3$ con un vértice común, luego tiene producto de signos negativo, incompatible con seis contribuciones negativas. Para ver la descripción del ciclo, se usan tres direcciones dos veces cada una, y sin cuerda los dos vértices omitidos son antípodas. En nueve u once vértices, un grafo de cintura al menos ocho no llega a los recuentos exigidos. Cada vértice fuera de un ciclo mínimo de ocho o diez se une a él a lo sumo una vez, y los tres vértices exteriores como máximo inducen un bosque. Si no hay ciclo la cota es inmediata.
 - Para $a_X=9,11$ con un solo 2 y el resto unos, $W$ debe llegar a 10 o 14. Si hay un ciclo, en los seis u ocho vértices del soporte el grado máximo es a lo sumo dos o cuatro, respectivamente, pues un ciclo mínimo tiene al menos seis vértices y carece de cuerdas. Un vértice exterior a un ciclo de seis tiene como máximo un vecino en él. Así $W\le6+2$ o $9+4$. En un bosque solo se alcanza el valor requerido con una estrella de cinco o siete hojas y centro de peso 2. Dos pesos 2 dejan a lo sumo tres unos, un bosque de peso a lo sumo $4+3\cdot2=10$ para once y $4+2=6$ para nueve. Un peso 3 deja a lo sumo dos unos y tampoco sirve.
 
-Por (1), si $a_X\ge9$ ya tenemos $f_X\ge7$. Así ambas caras tienen $f_X\ge4$ y por (2) ambas tienen $f_X\le8$. En todos los casos anteriores en que sería necesaria una estrella con centro de peso 2, la otra cara tiene $f\le4$ y por tanto $a=3$. Las entradas impares de la estrella están en una sola paridad, mientras que los tres unos de la otra cara ocupan ambas. La diferencia en la paridad del centro tendría entre una y tres posiciones, imposible por la restricción módulo dos.
+Por (1) o por la variante directa ambas caras tienen $4\le f_X\le8$. En todos los casos anteriores en que sería necesaria una estrella con centro de peso 2, la otra cara tiene $f\le4$ y por tanto $a=3$. Las entradas impares de la estrella están en una sola paridad, mientras que los tres unos de la otra cara ocupan ambas. La diferencia en la paridad del centro tendría entre una y tres posiciones, imposible por la restricción módulo dos.
 
 ## 4. Reducción a dos estrellas iguales
 

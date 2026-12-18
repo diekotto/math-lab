@@ -26,7 +26,11 @@ La [lista original](https://github.com/Bil812/erdos86-q9-c4/blob/main/edges_q9_1
 | Original | `d701bd189b9c79466089a2a1f8601c2fcbf82833f0a7c717938c35da1f52a8b1` |
 | Local | `88a2a3b414126043547fb30fda18729a44a238bc5b5a2ea9889a5b18351b6d1d` |
 
-**Segundo archivo de Bil812.** El 19 de diciembre se leyó [q9b_spin_6.txt](https://github.com/Bil812/erdos86-q9-c4/blob/main/q9b_spin_6.txt), objeto Git `09687edecf10008dee6e940225e7806df94fa9ea`. También es una lista de aristas. Se verificaron los 4608 cuadrados, los tamaños por dirección y los 7708 ciclos de seis. Este archivo ya exhibía las dos direcciones de 172. Nuestro [certificado](experiments/testigos_directos.py) con esa distribución tiene 7726 ciclos de seis.
+**Segundo archivo de Bil812.** El 19 de diciembre se leyó [q9b_spin_6.txt](https://github.com/Bil812/erdos86-q9-c4/blob/main/q9b_spin_6.txt), objeto Git `09687edecf10008dee6e940225e7806df94fa9ea`. También es una lista de aristas. La [copia local](experiments/bil812/q9b_spin_6.txt) conserva la licencia MIT y cambia CRLF por LF. SHA-256 original `3870b0d4f05f7779a40b01a009b0b66909b20716719407e4b0bd78b48de0e17e` y local `5d005f70f204e7a1f073eb233498d7d7d8a63851035d63660f0cd18ea5b04c7f`. Se verificaron los 4608 cuadrados, los tamaños por dirección y los 7708 ciclos de seis. Este archivo ya exhibía las dos direcciones de 172. Nuestro [certificado](experiments/testigos_directos.py) con esa distribución tiene 7726 ciclos de seis.
+
+## Simetría de una terna
+
+El 19 de diciembre de 2026 se buscaron «Q9», «1532», «1533», «1534», «hypercube», «C4-free», «cyclic permutation», «three-cycle» y «symmetry» en distintas combinaciones. La [prueba del giro](proofs/giro-tres-coordenadas.md) usa el teorema 1.2 de [Zhou y colaboradores](https://arxiv.org/abs/2611.27284v3) y su cuenta de estrellas. No encontramos una cota específica para esta simetría. Esto no establece prioridad ni excluye que se deduzca de un argumento más general.
 
 ## Vigencia y registro
 

@@ -1,0 +1,442 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=29mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{18516B}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Odd facets and symmetries of square-free subgraphs of the nine-cube}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Q}{Q}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\T}{\mathsf T}
+\newcommand{\av}[1]{\overline{#1}}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\supp}{\operatorname{supp}}
+\allowdisplaybreaks
+\title[Square-free subgraphs of the nine-cube]{Odd facets and symmetries of\\ square-free subgraphs of the nine-cube}
+\date{19 December 2026. Working draft for human review.}
+\subjclass[2020]{05C35, 05C50}
+\keywords{Hypercube, Tur\'an number, signed adjacency matrix, four-cycle}
+\begin{document}
+\begin{abstract}
+The largest known square-free subgraph of the nine-dimensional cube has 1532 edges, while the general upper bound is 1534. We prove that 1532 is best possible if two opposite facets each meet every square within them in an odd number of edges. We impose no parity condition across the cut. For graphs meeting every square oddly we characterize the degree pattern at equality and show that any improvement, with no parity restriction, must omit at least five edges of each such maximizer. We also exclude more than 1532 edges for graphs invariant under a cyclic permutation of three coordinates fixing the other six. This last result uses the known eight-cube bound. The unrestricted nine-cube problem remains open.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+The vertices of $Q_n$ are the binary strings of length $n$, with an edge between strings differing in one coordinate. Every four-cycle is a two-dimensional coordinate face, called a \emph{square}. We keep the entire vertex set when passing to a subgraph. Write $e(G)$ for its number of edges. A \emph{facet} is obtained by fixing one coordinate. An \emph{odd} subgraph of a cube meets each square in one or three edges. Such graphs are square-free.
+
+The finite problem considered here is whether $\ex(Q_9,C_4)\ge1533$. A value equivalent to 1532 was reported in a spin calculation by Marinari, Parisi and Ritort~\cite{mpr}. Bil812 and the DeepSeek Harness agents~\cite{bil} supplied explicit edge lists. Zhou et al.~\cite[Theorem 1.2]{zhou} proved $\ex(Q_8,C_4)=682$. Every edge of $Q_9$ lies in eight of its eighteen facets, so
+\[
+  1532\le\ex(Q_9,C_4)\le\left\lfloor18\cdot682/8\right\rfloor=1534.
+\]
+Minamoto~\cite{minamoto} discusses the odd-square construction. Wang~\cite[Theorem 1.4]{wang} proved that the minimum number of negative edges of a fully frustrated signing of $Q_9$ is 772. Taking positive edges as edges of a subgraph gives exactly 1532 as the maximum in the odd class.
+
+\begin{theorem}\label{th:pair}
+If $G\subseteq Q_9$ is square-free and the restrictions to some two opposite facets are odd, then $e(G)\le1532$. Equality is attained.
+\end{theorem}
+
+Even when both facets are odd, a square crossing the cut can have zero or two chosen edges. For example, use the same odd graph on both facets and no joining edges. Theorem~\ref{th:pair} allows arbitrary choices of the joining edges subject to square-freeness. It applies to all changes obtained by toggling cuts independently within the two facets, since every square crosses a cut evenly.
+
+\begin{theorem}\label{th:rigid}
+Let $H$ be an odd subgraph of $Q_9$ with 1532 edges. Exactly two vertices have degree eight, and they form an edge $ab$ of $H$. Among the eight neighbours of each endpoint other than its mate, seven have degree five and one has degree seven. Every other vertex has degree six.
+
+For every square-free $G\subseteq Q_9$ with $e(G)\ge1533$,
+\[
+   |E(H)\setminus E(G)|\ge 5,\qquad
+   |E(H)\mathbin{\triangle}E(G)|\ge 11 .
+\]
+\end{theorem}
+
+\begin{theorem}\label{th:rotation}
+If a square-free $G\subseteq Q_9$ is invariant under a three-cycle of coordinates fixing the remaining six coordinates, then $e(G)\le1532$.
+\end{theorem}
+
+Our first two results use small integral vectors of a signed cube, following the spectral approach in~\cite{wang}. The two-facet argument uses a separate identity for joining edges and products of signs along paths of length three. It gives a proof of the odd upper bound as a special case. The third result uses no parity hypothesis. It relies on the eight-dimensional theorem of~\cite{zhou} and a count of missing edges in six dimensions. The arguments below use no additional computer search.
+
+\section{Small vectors in an odd facet}\label{sec:small}
+
+Write $M$ for the symmetric signed adjacency matrix of an odd subgraph $X$ of $Q_8$, with signs $+1$ on chosen edges and $-1$ on the other cube edges, and zero entries elsewhere. Then
+\begin{equation}\label{eq:square}
+ M^2=8\id,\qquad M\one=2d_X-8\one .
+\end{equation}
+The two paths between any vertices at distance two have opposite products of signs. This proves the first identity. Here $d_X$ is the degree vector of $X$. On either vertex parity class $P$, orthogonality of the block of $M$ between the two classes gives
+\[
+  \sum_{x\in P}(d_X(x)-4)^2=256,\qquad
+  \sum_{x\in P}(d_X(x)-5)(d_X(x)-6)=2048-3e(X).
+\]
+In particular $e(X)\le682$. Also $e(X)$ is even, by counting edge incidences with the 1792 squares, seven per edge.
+
+For an integral column $u$ write
+\[
+ a=\norm{u}^2,\quad q_M(u)=u^\T(3\id+M)u,\quad
+ f_M(u)=\tfrac12u^\T(4\id+M)u=\tfrac12(a+q_M(u)).
+\]
+In particular $f_M(u)\ge(2-\sqrt2)a$. A useful change of vector is
+\begin{equation}\label{eq:dual}
+ v=(3\id+M)u,\qquad \norm{v}^2=6q_M(u)-a,\qquad
+ q_{-M}(v)=q_M(u).
+\end{equation}
+This follows by multiplication, since $(3\id-M)(3\id+M)=\id$.
+
+\begin{lemma}\label{lem:weights}
+For the above matrix $M$ the following statements hold.
+\begin{enumerate}
+\item If $a$ is odd, $a\ge3$ and $f_M(u)\le8$, then $f_M(u)\ge4$. If every nonzero entry has absolute value one, the possibilities are
+\[
+ (a,f_M(u))\ \in\ \{3\}\times[4,8]\ \cup\
+ \{5\}\times[6,8]\ \cup\ \{7\}\times[7,8].
+\]
+For $a=5$ and $f_M(u)=6$ the support induces a tree, with $M_{ij}u_i u_j<0$ on each edge. If a nonzero entry has absolute value greater than one, either $a=5$ with weights $2,1$ and $f_M(u)=8$, or $f_M(u)=8$ and the support is a star with centre of weight two and three, five or seven unit leaves.
+\item If $q_M(u)=4$ and $a\le12$, then either $u$ is supported with weights one on two adjacent vertices with negative contribution, or $u=\pm(2\id-M)e_c$ for some unit vector $e_c$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Call an edge of the support negative if $M_{ij}u_i u_j<0$. These edges form a bipartite graph without a square, since the four matrix signs on a square multiply to $-1$. Let $W$ and $W^+$ be the sums of $|u_i u_j|$ over negative and positive edges, respectively, counted once. Then $f_M(u)=2a-W+W^+$ and $q_M(u)=3a-2W+2W^+$.
+
+Here are upper bounds for the number of negative edges on $s$ vertices.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+s&2&3&4&5&6&7&8&9&10&11&12\\ \hline
+\text{bound}&1&2&3&4&6&7&9&10&12&14&16
+\end{array}
+\]
+To reproduce a column take part sizes $b\le c$ with $b+c=s$. If the edge count is $cd+r$ with $0\le r<c$, then
+\[
+  c\binom d2+rd\le \binom b2.
+\]
+Indeed, each pair in the smaller part has at most one common neighbour. Balancing degrees in the larger part minimizes the count of such pairs with multiplicity.
+
+In part 1 the spectral bound gives $a\le13$. If $a=13$, then $q_M(u)\le3$. By~\eqref{eq:dual} the only possible value is three and $\norm{v}^2=5$. The table for five unit weights, or the two weights $2,1$, gives $q_{-M}(v)\ge7$, impossible. In part 2 the norm $a$ is even.
+
+For unit weights, the table gives the claimed bounds except possibly at $a=9,11$ in part 1 and $a=12$ in part 2. Each exception would require the full table bound and no positive edge. The induced support would have no six-cycle. A chord would give a square, and an induced six-cycle uses three directions twice each and omits two antipodes of a three-cube. It bounds three squares meeting at a corner, so its sign product is negative, whereas six negative contributions have positive product. If a cycle remains, take a shortest one. It has length at least eight and no chord. Each outside vertex has at most one neighbour on it, or there is a shorter cycle. At most four vertices remain outside and they induce a forest. These bounds give at most $9,13,15$ edges respectively, too few.
+
+With one weight two and $t$ unit weights, a forest gives $W\le2t$, with equality for $t>0$ only for a star centred at the weight two. For $f_M(u)\le8$ we need $W\ge 2t$, and for $q_M(u)=4$ we need $W\ge4+3t/2$ with $t\le8$. If there is a cycle, $5\le t\le8$. On $6,7,8,9$ vertices the maximum degree is then at most $2,3,4,5$ respectively. This follows by considering a shortest cycle, of length six or eight. Each outside vertex has at most one neighbour on a six-cycle since the graph is bipartite and square-free. Adding these degree bounds to the table bounds gives $W\le8,10,13,15$ respectively, insufficient in each case.
+
+Two weights two leave $t\le4$ unit weights. In a forest $W\le4+2t$, and a six-cycle gives at most eleven. Three weights two give at most eight. A weight three leaves at most three unit weights, so $W\le3t$ for $t$ such weights. None meets the required bound. Finally, equality for five unit weights in part 1 requires four negative edges, necessarily a tree. The sign condition on the eight-leaf star in part 2 gives the stated vector.
+\end{proof}
+
+\section{Joining two odd facets}\label{sec:pair}
+
+\subsection{The cost of a bridge set}
+Suppose a counterexample to Theorem~\ref{th:pair} exists. Denote the two odd facets by $A,B$ and identify each with $Q_8$. Since their sizes are at most 682, we may delete only joining edges, called bridges, to leave exactly 1533 edges. Let $I$ be the set of bridge positions, $b=\one_I$, and $p=|I|$. Both facet sizes are even, so $p$ is odd.
+
+For $X=A,B$ put
+\[
+ u_X=6\one-d_X-b=\tfrac12(4\id-M_X)\one-b,\qquad
+ a_X=\norm{u_X}^2,\quad f_X=f_{M_X}(u_X).
+\]
+Each $a_X$ is odd, by summing $u_X$ modulo two. On each parity class the degree identity in Section~\ref{sec:small} gives $2048-3e(X)\ge2$, so each support meets both classes. In particular $a_X\ge3$.
+
+Write $e_X(I)$ and $e_Q(I)$ for the edges inside $I$ of $X$ and the cube. No edge inside $I$ can occur in both facets. Write $z$ for the number of edges inside $I$ absent from both and $z_x$ for the number incident with $x$. We claim
+\begin{align}
+ f_A+f_B+2z&=12,\label{eq:balance}\\
+ [(4\id+M_A)u_A+(4\id+M_B)u_B]_x&=2z_x\qquad (x\in I).\label{eq:point}
+\end{align}
+Indeed, by~\eqref{eq:square},
+\begin{equation}\label{eq:single}
+ (4\id+M_X)u_X=4(\one-b)-M_Xb .
+\end{equation}
+This proves~\eqref{eq:point} by cancellation on edges in exactly one facet. Expanding the quadratic form gives
+\[
+ f_X=3072-4e(X)-2p+2e_X(I)-e_Q(I).
+\]
+Now $e_A(I)+e_B(I)=e_Q(I)-z$ and $e(A)+e(B)+p=1533$, giving~\eqref{eq:balance}.
+
+\subsection{Comparing supports}
+If $a_X\ge7$, the spectral estimate gives $f_X\ge 4$. For $a_X=3,5$ the same conclusion follows from Lemma~\ref{lem:weights} or the table. Thus both costs lie between four and eight.
+
+Let $K$ be the ordinary adjacency matrix of $Q_8$. Then $K(u_A-u_B)=0$ modulo two, since $M_X(d_X-4\one)=4\one$ and $M_X\equiv K$ modulo two. On each parity class separately, the two vectors therefore differ modulo two in either zero or at least eight positions.
+
+To see the last assertion, let $D$ be a nonempty set on one side such that every vertex has an even number of neighbours in $D$. Summing these counts over a facet shows that $|D|$ is even, since each point contributes one or seven. Every point needs at least four others at distance two to cover its eight neighbours a second time. It remains to rule out size six. Translate one point to zero. The other points at distance two give four or five pairs of directions, with each direction appearing an odd number of times. Four such pairs are disjoint, and any one has at most two other points at distance two. With five pairs one direction occurs three times and the other seven once each, leaving a pair disjoint from all others. This too gives a contradiction.
+
+If one vector has a weight two, its cost is eight and the other vector has cost four, hence three unit weights. But the odd entries of the first vector all lie in one parity class, by the lemma. The three entries of the other vector meet both classes, contradicting the preceding paragraph. Up to order the remaining support sizes are
+\[
+             (3,3),\ (3,5),\ (3,7),\ (5,5).
+\]
+The only degrees outside $\{5,6\}$ can now be four in $I$ or seven outside $I$. Each class has $(2048-3e(X))/2$ such exceptional degrees. If $e(X)\le680$ they would occupy at least eight positions. Thus $e(A)=e(B)=682$, $p=169$ and each vector sums to three. Each facet has one exception on each side. The two vectors have identical sums on each parity class, as each such sum is $768-682-|I\cap P|$ on a class $P$.
+
+If the supports differ, there must be eight distinct positions in one parity class and a common point $c$ in the other. The total size is ten. All edges on either support are incident with $c$. By~\eqref{eq:balance} we need at least eight negative edges across both supports, so the two supports are stars whose leaves partition the eight neighbours of $c$, and $z=0$. No leaf belongs to $I$, for at such a leaf the two contributions in~\eqref{eq:point} would have absolute values three and one. Each star must have a negative leaf to supply an exceptional degree there. Since each vector sums to three, both stars have four leaves. Each has one negative leaf and a positive centre, so $c\in I$ and both internal degrees at $c$ are four.
+
+Toggle all edges incident with $c$ in one facet. This keeps its size and oddness, and preserves square-freeness since no neighbour of $c$ has a bridge. At a neighbour $x$ it adds the old sign $M_X(c,x)$ to $u_X(x)$, annihilating the four leaves and transferring the support to the other four neighbours. The two supports now coincide.
+
+For equal supports of size three all entries are positive. The two exceptional positions belong to $I$. Each summand in~\eqref{eq:point} there is at least two, so each position has $z_x\ge2$. Hence $z\ge3$, contradicting~\eqref{eq:balance}. For equal supports of size five, both costs are six, $z=0$, and the support is a tree with all contributions negative. Each vector has one negative entry and the two negative entries lie in the same parity class. An exceptional vertex $c$ in the other class must be positive in both vectors and lie in $I$. At $c$ both summands in~\eqref{eq:point} are four minus its degree in the tree. This forces a four-leaf star centred at $c$.
+
+\subsection{Three steps from the centre}
+Translate $c$ to zero and denote vertices by the set of coordinates changed, writing $i,ij,ijk$ for sets of distinct indices. Let $S$ be the four leaf directions and $R$ the other four. In either facet define
+\[
+ \alpha_i^X=M_X(0,i),\quad T_{ij}^X=\alpha_i^X M_X(i,ij),\quad
+ U_{ijk}^X=T_{ij}^X M_X(ij,ijk).
+\]
+These path products are alternating in their indices. Interchanging consecutive steps changes the product by the sign of a square, which is $-1$. Write a bar for the average over $A,B$.
+
+For $i\in S$, $u_X(i)=-\alpha_i^X$, so just one of these four $\alpha_i^X$ is positive. For $i\in R$, $u_X(i)=0$ and just one of the $\alpha_i^X$ is negative since the degree at zero is four. Also $b_i\av\alpha_i=0$ since $0\in I$ and $z=0$. Multiply~\eqref{eq:single} at $i$ by $\alpha_i^X$ and separate the neighbour zero. This yields
+\begin{equation}\label{eq:path2}
+ \sum_{j\ne i} b_{ij}T_{ij}^X
+ =4(1-b_i)\alpha_i^X+
+ \begin{cases}
+  2 & i\in S,\\
+ -2 & i\in R .
+ \end{cases}
+\end{equation}
+At $ij$ with $i\in S,j\in R$, the only contribution to $(M_Xu_X)_{ij}$ comes from $i$ and equals $-T_{ij}^X$. Hence if $b_{ij}=1$, then $\av T_{ij}=0$ by~\eqref{eq:point}. Thus in the average of~\eqref{eq:path2} only pairs in the same group contribute.
+
+The positive positions in $S$ must be different in the two facets, for otherwise the corresponding row of the averaged equation has sum six with only three terms. Similarly the negative positions in $R$ differ. Call these two positions in each group distinguished. In $S$ the two distinguished rows have average row sums two and the others have sums minus two. In $R$ the signs are reversed. Sum the distinguished rows in either group. The term between them cancels, leaving four terms summing to $4$ or $-4$. In particular, every $i$ has two partners $h$ in its group with $b_{ih}=1$ and $T_{ih}^A=T_{ih}^B$.
+
+Now take $i\in S,j\in R$. Multiply~\eqref{eq:single} at $ij$ by $T_{ij}^X$ to get
+\begin{equation}\label{eq:path3}
+ \sum_{k\ne i,j} b_{ijk}U_{ijk}^X
+ =4(1-b_{ij})T_{ij}^X+1-b_i\alpha_i^X+b_j\alpha_j^X .
+\end{equation}
+Four of the six terms on the left vanish on averaging. For a partner $k$ of $i$, if $b_{ijk}=1$ the signs from $ik$ to $ijk$ are opposite in the two facets since $b_{ik}=1$ and $z=0$. Thus $\av U_{ikj}=0$ and also $\av U_{ijk}=0$ by alternation. The partners of $j$ give two more cancellations.
+
+Consequently $|4(1-b_{ij})\av T_{ij}+1|\le2$. If $b_{ij}=0$ then $\av T_{ij}=0$ since the only possible values are $-1,0,1$. We already know this when $b_{ij}=1$. Yet for $i\in S$, the degree of the leaf gives
+\[
+ \sum_{j\ne i}T_{ij}^X=\alpha_i^X(2d_X(i)-8)-1=2(2-b_i)\alpha_i^X+1 .
+\]
+Summing over $S$ and averaging, internal terms cancel. Since $\sum_{i\in S}\av\alpha_i=-2$ and $b_i\av\alpha_i=0$, the mixed sum must be $-4$, although each term vanishes. This proves the upper bound in Theorem~\ref{th:pair}. The examples of~\cite{bil} give equality.
+
+\section{Equality in the odd class}\label{sec:rigidity}
+\subsection{The exceptional degrees}
+Let $H$ be as in Theorem~\ref{th:rigid}. With signed adjacency matrix $N$ we have $N^2=9\id$ and $N\one=3\one-2y$ for $y=6\one-d_H$. Hence
+\[
+ Ny=-3y,\qquad \sum_x y_x=8,\qquad \norm y^2=24.
+\]
+Every $y_x\le1$, since toggling at a vertex of degree at most four would improve the odd maximum while preserving oddness. Across any coordinate write $y=(u,v)$ with $\norm u^2\le12$. If $M$ is the signed matrix of the first facet and $D$ the diagonal sign matrix of the bridges, then $Dv=-(3\id+M)u$. Thus $q_M(u)=4$ by~\eqref{eq:dual}.
+
+Apply Lemma~\ref{lem:weights}. In the case of two unit entries, $(3\id+M)u$ has weight two at each of their positions and weight one at the other seven neighbours of each. In the star case, $(3\id+M)(2\id-M)=-2\id-M$, so the two facets have a star at the same position. In either case the two entries of absolute value two are adjacent vertices $a,b$ of the cube. Both are $-2$. Their sixteen other neighbours have weight one, with total sum twelve, and all other entries vanish.
+
+If $ab$ were absent, every other edge from $a,b$ would be present. The equation $Ny=-3y$ at each endpoint would force the sum on each set of eight neighbours to be four, contradicting the total twelve. Thus $ab$ is present and all eight other contributions at each endpoint must equal $+1$. The unique absent edge at each endpoint leads to a vertex of degree seven, and the other seven lead to vertices of degree five. This proves the first assertion.
+
+\begin{corollary}\label{cor:directions}
+The numbers of edges by direction in an odd maximizer, in increasing order, are
+\[
+ (168,170,170,170,170,170,170,170,174)
+ \quad\text{or}\quad
+ (168,170,170,170,170,170,170,172,172).
+\]
+Both profiles occur.
+\end{corollary}
+\begin{proof}
+In any direction other than that of $ab$, the facet avoiding $a,b$ contains two exceptional leaves. Each has internal degree four or seven, and all other degrees are five or six. The degree identity in Section~\ref{sec:small} gives 682 edges. If $j$ of its two leaves have degree seven in $H$, its sum of $y$ is $2-2j$. The number of bridges in that direction is therefore $1536-2\cdot682-(2-2j)=170+2j$. The eight directions account for both degree-seven leaves, leaving 168 edges parallel to $ab$. The two lists in~\cite{bil} realize the two cases, as checked in Section~\ref{sec:scope}.
+\end{proof}
+
+\subsection{Improving moves}
+Suppose $G$ is square-free, $e(G)\ge1533$, and $R=E(H)\setminus E(G)$ has size $r\le4$. Choose $r+1$ new edges in $E(G)\setminus E(H)$. For each new edge $e=xy$ take the squares in which it was the unique absence in $H$, and choose one edge of $R$ in each. Let $B_e$ be the resulting list. The choices in different squares at $e$ are distinct. If $c_e$ counts directions transverse to $e$ missing at both endpoints in $H$, then
+\[
+ |B_e|=d_H(x)+d_H(y)-8+c_e .
+\]
+Indeed, if both transverse edges are present, oddness gives the opposite edge. We have simply counted the common transverse directions.
+
+Call an edge of the first type if both endpoints have degree five in $H$, and of the second type otherwise. The lists have size at least two for the first type and at least three for the second. First-type edges are translates of $ab$ in single transverse directions. Two first-type lists share at most $ab$. The only other possible common removal would be the translate of $ab$ in both directions. Using it for both edges would require all four links of a square at $a$ in $H$.
+
+We record two facts for the second type.
+\begin{enumerate}
+\item Disjoint new edges have at most two common list entries. If they share two, the directions of these entries are precisely the two distinct directions of the new edges.
+
+Indeed, for parallel edges at distance one their common square has two absences and cannot contribute. At distance two, using both intermediate parallel edges would require a complete square on the connecting links at one end. At greater distance no shared entry is possible. For nonparallel disjoint edges any common removal must meet both, or be parallel to one and meet the other. The nearest endpoints must be adjacent. Up to translation the two edges then have endpoints $(0,i)$ and $(k,kj)$ in set notation. The possible common entries are $(0,k),(k,ki),(0,j)$. The first lies in the same square as the second for one list, and in the same square as the third for the other. Only the last two can occur together.
+\item If two second-type edges meet at $x$, one list has at least four entries. Their common square had exactly one chosen edge in $H$, so one of the two new edges has $c_e\ge1$. All common entries must be incident with $x$, as the other possibilities lie in the square of the two absences.
+\end{enumerate}
+
+If $ab\in R$, it cannot be used for a second-type edge. Such an absence sharing a square with $ab$ would either have an endpoint of degree eight, or be parallel to $ab$ with both endpoints of degree seven, requiring more than four removals. Each first-type edge needs at least one private removal besides the possible $ab$. Thus at least two edges of the second type have at most three available removals between them, contrary to the two facts above.
+
+Suppose $ab\notin R$. At most $\lfloor r/2\rfloor$ of the new edges have the first type, as their lists are disjoint. The cases $r\le2$ are immediate. For $r=3$ there would be at least two second-type lists with just three available removals, again impossible. Thus $r=4$ and at least three of the five new edges have the second type.
+
+If two second-type edges meet at $x$, their lists share at least three removals at $x$. A new edge avoiding $x$ can use at most one of those three, as at most one square contains it and $x$. It must therefore have the first type and use the fourth removal. There is at most one such edge. At least four new edges must meet $x$, hence $d_H(x)=5$ and exactly four meet $x$. But both endpoints of a first-type edge avoiding this leaf $x$ are at distance at least two from $x$, so its list cannot use any of the three removals at $x$.
+
+Otherwise take three disjoint second-type edges. Each pair of lists shares at least two entries, so their three directions are distinct. All three lists share an entry since each omits at most one of the four removals. Its direction would have to belong to each of the three pairs of directions, an impossibility. This proves Theorem~\ref{th:rigid}.
+
+\section{A three-cycle of coordinates}\label{sec:rotation}
+
+\subsection{The four layers}
+Write $Q_9=Q_3\times Q_6$. Suppose that $G$ is invariant under the cycle on the first three coordinates. At successive weights in $Q_3$ its eight restrictions parallel to $Q_6$ are
+\[
+             A,\qquad B,B,B,\qquad C,C,C,\qquad D .
+\]
+Let $a,b,c,d$ denote their sizes in edges. Each of the three edges leaving $000$ in $Q_3$ is used at the same set $S$ of positions in $Q_6$, and similarly $T$ at $111$. The six remaining edges form a hexagon. The two alternating triples have position sets $L,R$. Put
+\[
+ X=V(Q_6)\setminus S,\quad Y=V(Q_6)\setminus T,\quad
+ U=L\cap R,\quad W=V(Q_6)\setminus(L\cup R).
+\]
+Write $p,q,u,w$ for their respective sizes and $k=p+q$. At each position of $U$ all six edges of the hexagon occur, so neither outer triple can occur. Hence $U\subseteq X\cap Y$. Also $L,R$ are each independent in $J=B\cap C$. Every neighbour of $U$ in $J$ therefore lies in $W$.
+
+Suppose $m=e(G)\ge1533$. In each direction of the three-cycle we have $|S|+|T|+|L|+|R|=192-k+u-w$ edges. All other edges lie in two opposite eight-facets. By~\cite[Theorem 1.2]{zhou} this direction has at least $1533-2\cdot682=169$ edges. In particular
+\begin{equation}\label{eq:k}
+ k\le23+u-w,\qquad p,q\ge u,\qquad p,q,u\le23-w .
+\end{equation}
+
+\subsection{Two six-dimensional bounds}
+\begin{lemma}\label{lem:6}
+For a square-free subgraph $B$ of $Q_6$ with $b$ edges and $n_6(B)$ vertices of degree six, $2b+n_6(B)\le264$.
+\end{lemma}
+\begin{proof}
+Use the three-star count of~\cite{zhou}. On either parity class $\sum_v\binom{d_v}3\le160$. Each of the 160 three-faces has at most one full star on that side, as two distinct such centres would complete a square. Subtracting $6d_v-20$ at each vertex leaves a budget $800-6b$ on that side, with costs $20,14,8,3,0,0,4$ at degrees zero through six.
+
+Thus $b\le133$. At 133 all degrees would be four or five with two missing stars on each side. In any five-facet the degrees would then be three, four or five, each contributing one modulo three to the star count. The number of missing stars on a fixed side in that facet is congruent to $40-16$ modulo three and at most two, hence zero. This is impossible as every three-face lies in a five-facet.
+
+The six neighbours of a degree-six centre have degree sum at most $6+\binom62=21$, as at most one far edge in each square at the centre is present. This costs at least nine units in degrees below four on the other side. The neighbourhoods of full centres are disjoint, since two centres at distance two are forbidden. For $b=132$ the budget eight per side excludes such a centre. Otherwise $13n_6(B)\le1600-12b$ by counting the centres and low degrees separately. Taking the integer part gives the assertion for $b\le131$.
+\end{proof}
+
+For $U\subseteq X$ let $\ell_A$ count absent edges of $A$ incident with at least one vertex of $X$. Write $e_Q(U)$ for the number of cube edges inside $U$, and $d_X^Q(v)$ for the number of cube neighbours of $v$ in $X$. With $z_+=\max(z,0)$ put
+\[
+ r_X=e_Q(U)+\sum_{v\in X\setminus U}(d_X^Q(v)-1)_+,\qquad
+ \rho_X=p-\ell_A-r_X/2 .
+\]
+Use the analogous definitions for $D,Y$.
+
+\begin{lemma}\label{lem:forest}
+There is a set $F_X\subseteq X$ of $f\le8$ vertices with no two at distance two, such that
+\begin{equation}\label{eq:rho}
+ \rho_X\le\min\left(g(p), f+\frac{p-u}{2}\right),\qquad
+ g(p)=\max\left(8,\frac{p+35}6,\frac{p+18}4\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Work on a copy of $A$. Shrink $X$ without decreasing the difference between its size and its number of incident absences. Keep $r_X$ fixed at its original value.
+\begin{enumerate}
+\item If a missing edge leaves the current set, drop its inside endpoint. At least one incident absence disappears.
+\item Once no missing edge leaves, discard any component with a cycle in the graph of missing edges on the set. It has at least as many edges as vertices.
+\item If a leaf in a nontrivial tree has only one cube neighbour in the current set, drop that leaf and restore its missing edge. Delete all chosen edges with both endpoints outside the reduced set. This preserves square-freeness since each square through the restored edge has a deleted side from the leaf to the exterior. Both the set size and the incident absence count decrease by one.
+\end{enumerate}
+When no step applies, the difference equals $f+t$, the number of isolated vertices and nontrivial trees combined. The isolated vertices have degree six in the modified graph and form $F_X$. Each parity contains at most four. Indeed $s$ such vertices have pairwise distances at least four, but their distance sum is at most $6\lfloor s^2/4\rfloor$ by counting coordinates.
+
+With four on a side every coordinate splits them two and two. Every other point on that side has distance sum twelve to the four, hence is at distance two from at least two of them. The two pairs of directions to these centres are disjoint. The point needs at least two missing edges to avoid both squares, so it cannot be a leaf.
+
+All vertices of nontrivial trees have at least two cube neighbours in the original set, by step 3. Each such tree contributes at least one to $r_X$, through either a vertex outside $U$ or an edge inside $U$. Thus $\rho_X\le f+t/2$. When $f=8$ there are no leaves and $t=0$. For $f=7$ every nontrivial tree has at least three vertices, so $t\le(p-7)/3$. For $f\le6$ use $t\le(p-f)/2$. This gives $g(p)$.
+
+Finally, let $n_1,n_2$ count vertices of nontrivial trees inside and outside $U$ respectively, and let $h$ count cube edges between $U$ and $X\setminus U$. Counting the two required neighbours gives $n_1\le e_Q(U)+h/2$ and $n_2\le\sum_{X\setminus U}d_X^Q(v)/2$. Hence $r_X\ge n_1+n_2-(p-u)\ge2t-(p-u)$, giving the other bound.
+\end{proof}
+
+\subsection{The cost of using both alternating triples}
+Let $E_0$ count the edges of $J$ between $U,W$. From this bipartite graph remove one edge at each vertex of $W$ with six neighbours in $U$. Write $J'$ for the result, with $E\le5w$ edges. We claim
+\begin{equation}\label{eq:global}
+ m\le1488+k-u-3w+E+\rho_X+\rho_Y
+ \le1511+E-4w+\rho_X+\rho_Y .
+\end{equation}
+
+Write $e_B(X)$ for the edge count of $B$ inside $X$. As $A,B$ share no edge inside $S$, counting absences inside $S$ separately from the rest gives
+\[
+ a\le192-b+\sum_{v\in X}d_B(v)-e_B(X)-\ell_A .
+\]
+Use this and its counterpart for $D,C,Y$ in $m=a+d+3b+3c+3(192-k+u-w)$. On $X\setminus U$ write
+$d_B=5+\one_{\{d_B=6\}}-(5-d_B)_+$, and similarly for $C$ on $Y\setminus U$. On $U$ we have
+\[
+ \sum_{v\in U}(d_B(v)+d_C(v))=6u+E_0-Z ,
+\]
+where $Z$ is the number of incidences at $U$ with edges missing from both graphs. Let $n_B$ count the degree-six vertices of $B$ outside $X\setminus U$, and define $n_C$ similarly. Applying Lemma~\ref{lem:6} gives
+\begin{align*}
+ m&\le1488+2k-u-3w+E_0-\ell_A-\ell_D-P,\\
+ P&=n_B+n_C+Z+e_B(X)+e_C(Y)\\
+  &\hspace{12mm}+\sum_{v\in X\setminus U}(5-d_B(v))_+
+               +\sum_{v\in Y\setminus U}(5-d_C(v))_+ .
+\end{align*}
+We show $P\ge(r_X+r_Y)/2+E_0-E$.
+\begin{itemize}
+\item Each cube edge inside $U$ supplies at least one unit from $e_B(X)$, $e_C(Y)$, or $Z$ if absent from both. This covers the two half copies of $e_Q(U)$.
+\item At each $v\in X\setminus U$ use half a unit from each incident edge of $B$ to $X$. If there are $j$ such edges, then
+\[
+ (5-d_B(v))_++j/2\ge(d_X^Q(v)-1)_+/2,
+\]
+since $d_X^Q(v)-j\le6-d_B(v)$. The two endpoints together use at most one unit. Do the same for $C,Y$.
+\item For every vertex in $W$ where we removed an edge of $J$, recover one more unit. If the vertex lies outside $X\setminus U$, it contributes to $n_B$. Otherwise all six of its $B$-edges to $U$ have half a unit left. Different vertices use different resources.
+\end{itemize}
+Substitution proves~\eqref{eq:global}, using~\eqref{eq:k} for the last inequality.
+
+\subsection{Finishing the proof}
+Equations~\eqref{eq:rho} and~\eqref{eq:global} require
+\begin{equation}\label{eq:last}
+ 22\le E-4w+\rho_X+\rho_Y\le w+2g(23-w).
+\end{equation}
+For a bipartite square-free graph with $\ell$ edges and parts of sizes $s,w$, counting common neighbours of pairs in the second part gives
+\begin{equation}\label{eq:pairs}
+ \ell-s\le\binom w2,\qquad 2\ell-3s\le\binom w2.
+\end{equation}
+Indeed, sum $\binom d2\ge d-1$ or $\binom d2\ge2d-3$ over the first part.
+
+For $w\le2$ the right-hand side of~\eqref{eq:last} is less than 22. For $w=3$ equality is necessary, so $p=q=20$ and then $u=20$ by~\eqref{eq:k}. But now~\eqref{eq:rho} gives $\rho_X,\rho_Y\le8$.
+
+For $8\le w\le11$, apply~\eqref{eq:pairs} to $J'$ with $s=u\le23-w$, to get
+\[
+ E-4w\le\bigl(3(23-w)+\tbinom w2\bigr)/2-4w\le 9/2 .
+\]
+For $w\ge12$ interchange parts to get $E-4w\le(55-5w)/2$ since $u\le11$. In both ranges $\rho_X+\rho_Y\le2g(15)=50/3$, too little.
+
+It remains to consider $4\le w\le7$. The vertices of $F_X\cap U$ have disjoint neighbourhoods in $W$, so deleting them from $J'$ loses at most $w$ edges. At most $p-|F_X|$ vertices remain on the first side. Thus~\eqref{eq:pairs} gives
+\[
+ p-|F_X|\ge R_*=\max\left(E-w-\binom w2,\
+ \left\lceil\frac{2(E-w)-\binom w2}{3}\right\rceil\right).
+\]
+Similarly $q-|F_Y|\ge R_*$. Use~\eqref{eq:rho} and~\eqref{eq:k} once more to obtain
+\begin{equation}\label{eq:smallw}
+ \rho_X+\rho_Y\le3k/2-u-2R_*\le46-2w-2R_* .
+\end{equation}
+Round $22+4w-2g(23-w)$ up to get the lower bound on $E$. Use $E\le5w$ for the last column.
+\[
+\begin{array}{c|cc|cc}
+ w & E\text{ at least}&R_*\text{ at least} &\rho_X+\rho_Y\text{ at most}&
+ E-4w+\rho_X+\rho_Y\text{ at most}\\ \hline
+4&20&10&18&22\\
+5&24&10&16&21\\
+6&29&11&12&18\\
+7&33&11&10&17
+\end{array}
+\]
+The first row would require equality in~\eqref{eq:smallw}, so $u=23-w=19$ and $p=q=u$. Once again~\eqref{eq:rho} gives $\rho_X+\rho_Y\le16$. All cases contradict~\eqref{eq:last}. This proves Theorem~\ref{th:rotation}.
+
+\section{Examples and scope}\label{sec:scope}
+For a self-contained witness attaining equality in Theorem~\ref{th:pair}, label vertices by the integers $0,\dots,511$ and number their bits from zero, least significant first. Let $s_x$ be bit $x$ of the following hexadecimal integer, read as the concatenation of the two lines.
+\begin{center}\small\ttfamily
+8cda71cf20f360708ec8f70634828f0002d39f0d9d2ff73943df232d8307ca9f\\
+e070872037280cbe088e17889d077d280698ff8ff8fdd353280c71c23f2c128c
+\end{center}
+For $x_i=0$, keep the edge $x,x+2^i$ exactly when
+\[
+ s_x+s_{x+2^i}+\sum_{j<i} x_j\equiv0\pmod2 .
+\]
+Each square contains every vertex bit twice, and precisely one of the two directions changes the prefix sum in the other direction. This proves oddness. Counting the edges gives the second profile in Corollary~\ref{cor:directions}. The two files \texttt{edges\_q9\_1532.txt} and \texttt{q9b\_spin\_6.txt} of~\cite{bil} realize the first and second profiles, respectively. They have 7736 and 7708 six-cycles. The witness above has 7726 and hence is isomorphic to neither.
+
+The accompanying script checks the examples by enumeration. A Lean proof verifies the final integer inequalities of Section~\ref{sec:rotation} conditional on the combinatorial reductions. The graph arguments are proofs in ordinary mathematics. The eight-dimensional theorem used for the rotation bound is computer-assisted~\cite{zhou}. Neither that bound nor our results force a general square-free graph with 1533 edges to have the symmetry or parity required above. The existence of such a graph remains undecided here.
+
+\subsection*{Use of artificial intelligence}
+OpenAI Codex (GPT-6) was used to develop the arguments, search for counterexamples, write and run the checks, and draft the manuscript. This working version awaits verification by a human author.
+
+\begin{thebibliography}{9}
+\bibitem{bil}
+Bil812 and DeepSeek Harness AI agents,
+\emph{An explicit 1532-edge $C_4$-free subgraph of the 9-dimensional hypercube},
+version 1.1 (2026), \url{https://github.com/Bil812/erdos86-q9-c4}.
+
+\bibitem{mpr}
+E.~Marinari, G.~Parisi and F.~Ritort,
+\emph{The fully frustrated hypercubic model is glassy and aging at large $D$},
+J. Phys. A: Math. Gen. \textbf{28} (1995), 327--334.
+\href{https://doi.org/10.1088/0305-4470/28/2/010}{doi:10.1088/0305-4470/28/2/010}.
+
+\bibitem{minamoto}
+M.~Minamoto,
+\emph{$C_4$-free subgraphs of the hypercubes $Q_6$, $Q_7$, and $Q_8$: odd squares, fully frustrated models, and computational structure},
+\href{https://arxiv.org/abs/2603.29127v5}{arXiv:2603.29127v5} (2026).
+
+\bibitem{wang}
+L.~Wang,
+\emph{The frustration index of fully frustrated hypercubes},
+\href{https://arxiv.org/abs/2611.14906v1}{arXiv:2611.14906v1} (2026).
+
+\bibitem{zhou}
+Z.~Zhou, H.~Ma, R.~Yang, T.~Ren, K.~Yang and S.~Li,
+\emph{$C_4$-free subgraphs of hypercubes: a density bound and exact Tur\'an numbers for $Q_7$ and $Q_8$},
+\href{https://arxiv.org/abs/2611.27284v3}{arXiv:2611.27284v3} (2026).
+\end{thebibliography}
+\end{document}

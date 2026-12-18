@@ -17,6 +17,8 @@ La [tabla 1 de Zhou y colaboradores](https://arxiv.org/html/2611.27284v3) deja e
 - **Sí.** Dar al menos 1533 aristas distintas, comprobar los extremos y revisar los 4608 cuadrados de forma independiente. Con 1533 aún podría caber una más.
 - **No.** Probar que 1533 son imposibles. Basta excluir ese tamaño porque quitar aristas nunca crea cuadrados. Esto fijaría el máximo en 1532. Si interviene un cálculo, hay que justificar la cobertura y conservar un certificado verificable o una reproducción independiente.
 
+**[Manuscrito para revisión](paper/README.md).** Las pruebas sobre dos caras impares, los óptimos de la familia impar y el giro de tres coordenadas limitan dónde buscar una mejora. Ninguna de las tres hipótesis está justificada para un grafo arbitrario.
+
 ## Primera jugada
 
 Partir el [ejemplo de 1532](experiments/bil812/edges_q9_1532.txt) por cada uno de los nueve bits. ¿Se gana una arista cambiando solo las conexiones entre las dos mitades? [La reducción](proofs/mitades.md) permite calcular el máximo exacto para cada pareja fija. El nivel 54 refleja la dificultad de encontrar dos mitades compatibles o de excluirlas todas.

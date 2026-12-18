@@ -3,3 +3,6 @@ __pycache__/
 .DS_Store
 .lake/
 /problems/002-hipercubo/experiments/resultados_ruta_a/
+/problems/002-hipercubo/paper/*.log
+/problems/002-hipercubo/paper/*.pdf
+/problems/002-hipercubo/paper/*.zip

@@ -589,3 +589,11 @@ Con Python 3.15.3, `python3 -B experiments/contraste_rigidez.py` identifica los 
 **Resultado.** La [prueba del giro](proofs/giro-tres-coordenadas.md) excluye 1533 para esta simetría con cualquier paridad. Nivel 1 con [revisión interna](review/2026-12-19-giro.md) y control de las cotas enteras mediante `python3 -B experiments/contraste_giro.py`. Usa la cota general de Zhou y colaboradores. No se ha comprobado la prioridad del resultado.
 
 **Siguiente comprobación.** Estudiar qué se conserva de la prueba cuando las tres posiciones exteriores de cada trío se pueden elegir por separado. Sin simetría, un solo enlace ausente ya puede impedir que se cierre un cuadrado. El barrido de cortes sigue parado.
+
+## 19 de diciembre de 2026 · Manuscrito de las tres restricciones
+
+¿Se sostienen las tres pruebas en una versión autocontenida salvo la cota externa de 682 para el giro? El [manuscrito](paper/nine-cube.tex) obtiene la exclusión de las dos caras con una [identidad directa](proofs/dos-mitades-impares.md#variante-directa-sin-extensiones-auxiliares). La transformación del vector de norma cuadrada 13 produce otro de norma cuadrada cinco con forma tres, que la cuenta de pesos descarta. Así la cota de Wang para cuadrados impares también se deduce de la prueba. Se contrastó la identidad directa en las 72 configuraciones anteriores.
+
+**Reproducción del [paquete](paper/README.md).** Desde un directorio vacío con solo el contenido del ZIP se obtuvieron 7736, 7708 y 7726 ciclos con Python 3.15.3. Compilaron Lean 4.37.1 y el manuscrito de diez páginas con Tectonic 0.17. El texto extraído del PDF coincidió con el original. [Giro.cota](lean/Hipercubo/Giro.lean) cierra solo las desigualdades enteras del giro, con `propext`, `Classical.choice` y `Quot.sound`. Se mantiene el nivel 1. No se envió nada. Pendientes la revisión humana, la novedad y la decisión editorial.
+
+**Siguiente comprobación.** En la ruta A, estudiar las ternas sin imponer el giro. El objetivo sigue siendo una respuesta para las 1533 aristas.

@@ -76,7 +76,10 @@ def contraste(a, b, puentes):
         forma = 3*norma + 2*sum(signo(x, y, mitad)*u[x]*u[y] for x, y in CUBO)
         if forma != 1536 - len(auxiliar) or (forma + norma) % 2:
             raise ValueError("Forma cuadrática incorrecta")
-        coste += (forma + norma)//2
+        directo = 3072 - 4*len(mitad) - 2*len(puentes) + 2*len(mitad & internas) - len(internas)
+        if directo != (forma + norma)//2:
+            raise ValueError("Coste directo incorrecto")
+        coste += directo
         for x in puentes:
             puntual[x] += 4*u[x] + sum(signo(x, y, mitad)*u[y] for y in (x ^ (1 << i) for i in range(8)))
     if coste != 4*(1536-m):
