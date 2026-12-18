@@ -8,9 +8,10 @@
 
 ## Familia de cuadrados impares
 
-- **Wang.** [The frustration index of fully frustrated hypercubes](https://arxiv.org/abs/2611.14906), arXiv:2611.14906v1, 11 de noviembre de 2026. Teorema 1.4, $F_9=772$, equivalente a un máximo de 1532 aristas cuando todo cuadrado tiene uno o tres lados. Proposición 5.4, la cota espectral solo se alcanza si $n$ es potencia de cuatro. Leídas las páginas 1 a 3 y 11 a 14. Sin revisión por pares. [Comparación con nuestra prueba](review/2026-12-18-cuadrados-impares.md#es-nuevo).
+- **Lujia Wang.** [The frustration index of fully frustrated hypercubes](https://arxiv.org/abs/2611.14906), arXiv:2611.14906v1, 11 de noviembre de 2026. Teorema 1.4, $F_9=772$, equivalente a un máximo de 1532 aristas cuando todo cuadrado tiene uno o tres lados. Proposición 5.4, la cota espectral se alcanza exactamente en las potencias de cuatro. Leídas las páginas 1 a 3 y 11 a 14. Preprint sin revisión por pares acreditada aquí. [Comparación con nuestra prueba](review/2026-12-18-cuadrados-impares.md#es-nuevo).
 - **Marinari, Parisi y Ritort.** [cond-mat/9410089](https://arxiv.org/pdf/cond-mat/9410089), 1994, p. 4 y nota 2. Recocido hasta $-380$ frente a la cota $-384$ en $D=9$, es decir 1532 frente a 1536. No lo proponen como óptimo. En $D=8$ exhiben el valor equivalente a 682. Leído.
-- **Citados por terceros, sin leer.** Derrida, Pomeau, Toulouse y Vannimenus, J. Physique 40 (1979) 617, para la cota por grados de nuestra sección 1. Minamoto, arXiv:2603.29127v5, para los óptimos con cuadrados impares en dimensiones seis a ocho y la pregunta sobre 1536 en $Q_9$.
+- **Derrida, Pomeau, Toulouse y Vannimenus.** [Fully frustrated simple cubic lattices and the overblocking effect](https://www.lps.ens.fr/~derrida/PAPIERS/1979/f-frustr-79.pdf#page=4), J. Physique 40 (1979), 617–626. Consultado el argumento de campos enteros de las pp. 620–621, citado por Wang para (1.1). Con $n=8$ y $r=3$ se obtiene la cota por grados de nuestra sección 1.
+- **Minamo Minamoto.** Consultada la fuente de la versión 5 del autor. El [teorema sobre cuadrados impares](https://github.com/minamominamoto/c4free-hypercube/blob/main/c4free_hypercube_v5.tex#L178-L185) da 132, 304 y 682 en dimensiones seis a ocho. Explica [el redondeo de la energía](https://github.com/minamominamoto/c4free-hypercube/blob/main/c4free_hypercube_v5.tex#L1571-L1615) y [pregunta por 1536 en dimensión nueve](https://github.com/minamominamoto/c4free-hypercube/blob/main/c4free_hypercube_v5.tex#L3332-L3338). Wang cita arXiv:2603.29127v5 y responde esa pregunta.
 
 ## Datos de partida
 

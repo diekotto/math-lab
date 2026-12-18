@@ -535,10 +535,16 @@ La [prueba de la cota 1532 para cuadrados impares](proofs/cuadrados-impares.md) 
 
 ¿Es correcta y nueva la [cota de 1532 con cuadrados impares](proofs/cuadrados-impares.md)? Correcta, según una [revisión independiente](review/2026-12-18-cuadrados-impares.md) que rederivó cada paso. **No es nueva.** Es el teorema 1.4 de [Wang, arXiv:2611.14906](https://arxiv.org/abs/2611.14906), del 11 de noviembre de 2026, con el mismo esqueleto de vector propio entero y división en mitades.
 
-El [contraste](experiments/contraste_cuadrados_impares.py) confirma las identidades en los dos testigos, recalcula las cotas con máximos exactos y verifica las 62 filas de certificados. En todas, los puentes óptimos son el color mayor. Un [recocido](experiments/recocido_cuadrados_impares.py) independiente de la lista de Bil812 alcanza 1532 en una de ocho semillas y nunca lo supera.
+El [contraste](experiments/contraste_cuadrados_impares.py) confirma las identidades en los dos testigos, recalcula las cotas con máximos exactos y verifica las 62 filas de certificados. En todas, el color mayor da una elección óptima de puentes. Un [recocido](experiments/recocido_cuadrados_impares.py) independiente de la lista de Bil812 alcanza 1532 en una de ocho semillas y nunca lo supera.
 
 **Nivel.** 1, comprobada, como reproducción de un resultado conocido con una variante de la prueba. Sin aportación propia acreditada. Marinari, Parisi y Ritort obtuvieron 1532 por recocido y no lo proponían como óptimo.
 
 **Dudas abiertas.** Cobertura del barrido en 17 a 19. Dependencia del máximo general de 682 en $Q_8$, que no hemos reproducido. Si Wang o Minamoto describen los óptimos, para valorar el segundo testigo.
 
 **Siguiente comprobación.** Decidir entre estudiar los puentes mixtos, plantear la búsqueda directa de 1533 sin paridad o formalizar $F_9=772$ en Lean. El barrido sigue en pausa.
+
+## 18 de diciembre de 2026 · Dos empates con puentes mixtos
+
+¿Es único el máximo en las 62 filas disponibles? El [contraste de la revisión](review/2026-12-18-contraste-cuadrados-impares.md) confirma 60 óptimos únicos y dos empates. En catorce se puede sustituir 188 por 156 y en diecinueve, 118 por 119. Ambas mezclas rompen la paridad impar sin ganar aristas. Nivel 1 para los dos ejemplos reproducibles desde la lista de Bil812. La cobertura de 17 a 19 sigue pendiente. Se repitió el recocido completo en 325,73 s. Solo la semilla 6 llegó a 1532.
+
+**Siguiente comprobación.** Estudiar cuándo se puede [ganar en lugar de empatar](proofs/cuadrados-impares.md#4-consecuencia-para-los-puentes) al tomar puentes del color menor. El barrido sigue en pausa al iniciar 20.

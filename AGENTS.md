@@ -8,6 +8,7 @@ La dirección de la investigación y la responsabilidad científica y editorial 
 
 ## Reglas de la partida
 
+- En este repositorio puedes trabajar directamente en `main`, es preferible. Crear una rama por cambio es redundante y tedioso en este repo.
 - Sigue las [reglas del juego](README.md#cómo-se-juega). El reto y el ritmo los elige quien juega. No fijes plazos, cuotas de trabajo ni una progresión obligatoria de dificultad salvo petición expresa.
 - Antes de empezar, deja por escrito qué pregunta hay que resolver y qué evidencia bastará para ganar. Si aparece un objetivo parcial más interesante, formúlalo por separado y conserva el estado del original.
 - Sin un presupuesto de cálculo acordado, empieza con pruebas locales pequeñas. Si hace falta ampliar la búsqueda, estima tiempo, recursos y coste a partir de una prueba y propón un límite de parada. Respeta los límites acordados aunque parezca que solo falta probar un caso más.
