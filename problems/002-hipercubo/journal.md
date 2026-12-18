@@ -578,3 +578,14 @@ El control `python3 -B experiments/contraste_dos_mitades.py` comprueba además l
 Con Python 3.15.3, `python3 -B experiments/contraste_rigidez.py` identifica los centros 412–413 y 396–397 en los dos testigos, un corte de 168, siete de 170 y uno de 174 en ambos, y seis y cinco aristas ausentes con solo tres cuadrados que bloquear, respectivamente. Comprueba los tamaños de las listas y qué retiradas pueden compartir.
 
 **Siguiente comprobación.** Buscar una construcción o una restricción que se aplique a grafos alejados de los óptimos impares. Queda abierta la existencia de 1533.
+
+## 19 de diciembre de 2026 · Búsqueda directa y giro
+
+¿Se puede mejorar sin partir de cortes de un testigo? Se ensayó cubrir los cuadrados directamente con aristas ausentes. Un primer prototipo provisional descontaba mal las retiradas al cambiar de objetivo. Se descartaron sus salidas y se corrigió el recuento. Los [certificados compactos](experiments/testigos_directos.py) permiten reconstruir los resultados sin repetir la heurística, con `python3 -B experiments/testigos_directos.py` desde el problema. No se usa un fallo de búsqueda como exclusión.
+
+- En una prueba de 400 000 intercambios como máximo, semilla 12, se alcanzaron 1532 aristas con dos cortes de 172. Esta distribución ya se daba en el [segundo ejemplo de Bil812](literature.md#datos-de-partida). Los dos ejemplos de Bil812 tienen 7736 y 7708 ciclos de seis, el de dieciséis tiene 7733 y el nuevo 7726. Se comprobó cada cifra con [dos métodos](experiments/controles_corte_dieciseis.py#L16). Son cuatro grafos no isomorfos. Nivel 1, sin atribuir prioridad.
+- Con la semilla 10 apareció un grafo de 1524 con 540 cuadrados pares y simetría al rotar tres coordenadas. La terna original de bits 0, 2 y 5 se ha trasladado a los tres bits bajos. Se comprobó la invariancia sobre las aristas.
+
+**Resultado.** La [prueba del giro](proofs/giro-tres-coordenadas.md) excluye 1533 para esta simetría con cualquier paridad. Nivel 1 con [revisión interna](review/2026-12-19-giro.md) y control de las cotas enteras mediante `python3 -B experiments/contraste_giro.py`. Usa la cota general de Zhou y colaboradores. No se ha comprobado la prioridad del resultado.
+
+**Siguiente comprobación.** Estudiar qué se conserva de la prueba cuando las tres posiciones exteriores de cada trío se pueden elegir por separado. Sin simetría, un solo enlace ausente ya puede impedir que se cierre un cuadrado. El barrido de cortes sigue parado.

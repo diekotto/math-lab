@@ -26,6 +26,8 @@ La [lista original](https://github.com/Bil812/erdos86-q9-c4/blob/main/edges_q9_1
 | Original | `d701bd189b9c79466089a2a1f8601c2fcbf82833f0a7c717938c35da1f52a8b1` |
 | Local | `88a2a3b414126043547fb30fda18729a44a238bc5b5a2ea9889a5b18351b6d1d` |
 
+**Segundo archivo de Bil812.** El 19 de diciembre se leyó [q9b_spin_6.txt](https://github.com/Bil812/erdos86-q9-c4/blob/main/q9b_spin_6.txt), objeto Git `09687edecf10008dee6e940225e7806df94fa9ea`. También es una lista de aristas. Se verificaron los 4608 cuadrados, los tamaños por dirección y los 7708 ciclos de seis. Este archivo ya exhibía las dos direcciones de 172. Nuestro [certificado](experiments/testigos_directos.py) con esa distribución tiene 7726 ciclos de seis.
+
 ## Vigencia y registro
 
 Consultas en web, arXiv y GitHub con variantes de `2611.27284 Zhou Q9 1533 1534`, `1533 erdos86 hypercube 1532` y `fully frustrated 9-dimensional cube squares`. No localizamos una construcción de 1533 ni una exclusión posterior. La búsqueda de citas de la v3 no es exhaustiva. Hay que repetirla antes de alegar novedad.

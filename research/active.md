@@ -1,10 +1,10 @@
 # Partida activa · 002 · Romper todos los cuadrados
 
-18 de diciembre de 2026 · [Objetivo G](../problems/002-hipercubo/README.md) · [Hoja de ruta](../problems/002-hipercubo/roadmap.md) · [Diario](../problems/002-hipercubo/journal.md) · [Otros candidatos](candidates.md) · [Fuentes y formas de verificación](sources.md)
+19 de diciembre de 2026 · [Objetivo G](../problems/002-hipercubo/README.md) · [Hoja de ruta](../problems/002-hipercubo/roadmap.md) · [Diario](../problems/002-hipercubo/journal.md) · [Otros candidatos](candidates.md) · [Fuentes y formas de verificación](sources.md)
 
 **¿Caben 1533 aristas sin cuadrados en el hipercubo de dimensión nueve?** Comprobadas 1532. En los nueve cortes del ejemplo, cambiar solo los puentes no basta. En el corte 0 las dos mitades tienen 682 aristas y admiten 168 puentes. Falta uno.
 
-**Ruta A en curso** · La [exclusión de dos mitades con cuadrados impares](../problems/002-hipercubo/proofs/dos-mitades-impares.md) cubre los cambios de corte de cualquier tamaño y los puentes mixtos. Barrido en pausa al iniciar 21. [Siguiente jugada](../problems/002-hipercubo/roadmap.md#2-recolocar-una-mitad) · Estudiar las caras con cuadrados pares, para las que sigue abierta la construcción de 1533.
+**Ruta A en curso** · La [exclusión de dos mitades con cuadrados impares](../problems/002-hipercubo/proofs/dos-mitades-impares.md) cubre los cambios de corte de cualquier tamaño y los puentes mixtos. Barrido en pausa al iniciar 21. [Siguiente jugada](../problems/002-hipercubo/roadmap.md#2-recolocar-una-mitad) · Estudiar la descomposición de tres y seis coordenadas sin imponer el [giro de una terna](../problems/002-hipercubo/proofs/giro-tres-coordenadas.md), que también ha quedado excluido.
 
 ## En pausa · 001 · Calentamiento con octógonos
 
