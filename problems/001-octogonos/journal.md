@@ -110,3 +110,57 @@ Se propuso y revisó el [lema de intercambio](proofs/once.md), válido para n �
 Se reconstruyeron las dos ventanas que cruzan el borde y se justificó por qué todo tablero válido vuelve al mismo par de conjuntos. El ejemplo inicial era hipotético. En la [revisión paso a paso](review/2026-12-17-paso-a-paso.md) queda un recorrido comprobado con 39 parejas vacías de cada orientación. Sus once pasos son válidos y recupera B₀, pero cambia B₁₀. Al cerrar queda descubierto S de la fila 10, columna 1.
 
 **Siguiente comprobación.** ¿Se puede repetir el bloque de seis entradas de la banda y terminar con cinco, conservando la cobertura incluso al volver al principio?
+
+## 18 de diciembre de 2026 · ¿Qué da el modelo directo de 12 a 17?
+
+Presupuesto acordado: 10 minutos por tamaño y solver, en local. Python 3.15.3, OR-Tools 10.0.0rc1. Antes de lanzarlo, `familia.py` reprodujo 68 y 165 con los tres solvers.
+
+```bash
+for s in HIGHS GSCIP CP_SAT; do
+  .venv/bin/python experiments/familia.py $s 12 13 14 15 16 17 > experiments/resultados/familia-$s.jsonl
+done
+.venv/bin/python experiments/bandas.py    # 1 min 20 s
+```
+
+Los tres procesos corrieron a la vez. Cada línea de [resultados](experiments/resultados/) guarda el estado, la cota inferior, el número de marcas y el testigo, con la cobertura comprobada en el propio script.
+
+| n | Mejor solución | Mejor cota inferior | Estado |
+|---|---|---|---|
+| 12 | 192 | 192 | Óptimo con los tres solvers |
+| 13 | 232 | 228 (HiGHS) | Sin cerrar |
+| 14 | 272 | 265 (HiGHS) | Sin cerrar |
+| 15 | 300 | 300 | Óptimo con los tres solvers |
+| 16 | 350 | 345 (HiGHS) | Sin cerrar |
+| 17 | 391 (CP-SAT y HiGHS) | 388 (HiGHS) | Sin cerrar |
+
+[bandas.py](experiments/bandas.py) busca la mejor solución en la que cada fila es la anterior desplazada. Para n = 5, 11, 17 y 23 da 35, 165, 391 y 713, que es n(4n + 1)/3. No mejora 13, 14 ni 16, donde da 234, 280 y 352.
+
+**Qué queda probado.** a(12) = 192 y a(15) = 300, los casos con n múltiplo de 3. Para n = 17 existe una solución de 391 y ningún solver encontró 390 en 10 minutos. Las cotas superiores valen por sus testigos. Las inferiores dependen de un solo solver.
+
+**Dudas abiertas.** La conjetura para n = 6k + 5 no queda refutada ni demostrada: entre 388 y 391. Los valores de 13, 14 y 16 siguen sin determinar. El modelo directo deja de cerrar a partir de 13.
+
+**Siguiente comprobación.** Para n par, resolver una sola clase de color, como hace `reproducir.py`, reduce el modelo a la mitad. Probarlo en 14 y 16 tras reproducir 8 y 10.
+
+## 18 de diciembre de 2026 · ¿Cierra el modelo de media clase los tableros pares?
+
+[mitad.py](experiments/mitad.py) resuelve una sola clase de color y duplica la solución bajándola una fila. Comprueba que el grafo es bipartito con ese coloreado y verifica la cobertura de la solución duplicada. Con HiGHS, SCIP y CP-SAT reproduce 8, 24, 48, 92 y 138 para n = 2, 4, 6, 8 y 10, en dos segundos como mucho.
+
+Lanzado para n = 12, 14 y 16 con los tres solvers a la vez y 10 minutos por tamaño y solver.
+
+```bash
+for s in HIGHS GSCIP CP_SAT; do
+  .venv/bin/python experiments/mitad.py $s 12 14 16 > experiments/resultados/mitad-$s.jsonl
+done
+```
+
+**Resultado.** Salidas en `experiments/resultados/mitad-*.jsonl`, con la solución completa y su cobertura comprobada.
+
+- n = 12: 192 con los tres solvers, en un segundo como mucho. Coincide con el modelo directo.
+- n = 16: 350 óptimo con los tres solvers. HiGHS 23 s, CP-SAT 215 s, SCIP 271 s.
+- n = 14: 272 óptimo solo con HiGHS, en 109 s. SCIP y CP-SAT encuentran 272 y agotan los 10 minutos con cota inferior de media clase 134, que da 268 para el tablero.
+
+**Qué queda probado.** Para n par, las marcas de un color solo cubren vértices del otro y bajar una fila intercambia los colores. El mínimo es el doble del mínimo de media clase. Con esa reducción, a(16) = 350 tiene tres solvers de acuerdo y a(14) = 272 depende de un único solver.
+
+**Dudas abiertas.** Falta una segunda confirmación de la cota inferior de 14. El exceso es 32 para n = 14, como sugería la serie 8, 20, 32 de n = 2, 8, 14. Para n = 16 es 26 y descarta la conjetura de 348. Los impares 13 y 17 siguen sin cerrar.
+
+**Siguiente comprobación.** Repetir n = 14 con SCIP o CP-SAT y más tiempo, previo acuerdo del límite.

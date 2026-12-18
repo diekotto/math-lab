@@ -25,7 +25,9 @@
 Esta línea puede avanzar en paralelo a la propuesta para OEIS.
 
 - [ ] **Siguiente jugada** · Escribir y comprobar la construcción por bloques para $n=6k+5$, con $k\geq 0$, que propone una cota superior de $n(4n+1)/3$ marcas.
-- [ ] Intentar refutar la optimalidad en 17 × 17 buscando una configuración de 390 marcas o menos. Registrar el presupuesto y el alcance si la búsqueda se interrumpe.
+- [x] 2026-12-18 · Calcular con el [modelo directo](journal.md) los tableros de 12 a 17, con 10 minutos por tamaño y solver. Cierran 12 y 15, con 192 y 300.
+- [x] 2026-12-18 · Cerrar los tableros pares con el [modelo de media clase](experiments/mitad.py). 16 da 350 con tres solvers. 14 da 272 con HiGHS, pendiente de un segundo solver.
+- [ ] Intentar refutar la optimalidad en 17 × 17 buscando una configuración de 390 marcas o menos. Primer intento interrumpido a los 10 minutos por solver: mejor solución 391, cota inferior 388.
 - [ ] Comparar el resultado con la literatura y decidir si merece la pena buscar una prueba general.
 
 ## 4. Formalizar en Lean

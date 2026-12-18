@@ -100,6 +100,8 @@ assert B[1] == B[-1] and B[0] != B[-2]
 assert B[-2] & A[0] == {1}
 ```
 
+El caso simétrico falla igual. Si volviera B₁₀ y cambiara B₀, la fila 10 se habría comprobado con un B₀ distinto del que usaron las filas 0 y 1. Por eso se comparan los dos conjuntos. No hace falta recordar más filas. B₁₀ y B₀ son los únicos conjuntos que el recorrido supone al empezar y vuelve a obtener al acabar. Cada uno de los demás se usa siempre con un único valor.
+
 El ejemplo muestra un falso positivo si se compara solo B₀. La exhaustividad se justifica en sentido inverso. Toda solución real determina un único B por fila y sus once transiciones se encuentran entre las enumeradas. Por tanto, rechazar los recorridos que cambian de par al cerrar conserva todas las soluciones reales.
 
 ## Comprobaciones del 17 de diciembre de 2026
