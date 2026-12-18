@@ -235,3 +235,25 @@ python3 experiments/controles_corte_ocho.py
 El verificador contrasta el emparejamiento por flujo y revisa las 130816 parejas de vértices de la construcción en nueve bits. Los [controles](experiments/controles_corte_ocho.py) reconstruyen las 1524 aristas desde Bil812, comprueban los 4608 cuadrados, prueban un ciclo inducido sintético y exigen rechazar seis alteraciones por el motivo previsto. [Objeciones y alcance](review/2026-12-18-corte-ocho.md).
 
 **Exclusión local.** No se han descartado cambios que pierdan aristas interiores y las compensen con puentes. Tampoco se ha establecido novedad ni formalizado este resultado en Lean. [Siguiente jugada](roadmap.md#2-recolocar-una-mitad) · Deducir qué restricciones sobreviven con nueve vértices, distinguiendo los conjuntos que contienen el cambio de ocho ya conocido.
+
+## 18 de diciembre de 2026 · Nueve vértices
+
+**Ruta A · ¿Puede un cambio de nueve vértices conservar 682 aristas en la mitad alta y admitir 169 puentes?** Ninguno conserva 682. El [máximo exacto de la mitad alta](proofs/mitades.md#cambios-de-nueve-vértices) es **680**. Lo alcanza, por ejemplo, $T=\{0,48,49,52,53,60,61,180,181\}$. Comprobados sus 1792 cuadrados, 308 tienen un lado y 1484 tienen tres.
+
+**Cómo cubrimos el dominio.** Si un vértice tiene a lo sumo un vecino dentro del conjunto por aristas presentes, quitarlo del cambio no empeora el tamaño. Bastó extender el único cambio de ocho que conservaba 682. De sus 248 extensiones, 166 dejan 680, 80 dejan 678 y dos dejan 676.
+
+Con grado interno mínimo dos, las dos paridades se reparten cuatro y cinco. Los cinco vértices del lado mayor definen cinco parejas distintas del menor. Dos triángulos entre esas parejas obligan a que falten dos aristas internas del cubo. La [enumeración](experiments/corte_nueve.py) da 17 045 conjuntos. El [contraste](experiments/contraste_corte_nueve.py) recupera exactamente los mismos al recorrer las 1120 caras de dimensión cuatro. Son 12 812 800 selecciones contando repeticiones. [Límites y controles](review/2026-12-18-corte-nueve.md).
+
+**Reproducción.** Python 3.15.3, biblioteca estándar, sin azar, un proceso local. Repetir primero el ensayo de ocho para comprobar su unicidad. La muestra inicial de 16 caras tardó 0,19 s, unos 13 s estimados para las 1120. Paramos al agotar las caras. La enumeración por parejas y extensiones tardó 0,86 s y el contraste 9,36 s.
+
+```bash
+set -euo pipefail
+python3 experiments/corte_delta.py
+python3 experiments/corte_ocho.py | cmp - experiments/corte_ocho.txt
+python3 experiments/verificar_corte_ocho.py
+python3 experiments/controles_corte_ocho.py
+python3 experiments/corte_nueve.py
+python3 experiments/contraste_corte_nueve.py
+```
+
+**Alcance.** Prueba escrita y cómputo local sobre la lista de Bil812. Pendientes la formalización y la novedad. Con una mitad de 680 necesitaríamos 171 puentes. El ensayo no optimiza los puentes para todos los cambios que pierden aristas. [Siguiente jugada](roadmap.md#2-recolocar-una-mitad) · Clasificar los cambios de diez vértices que podrían conservar 682.

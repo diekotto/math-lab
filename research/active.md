@@ -4,7 +4,7 @@
 
 **¿Caben 1533 aristas sin cuadrados en el hipercubo de dimensión nueve?** Comprobadas 1532. En los nueve cortes del ejemplo, cambiar solo los puentes no basta. En el corte 0 las dos mitades tienen 682 aristas y admiten 168 puentes. Falta uno.
 
-**Ruta A en curso** · En las [2048 posiciones de otras ocho mitades altas](../problems/002-hipercubo/journal.md#18-de-diciembre-de-2026--otras-ocho-mitades), el máximo es 141 puentes. En todas, el grupo de color mayor alcanza el óptimo certificado. Volvemos a las dos mitades originales. [Variar el corte](../problems/002-hipercubo/proofs/mitades.md#el-corte-entre-las-dos-mitades) en un conjunto de uno a siete vértices cuesta al menos dos aristas. Con [ocho cambios](../problems/002-hipercubo/journal.md#18-de-diciembre-de-2026--ocho-vértices) solo una elección conserva 682 y deja 160 puentes. [Siguiente jugada](../problems/002-hipercubo/roadmap.md#2-recolocar-una-mitad) · Acotar los cambios de nueve vértices que podrían conservar 682 y admitir 169 puentes.
+**Ruta A en curso** · Variamos [el corte entre las mitades originales](../problems/002-hipercubo/proofs/mitades.md#el-corte-entre-las-dos-mitades). Entre uno y nueve cambios, solo [un conjunto de ocho](../problems/002-hipercubo/journal.md#18-de-diciembre-de-2026--ocho-vértices) conserva 682 aristas y deja 160 puentes. Con [nueve cambios](../problems/002-hipercubo/journal.md#18-de-diciembre-de-2026--nueve-vértices) el máximo interior es 680. Sigue abierta la posibilidad de compensar las pérdidas con más puentes. [Siguiente jugada](../problems/002-hipercubo/roadmap.md#2-recolocar-una-mitad) · Clasificar los cambios de diez vértices por paridad.
 
 ## En pausa · 001 · Calentamiento con octógonos
 

@@ -114,3 +114,33 @@ Quedan tres caminos de longitud tres entre dos vértices adyacentes del cubo. Ca
    Fijamos cuatro de los ocho bits y sus valores. En las $\binom84 2^4=1120$ caras probamos los $\binom{16}8=12870$ subconjuntos, sin filtrar por grados ni por formas. Para cada uno invertimos por XOR las aristas incidentes en cada vértice, de modo que las internas se cancelan. Son 14 414 400 pruebas contando repeticiones. Guardamos los conjuntos distintos con 682 aristas.
 
 **Resultado para Bil812.** Los [dos recuentos](../journal.md#18-de-diciembre-de-2026--ocho-vértices) dan únicamente $T=\{48,49,52,53,60,61,180,181\}$. La cuerda ausente es $52$–$53$ y las tres máscaras son $4,8,128$. El [certificado](../experiments/corte_ocho.txt) contiene 96 pares comunes disjuntos y 160 puentes compatibles. Por tanto el máximo exacto es $682+682+160=1524$ para esa pareja. La exclusión se limita a modificar la mitad alta en ocho posiciones y exigir que conserve 682 aristas.
+
+## Cambios de nueve vértices
+
+**Resultado.** Para la mitad alta $B$ del corte 0 de Bil812,
+
+$$\max_{|T|=9}|B\triangle\delta T|=680.$$
+
+Usamos la [fórmula de variación](#cuánto-cuesta-cambiar-el-corte). Con $m=e_B(T)$, $r=e_{\bar B}(T)$ y $s=\sum_{v\in T}(d_B(v)-5)\ge0$, el nuevo tamaño es $682+2(m-r-|T|-s)$. El [argumento de ocho vértices](#cambios-de-ocho-vértices) también da $m-r\le8$ para todo conjunto de ocho. En efecto, sin ciclos hay a lo sumo siete aristas, con ciclo mínimo de ocho hay ocho, y con uno de seis hay a lo sumo nueve y al menos una ausente.
+
+### Si algún vértice tiene a lo sumo un vecino en B dentro del conjunto
+
+Quitamos ese vértice $v$ de $T$ y llamamos $U$ a los ocho restantes. Sean $p$ y $q$ los números de aristas de $v$ hacia $U$ presentes y ausentes en $B$ dentro del cubo. Al pasar del cambio $U$ al cambio $T$ la diferencia de tamaños es
+
+$$2(p-q-1-(d_B(v)-5))\le0.$$
+
+Por tanto, para alcanzar 682, $U$ ya tendría que conservar 682. La [comprobación de ocho](../journal.md#18-de-diciembre-de-2026--ocho-vértices) solo deja $E=\{48,49,52,53,60,61,180,181\}$. En $B\triangle\delta E$ los 248 vértices exteriores tienen grados 5, 6 o 7, con frecuencias 166, 80 y 2, según el [contraste](../experiments/contraste_corte_nueve.py). Cambiar uno de ellos cuesta respectivamente 2, 4 o 6 aristas. En particular $E\cup\{0\}$ da 680.
+
+### Si el grado mínimo en B dentro del conjunto es al menos dos
+
+Esta parte solo usa las hipótesis de grado mínimo cinco en $B$, bipartición y paridad impar de los cuadrados. Separamos los nueve vértices por paridad. Llamemos $X$ al lado menor e $Y$ al mayor. Cada vértice de $Y$ determina al menos una pareja de vecinos en $X$. Dos vértices de $Y$ no pueden determinar la misma pareja, porque cerrarían un cuadrado. Así
+
+$$5\le |Y|\le\sum_{y\in Y}\binom{d_{B[T]}(y)}2\le\binom{|X|}2\le6.$$
+
+Se deduce $|X|=4$, $|Y|=5$. Todos los grados de $Y$ son dos, pues uno de grado tres consumiría tres parejas y los otros cuatro necesitarían cuatro más. Luego $m=10$.
+
+Las cinco parejas forman un grafo completo de cuatro vértices salvo una arista. Si falta $cd$, los triángulos $abc$ y $abd$ dan dos ciclos de seis en $B[T]$ al insertar en cada pareja su vecino común en $Y$. Cada ciclo tiene una cuerda ausente por el [lema de los seis vértices](#cuánto-cuesta-cambiar-el-corte). Las cuerdas son distintas. Los ciclos solo comparten $a$, $b$ y el vecino común de ambos, y entre esos tres vértices las dos únicas aristas del cubo están presentes. Por tanto $r\ge2$ y $m-r\le8$. El nuevo tamaño es a lo sumo 680.
+
+**Contraste de cobertura.** Cada ciclo de seis usa tres direcciones y los dos comparten los dos pasos del camino entre $a$ y $b$. Usan en conjunto a lo sumo cuatro direcciones, así que los nueve vértices caben en una cara de dimensión cuatro. El [barrido por caras](../experiments/contraste_corte_nueve.py) permite comparar las listas completas con la [enumeración por parejas](../experiments/corte_nueve.py). Los conjuntos con grado interno cero o uno pueden quedar fuera de esas caras. El primer caso de la prueba los cubre.
+
+**Alcance.** Con 680 aristas harían falta 171 puentes y un emparejamiento máximo de a lo sumo 85. La cota es sobre el tamaño de la mitad alta. Sigue pendiente determinar si alguna pérdida interior puede compensarse con más puentes.
