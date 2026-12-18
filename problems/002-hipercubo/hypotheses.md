@@ -34,4 +34,6 @@ La [clasificación](proofs/mitades.md#cambios-de-ocho-vértices) deja dos formas
 
 **Nueve vértices.** El [máximo interior de 680](proofs/mitades.md#cambios-de-nueve-vértices) descarta conservar 682 también con nueve cambios.
 
-**Diez vértices.** Si hubiera un vértice de grado interno cero o uno en la mitad alta, retirarlo del cambio dejaría al menos 682 con nueve, imposible. Con grado interno mínimo dos, contar las parejas de vecinos como en el caso anterior deja solo los repartos de paridad 4 + 6 y 5 + 5. ¿Cuántas cuerdas ausentes fuerzan los ciclos de seis en cada reparto?
+**Diez vértices.** Si hubiera un vértice de grado interno cero o uno en la mitad alta, retirarlo del cambio dejaría al menos 682 con nueve, imposible. Con grado interno mínimo dos, contar las parejas de vecinos como en el caso anterior deja solo los repartos de paridad 4 + 6 y 5 + 5. La [prueba por grados y cuerdas](proofs/mitades.md#cambios-de-diez-vértices) excluye 4 + 6 y deja tres formas en 5 + 5. Solo dos ciclos inducidos conservan 682. Ninguno alcanza 169 puentes.
+
+**Once vértices.** Si un vértice tiene grado interno cero o uno, al retirarlo tendría que quedar uno de los dos cambios de diez que conservan 682. Probar las 246 extensiones de cada uno. Con grado mínimo dos, siete vértices necesitarían siete parejas entre cuatro, así que solo queda 5 + 6. Acotar los grados y las cuerdas de ese reparto antes de enumerar.

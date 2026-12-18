@@ -32,10 +32,10 @@ def barrido(cubo, alta):
     return encontrados
 
 
-def verificar(fila, cubo, baja, alta):
+def verificar(fila, cubo, baja, alta, cantidad=8):
     vertices, mascara, *campos = fila.split()
     t = tuple(map(int, vertices.split(",")))
-    if len(t) != 8 or t != tuple(sorted(set(t))) or not 0 <= t[0] < t[-1] < 256:
+    if len(t) != cantidad or t != tuple(sorted(set(t))) or not 0 <= t[0] < t[-1] < 256:
         raise ValueError("Cambio inválido")
     nueva = {(x, y) for x, y in cubo if ((x, y) in alta) ^ (x in t) ^ (y in t)}
     comunes = baja & nueva

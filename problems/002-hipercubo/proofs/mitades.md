@@ -144,3 +144,50 @@ Las cinco parejas forman un grafo completo de cuatro vértices salvo una arista.
 **Contraste de cobertura.** Cada ciclo de seis usa tres direcciones y los dos comparten los dos pasos del camino entre $a$ y $b$. Usan en conjunto a lo sumo cuatro direcciones, así que los nueve vértices caben en una cara de dimensión cuatro. El [barrido por caras](../experiments/contraste_corte_nueve.py) permite comparar las listas completas con la [enumeración por parejas](../experiments/corte_nueve.py). Los conjuntos con grado interno cero o uno pueden quedar fuera de esas caras. El primer caso de la prueba los cubre.
 
 **Alcance.** Con 680 aristas harían falta 171 puentes y un emparejamiento máximo de a lo sumo 85. La cota es sobre el tamaño de la mitad alta. Sigue pendiente determinar si alguna pérdida interior puede compensarse con más puentes.
+
+## Cambios de diez vértices
+
+Mantenemos fija la mitad baja $A$ del corte 0 y buscamos $T$ con $|T|=10$ que conserve las 682 aristas de $B$ al invertir $\delta T$. Hay [exactamente dos cambios](../journal.md#18-de-diciembre-de-2026--diez-vértices), ambos de reparto 5 + 5. Admiten 158 y 160 puentes.
+
+### Restricciones locales
+
+Para $v\in T$ sean $p_v$ y $q_v$ las cantidades de aristas del cubo desde $v$ a otros vértices de $T$ presentes y ausentes en $B$. Al quitar $v$ del cambio quedan nueve vértices y [a lo sumo 680 aristas](#cambios-de-nueve-vértices). Añadirlo debe recuperar al menos dos. Por la [fórmula de variación](#cuánto-cuesta-cambiar-el-corte),
+
+$$8-2d_B(v)+2(p_v-q_v)\ge2,\qquad p_v-q_v\ge 2+(d_B(v)-5).$$
+
+En particular $p_v\ge2$. Si $p_v=2$, entonces $d_B(v)=5$ y $q_v=0$. Los extremos de toda arista interna ausente necesitan grado interno al menos tres.
+
+Escribimos $m=e_B(T)$, $r=e_{\bar B}(T)$ y $s=\sum_{v\in T}(d_B(v)-5)$. La igualdad buscada equivale a $m-r=10+s$. Separamos por paridad en $X,Y$ con $|X|\le |Y|$. Como dos vértices no pueden compartir dos vecinos en $B$,
+
+$$|Y|\le\sum_{y\in Y}\binom{p_y}2\le\binom{|X|}2.$$
+
+Solo quedan 4 + 6 y 5 + 5. Además $B[T]$ es conexo, pues cada componente tendría un ciclo de al menos seis vértices. Usaremos que [cada ciclo de seis tiene exactamente una cuerda en el cubo](#cuánto-cuesta-cambiar-el-corte), ausente en $B$.
+
+### Reparto 4 + 6
+
+Los seis vértices de $Y$ usan las seis parejas de $X$, una cada uno. Así todos tienen grado interno dos. Cualquier triángulo entre las parejas de $X$ da un ciclo de seis al intercalar los tres vecinos correspondientes en $Y$. Su cuerda ausente necesitaría un extremo en $Y$ con grado interno al menos tres. Es imposible.
+
+Incluso sin la desigualdad local, los cuatro triángulos exigirían cuatro cuerdas distintas porque dos de esos ciclos solo comparten un camino de longitud dos. Con $m=12$ y $r\ge4$ ya se perderían al menos cuatro aristas.
+
+### Reparto 5 + 5
+
+En cada lado hay diez parejas disponibles. Partiendo de cinco grados dos se consumen cinco parejas. Cada unidad adicional de grado consume al menos dos parejas más. Así $10\le m\le12$ y $s\le2$.
+
+**Diez aristas internas.** Todos los grados internos son dos. Tenemos un ciclo de diez inducido en el cubo, con todos sus vértices de grado cinco en $B$.
+
+**Con once o doce aristas hay un ciclo de seis.** Si el ciclo más corto fuera de diez, cualquier arista adicional lo acortaría. Si fuera de ocho, no tendría cuerdas en $B$ y cada vértice exterior tendría a lo sumo un vecino en el ciclo, pues dos vecinos cerrarían un ciclo de cuatro o seis. Para alcanzar grado dos los exteriores tendrían que formar un camino de longitud tres entre vértices del ciclo. Sus extremos tienen paridad opuesta y están a distancia uno o tres sobre el ciclo. De nuevo aparecería un ciclo de cuatro o seis.
+
+**Once aristas internas.** Hay un vértice de grado tres en cada lado y el resto tiene grado dos. La cuerda del ciclo de seis debe unir esos dos vértices. Luego $r=1$, $s=0$. El ciclo aporta dos caminos de longitud tres entre los extremos de la cuerda. Los cuatro vértices restantes tienen grado dos y no pueden formar un ciclo propio. Completan un tercer camino de longitud cinco entre los mismos extremos.
+
+**Doce aristas internas.** En cada lado sobra un total de dos unidades de grado sobre el mínimo.
+
+- Si un vértice tiene grado cuatro, los otros cuatro del mismo lado tienen grado dos. Cada uno debe compartir exactamente un vecino con el primero y usar también el único vértice del otro lado que no es vecino del primero. Este último tiene grado cuatro. Quedan cuatro caminos de longitud tres, interiormente disjuntos, entre los dos vértices de grado cuatro. La única cuerda posible une esos extremos, luego $r=1$ y $s=1$. Uno de ellos tiene grado seis en $B$ y el otro cinco.
+- En el otro caso, dos vértices $a,b$ de un lado tienen grado tres. Comparten exactamente un vecino $u$ porque el otro lado tiene tamaño cinco y no hay cuadrados. Denotemos sus otros vecinos por $l_1,l_2$ y $r_1,r_2$, respectivamente. Los otros tres vértices del lado de $a,b$ unen cada uno un $l_i$ con un $r_j$. Usar dos vecinos de $a$ o de $b$ cerraría un cuadrado. Las parejas son distintas y podemos nombrarlas $11,12,21$. Solo $l_1,r_1$ tienen grado tres en ese lado. Cada pareja $ij$ con su vértice intermedio $x_{ij}$ forma el ciclo $a,l_i,x_{ij},r_j,b,u,a$. El ciclo $12$ fuerza la cuerda $bl_1$ y el $21$ fuerza $ar_1$, por los grados de los extremos. El ciclo $11$ tendría ambas cuerdas, imposible.
+
+### Cobertura y comprobación
+
+El [generador](../experiments/corte_diez.py) recorre los ciclos de diez sobre vértices de grado cinco, empezando por el mínimo y fijando el sentido por el orden de sus vecinos. Para los otros dos tipos recorre las aristas ausentes y combina caminos de longitudes $3,3,5$ o $3,3,3,3$. Dos caminos distintos de longitud tres entre vértices adyacentes tienen interiores disjuntos porque corresponden a direcciones distintas de un cuadrado. El camino de cinco evita los interiores ya usados. En cada caso se invierte el corte completo y se comprueba el tamaño.
+
+El [contraste](../experiments/verificar_corte_diez.py) solo usa el grado interno mínimo dos, la ausencia de cuadrados y $s\le2$. Parte de ciclos simples de seis, ocho o diez y añade caminos con extremos distintos en el conjunto ya elegido e interiores nuevos. Esto cubre cualquier candidato. Tras escoger un ciclo quedan a lo sumo cuatro vértices, que inducen un bosque. Un vértice aislado tiene dos vecinos ya elegidos. En una componente mayor, dos hojas tienen cada una un vecino ya elegido. Esos vecinos deben ser distintos porque, si coincidieran, se cerraría un ciclo de longitud a lo sumo cinco. Así siempre se puede añadir un camino hasta completar diez. Las contribuciones a $s$ son no negativas, de modo que podar al superar dos es seguro.
+
+El contraste deduplica las selecciones, calcula el tamaño por máscaras de aristas y exige que la lista completa coincida con los [certificados](../experiments/corte_diez.txt). La cota de puentes para cada una se comprueba [con pares comunes disjuntos](#con-las-mitades-fijas).

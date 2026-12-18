@@ -257,3 +257,29 @@ python3 experiments/contraste_corte_nueve.py
 ```
 
 **Alcance.** Prueba escrita y cómputo local sobre la lista de Bil812. Pendientes la formalización y la novedad. Con una mitad de 680 necesitaríamos 171 puentes. El ensayo no optimiza los puentes para todos los cambios que pierden aristas. [Siguiente jugada](roadmap.md#2-recolocar-una-mitad) · Clasificar los cambios de diez vértices que podrían conservar 682.
+
+## 18 de diciembre de 2026 · Diez vértices
+
+**Ruta A · ¿Conserva algún cambio de diez vértices las 682 aristas de la mitad alta y permite 169 puentes?** El reparto 4 + 6 queda descartado. En el reparto 5 + 5 hay exactamente dos cambios que conservan 682. Ambos son ciclos inducidos en el cubo. El mejor admite 160 puentes.
+
+| Vértices de $T$ tras quitar el bit 0 | Comunes | Pares disjuntos | Máximo de puentes | Total |
+|---|---:|---:|---:|---:|
+| 11, 15, 26, 27, 130, 134, 135, 143, 146, 154 | 434 | 98 | 158 | 1522 |
+| 68, 72, 74, 76, 193, 195, 196, 197, 202, 203 | 432 | 96 | 160 | 1524 |
+
+Cada corte quita 30 aristas y añade 30. En el primer caso basta retirar los diez puentes en $T$. En el segundo, retirar nueve y añadir el de 202. Los [certificados](experiments/corte_diez.txt) contienen el conjunto ordenado, la máscara hexadecimal de puentes y los pares que impiden mejorar cada resultado.
+
+**Cobertura.** La [prueba](proofs/mitades.md#cambios-de-diez-vértices) usa el máximo de nueve para exigir grado interno mínimo dos. En 4 + 6, los ciclos de seis necesitarían cuerdas incompatibles con los grados. En 5 + 5, el [generador](experiments/corte_diez.py) encontró 25 ciclos de diez sobre vértices de grado cinco. Doce dejan 676 aristas, seis dejan 678, cinco dejan 680 y dos conservan 682. Las otras dos formas permitidas no aparecieron.
+
+El [contraste](experiments/verificar_corte_diez.py) parte de ciclos y añade caminos, sin suponer la clasificación por formas. Con grado interno mínimo dos y exceso de grados $s\le2$ encontró cero conjuntos de reparto 4 + 6 y 18 111 de reparto 5 + 5. Solo dos mantienen 682 y coinciden con la tabla. El flujo máximo coincide con los pares. Los [controles](experiments/controles_corte_diez.py) reconstruyen ambas listas en nueve bits y comprueban los 4608 cuadrados de cada una. [Revisión y alcance](review/2026-12-18-corte-diez.md).
+
+**Reproducción.** Python 3.15.3, biblioteca estándar, sin azar. Repetir primero el [ensayo de nueve](#18-de-diciembre-de-2026--nueve-vértices). Una muestra de ocho vértices iniciales del contraste tardó 0,26 s, unos 8 s estimados para los 256. Se agotaron los ciclos y sus extensiones hasta diez vértices, con un proceso local. El generador tardó 0,05 s y el contraste 1,47 s.
+
+```bash
+set -euo pipefail
+python3 experiments/corte_diez.py | cmp - experiments/corte_diez.txt
+python3 experiments/verificar_corte_diez.py
+python3 experiments/controles_corte_diez.py
+```
+
+**Exclusión local.** No se ha descartado compensar pérdidas interiores con más puentes. La prueba escrita y los cálculos no establecen novedad y no se han formalizado en Lean. [Siguiente jugada](roadmap.md#2-recolocar-una-mitad) · Separar las extensiones de estos dos cambios del resto de conjuntos de once vértices.
