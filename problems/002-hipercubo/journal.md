@@ -570,3 +570,11 @@ Con Python 3.15.3, `python3 -B experiments/contraste_cuadrados_impares.py` dio 7
 El control `python3 -B experiments/contraste_dos_mitades.py` comprueba además la alternancia y los términos de borde en 144 mitades. Durante la exploración se usaron modelos locales de programación lineal y SAT para sugerir patrones. La prueba final no usa sus respuestas.
 
 **Siguiente comprobación.** Acotar qué configuraciones de cuadrados pares podrían quedar en una construcción de 1533 fuera de esta familia.
+
+## 18 de diciembre de 2026 · Rigidez de los óptimos impares
+
+¿Se puede ganar una arista saliendo de la familia impar mediante pocos cambios? La [prueba de rigidez](proofs/rigidez-1532.md) caracteriza los grados de todos los óptimos impares de 1532 y excluye quitar hasta cuatro aristas para añadir una más, aunque el resultado tenga cuadrados pares en cualquier cara. Es una cota inferior de once cambios de arista, distinta del tamaño del conjunto de vértices de un corte. Nivel 1, con [revisión interna](review/2026-12-18-rigidez.md). Novedad pendiente.
+
+Con Python 3.15.3, `python3 -B experiments/contraste_rigidez.py` identifica los centros 412–413 y 396–397 en los dos testigos, un corte de 168, siete de 170 y uno de 174 en ambos, y seis y cinco aristas ausentes con solo tres cuadrados que bloquear, respectivamente. Comprueba los tamaños de las listas y qué retiradas pueden compartir.
+
+**Siguiente comprobación.** Buscar una construcción o una restricción que se aplique a grafos alejados de los óptimos impares. Queda abierta la existencia de 1533.

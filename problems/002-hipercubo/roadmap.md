@@ -2,7 +2,7 @@
 
 # Romper todos los cuadrados · Hoja de ruta
 
-**Ruta A en curso · 18 de diciembre de 2026.** [Último resultado](journal.md#18-de-diciembre-de-2026--prueba-sin-la-cota-general-de-ocho-dimensiones) · [Enunciado](README.md) · [Antecedentes](literature.md)
+**Ruta A en curso · 18 de diciembre de 2026.** [Último resultado](journal.md#18-de-diciembre-de-2026--rigidez-de-los-óptimos-impares) · [Enunciado](README.md) · [Antecedentes](literature.md)
 
 ## 1. Elegir una ruta
 
@@ -36,6 +36,7 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 - [x] 2026-12-18 · [Probar las 964 extensiones y los tres repartos de dieciséis](journal.md#18-de-diciembre-de-2026--dieciséis-vértices). Cuatro cambios conservan 682. Uno da un [segundo grafo de 1532 no isomorfo al de Bil812](proofs/mitades.md#un-segundo-testigo-de-1532).
 - [x] 2026-12-18 · [Revisar la cota de 1532 para cuadrados impares](review/2026-12-18-cuadrados-impares.md), ya demostrada por Wang, y [comprobar dos empates con puentes mixtos](review/2026-12-18-contraste-cuadrados-impares.md).
 - [x] 2026-12-18 · [Excluir dos mitades con cuadrados impares](proofs/dos-mitades-impares.md) incluso con puentes mixtos, sin recurrir a la cota general de Zhou. El barrido se detuvo al iniciar 21. Su exhaustividad no interviene en la prueba.
+- [x] 2026-12-18 · [Excluir hasta cuatro retiradas desde cualquier óptimo impar](proofs/rigidez-1532.md) sin limitar las direcciones ni la paridad de las nuevas aristas.
 - [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Buscar una construcción con cuadrados pares dentro de al menos una cara de cada pareja. Partir del [ejemplo de 682](review/2026-12-18-dos-mitades-impares.md#por-qué-queda-trabajo-en-la-ruta-a).
 
 Al explorar una idea lateral, anotar en el [diario](journal.md) qué paso de la ruta podría resolver y qué observación permitiría decidir si merece la pena seguir. Antes de ampliar el cálculo, estimar recursos con una muestra y proponer un límite de parada.
