@@ -597,3 +597,11 @@ Con Python 3.15.3, `python3 -B experiments/contraste_rigidez.py` identifica los 
 **Reproducción del [paquete](paper/README.md).** Desde un directorio vacío con solo el contenido del ZIP se obtuvieron 7736, 7708 y 7726 ciclos con Python 3.15.3. Compilaron Lean 4.37.1 y el manuscrito de diez páginas con Tectonic 0.17. El texto extraído del PDF coincidió con el original. [Giro.cota](lean/Hipercubo/Giro.lean) cierra solo las desigualdades enteras del giro, con `propext`, `Classical.choice` y `Quot.sound`. Se mantiene el nivel 1. No se envió nada. Pendientes la revisión humana, la novedad y la decisión editorial.
 
 **Siguiente comprobación.** En la ruta A, estudiar las ternas sin imponer el giro. El objetivo sigue siendo una respuesta para las 1533 aristas.
+
+## 19 de diciembre de 2026 · Grados sin simetría
+
+¿Qué queda al permitir elecciones independientes en las capas? Falla la cuenta del hexágono porque ya no hay que tomar tríos completos. Sí se puede estudiar cada cuadrado vacío con sus siete traslados en tres dimensiones. La [prueba de grados](proofs/grados.md) da al menos 448 vértices de grado seis con 1533 aristas y al menos 470 con 1534. Es una restricción general. No usa la clasificación de las caras de ocho ni requiere que los cuadrados tengan paridad impar.
+
+**Nivel 1.** [Revisión interna](review/2026-12-19-grados.md), [156 156 etiquetas con fracciones](experiments/contraste_grados.py) en menos de un segundo y [tablas reducidas en Lean](lean/Hipercubo/Grados.lean). La prueba de reparto es manual. La búsqueda bibliográfica y el manuscrito para este resultado siguen pendientes de revisión.
+
+**Siguiente comprobación.** Deducir qué restricciones imponen esos grados en las direcciones y en los cuadrados con dos lados adyacentes. La identidad de la suma de cuadrados no los cuenta.

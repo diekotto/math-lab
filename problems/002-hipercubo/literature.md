@@ -32,6 +32,10 @@ La [lista original](https://github.com/Bil812/erdos86-q9-c4/blob/main/edges_q9_1
 
 El 19 de diciembre de 2026 se buscaron «Q9», «1532», «1533», «1534», «hypercube», «C4-free», «cyclic permutation», «three-cycle» y «symmetry» en distintas combinaciones. La [prueba del giro](proofs/giro-tres-coordenadas.md) usa el teorema 1.2 de [Zhou y colaboradores](https://arxiv.org/abs/2611.27284v3) y su cuenta de estrellas. No encontramos una cota específica para esta simetría. Esto no establece prioridad ni excluye que se deduzca de un argumento más general.
 
+## Desviaciones de grado en nueve dimensiones
+
+El 19 de diciembre de 2026 se volvió a leer el lema 2.4, la sección 5 y los apartados B.1 a B.5 de [Zhou y colaboradores](https://arxiv.org/abs/2611.27284v3). El artículo usa un reparto entre cuadrados en dimensión ocho para excluir 683. La [cota para los grados](proofs/grados.md) adapta ese argumento a nueve, donde hay siete direcciones transversales a un cuadrado. Se buscó «1533», «1534», «Q9», «empty squares», «opposite squares», «stability», «degree» y «variance» junto a «C4-free hypercube». No se localizó la desigualdad $V<22(1536-m)$ en ese rango. La consulta no es exhaustiva.
+
 ## Vigencia y registro
 
 Consultas en web, arXiv y GitHub con variantes de `2611.27284 Zhou Q9 1533 1534`, `1533 erdos86 hypercube 1532` y `fully frustrated 9-dimensional cube squares`. No localizamos una construcción de 1533 ni una exclusión posterior. La búsqueda de citas de la v3 no es exhaustiva. Hay que repetirla antes de alegar novedad.

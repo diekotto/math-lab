@@ -2,7 +2,7 @@
 
 # Romper todos los cuadrados · Hoja de ruta
 
-**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--manuscrito-de-las-tres-restricciones) · [Enunciado](README.md) · [Antecedentes](literature.md)
+**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--grados-sin-simetría) · [Enunciado](README.md) · [Antecedentes](literature.md)
 
 ## 1. Elegir una ruta
 
@@ -38,7 +38,8 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 - [x] 2026-12-18 · [Excluir dos mitades con cuadrados impares](proofs/dos-mitades-impares.md) incluso con puentes mixtos, sin recurrir a la cota general de Zhou. El barrido se detuvo al iniciar 21. Su exhaustividad no interviene en la prueba.
 - [x] 2026-12-18 · [Excluir hasta cuatro retiradas desde cualquier óptimo impar](proofs/rigidez-1532.md) sin limitar las direcciones ni la paridad de las nuevas aristas.
 - [x] 2026-12-19 · [Excluir el giro de tres coordenadas](proofs/giro-tres-coordenadas.md) sin imponer paridad y [comprobar la otra distribución de cortes de los óptimos impares](experiments/testigos_directos.py).
-- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Estudiar la descomposición en tres y seis coordenadas con elecciones independientes en cada capa.
+- [x] 2026-12-19 · [Limitar las desviaciones de grado](proofs/grados.md) sin simetría ni paridad. Con 1533 aristas al menos 448 vértices tendrían grado seis.
+- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Combinar la restricción de grados con la distribución por direcciones y los cuadrados de dos lados adyacentes.
 
 Al explorar una idea lateral, anotar en el [diario](journal.md) qué paso de la ruta podría resolver y qué observación permitiría decidir si merece la pena seguir. Antes de ampliar el cálculo, estimar recursos con una muestra y proponer un límite de parada.
 
