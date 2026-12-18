@@ -30,3 +30,32 @@ En cada fila, pares y puentes suman 256. Por el [argumento de los pares disjunto
 [El contraste](experiments/contraste.py) calcula por fuerza bruta la cubierta mínima de cada uno de los 4096 subgrafos de $Q_3$ y la compara con el emparejamiento. En $Q_9$ revisa las 130816 parejas de vértices. Ninguna tiene dos vecinos comunes, que formarían un cuadrado. Recuenta los cortes por adyacencia. El verificador rechaza una lista incompleta, una repetición, una arista que cambia dos bits y una sustitución que crea seis cuadrados.
 
 **Límite.** Solo hemos analizado una construcción. No hay mejora, exclusión global ni verificación en Lean. Para conseguir 169 puentes en el corte 0 hay que romper al menos uno de los 88 pares sin que aparezca otro emparejamiento igual de grande. [Próxima comprobación](roadmap.md#2-recolocar-una-mitad).
+
+## 18 de diciembre de 2026 · ¿Puede el núcleo de Lean comprobar las 1532 sin `native_decide`?
+
+[Palomar](https://palomar-registry.org/how-to-submit) solo admite `propext`, `Classical.choice` y `Quot.sound`. Rechaza `Lean.ofReduceBool`, el axioma que introduce `native_decide`. Leídas hoy sus páginas «About» y «How to submit», sin los documentos de política enlazados en GitHub. Antes de buscar una arista más conviene saber si un testigo se puede comprobar solo con el núcleo.
+
+Lean no estaba instalado. Se instaló `elan` 4.5.0 con Homebrew y Lean 4.37.1 como versión estable. El [proyecto](lean/) fija esa versión y no depende de Mathlib.
+
+```bash
+../001-octogonos/.venv/bin/python experiments/generar_lean.py    # reescribe lean/Hipercubo/Aristas.lean
+cd lean && lake clean && lake build                              # 2 s
+```
+
+[El generador](experiments/generar_lean.py) verifica la lista de Bil812 con `comprobar` y escribe las 1532 aristas ordenadas y nueve máscaras, una por dirección. [Comprobacion.lean](lean/Hipercubo/Comprobacion.lean) prueba cinco igualdades booleanas con `decide +kernel`.
+
+| Teorema | Qué comprueba |
+|---|---|
+| `longitud` | La lista tiene 1532 pares |
+| `formada` | Cada par es (menor, mayor), por debajo de 512 y difiere en un bit |
+| `ordenada` | El orden es estrictamente creciente, luego no hay repeticiones |
+| `coherentes` | Las nueve máscaras calculadas en Lean a partir de la lista coinciden con las generadas |
+| `libre` | Ninguno de los 36 × 128 cuadrados tiene sus cuatro lados en las máscaras |
+
+**Resultado.** El núcleo acepta los cinco en 1,2 s. `#print axioms` muestra `propext` y `Classical.choice` como máximo. No aparecen `Lean.ofReduceBool` ni `sorryAx`. El teorema `control` comprueba que al añadir la arista entre 0 y 8 la misma función devuelve falso.
+
+**Primer intento descartado.** Buscar cada lado con `List.contains` en la lista de 1532 pares no terminó en ocho minutos y se interrumpió. Las máscaras evitan unos 28 millones de comparaciones.
+
+**Qué no está probado.** Son comprobaciones booleanas sobre nuestras definiciones. Falta un enunciado en términos de grafos y la prueba de que `sinCuadrados` equivale a no contener ciclos de longitud cuatro. Tampoco hemos adaptado el proyecto al formato de Palomar ni probado sus núcleos independientes. No hemos compilado la prueba de Bil812.
+
+**Siguiente comprobación.** Decidir si se escribe ahora el enunciado en términos de grafos o si se espera a tener un candidato de 1533. Un testigo nuevo solo exigiría regenerar `Aristas.lean` y cambiar la longitud.

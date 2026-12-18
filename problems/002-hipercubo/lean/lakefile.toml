@@ -1,0 +1,5 @@
+name = "hipercubo"
+defaultTargets = ["Hipercubo"]
+
+[[lean_lib]]
+name = "Hipercubo"
