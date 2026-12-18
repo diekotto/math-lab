@@ -58,4 +58,4 @@ cd lean && lake clean && lake build                              # 2 s
 
 **Qué no está probado.** Son comprobaciones booleanas sobre nuestras definiciones. Falta un enunciado en términos de grafos y la prueba de que `sinCuadrados` equivale a no contener ciclos de longitud cuatro. Tampoco hemos adaptado el proyecto al formato de Palomar ni probado sus núcleos independientes. No hemos compilado la prueba de Bil812.
 
-**Siguiente comprobación.** Decidir si se escribe ahora el enunciado en términos de grafos o si se espera a tener un candidato de 1533. Un testigo nuevo solo exigiría regenerar `Aristas.lean` y cambiar la longitud.
+**Revisión interna.** La [prueba con los bits 0 y 3 intercambiados](review/2026-12-18-lean.md) dejó al descubierto que el control depende del testigo. El generador también fija la procedencia y el tamaño. Conviene corregir ambos antes de reutilizarlos y dejar el enunciado general en términos de grafos para cuando tengamos un candidato de 1533.
