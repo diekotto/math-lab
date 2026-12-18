@@ -520,3 +520,13 @@ El núcleo acepta la longitud, los extremos, el orden, la coherencia de las más
 ¿Podemos deducir los repartos y continuar automáticamente entre tamaños? Se ha preparado un [ejecutor por bloques](experiments/ruta_a.md) que separa extensiones, uniones y conjuntos conexos. Guarda resultados por tamaño y mínimo y se detiene ante un error. La terminal muestra un mensaje copiable y el repositorio conserva el diagnóstico.
 
 Antes de la petición de preparar sin ejecutar, una prueba temporal del motor con tamaño 16 y mínimo cero devolvió 22 conjuntos. Después, una ejecución local hasta 25 registró el cierre de 17 con cinco certificados y un máximo de 159 puentes, e inició 18. Es una salida preliminar pendiente de contraste independiente. Los bloques y registros locales quedan fuera de Git. La [siguiente jugada](roadmap.md#2-recolocar-una-mitad) incluye revisar los [controles de reanudación](experiments/test_ruta_a.py).
+
+## 18 de diciembre de 2026 · Límite de los cuadrados impares
+
+¿Merece la pena llegar a 25? Barrido detenido al iniciar 20. En los registros locales de 17, 18 y 19 figuran respectivamente 5, 12 y 15 certificados, máximos de 159, 158 y 157 puentes y tiempos de 20,5, 60,0 y 182,7 segundos. La cobertura de esos tres tamaños está pendiente de contraste independiente.
+
+En las 62 filas distintas de `experiments/corte_*.txt` y `experiments/resultados_ruta_a/{17,18,19}/certificados.txt` se comprobó que la máscara de puentes es la original XOR la de los vértices cambiados. Los pares de cada fila son aristas comunes disjuntas y su número completa 256 con el de puentes. La elección mantiene la paridad de cada cuadrado. En la lista de Bil812 hay 784 cuadrados con un lado y 3824 con tres.
+
+La [prueba de la cota 1532 para cuadrados impares](proofs/cuadrados-impares.md) es independiente del barrido. Se recalcularon las cotas de la tabla y, para cada partición de 2 a 9 en cuadrados positivos, se sumaron los mayores productos de pesos hasta el límite de aristas de la tabla. El mínimo de la cota inferior fue 4. En ambos testigos de 1532 se comprobó $Hy=-3y$, $\|y\|^2=24$ y el valor 4 de la forma cuadrática en las 18 caras. Pendiente de revisión independiente, sin asignar nivel ni alegar novedad. [Marinari, Parisi y Ritort, p. 4](https://arxiv.org/pdf/cond-mat/9410089#page=4) describen una diferencia de cuatro unidades en dimensión nueve entre la cota y el valor alcanzado. Falta contrastar los trabajos posteriores.
+
+**Siguiente comprobación.** Revisar la prueba y el criterio de puentes mixtos antes de ampliar el cálculo. La paridad de los cuadrados transversales puede cambiar al mezclar colores. El barrido optimiza todos los puentes para cada pareja que alcanza, pero restringe ambas mitades.

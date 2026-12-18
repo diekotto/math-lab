@@ -4,7 +4,7 @@
 
 **¿Caben 1533 aristas sin cuadrados en el hipercubo de dimensión nueve?** Comprobadas 1532. En los nueve cortes del ejemplo, cambiar solo los puentes no basta. En el corte 0 las dos mitades tienen 682 aristas y admiten 168 puentes. Falta uno.
 
-**Ruta A en curso** · Al variar [el corte entre las mitades originales](../problems/002-hipercubo/proofs/mitades.md#el-corte-entre-las-dos-mitades) en uno a dieciséis vértices, treinta conjuntos conservan 682 aristas. Uno de los [cuatro cambios de dieciséis](../problems/002-hipercubo/journal.md#18-de-diciembre-de-2026--dieciséis-vértices) alcanza 168 puentes y da un [segundo testigo de 1532 no isomorfo al de Bil812](../problems/002-hipercubo/proofs/mitades.md#un-segundo-testigo-de-1532). Quedan abiertas la novedad y la compensación de pérdidas interiores con más puentes. [Siguiente jugada](../problems/002-hipercubo/roadmap.md#2-recolocar-una-mitad) · Validar el [ejecutor desatendido](../problems/002-hipercubo/experiments/ruta_a.md) y contrastar el resultado preliminar de diecisiete.
+**Ruta A en curso** · Tenemos un [segundo testigo de 1532 no isomorfo al de Bil812](../problems/002-hipercubo/proofs/mitades.md#un-segundo-testigo-de-1532). [Barrido en pausa al iniciar 20](../problems/002-hipercubo/journal.md#18-de-diciembre-de-2026--límite-de-los-cuadrados-impares). [Siguiente jugada](../problems/002-hipercubo/roadmap.md#2-recolocar-una-mitad) · Revisar la [cota de 1532 para cuadrados impares](../problems/002-hipercubo/proofs/cuadrados-impares.md) y estudiar los puentes mixtos. Siguen abiertas la pregunta general y la novedad del resultado parcial.
 
 ## En pausa · 001 · Calentamiento con octógonos
 

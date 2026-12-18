@@ -2,7 +2,7 @@
 
 # Romper todos los cuadrados · Hoja de ruta
 
-**Ruta A en curso · 18 de diciembre de 2026.** [Último resultado](journal.md#18-de-diciembre-de-2026--dieciséis-vértices) · [Enunciado](README.md) · [Antecedentes](literature.md)
+**Ruta A en curso · 18 de diciembre de 2026.** [Último resultado](journal.md#18-de-diciembre-de-2026--límite-de-los-cuadrados-impares) · [Enunciado](README.md) · [Antecedentes](literature.md)
 
 ## 1. Elegir una ruta
 
@@ -34,7 +34,7 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 - [x] 2026-12-18 · [Probar las 1457 extensiones y los repartos de catorce](journal.md#18-de-diciembre-de-2026--catorce-vértices). Siete extensiones conservan 682 y admiten como máximo 158 puentes.
 - [x] 2026-12-18 · [Probar las 1692 extensiones y los repartos de quince](journal.md#18-de-diciembre-de-2026--quince-vértices). Cuatro extensiones de 7 + 8 conservan 682 y admiten 157 puentes.
 - [x] 2026-12-18 · [Probar las 964 extensiones y los tres repartos de dieciséis](journal.md#18-de-diciembre-de-2026--dieciséis-vértices). Cuatro cambios conservan 682. Uno da un [segundo grafo de 1532 no isomorfo al de Bil812](proofs/mitades.md#un-segundo-testigo-de-1532).
-- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Validar el [ejecutor desatendido](experiments/ruta_a.md) y su reanudación. Contrastar el resultado preliminar de diecisiete, con 959 extensiones y los repartos 6 + 11, 7 + 10 y 8 + 9.
+- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Revisar la [cota para cuadrados impares](proofs/cuadrados-impares.md) y el criterio para ganar un puente mezclando colores. Barrido en pausa al iniciar 20. Quedan pendientes el contraste de 17 a 19 y los controles de reanudación.
 
 Al explorar una idea lateral, anotar en el [diario](journal.md) qué paso de la ruta podría resolver y qué observación permitiría decidir si merece la pena seguir. Antes de ampliar el cálculo, estimar recursos con una muestra y proponer un límite de parada.
 
