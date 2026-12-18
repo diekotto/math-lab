@@ -59,3 +59,27 @@ cd lean && lake clean && lake build                              # 2 s
 **Qué no está probado.** Son comprobaciones booleanas sobre nuestras definiciones. Falta un enunciado en términos de grafos y la prueba de que `sinCuadrados` equivale a no contener ciclos de longitud cuatro. Tampoco hemos adaptado el proyecto al formato de Palomar ni probado sus núcleos independientes. No hemos compilado la prueba de Bil812.
 
 **Revisión interna.** La [prueba con los bits 0 y 3 intercambiados](review/2026-12-18-lean.md) dejó al descubierto que el control depende del testigo. El generador también fija la procedencia y el tamaño. Conviene corregir ambos antes de reutilizarlos y dejar el enunciado general en términos de grafos para cuando tengamos un candidato de 1533.
+
+## 18 de diciembre de 2026 · Cambiar de testigo
+
+Reproducimos el fallo de `control` en la versión revisada en `55454d7`. Ahora [el control](lean/Hipercubo/Comprobacion.lean) comprueba un cuadrado fijo que llega al vértice 511. El nuevo teorema `listaLibre` deduce de `coherentes` y `libre` que el comprobador acepta las máscaras reconstruidas directamente de la lista.
+
+Para repetir la prueba desde esta carpeta en una copia temporal, preparar `permutado.txt` con el [intercambio de bits de la revisión](review/2026-12-18-lean.md). Cada ejecución del generador sustituye `lean/Hipercubo/Aristas.lean`. Sin argumentos recupera el original de Bil812 byte a byte.
+
+```bash
+set -euo pipefail
+python3 experiments/generar_lean.py permutado.txt 1532
+(cd lean && lake build)
+python3 experiments/generar_lean.py
+(cd lean && lake build)
+```
+
+En Lean 4.37.1 los dos testigos pasan los siete teoremas. `longitud` no usa axiomas y los demás solo usan `propext` y `Classical.choice`. El generador rechazó la lista con tamaño esperado 1533, una lista incompleta, una arista repetida en sentido inverso, una diagonal y un cuadrado completo. Conservó el archivo anterior en todos esos casos.
+
+Al quitar una arista y pedir 1531 al generador, falló únicamente `longitud` en Lean. En la copia temporal pasó al ajustar explícitamente ese teorema a 1531. El proyecto conserva el objetivo de comprobación de 1532. Siguen pendientes el vínculo formal con la definición de ciclo y la [búsqueda de 169 puentes](roadmap.md#2-recolocar-una-mitad).
+
+## 18 de diciembre de 2026 · Pausa de la partida
+
+Sigue abierta [la pregunta de las 1533 aristas](README.md#qué-sabemos-y-cómo-se-gana). Hemos reproducido las 1532 de Bil812 y verificado en Lean las comprobaciones sobre esa lista. En los nueve cortes de ese ejemplo, manteniendo fijas las mitades, [los puentes ya son óptimos](proofs/mitades.md). Esto solo descarta cambiar los puentes en esos cortes.
+
+Al retomar, [probar los 256 desplazamientos por XOR de la mitad alta del corte 0](roadmap.md#2-recolocar-una-mitad). Las dos mitades tienen 682 aristas cada una. Buscamos pasar de 168 a 169 puentes. La búsqueda queda pendiente.

@@ -1,6 +1,6 @@
 import Hipercubo.Aristas
 
-/-! Comprobación de las 1532 aristas con el núcleo de Lean, sin `native_decide`. -/
+/-! Comprobación de las aristas de Q9 con el núcleo de Lean, sin `native_decide`. -/
 
 namespace Hipercubo
 
@@ -36,14 +36,20 @@ theorem ordenada : creciente aristas = true := by decide +kernel
 theorem coherentes : (List.range 9).map (mascaraDe aristas) = mascaras := by decide +kernel
 theorem libre : sinCuadrados mascaras = true := by decide +kernel
 
-/-- Control negativo: al añadir la arista entre 0 y 8, que no está en la lista, aparece un cuadrado. -/
-theorem control : sinCuadrados (mascaras.set 3 (mascaras.getD 3 0 ||| 1)) = false := by decide +kernel
+theorem listaLibre : sinCuadrados ((List.range 9).map (mascaraDe aristas)) = true := by
+  rw [coherentes, libre]
+
+/-- El cuadrado de base 127 en las direcciones 7 y 8 llega al vértice 511. -/
+theorem control : sinCuadrados ((List.range 9).map
+    (mascaraDe [(127, 255), (127, 383), (255, 511), (383, 511)])) = false := by
+  decide +kernel
 
 #print axioms longitud
 #print axioms formada
 #print axioms ordenada
 #print axioms coherentes
 #print axioms libre
+#print axioms listaLibre
 #print axioms control
 
 end Hipercubo

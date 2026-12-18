@@ -5,9 +5,9 @@ from itertools import combinations
 from pathlib import Path
 
 
-def comprobar(aristas):
-    if len(aristas) != 1532 or len(set(aristas)) != 1532:
-        raise ValueError("Se esperaban 1532 aristas distintas")
+def comprobar(aristas, esperadas=1532):
+    if len(aristas) != esperadas or len(set(aristas)) != esperadas:
+        raise ValueError(f"Se esperaban {esperadas} aristas distintas")
     for u, v in aristas:
         if not (0 <= u < v < 512 and (u ^ v).bit_count() == 1):
             raise ValueError((u, v))
