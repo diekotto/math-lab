@@ -11,7 +11,7 @@ La [prueba del repositorio](../proofs/once.md) resuelve la segunda parte por enu
 | ¿Cuándo podemos cubrir cada vértice exactamente una vez? | Si y solo si el lado es múltiplo de 3. |
 | ¿Por qué bastan 192 marcas en 12 × 12? | Tenemos dos construcciones óptimas, de períodos 6 y 3. |
 | ¿Por qué bastan 35 en 5 × 5 y 165 en 11 × 11? | Una misma construcción sirve para todo lado de la forma $6k+5$. |
-| ¿Por qué no bastan 34 en 5 × 5? | Descartamos el caso sin cuadrados vacíos y varias configuraciones con vacíos. Quedamos en el [paso del recuento a las posiciones](#donde-lo-dejamos). |
+| ¿Por qué no bastan 34 en 5 × 5? | El [cierre por tres casos](#donde-lo-dejamos) descarta 34 incluso con cuadrados vacíos. |
 | ¿Por qué no bastan 164 en 11 × 11? | Sigue pendiente una exclusión a mano. |
 
 ## 1. Qué estamos marcando
@@ -235,7 +235,7 @@ Con 34 marcas quedarían 14 para las diez incógnitas. Si solo usamos una o dos 
 
 En A3, ni O ni S reciben cobertura exterior. Para cubrir O hace falta N o S, y para cubrir S hace falta E u O. Una sola marca no puede cubrir esos dos vértices contiguos. En A4 pasa lo mismo con N y E. Un giro de 180° alrededor de A1 intercambia A2 con A5, A3 con A4 y `SO` con `NE`. Desplazando las filas se repiten los dos casos. Con los vecinos fijados como en el dibujo harían falta al menos 40 marcas.
 
-También probamos a gastar una tercera marca en los vecinos para ahorrar una en las incógnitas. La primera fila `∅ SOE E O NOE`, desplazada una posición a la izquierda en cada fila siguiente, funciona. Los triples son autosuficientes. Los dos simples se ayudan entre sí y reciben la ayuda de los triples por el otro lado. El vacío conserva sus cuatro coberturas. Volvemos a gastar $5(3+1+1+3)=40$.
+También probamos a gastar una tercera marca en los vecinos para ahorrar una en las incógnitas. La primera fila `∅ SOE E O NOE`, desplazada una posición a la derecha en cada fila siguiente, funciona. Los triples son autosuficientes. Los dos simples se ayudan entre sí y reciben la ayuda de los triples por el otro lado. El vacío conserva sus cuatro coberturas. Volvemos a gastar $5(3+1+1+3)=40$.
 
 Estos ejemplos explican por qué cambiamos de estrategia. No hemos clasificado todas las distribuciones de cinco vacíos.
 
@@ -378,7 +378,7 @@ Este cuaderno recoge el razonamiento de la sesión. No establece prioridad, no c
 
 <a id="donde-lo-dejamos"></a>
 
-## 9. Dónde lo dejamos
+## 9. Cierre del 5 × 5
 
 **¿Cómo sabemos que la columna de seis marcas tiene la misma distribución que la fila?**
 
@@ -390,8 +390,88 @@ Ya sabemos que alguna columna tiene seis marcas. Si en ella hay $h$ horizontales
 
 $$h+v=6,\qquad 2h+v=10.$$
 
-Restar las dos igualdades da $h=4$ y por tanto $v=2$. Hemos justificado la coincidencia de **cantidades** después del giro. La conversación se detuvo al pasar de las cantidades a las **posiciones**.
+Restar las dos igualdades da $h=4$ y por tanto $v=2$. Pasemos de las cantidades a las posiciones.
 
-**Siguiente jugada.** Dibujar esa columna. ¿Podrían dos de sus cuatro marcas horizontales ser E y O del mismo cuadrado sin duplicar la cobertura de ningún vértice vertical? A partir de ahí, localizar las dos marcas verticales y comprobar si se cumplen todas las hipótesis del argumento girado.
+¿Podrían dos de las cuatro horizontales ser E y O del mismo cuadrado? Ambas cubrirían N y S de ese cuadrado, imposible porque no queda ningún exceso vertical. Hay una horizontal en cada uno de cuatro cuadrados. Al quinto, sin horizontal, solo le pueden llegar las coberturas de N y S desde la S de arriba y la N de abajo. Esas son las dos marcas verticales de la columna. El quinto cuadrado queda vacío. Se cumplen así todas las hipótesis del apartado 7 con las direcciones giradas.
 
-Para cerrar la prueba manual del 5 × 5 habrá que reunir los casos de la tabla del apartado 6 sin presuponer la ausencia de vacíos. El objetivo original sigue siendo explicar a mano por qué 164 marcas no bastan en 11 × 11.
+### Tres casos que agotan las posibilidades
+
+Por el apartado 6 hay al menos una fila y una columna de seis marcas. Llamaremos H y V al número de coberturas sobrantes sobre vértices horizontales y verticales, respectivamente. Disponemos de H + V = 2.
+
+1. **Hay una fila con cuatro verticales y dos horizontales.** El apartado 7 exige H ≥ 2. Entonces V = 0 y, como acabamos de ver, una columna de seis cumple las hipótesis del mismo argumento girado. Exige V ≥ 2. Contradicción.
+2. **No hay tal fila, pero hay una columna con cuatro horizontales y dos verticales.** Al girar el tablero un cuarto de vuelta queda el caso 1, ya descartado.
+3. **No hay ninguna de las dos.** Por la tabla del apartado 6, cada fila de seis aporta al menos un exceso horizontal y cada columna de seis al menos uno vertical. Solo caben una de cada y H = V = 1. La fila de seis tiene cinco verticales y una horizontal. Las otras cuatro filas reúnen 28 marcas y tienen al menos siete cada una, luego tienen siete cada una. Como el único exceso horizontal ya está gastado, en cada una se cumple $v+h=7$ y $2v+h=10$. Son tres verticales y cuatro horizontales.
+
+En el tercer caso, cada celda de la fila de seis tiene una vertical. Si faltase en alguna, sus dos extremos horizontales necesitarían dos marcas horizontales exteriores y en la fila solo hay una. Así, cuatro celdas tienen únicamente una marca vertical. Cada una exige una S arriba y una N abajo. Las dos filas vecinas tendrían que aportar **ocho verticales** y solo tienen **tres más tres**. Esta vez el reparto se deduce de los excesos, sin suponer que el tablero carezca de vacíos.
+
+Quedan descartadas las 34 marcas. El apartado 8 construye una solución de 35, luego **a(5) = 35**. La [otra prueba](../proofs/cinco.md) agrupa los casos por filas antes de girar. Ambas explican a mano un valor conocido. Para 11 × 11 la exclusión de 164 sigue dependiendo de la enumeración.
+
+## 10. ¿Forman siempre los excesos una línea cerrada?
+
+Después del [intercambio](../proofs/once.md#por-qué-basta-excluir-164-sin-parejas-dobles) cada pareja de opuestos lleva cero o una marca. La ficha A indica que N y S están vacíos. B indica que E y O están vacíos. Una celda admite las dos fichas. Para cada celda exigimos
+
+$$A_{izq}+B_{centro}+A_{der}\le 1,\qquad B_{arriba}+A_{centro}+B_{abajo}\le 1.$$
+
+Una A a la izquierda obliga a marcar O en el centro, una A a la derecha obliga a marcar E. B en el centro prohíbe ambas marcas. Por eso a lo sumo uno de los tres indicadores puede valer uno. En vertical ocurre lo mismo.
+
+**¿Y la vuelta?** Si hay una exigencia exterior, orientamos la marca hacia ella. Si la pareja está ocupada y nadie exige su ayuda, elegimos cualquiera de sus dos extremos. Así se cubren todos los vértices. Cuando falta la cobertura interior de una pareja, las dos marcas exteriores que necesita quedaron forzadas. Por tanto, con F fichas usamos $2n^2-F$ marcas y maximizar F equivale a minimizar las marcas.
+
+### Dónde nace el exceso y dónde se recibe
+
+Una desigualdad con suma cero identifica una **pareja libre**. La pareja contiene una marca, pero podemos elegir su orientación. Su vecino exterior ya está cubierto desde dentro y recibe una cobertura de más. Al invertir la marca, el exceso cambia de destino. Las fichas siguen siendo las mismas.
+
+Cada ficha figura en tres desigualdades. Hay $2n^2-3F$ parejas libres, exactamente el exceso $3(2n^2-F)-4n^2$. Distinguimos así dos dibujos, el de las celdas que contienen parejas libres y el de las celdas que reciben cobertura repetida.
+
+Decimos que un dibujo **da la vuelta** si contiene un camino cerrado que rodea el toro. Permitimos pasos entre celdas que comparten lado o esquina, incluidos los cruces de borde. Desplegamos el recorrido en una cuadrícula infinita. Si al volver a la misma celda el desplazamiento es un múltiplo de n distinto de cero en alguna coordenada, hay vuelta. Un pequeño circuito local no basta. Si dos vértices de una celda reciben excesos, contamos ambos para el exceso y una sola celda para la conectividad.
+
+### Enumeración completa de 5 y 7
+
+| Lado | Máximo de fichas | Configuraciones de fichas | Parejas libres por configuración | Configuraciones con vuelta de las libres | Orientaciones sin parejas dobles | Con vuelta de los excesos recibidos |
+|---|---:|---:|---:|---:|---:|---:|
+| 5 | 15 | 20 | 5 | 20 | 640 | 40 |
+| 7 | 30 | 98 | 8 | 0 | 25 088 | 0 |
+
+Estos dos representantes generan el catálogo completo por traslaciones, giros y reflexiones. Al intercambiar ejes se intercambian A y B. X significa ambas fichas y el punto, ninguna. A la derecha de cada representante, los asteriscos indican las parejas libres.
+
+```text
+5 × 5              7 × 7
+.A.BB   .*...      ...X..X   .*...*.
+A.BB.   *....      .X..AA.   *......
+.BB.A   ....*      ..X..AA   ...*...
+BB.A.   ...*.      X...X..   ..*..*.
+B.A.B   ..*..      .B.X..X   .......
+                   .BB..X.   *..*...
+                   X.B.X..   .......
+```
+
+En 5 las cinco libres forman una diagonal. De las 32 orientaciones de cada configuración solo dos conservan la vuelta en los destinos. Entre las 640 orientaciones, 400 tienen destinos conectados sin vuelta y 200 presentan dos componentes. En 7 las parejas libres forman seis componentes y los destinos siempre tienen entre tres y siete.
+
+### Contraejemplo con una sola marca
+
+En la banda de 35 del apartado 8, cambiemos **A5.S por A5.N**. Ambos extremos cubren E y O de su propio cuadrado. B5.N pierde la cobertura exterior, pero conserva la de B5.E. En cambio, E5.S, que ya estaba cubierto por E5.O, recibe además la de A5.N. Nadie queda descubierto.
+
+```text
+Excesos antes     Excesos después
+    12345             12345
+ A  *....          A  *....
+ B  ....*          B  .....
+ C  ...*.          C  ...*.
+ D  ..*..          D  ..*..
+ E  .*...          E  .*..*
+```
+
+El mismo cambio funciona en la banda de 11. En coordenadas desde cero, los excesos iniciales están en $i+j=0$ módulo n. Cambiar S por N en $(0,n-1)$ traslada el exceso de $(1,n-1)$ a $(n-1,n-1)$. Al borrar el primer punto la diagonal se abre. El nuevo punto solo toca a $(0,0)$ entre los puntos restantes para $n\ge5$. Así hay una solución óptima de 165 cuyos excesos tampoco cierran.
+
+**Alcance.** Queda refutada la necesidad de que los excesos recibidos formen una línea cerrada, incluso para lados de la forma 6k + 5. Sigue abierta la cota de al menos n excesos para esa familia. El 7 pertenece a otra clase de tamaños y no decide si las parejas libres deben dar la vuelta en 6k + 5.
+
+### Cómo repetirlo
+
+Desde la carpeta del problema, con el [entorno del proyecto](../README.md#entorno), ejecutar
+
+```bash
+.venv/bin/python -B experiments/fichas.py
+```
+
+[El enumerador](../experiments/fichas.py) descarta primero una ficha más con CP-SAT. A continuación fija el máximo y exige que termine la enumeración de todas las soluciones, sin reducir por simetrías. Solo después comprueba que las imágenes de una configuración coinciden con el conjunto entero. La función `optimas(n, objetivo)` devuelve la lista completa. Cada terna identifica fila, columna y tipo de ficha, con índices desde cero y tipos 0 para A y 1 para B.
+
+Para cada configuración prueba las dos orientaciones de cada pareja libre y calcula la cobertura en el grafo original. Se cuentan todas las soluciones **sin parejas dobles**. El intercambio conserva el valor mínimo, pero puede enviar varias soluciones a una misma configuración reducida.

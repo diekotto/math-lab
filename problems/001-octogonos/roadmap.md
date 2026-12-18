@@ -22,9 +22,11 @@
 
 ## 3. Explorar la familia de tableros
 
-En pausa mientras se prepara la ampliación de OEIS. Para retomar, empezar por la construcción por bloques.
+En pausa mientras se prepara la ampliación de OEIS. Al retomar, distinguir las parejas libres de los vértices que reciben exceso.
 
-- [ ] Escribir y comprobar la construcción por bloques para $n=6k+5$, con $k\geq 0$, que propone una cota superior de $n(4n+1)/3$ marcas.
+- [x] 2026-12-18 · [Construir y comprobar la banda](review/2026-12-18-octogonos-a-mano.md#8-qué-aporta-esto-al-11--11) para $n=6k+5$, con $k\geq 0$. Da la cota superior $n(4n+1)/3$.
+- [x] 2026-12-18 · Contrastar la [prueba del 5 × 5 por filas](proofs/cinco.md) con el [cierre por tres casos](review/2026-12-18-octogonos-a-mano.md#donde-lo-dejamos).
+- [x] 2026-12-18 · [Enumerar los óptimos de fichas de 5 y 7](experiments/fichas.py). El [contraejemplo de una marca](review/2026-12-18-octogonos-a-mano.md#contraejemplo-con-una-sola-marca) abre la diagonal de excesos también en 11.
 - [x] 2026-12-18 · Calcular con el [modelo directo](journal.md) los tableros de 12 a 17, con 10 minutos por tamaño y solver. Cierran 12 y 15, con 192 y 300.
 - [x] 2026-12-18 · Cerrar los tableros pares con el [modelo de media clase](experiments/mitad.py). 16 da 350 con tres solvers. 14 da 272 con HiGHS, pendiente de un segundo solver.
 - [ ] Intentar refutar la optimalidad en 17 × 17 buscando una configuración de 390 marcas o menos. Primer intento interrumpido a los 10 minutos por solver: mejor solución 391, cota inferior 388.
@@ -42,7 +44,7 @@ En pausa mientras se prepara la ampliación de OEIS. Para retomar, empezar por l
 
 - [x] 2026-12-18 · Preparar y ejecutar la [nota reproducible de 11 y 12](review/oeis.md).
 - [x] 2026-12-18 · Revisar la [ficha, las ediciones pendientes y las normas de contribución y uso de IA](literature.md#comprobación-editorial-del-18-de-diciembre-de-2026).
-- [ ] **Siguiente jugada** · Completar la revisión humana de la [nota](review/oeis.md) y decidir si incluir a(12) = 192 junto a a(11) = 165.
+- [ ] **Siguiente jugada** · Completar la revisión humana de la [nota](review/oeis.md) para proponer juntos a(11) = 165 y a(12) = 192.
 - [ ] Volver a comprobar la ficha y los borradores desde la cuenta de colaborador antes de editar.
 - [ ] Con autorización, proponer la ampliación y registrar el envío.
 - [ ] Atender las observaciones y enlazar la revisión pública que incorpore el término, si se acepta.

@@ -174,3 +174,21 @@ done
 **Evidencia.** Se ejecutaron los comandos y el comprobador de bandas de la [nota interna](review/oeis.md) con Python 3.15.3. Para 11, la enumeración y CP-SAT excluyeron los mismos 247 perfiles y la variante sin simetrías excluyó los 1815. Para 12, las 192 marcas cubrieron los 576 vértices una vez cada uno. La ampliación puede incluir ambos términos consecutivos. Quedan fuera los posteriores por el hueco en 13.
 
 **Siguiente comprobación.** Revisión personal de la nota por quien vaya a presentar la ampliación. Las búsquedas de 14 y 17 quedan en pausa.
+
+## 18 de diciembre de 2026 · ¿Qué permite deducir un giro?
+
+El [cuaderno](review/2026-12-18-octogonos-a-mano.md) demuestra la cobertura perfecta para los múltiplos de tres, incluido 12, y la cota superior para 6k + 5. La [prueba de 5 × 5](proofs/cinco.md) reúne los casos del cuaderno. Una fila con seis marcas o menos fuerza dos excesos horizontales en el tablero. Una columna con seis o menos fuerza dos verticales. Con 34 marcas solo hay dos excesos en total.
+
+**Contraste.** Con [grafo_formula](experiments/contraste.py) se comprobaron las bandas de período tres en 3, 6, 9, 12 y 15 y las de 6k + 5 en 5, 11, 17, 23 y 29. En el ejemplo de 40 marcas de la sección 5, la celda (i, j) debe leer la entrada j − i módulo 5. Con j + i quedan descubiertos los dos vértices verticales de cada vacío. Se comprobó también que el giro (i, j, d) ↦ (j, 4 − i, d + 1 módulo 4) preserva todas las aristas del 5 × 5.
+
+**Siguiente comprobación.** Repasar el giro en el lema de cinco y distinguirlo de la elección de orientación en la enumeración de once. La exclusión a mano de 164 sigue abierta y es independiente del objetivo de bronce.
+
+## 18 de diciembre de 2026 · ¿Tienen que cerrar los excesos?
+
+Se revisó e incorporó el [cierre del 5 × 5 por tres casos](review/2026-12-18-octogonos-a-mano.md#donde-lo-dejamos). En el tercero se deduce el reparto de verticales sin suponer que todas las celdas estén ocupadas.
+
+Desde esta carpeta se ejecutó `.venv/bin/python -B experiments/fichas.py` con Python 3.15.3 y OR-Tools 10.0.0rc1. Un trabajador, máximo de 30 s por llamada a CP-SAT, sin muestreo. Se excluyeron 16 fichas en 5 y 31 en 7 y se enumeraron los 20 y 98 óptimos, respectivamente. El [cuaderno](review/2026-12-18-octogonos-a-mano.md#enumeración-completa-de-5-y-7) contiene los representantes y el criterio de vuelta.
+
+**Contraste.** Se reconstruyeron las dos órbitas desde sus representantes. Se comprobaron 640 y 25 088 conjuntos distintos de marcas sin parejas dobles con el grafo geométrico. Al recorrer ciclos simples y sumar sus pasos en el plano, 40 y 0 conjuntos, respectivamente, presentaron una vuelta en los destinos de los excesos. La inversión de la última S de la primera fila deja intacta la cobertura y rompe la vuelta en las bandas de 5, 11, 17, 23 y 29. Solo se usa la optimalidad conocida de 5 y 11 para el contraejemplo.
+
+**Siguiente comprobación.** Volver a la revisión humana de la propuesta de 165 y 192 para OEIS. La cota inferior de la familia sigue abierta y no condiciona esa ampliación.
