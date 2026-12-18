@@ -442,3 +442,45 @@ El [generador](../experiments/corte_quince.py) usa la [enumeración por formas](
 El [contraste](../experiments/verificar_corte_quince.py) recorre los conjuntos conexos por [grados pendientes](#contraste-por-grados-pendientes), sin usar las formas ni la poda de cuerdas. Basta la conexión porque un $B[T]$ inconexo tendría una componente de tamaño a lo sumo siete. Esta perdería al menos dos aristas, el resto de tamaño a lo sumo catorce no ganaría ninguna y cada arista del cubo entre ambos solo aumentaría la pérdida.
 
 De los 111 conjuntos conexos que cumplen la condición local, ocho son de 6 + 9 y reproducen las cuatro pérdidas de cuatro aristas y las cuatro de seis del cálculo por centros. En 7 + 8, 33 pierden cuatro aristas y 70 pierden dos. Así se recuperan únicamente las [cuatro extensiones](../journal.md#18-de-diciembre-de-2026--quince-vértices). Queda sin resolver si un cambio que pierde aristas interiores puede compensarlas con más puentes.
+
+## Cambios de dieciséis vértices
+
+**Resultado para el corte 0 de Bil812.** Fijada la mitad baja, exactamente cuatro cambios de dieciséis posiciones dejan al menos 682 aristas en la mitad alta. Todos dejan exactamente 682. Tres admiten 156 puentes y el cuarto admite 168. Este último da un [segundo grafo de 1532 aristas](../experiments/testigo_dieciseis.txt) sin cuadrados, no isomorfo al de Bil812. Su construcción y la diferencia entre ambos grafos se pueden comprobar sin repetir la búsqueda.
+
+### Un segundo testigo de 1532
+
+Sean $G$ el [grafo original](../experiments/bil812/edges_q9_1532.txt) y $B$ su mitad impar proyectada en $Q_8$. Los dos vértices de grado siete de $B$ son $a=198$ y $b=206$. Difieren en el bit 3 y la arista $ab$ falta en $B$. Tomamos
+
+$$T=N_{Q_8}(a)\cup N_{Q_8}(b),\qquad R=\{2x+1:x\in T\},\qquad G'=G\triangle\delta_{Q_9}R.$$
+
+Se usan los vecinos del cubo completo. Cada centro es vecino del otro y las dos listas tienen paridades opuestas, luego $T$ tiene dieciséis vértices y contiene ambos centros. En nueve bits están en 397 y 413. El [generador directo](../experiments/testigo_dieciseis.py) solo invierte las aristas con exactamente un extremo en $R$.
+
+**Tamaño.** En $T$ hay siete cuadrados alrededor de $ab$. Aparte de la arista central, son siete caminos de tres pasos con interiores disjuntos. No hay más aristas internas porque puntos de ramas distintas difieren en al menos dos bits. Las catorce aristas incidentes en los centros están en $B$ y la paridad impar de cada cuadrado obliga a que los siete lados opuestos también estén presentes. Los catorce vecinos distintos de los centros tienen grado cinco en $B$, según la lista. Por tanto $m=21$, $r=1$, $s=4$ y la [variación interior](#cuánto-cuesta-cambiar-el-corte) es $2(21-1-16-4)=0$.
+
+El corte de $R$ deja fija la mitad baja e invierte los dieciséis puentes sobre $T$. Había puentes en $\{70,134,194,196,199,206,214,230\}$, exactamente ocho. El total sigue siendo $682+682+168=1532$. Se sustituyen 50 aristas en total. Cada cuadrado corta $\delta R$ en un número par de lados. Como en $G$ todos los cuadrados tienen uno o tres lados, en $G'$ siguen teniendo uno o tres. El [control directo](../experiments/controles_corte_dieciseis.py) comprueba también los 4608 cuadrados de la lista resultante.
+
+**No isomorfismo.** El grafo original tiene 7736 ciclos simples de longitud seis y $G'$ tiene 7733. Cualquier isomorfismo induciría una biyección entre estos ciclos. Esto excluye incluso un cambio arbitrario de nombres de los 512 vértices. No se presupone que preserve el cubo.
+
+Para reproducir el recuento, para cada par no ordenado de extremos distintos contamos los caminos simples de tres pasos entre ellos. Si hay $h$ caminos, aportan $\binom h2$ pares. Dos caminos distintos con esos extremos no pueden compartir un vértice interior. Por bipartición tendría que ocupar la misma posición en ambos, y se formaría un cuadrado. Cada par da un ciclo simple de seis y cada ciclo se cuenta por sus tres pares de vértices opuestos. Dividimos la suma por tres. El control también enumera directamente los ciclos, empezando en su mínimo y exigiendo que el segundo vértice sea menor que el último.
+
+### Cobertura de los cambios de dieciséis
+
+**Extensiones.** Las cuatro [filas de quince](../experiments/corte_quince.txt) comparten a lo sumo trece posiciones dos a dos. Sus $4\cdot241=964$ extensiones son distintas. Dos conservan 682. Verificamos cada tamaño tanto por inversión del corte como por el grado exterior tras los primeros quince cambios.
+
+**Condición necesaria fuera de las extensiones.** Si $B'=B\triangle\delta T$ alcanza al menos 682, retirar cualquier $v\in T$ deja a lo sumo 680, por la [clasificación anterior](#cambios-de-quince-vértices) y la paridad. Al retirarlo la variación es $8-2d_{B'}(v)$. Por tanto
+
+$$d_{B'}(v)=8-d_B(v)+p_v-q_v\ge5,\qquad p_v-q_v\ge d_B(v)-3.$$
+
+El grado interno en $B[T]$ es al menos dos. En la partición por paridad con $|X|\le|Y|$, cada vecindario de $Y$ consume al menos una pareja de $X$ y no se repiten parejas. De $16-|X|\le\binom{|X|}2$ quedan 6 + 10, 7 + 9 y 8 + 8.
+
+**Conexión.** Si $B[T]$ tiene varias componentes, el cambio total de tamaño es la suma de las variaciones de cada una menos dos por cada arista del cubo entre componentes, pues estas últimas faltan en $B$. Ninguna componente puede ganar aristas por los resultados hasta quince. Una de tamaño a lo sumo siete obligaría a perder al menos dos. Solo quedarían dos componentes de ocho que conservasen 682 por separado. Esto exigiría dos copias disjuntas del [único conjunto de ocho](#cambios-de-ocho-vértices) que lo consigue en esta mitad fija, imposible.
+
+### Dos recorridos sin enumerar las formas de 8 + 8
+
+El [barrido en anchura](../experiments/barrido_dieciseis.cpp) prueba cada mínimo y excluye las posiciones menores. Recorre una cola de vértices ya incluidos. Al encontrar un vecino de la posición actual en el grafo original $B$ que aún no ha sido decidido, abre dos ramas, incluirlo al final de la cola o excluirlo definitivamente. La conexión asegura que ninguna solución necesita saltar a otra componente. Cada conjunto fija todas las decisiones en el orden de visita, por lo que aparece una sola vez.
+
+Al incluir una posición se invierten sus ocho aristas y se actualizan los grados de ambos extremos. El retroceso repite la misma operación. Si quedan $h$ huecos, ningún grado puede subir más de $h$. Además, cuando se termina de explorar una posición elegida, todos sus vecinos originales ya están decididos. Una futura incorporación solo puede dejar su grado igual o reducirlo, porque una arista originalmente ausente hacia una posición aún libre ya se invirtió una vez. Se descartan las ramas que de este modo no pueden alcanzar grado cinco en cada posición elegida.
+
+El [contraste en Python](../experiments/verificar_corte_dieciseis.py) usa [grados pendientes](#contraste-por-grados-pendientes). Calcula $p_v,q_v$ por intersección de máscaras y añade grupos de vecinos necesarios, sin fijar una cola ni actualizar los grados del grafo modificado. Los dos recorridos recuperan los mismos 377 conjuntos conexos que cumplen la condición local. Dos conservan 682, ambos de 8 + 8. Los [recuentos por reparto](../journal.md#18-de-diciembre-de-2026--dieciséis-vértices) separan estos casos de las extensiones.
+
+Para los cuatro cambios, los [certificados](../experiments/corte_dieciseis.txt) dan 100, 100, 100 y 88 aristas comunes disjuntas. Las máscaras de puentes alcanzan en cada caso la [cota de 256 menos ese número](#con-las-mitades-fijas). Esto descarta los 169 puentes en este dominio. Queda abierta la posibilidad de compensar pérdidas interiores con más puentes.

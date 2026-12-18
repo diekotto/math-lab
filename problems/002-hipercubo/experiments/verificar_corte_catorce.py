@@ -7,36 +7,47 @@ from verificar_corte_doce import comprobar_cobertura
 
 
 def conjuntos(vecinos, tamano):
-    ausentes = [{x ^ (1 << i) for i in range(8)} - vecinos[x] for x in range(256)]
+    vertices = range(len(vecinos))
+    bits = [1 << x for x in vertices]
+    presentes = [sum(bits[y] for y in ns) for ns in vecinos]
+    ausentes = [sum(bits[x ^ (1 << i)] for i in range(8)) ^ presentes[x] for x in vertices]
+    umbral = [len(ns)-3 for ns in vecinos]
+    impar = [x.bit_count() % 2 for x in vertices]
 
-    def ampliar(t):
+    def ampliar(t, mascara):
         huecos = tamano-len(t)
-        faltan = [0, 0]
-        inicio = None
-        cantidad = 0
+        pares = impares = cantidad = 0
         for x in t:
-            falta = len(vecinos[x])-3 + len(ausentes[x] & t) - len(vecinos[x] & t)
+            p = (presentes[x] & mascara).bit_count()
+            q = (ausentes[x] & mascara).bit_count()
+            falta = umbral[x]+q-p
             if falta <= 0:
                 continue
             # Los vecinos nuevos de vértices de paridad opuesta son disjuntos.
-            lado = x.bit_count() % 2
-            faltan[lado] = max(faltan[lado], falta)
-            if sum(faltan) > huecos:
+            if impar[x]:
+                impares = max(impares, falta)
+            else:
+                pares = max(pares, falta)
+            if pares+impares > huecos:
                 return
             if falta > cantidad:
                 inicio, cantidad = x, falta
-        if inicio is not None:
-            for grupo in combinations(posibles[inicio] - t, cantidad):
-                yield from ampliar(t.union(grupo))
+        if cantidad:
+            libres = [v for v in posibles[inicio] if not bits[v] & mascara]
+            for grupo in combinations(libres, cantidad):
+                nueva = mascara
+                for v in grupo:
+                    nueva |= bits[v]
+                yield from ampliar(t+grupo, nueva)
         elif huecos == 0:
-            yield t
+            yield frozenset(t)
         else:
-            for y in set.union(*(posibles[x] for x in t)) - t:
-                yield from ampliar(t | {y})
+            for y in set.union(*(posibles[x] for x in t)).difference(t):
+                yield from ampliar(t+(y,), mascara | bits[y])
 
-    for minimo in range(256):
+    for minimo in vertices:
         posibles = [{v for v in ns if v > minimo} for ns in vecinos]
-        yield from ampliar(frozenset({minimo}))
+        yield from ampliar((minimo,), bits[minimo])
 
 
 def por_grados(cubo, alta, tamano):

@@ -458,3 +458,59 @@ python3 experiments/controles_corte_quince.py
 **Alcance.** La [revisión interna](review/2026-12-18-corte-quince.md) recoge los controles de cobertura y de los cuatro grafos reconstruidos. El resultado computacional solo cubre la mitad alta del corte 0 con al menos 682 aristas. Quedan abiertas la compensación de pérdidas con puentes, la verificación formal y la novedad.
 
 **[Siguiente jugada](roadmap.md#2-recolocar-una-mitad).** Para dieciséis vértices, las cuatro filas dan $4\cdot241=964$ extensiones distintas. Ningún par comparte más de trece posiciones. Estudiar los repartos 6 + 10, 7 + 9 y 8 + 8, midiendo primero el coste del último.
+
+## 18 de diciembre de 2026 · Dieciséis vértices
+
+**Pregunta.** Con la mitad baja del corte 0 de Bil812 fija, ¿podemos cambiar dieciséis posiciones de $\delta S$, mantener 682 aristas en la mitad alta y conseguir 169 puentes para alcanzar 1533?
+
+**Resultado.** Cuatro cambios conservan 682 y ninguno aumenta el tamaño interior. Por primera vez entre los cambios de una a dieciséis posiciones, uno recupera los 168 puentes. Da un [segundo testigo de 1532](experiments/testigo_dieciseis.txt) sin cuadrados. El original tiene 7736 ciclos simples de seis y este tiene 7733. Así obtenemos dos grafos no isomorfos. Quedan abiertas la pregunta de las 1533 y la novedad de esta pareja.
+
+| Origen en el orden de los [certificados](experiments/corte_dieciseis.txt) | Reparto | Comunes | Pares disjuntos | Máximo de puentes | Total |
+|---|---|---:|---:|---:|---:|
+| Fila 1 de quince + 62 | 8 + 8 | 435 | 100 | 156 | 1520 |
+| Fila 3 de quince + 195 | 7 + 9 | 429 | 100 | 156 | 1520 |
+| Conjunto adicional con mínimo 67 | 8 + 8 | 429 | 100 | 156 | 1520 |
+| Vecinos de 198 y 206 en el cubo de ocho bits | 8 + 8 | 438 | 88 | 168 | 1532 |
+
+**Construcción directa.** El último cambio invierte las aristas con exactamente un extremo en la unión de los vecindarios de 397 y 413 dentro de la mitad impar de $Q_9$. Entran 50 aristas y salen 50. La [prueba del tamaño y del no isomorfismo](proofs/mitades.md#un-segundo-testigo-de-1532) es independiente de la clasificación de los cambios. Los nueve cortes del segundo testigo ya usan todos sus puentes posibles, respectivamente 168, 170, 170, 170, 174, 170, 170, 170 y 170.
+
+**Cobertura.** Las cuatro [filas de quince](experiments/corte_quince.txt) dan 964 extensiones distintas. Se calcularon sus tamaños por inversión del corte y por grados exteriores. Para los demás cambios basta exigir conexión y grado final de al menos cinco en las posiciones cambiadas. El [barrido por vecinos](experiments/barrido_dieciseis.cpp) y el [contraste por grados](experiments/verificar_corte_dieciseis.py) devolvieron los mismos 377 conjuntos antes de filtrar por tamaño. La [prueba de cobertura](proofs/mitades.md#cobertura-de-los-cambios-de-dieciséis) explica las dos podas.
+
+| Dominio | Reparto | 676 aristas | 678 | 680 | 682 | Total |
+|---|---|---:|---:|---:|---:|---:|
+| Extensiones | 6 + 10 | 0 | 0 | 0 | 0 | 0 |
+| Extensiones | 7 + 9 | 0 | 170 | 309 | 1 | 480 |
+| Extensiones | 8 + 8 | 1 | 162 | 320 | 1 | 484 |
+| Condición local | 6 + 10 | 0 | 0 | 0 | 0 | 0 |
+| Condición local | 7 + 9 | 0 | 58 | 14 | 0 | 72 |
+| Condición local | 8 + 8 | 0 | 148 | 155 | 2 | 305 |
+
+**Coste.** Python 3.15.3 y Apple Clang 21.0.0 con C++17, sin azar. Las primeras veinte formas de 8 + 8 tardaron 2,13 s solo en generarse. Optamos por recorrer directamente los conjuntos. En ocho mínimos de muestra, las máscaras de bits redujeron el contraste de 6,47 s a 3,60 s. El barrido en anchura tardó 1,68 s para el mínimo cero. Con un límite de 150 s por recorrido local, la generación completa tardó 14,65 s incluida la compilación, y el contraste 115,30 s.
+
+**Reproducción desde la carpeta del problema.** La construcción directa solo necesita Python. Para repetir la clasificación, comprobar primero el [caso de quince](#18-de-diciembre-de-2026--quince-vértices). El generador invoca el compilador local mediante `c++ -std=c++17 -O3` y descarta el binario temporal.
+
+```bash
+set -euo pipefail
+python3 experiments/testigo_dieciseis.py | cmp - experiments/testigo_dieciseis.txt
+python3 experiments/corte_dieciseis.py | cmp - experiments/corte_dieciseis.txt
+python3 experiments/verificar_corte_dieciseis.py
+python3 experiments/controles_corte_dieciseis.py
+```
+
+**Lean.** En una copia temporal se generó la lista del segundo testigo y se compilaron los siete teoremas de [Comprobacion.lean](lean/Hipercubo/Comprobacion.lean) con Lean 4.37.1. El proyecto de trabajo sigue apuntando a Bil812.
+
+```bash
+set -euo pipefail
+tmp="$(mktemp -d)"
+mkdir -p "$tmp/lean"
+cp -R experiments "$tmp/"
+cp -R lean/Hipercubo lean/Hipercubo.lean lean/lean-toolchain lean/lakefile.toml lean/lake-manifest.json "$tmp/lean/"
+cd "$tmp"
+python3 experiments/generar_lean.py experiments/testigo_dieciseis.txt 1532
+cd lean
+lake build
+```
+
+El núcleo acepta la longitud, los extremos, el orden, la coherencia de las máscaras y la ausencia de cuadrados según el predicado implementado. El recuento de ciclos, el no isomorfismo y la cobertura del barrido se justifican fuera de Lean. [Revisión interna](review/2026-12-18-corte-dieciseis.md).
+
+**[Siguiente jugada](roadmap.md#2-recolocar-una-mitad).** En diecisiete posiciones hay $4\cdot240-1=959$ extensiones distintas. Las filas 2 y 3 comparten la unión al añadir 203 o 75 respectivamente. Estudiar los repartos 6 + 11, 7 + 10 y 8 + 9. El segundo testigo queda disponible como otra base para buscar 1533.
