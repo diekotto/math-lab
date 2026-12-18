@@ -8,13 +8,15 @@ from verificar_corte_ocho import verificar
 from verificar_desplazamientos import leer_original
 
 
-def conjuntos(vecinos):
+def conjuntos(vecinos, tamano=10):
+    """Conjuntos de diez u once vértices con grado interno mínimo dos y exceso hasta dos."""
     # Desde un vértice, cerrar un ciclo. Después añadir caminos entre vértices ya incluidos.
     def camino(t, inicio, nuevos, exceso):
         fin = nuevos[-1] if nuevos else inicio
-        if nuevos and (vecinos[fin] & t) - {inicio}:
+        # Con once vértices pueden quedar cinco que cierren otro ciclo en el mismo inicio.
+        if nuevos and ((vecinos[fin] & t) - {inicio} or (len(nuevos) == 5 and inicio in vecinos[fin])):
             yield from ampliar(t.union(nuevos), exceso)
-        if len(t) + len(nuevos) == 10:
+        if len(t) + len(nuevos) == tamano:
             return
         for v in vecinos[fin] - t:
             coste = exceso + len(vecinos[v]) - 5
@@ -22,7 +24,7 @@ def conjuntos(vecinos):
                 yield from camino(t, inicio, nuevos + [v], coste)
 
     def ampliar(t, exceso):
-        if len(t) == 10:
+        if len(t) == tamano:
             yield t
         else:
             for x in t:
@@ -43,7 +45,7 @@ def conjuntos(vecinos):
         yield from ciclos([x], len(vecinos[x])-5)
 
 
-def barrido(cubo, alta):
+def barrido(cubo, alta, tamano=10):
     vecinos = [set() for _ in range(256)]
     cambios = [0] * 256
     inicial = 0
@@ -59,17 +61,18 @@ def barrido(cubo, alta):
 
     conteo = Counter()
     soluciones = []
-    for t in set(conjuntos(vecinos)):
+    for t in set(conjuntos(vecinos, tamano)):
         grafo = inicial
         for x in t:
             grafo ^= cambios[x]
         pares = sum(x.bit_count() % 2 == 0 for x in t)
-        reparto = tuple(sorted((pares, 10-pares)))
+        reparto = tuple(sorted((pares, tamano-pares)))
         n = grafo.bit_count()
         conteo[reparto, n] += 1
         if n >= 682:
             soluciones.append(tuple(sorted(t)))
-    for reparto in ((4, 6), (5, 5)):
+    repartos = ((4, 6), (5, 5)) if tamano == 10 else ((5, 6),)
+    for reparto in repartos:
         print(reparto, {n: k for (r, n), k in sorted(conteo.items()) if r == reparto})
     return sorted(soluciones)
 

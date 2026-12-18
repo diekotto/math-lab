@@ -283,3 +283,35 @@ python3 experiments/controles_corte_diez.py
 ```
 
 **Exclusión local.** No se ha descartado compensar pérdidas interiores con más puentes. La prueba escrita y los cálculos no establecen novedad y no se han formalizado en Lean. [Siguiente jugada](roadmap.md#2-recolocar-una-mitad) · Separar las extensiones de estos dos cambios del resto de conjuntos de once vértices.
+
+## 18 de diciembre de 2026 · Once vértices
+
+**Ruta A · ¿Puede un cambio de once vértices conservar 682 aristas en la mitad alta y admitir 169 puentes?** Solo tres cambios conservan 682. Los tres admiten exactamente **159 puentes**, para un total de **1523 aristas**. Son extensiones de los [dos ciclos de diez](#18-de-diciembre-de-2026--diez-vértices), numerados en el orden de la tabla anterior.
+
+| Ciclo | Vértice añadido | Vecino en el ciclo | Aristas comunes | Pares disjuntos | Puentes |
+|---|---:|---:|---:|---:|---:|
+| 1 | 207 | 143 | 433 | 97 | 159 |
+| 2 | 132 | 196 | 431 | 97 | 159 |
+| 2 | 133 | 197 | 433 | 97 | 159 |
+
+**Las 492 extensiones.** En la mitad alta ya cambiada, añadir un vértice conserva el tamaño si su grado es cuatro. El [generador](experiments/corte_once.py) invierte el corte completo. El [contraste](experiments/verificar_corte_once.py) recupera los dos ciclos desde la lista original y calcula los grados exteriores. Los resultados coinciden.
+
+| Ciclo | 676 aristas | 678 | 680 | 682 | Total |
+|---|---:|---:|---:|---:|---:|
+| 1 | 1 | 83 | 161 | 1 | 246 |
+| 2 | 0 | 86 | 158 | 2 | 246 |
+
+**Reparto 5 + 6.** También las tres extensiones válidas tienen este reparto, pero el vértice añadido solo tiene un vecino en el conjunto por aristas presentes de la mitad original. Fuera de las extensiones, la [prueba](proofs/mitades.md#cambios-de-once-vértices) exige grado interno mínimo dos. Quedan tres caminos de longitud cuatro entre los mismos extremos. Entre los ocho conjuntos generados por esa forma y los grados necesarios, cinco dejan 676 aristas, uno deja 678 y dos dejan 680. El contraste por extensión de ciclos cubre 15 960 conjuntos de grado interno mínimo dos y exceso hasta dos. Ninguno supera 680.
+
+**Certificación.** Cada cambio válido quita 33 aristas interiores y añade 33. Al invertir las once posiciones de puente indicadas respecto a Bil812 se retiran diez y se gana una. Los [certificados](experiments/corte_once.txt) dan el conjunto ordenado, la máscara hexadecimal de puentes y los 97 pares que impiden mejorar la construcción. El flujo coincide. Los [controles](experiments/controles_corte_once.py) revisan los 4608 cuadrados de cada testigo. [Revisión y alcance](review/2026-12-18-corte-once.md).
+
+**Reproducción.** Python 3.15.3, biblioteca estándar, sin azar. Repetir primero el [ensayo de diez](#18-de-diciembre-de-2026--diez-vértices). Una muestra de ocho vértices iniciales del contraste de once tardó 0,69 s, unos 22 s estimados para los 256. Se agotaron los caminos hasta once vértices y las extensiones con un proceso local. El generador tardó 0,05 s y el contraste completo, incluido el recálculo de diez, 4,23 s.
+
+```bash
+set -euo pipefail
+python3 experiments/corte_once.py | cmp - experiments/corte_once.txt
+python3 experiments/verificar_corte_once.py
+python3 experiments/controles_corte_once.py
+```
+
+**Exclusión local.** No excluye cambios que pierdan aristas interiores y las compensen con puentes. Quedan pendientes la formalización en Lean y el estudio de novedad. [Siguiente jugada](roadmap.md#2-recolocar-una-mitad) · Con doce vértices, separar las 734 extensiones distintas de los demás casos de reparto 5 + 7 o 6 + 6.

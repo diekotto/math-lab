@@ -191,3 +191,39 @@ El [generador](../experiments/corte_diez.py) recorre los ciclos de diez sobre v�
 El [contraste](../experiments/verificar_corte_diez.py) solo usa el grado interno mínimo dos, la ausencia de cuadrados y $s\le2$. Parte de ciclos simples de seis, ocho o diez y añade caminos con extremos distintos en el conjunto ya elegido e interiores nuevos. Esto cubre cualquier candidato. Tras escoger un ciclo quedan a lo sumo cuatro vértices, que inducen un bosque. Un vértice aislado tiene dos vecinos ya elegidos. En una componente mayor, dos hojas tienen cada una un vecino ya elegido. Esos vecinos deben ser distintos porque, si coincidieran, se cerraría un ciclo de longitud a lo sumo cinco. Así siempre se puede añadir un camino hasta completar diez. Las contribuciones a $s$ son no negativas, de modo que podar al superar dos es seguro.
 
 El contraste deduplica las selecciones, calcula el tamaño por máscaras de aristas y exige que la lista completa coincida con los [certificados](../experiments/corte_diez.txt). La cota de puentes para cada una se comprueba [con pares comunes disjuntos](#con-las-mitades-fijas).
+
+## Cambios de once vértices
+
+**Resultado.** Fijada la mitad baja del corte 0 de Bil812, exactamente tres conjuntos $T$ de once vértices conservan 682 aristas en $B'=B\triangle\delta T$. Los tres admiten un máximo de 159 puentes. Son [extensiones de los dos ciclos de diez](../journal.md#18-de-diciembre-de-2026--once-vértices).
+
+### Extensiones de los ciclos
+
+Si $T$ contiene uno de los [dos cambios de diez que conservan 682](#cambios-de-diez-vértices), primero aplicamos ese cambio y después añadimos el vértice restante $v$. En la mitad ya cambiada, de grado $d(v)$ en esa posición, la variación es $8-2d(v)$. Solo sirve el grado cuatro. El [recuento de grados](../experiments/verificar_corte_once.py) da una posición en el primer ciclo y dos en el segundo. Las demás tienen grado al menos cinco. Los ciclos son disjuntos, así que las $2\cdot246=492$ extensiones son distintas.
+
+### Reparto 5 + 6 fuera de las extensiones
+
+Supongamos que $T$ no contiene ninguno de esos ciclos y deja al menos 682 aristas. Al retirar cualquier vértice quedan a lo sumo 680, por el resultado de diez y la paridad del tamaño. Con la [notación anterior](#restricciones-locales),
+
+$$p_v-q_v\ge2+(d_B(v)-5),\qquad m-r\ge11+s.$$
+
+En particular, $p_v\ge2$ y si $p_v=2$ entonces $q_v=0$ y $d_B(v)=5$. Separamos por paridad en $X,Y$ con $|X|\le |Y|$. Los vecinos en $X$ de cada vértice de $Y$ consumen al menos una pareja de $X$. Repetir una pareja cerraría un cuadrado. Siete vértices necesitarían siete parejas entre cuatro, por lo que $|X|=5$ e $|Y|=6$.
+
+Sumando $p_v-q_v$ en $Y$ obtenemos $m-r\ge12$. Hay diez parejas disponibles en $X$. Los seis grados mínimos consumen seis parejas y cada aumento de grado consume al menos dos más. Por tanto $12\le m\le14$. Ningún grado en $Y$ llega a cuatro, pues consumiría seis parejas y los otros cinco al menos cinco. Podemos describir cada vértice de $Y$ por su pareja o terna de vecinos en $X$.
+
+**Doce aristas.** Las seis parejas forman un grafo sin triángulos en $X$. Un triángulo daría un ciclo de seis en $B[T]$ cuya cuerda ausente tocaría un vértice de grado interno dos en $Y$, imposible. El grafo de parejas es $K_{2,3}$. En efecto, algún vértice tiene grado al menos tres. Con grado cuatro sus vecinos serían independientes y solo habría cuatro aristas. Con grado tres sus vecinos son independientes y el quinto vértice debe unirse a los tres para alcanzar seis aristas.
+
+Al intercalar los vértices de $Y$ quedan tres caminos de longitud cuatro, interiormente disjuntos, con extremos comunes. Como $m-r\ge12$, se tiene $r=0$. Eliminar cualquier vértice interior de grado dos cuesta exactamente dos aristas, así que el tamaño alcanzado es 682 y $s=1$. Un extremo tiene grado seis en $B$ y todos los demás vértices tienen grado cinco. El [generador](../experiments/corte_once.py) agrupa los caminos por sus extremos y exige once vértices distintos. Hay ocho conjuntos. Al invertir las aristas del corte, ninguno conserva 682.
+
+**Trece aristas.** Hay una terna $abc$ y cinco parejas. Llamemos $d,e$ a los otros vértices de $X$. Las parejas dentro de $abc$ ya están usadas. Si aparece $de$, las otras cuatro parejas cruzan entre $\{d,e\}$ y $\{a,b,c\}$. Algún vértice de la terna se une a ambos y se forma un triángulo de parejas, imposible como antes.
+
+Si no aparece $de$, tanto $d$ como $e$ se unen al menos a dos vértices de la terna. Por ejemplo, las parejas $da,db$ y el vértice de $Y$ que representa $abc$ cierran un ciclo de seis. Su cuerda ausente solo puede unir $d$ con ese vértice de $Y$, pues los otros dos vértices de $Y$ tienen grado dos. Lo mismo vale para $e$. Resultan dos ausencias y $m-r\le11$, contradicción.
+
+**Catorce aristas.** Hay dos ternas y cuatro parejas. Las ternas comparten exactamente un vértice, pues hay cinco posiciones y no se repiten parejas. Escribámoslas $abc$ y $ade$. Las cuatro parejas restantes son $bd,be,cd,ce$. Como en el caso anterior, $bd,cd$ obligan a que falte la arista de $d$ al vértice de $Y$ que representa $abc$. También debe faltar la de $e$ a ese mismo vértice. Allí $p_v=3$ y $q_v\ge2$, contradicción.
+
+### Contraste por extensión de ciclos
+
+Para no depender de la clasificación por caminos, el [barrido](../experiments/verificar_corte_diez.py) usa grado interno mínimo dos y $s\le2$. Esta última poda se justifica directamente si $m\le13$. Con $m=14$, los dos ciclos de seis correspondientes a $d,e$ en el caso anterior comparten solo el camino de $b$ a $c$ por la terna $abc$. Sus cuerdas ausentes son distintas, luego $r\ge2$ y $s\le m-r-11\le1$.
+
+Todo conjunto buscado es conexo, pues dos componentes de grado mínimo dos requerirían doce vértices. Desde un ciclo simple de seis, ocho o diez quedan a lo sumo cinco vértices. Inducen un bosque. Como en el [barrido de diez](#cobertura-y-comprobación), podemos añadir un camino entre dos vértices ya elegidos. Hay una posibilidad adicional. Si las dos hojas elegidas se unen al mismo vértice previo, el nuevo ciclo tiene longitud al menos seis, de modo que usa los cinco vértices restantes. El programa permite cerrar en el origen en ese caso. Así se cubren también dos ciclos de seis con un único vértice común.
+
+Entre los 15 960 conjuntos recorridos, el máximo interior fue 680. El [verificador](../experiments/verificar_corte_once.py) reúne los resultados con las extensiones y contrasta la lista completa con los [certificados](../experiments/corte_once.txt). En cada caso, 97 aristas comunes disjuntas y 159 puentes compatibles suman 256 y [certifican el máximo](#con-las-mitades-fijas).

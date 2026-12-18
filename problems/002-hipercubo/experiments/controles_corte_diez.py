@@ -47,6 +47,42 @@ def comprobar_formas():
             raise AssertionError(tipo)
 
 
+def comprobar_fila(fila, cubo, baja, alta, original, cantidad, total):
+    previos = {x//2 for x, y in original if x ^ y == 1}
+    t = set(verificar(fila, cubo, baja, alta, cantidad))
+    vertices, mascara, *pares = fila.split()
+    bits = int(mascara, 16)
+    if bits != sum(1 << x for x in previos ^ t):
+        raise AssertionError("Los puentes no coinciden con el cambio de color")
+    grafo = set(original)
+    for x in t:
+        grafo.symmetric_difference_update([(2*x, 2*x+1)])
+        for i in range(8):
+            y = x ^ (1 << i)
+            grafo.symmetric_difference_update([tuple(sorted((2*x+1, 2*y+1)))])
+    comprobar(grafo, total)
+
+    x, y = map(int, pares[0].split("-"))
+    libre = next(v for v in (x, y) if not bits >> v & 1)
+    quitar = next(v for v in range(256) if bits >> v & 1 and v not in (x, y))
+    movida = bits ^ (1 << libre) ^ (1 << quitar)
+    for k, valor, motivo in [
+        (0, vertices + ",0", "Cambio inválido"),
+        (1, "-1", "Cota sin certificar"),
+        (2, pares[1], "Emparejamiento inválido"),
+        (1, f"{movida:064x}", "Cuadrado completo"),
+    ]:
+        campos = fila.split()
+        campos[k] = valor
+        try:
+            verificar(" ".join(campos), cubo, baja, alta, cantidad)
+        except ValueError as error:
+            if str(error) != motivo:
+                raise
+        else:
+            raise AssertionError(f"Se esperaba {motivo}")
+
+
 if __name__ == "__main__":
     original = leer_original()
     baja, alta = (cara(original, 0, v) for v in (0, 1))
@@ -54,41 +90,9 @@ if __name__ == "__main__":
     comprobar_cuatro_seis(alta)
     comprobar_formas()
 
-    previos = {x//2 for x, y in original if x ^ y == 1}
     filas = Path(__file__).with_name("corte_diez.txt").read_text().splitlines()
     if len(filas) != 2:
         raise AssertionError("Se esperaban dos certificados")
     for fila, total in zip(filas, (1522, 1524)):
-        t = set(verificar(fila, cubo, baja, alta, 10))
-        vertices, mascara, *pares = fila.split()
-        bits = int(mascara, 16)
-        if bits != sum(1 << x for x in previos ^ t):
-            raise AssertionError("Los puentes no coinciden con el cambio de color")
-        grafo = set(original)
-        for x in t:
-            grafo.symmetric_difference_update([(2*x, 2*x+1)])
-            for i in range(8):
-                y = x ^ (1 << i)
-                grafo.symmetric_difference_update([tuple(sorted((2*x+1, 2*y+1)))])
-        comprobar(grafo, total)
-
-        x, y = map(int, pares[0].split("-"))
-        libre = next(v for v in (x, y) if not bits >> v & 1)
-        quitar = next(v for v in range(256) if bits >> v & 1 and v not in (x, y))
-        movida = bits ^ (1 << libre) ^ (1 << quitar)
-        for k, valor, motivo in [
-            (0, vertices + ",0", "Cambio inválido"),
-            (1, "-1", "Cota sin certificar"),
-            (2, pares[1], "Emparejamiento inválido"),
-            (1, f"{movida:064x}", "Cuadrado completo"),
-        ]:
-            campos = fila.split()
-            campos[k] = valor
-            try:
-                verificar(" ".join(campos), cubo, baja, alta, 10)
-            except ValueError as error:
-                if str(error) != motivo:
-                    raise
-            else:
-                raise AssertionError(f"Se esperaba {motivo}")
+        comprobar_fila(fila, cubo, baja, alta, original, 10, total)
     print("Reparto 4 + 6, dos formas sintéticas, dos construcciones y ocho alteraciones comprobados")

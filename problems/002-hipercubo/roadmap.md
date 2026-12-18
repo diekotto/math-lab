@@ -2,7 +2,7 @@
 
 # Romper todos los cuadrados · Hoja de ruta
 
-**Ruta A en curso · 18 de diciembre de 2026.** [Último resultado](journal.md#18-de-diciembre-de-2026--diez-vértices) · [Enunciado](README.md) · [Antecedentes](literature.md)
+**Ruta A en curso · 18 de diciembre de 2026.** [Último resultado](journal.md#18-de-diciembre-de-2026--once-vértices) · [Enunciado](README.md) · [Antecedentes](literature.md)
 
 ## 1. Elegir una ruta
 
@@ -28,7 +28,8 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 - [x] 2026-12-18 · [Clasificar los cambios de ocho vértices](journal.md#18-de-diciembre-de-2026--ocho-vértices). Solo uno conserva 682 aristas y su máximo es 160 puentes.
 - [x] 2026-12-18 · [Acotar los cambios de nueve vértices](journal.md#18-de-diciembre-de-2026--nueve-vértices). El máximo de la mitad alta es 680.
 - [x] 2026-12-18 · [Probar los repartos 4 + 6 y 5 + 5](journal.md#18-de-diciembre-de-2026--diez-vértices). Dos cambios de 5 + 5 conservan 682 y admiten 158 y 160 puentes.
-- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Para once vértices, comprobar las extensiones de los dos ciclos y acotar el reparto 5 + 6 de grado interno mínimo dos.
+- [x] 2026-12-18 · [Probar las 492 extensiones y el reparto 5 + 6](journal.md#18-de-diciembre-de-2026--once-vértices). Tres extensiones conservan 682 y admiten 159 puentes.
+- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Con doce vértices, comprobar las 734 extensiones distintas y acotar los repartos 5 + 7 y 6 + 6.
 
 Al explorar una idea lateral, anotar en el [diario](journal.md) qué paso de la ruta podría resolver y qué observación permitiría decidir si merece la pena seguir. Antes de ampliar el cálculo, estimar recursos con una muestra y proponer un límite de parada.
 
