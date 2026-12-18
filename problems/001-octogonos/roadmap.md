@@ -1,6 +1,6 @@
 # Partida 001 · Hoja de ruta
 
-**Resultado local:** 165 marcas. Queda por determinar qué aporta la prueba frente a lo publicado.
+**Bronce** · Conseguir que una revisión aprobada de [A394109](https://oeis.org/A394109) incorpore a(11) = 165. [Nota de reproducción](review/oeis.md). Sin envío.
 
 ## 1. Resolver el tablero de 11 × 11
 
@@ -22,9 +22,9 @@
 
 ## 3. Explorar la familia de tableros
 
-Esta línea puede avanzar en paralelo a la propuesta para OEIS.
+En pausa mientras se prepara la ampliación de OEIS. Para retomar, empezar por la construcción por bloques.
 
-- [ ] **Siguiente jugada** · Escribir y comprobar la construcción por bloques para $n=6k+5$, con $k\geq 0$, que propone una cota superior de $n(4n+1)/3$ marcas.
+- [ ] Escribir y comprobar la construcción por bloques para $n=6k+5$, con $k\geq 0$, que propone una cota superior de $n(4n+1)/3$ marcas.
 - [x] 2026-12-18 · Calcular con el [modelo directo](journal.md) los tableros de 12 a 17, con 10 minutos por tamaño y solver. Cierran 12 y 15, con 192 y 300.
 - [x] 2026-12-18 · Cerrar los tableros pares con el [modelo de media clase](experiments/mitad.py). 16 da 350 con tres solvers. 14 da 272 con HiGHS, pendiente de un segundo solver.
 - [ ] Intentar refutar la optimalidad en 17 × 17 buscando una configuración de 390 marcas o menos. Primer intento interrumpido a los 10 minutos por solver: mejor solución 391, cota inferior 388.
@@ -40,8 +40,10 @@ Esta línea puede avanzar en paralelo a la propuesta para OEIS.
 
 ## 5. Proponer el término a OEIS si sigue pendiente
 
-- [ ] Preparar una nota reproducible y comprobar que el autor puede explicar cada paso.
-- [ ] Revisar la ficha, las ediciones pendientes y las normas de contribución y uso de IA.
+- [x] 2026-12-18 · Preparar y ejecutar la [nota reproducible de 11 y 12](review/oeis.md).
+- [x] 2026-12-18 · Revisar la [ficha, las ediciones pendientes y las normas de contribución y uso de IA](literature.md#comprobación-editorial-del-18-de-diciembre-de-2026).
+- [ ] **Siguiente jugada** · Completar la revisión humana de la [nota](review/oeis.md) y decidir si incluir a(12) = 192 junto a a(11) = 165.
+- [ ] Volver a comprobar la ficha y los borradores desde la cuenta de colaborador antes de editar.
 - [ ] Con autorización, proponer la ampliación y registrar el envío.
 - [ ] Atender las observaciones y enlazar la revisión pública que incorpore el término, si se acepta.
 

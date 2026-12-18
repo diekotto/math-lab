@@ -6,6 +6,6 @@ En curso desde el 17 de diciembre de 2026 · [F · 14/100](../problems/001-octog
 
 **Auditoría interna reproducida.** La [segunda revisión](../problems/001-octogonos/review/2026-12-17-contraste-auditoria.md) confirma el mínimo con el modelo directo y la exclusión por perfiles. La revisión pública 5 de A394109 llega hasta n = 10.
 
-**Fase actual.** [Explorar la familia de tableros](../problems/001-octogonos/roadmap.md#3-explorar-la-familia-de-tableros). Se revisó el [cierre para 11 × 11](../problems/001-octogonos/review/2026-12-17-paso-a-paso.md). La [prioridad del resultado](../problems/001-octogonos/literature.md) sigue abierta y aún no se ha hecho ningún envío.
+**Bronce · [Ampliar A394109](../problems/001-octogonos/roadmap.md#5-proponer-el-término-a-oeis-si-sigue-pendiente).** Se alcanza cuando OEIS apruebe y publique a(11) = 165. El 18 de diciembre de 2026 la revisión 5 seguía en a(10) = 138, [sin borradores públicos pendientes](../problems/001-octogonos/literature.md#comprobación-editorial-del-18-de-diciembre-de-2026). La familia queda en pausa.
 
-**Próxima comprobación.** Para n = 6k + 5 con k ≥ 0, comprobar la cobertura de la banda por bloques y contar sus marcas. La optimalidad para otros tamaños es una pregunta aparte.
+**Próxima comprobación.** Revisión humana de la [nota reproducible](../problems/001-octogonos/review/oeis.md) para 165 y la posible inclusión de 192. Pendientes la comprobación desde la cuenta de colaborador y la autorización expresa antes de enviar. Sin envío.

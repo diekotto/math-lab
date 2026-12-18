@@ -164,3 +164,13 @@ done
 **Dudas abiertas.** Falta una segunda confirmación de la cota inferior de 14. El exceso es 32 para n = 14, como sugería la serie 8, 20, 32 de n = 2, 8, 14. Para n = 16 es 26 y descarta la conjetura de 348. Los impares 13 y 17 siguen sin cerrar.
 
 **Siguiente comprobación.** Repetir n = 14 con SCIP o CP-SAT y más tiempo, previo acuerdo del límite.
+
+## 18 de diciembre de 2026 · Bronce en A394109
+
+**Cierre de la exploración por ahora.** Se comprobaron los nueve testigos de `experiments/resultados/mitad-*.jsonl` con `grafo_formula`. En los tres tamaños, bajar una fila preserva las aristas, intercambia los colores y reproduce la segunda mitad de las marcas. Para 12, 14 y 16 se cubren todos los vértices con 192, 272 y 350 marcas respectivamente. En 14, SCIP registró 133,802… como cota de media clase y CP-SAT 134. Al redondear hacia arriba antes de duplicar, ambas dan 268. Solo HiGHS cierra 272. No se repitieron los cálculos largos.
+
+**Objetivo activo.** Lograr que OEIS incorpore a(11) = 165. La [consulta editorial](literature.md#comprobación-editorial-del-18-de-diciembre-de-2026) confirmó que la revisión 5 llega a 10 y que no hay borradores públicos pendientes. No se ha enviado nada.
+
+**Evidencia.** Se ejecutaron los comandos y el comprobador de bandas de la [nota interna](review/oeis.md) con Python 3.15.3. Para 11, la enumeración y CP-SAT excluyeron los mismos 247 perfiles y la variante sin simetrías excluyó los 1815. Para 12, las 192 marcas cubrieron los 576 vértices una vez cada uno. La ampliación puede incluir ambos términos consecutivos. Quedan fuera los posteriores por el hueco en 13.
+
+**Siguiente comprobación.** Revisión personal de la nota por quien vaya a presentar la ampliación. Las búsquedas de 14 y 17 quedan en pausa.
