@@ -18,11 +18,15 @@ Los [256 certificados](journal.md#18-de-diciembre-de-2026--los-256-desplazamient
 
 Manteniendo el orden de los ocho bits libres y probando todas las traslaciones, el [máximo es 141](journal.md#18-de-diciembre-de-2026--otras-ocho-mitades). La mejor cara fija el bit 2 en cero.
 
-## 5. Permutar la mejor de las ocho caras · Pendiente
+## 5. Permutar la mejor de las ocho caras · Descartada para 1533
+
+La [prueba de las dos mitades](proofs/dos-mitades-impares.md) descarta alcanzar 1533 por esta vía. Queda sin decidir si cambia el óptimo de los puentes para algún caso por debajo de ese umbral.
 
 ¿Permite esa cara 169 puentes si intercambiamos dos direcciones antes de trasladarla? En el ensayo anterior el [grupo de color mayor](proofs/mitades.md#dos-grupos-de-puentes-compatibles) siempre alcanzó el máximo. Contrastar esa igualdad con los emparejamientos también aquí. Si falla, conservar un contraejemplo y seguir buscando con el máximo certificado.
 
-## 6. Variar el corte · En curso
+## 6. Variar el corte · Refutada
+
+La [exclusión de dos mitades con cuadrados impares](proofs/dos-mitades-impares.md) cubre todos los tamaños y mezclas de puentes, incluso con pérdidas interiores. Se conservan a continuación los ensayos previos.
 
 Partimos de las dos caras originales del bit 0. ¿Existe $T$ tal que $B'=B\triangle\delta T$ conserve 682 aristas y $\nu(A\cap B')\le 87$? Los cuadrados siguen teniendo uno o tres lados. Podemos identificar $T$ con su complemento porque tienen el mismo corte.
 

@@ -2,6 +2,15 @@
 
 # A · Construir 1533
 
+## Plan de ataque · 18 de diciembre de 2026
+
+1. **Fijar el punto de partida.** Contrastar los certificados de veinte sin reanudar el barrido. Una fila válida certifica una pareja fija. Para excluir un dominio hay que justificar también su cobertura.
+2. **Buscar un cambio que gane puentes.** Partir del criterio de los dos colores y deducir condiciones necesarias para una mejora, independientes de la distancia al corte. Contrastar las condiciones con los dos empates y con los dos testigos de 1532.
+3. **Cubrir las posibilidades restantes.** Usar los [déficits de las caras](../proofs/mitades.md#qué-mitades-merece-la-pena-buscar) para tratar las parejas de 682 y 682 con 169 puentes y las de 682 y 681 con 170. Distinguir las restricciones particulares de las condiciones necesarias para todo grafo. Si se demuestra una imposibilidad general, documentarla en la [ruta C](descartar-1533.md).
+4. **Auditar la respuesta y preparar la entrega.** Para una construcción, contrastar las aristas con el enunciado, comprobar los cuadrados y los vecinos comunes y verificar el certificado en Lean. Para una exclusión, revisar todas las hipótesis y la cobertura. Comparar con la literatura y preparar el manuscrito para revisión humana antes de comunicar nada.
+
+El barrido por tamaño queda en pausa. Usar pruebas locales cortas con límites explícitos y parar cualquier vía que requiera horas de cómputo. El criterio de éxito sigue siendo una respuesta verificable a la pregunta de 1533.
+
 ## Conseguir un puente más
 
 - [x] 2026-12-18 · [Comprobar los nueve cortes de Bil812](../journal.md). En el corte 0 hay 682 aristas en cada mitad. Las 88 aristas comunes disjuntas limitan los puentes a 168 y el ejemplo ya los usa todos.
@@ -19,9 +28,11 @@
 - [x] 2026-12-18 · [Comprobar los cambios de quince vértices](../journal.md#18-de-diciembre-de-2026--quince-vértices). Los cuatro que conservan 682 admiten 157 puentes.
 - [x] 2026-12-18 · [Comprobar los cambios de dieciséis vértices](../journal.md#18-de-diciembre-de-2026--dieciséis-vértices). Tres admiten 156 puentes y otro admite 168. Este último da un [segundo testigo de 1532](../experiments/testigo_dieciseis.txt) con todos sus cortes saturados de puentes.
 - [x] 2026-12-18 · [Revisar la cota de 1532 con cuadrados impares](../review/2026-12-18-cuadrados-impares.md) y [comprobar los dos empates](../review/2026-12-18-contraste-cuadrados-impares.md) en las 62 filas disponibles.
-- [ ] Para dos mitades de 682 con cuadrados impares, estudiar si algún subconjunto del color menor puede [ganar suficientes puentes](../proofs/cuadrados-impares.md#4-consecuencia-para-los-puentes) al sustituir a sus vecinos del otro color.
-- [ ] Barrido en pausa al iniciar 20. Validar el [ejecutor por bloques](../experiments/ruta_a.md), su reanudación y la cobertura de 17 a 19 antes de usar esos recuentos en una exclusión.
-- [ ] Como alternativa, [intercambiar dos direcciones de la cara con el bit 2 fijo en cero](../hypotheses.md#5-permutar-la-mejor-de-las-ocho-caras--pendiente) y probar las 256 traslaciones por intercambio. Comparar el grupo de color mayor con el óptimo. Estimación local de 7 s de generación y verificación más 8 s de contraste. Parar al hallar 169 puentes o agotar las 7168 posiciones.
+- [x] 2026-12-18 · [Excluir dos mitades con cuadrados impares](../proofs/dos-mitades-impares.md) para cualquier mezcla de puentes. Incluye todos los tamaños del corte y las recolocaciones de caras impares.
+- [ ] Buscar parejas con al menos una cara que contenga cuadrados pares. Hay [ejemplos de 682](../review/2026-12-18-dos-mitades-impares.md#por-qué-queda-trabajo-en-la-ruta-a).
+- [x] 2026-12-18 · [Contrastar los trece certificados de veinte](../journal.md#18-de-diciembre-de-2026--veinte-vértices). Máximo de 156 puentes.
+- [ ] Barrido en pausa al iniciar 21. Validar el [ejecutor por bloques](../experiments/ruta_a.md), su reanudación y la cobertura de 17 a 20 antes de usar esos recuentos en una exclusión.
+- [x] 2026-12-18 · Descartar por la [misma prueba](../proofs/dos-mitades-impares.md) que permutar y trasladar la cara del bit 2 permita 169 puentes. No es necesario enumerar las 7168 posiciones.
 - [ ] Si el emparejamiento **máximo** tiene tamaño 87 o menos, obtener una cubierta mínima de vértices. Usar su complemento para elegir 169 puentes y reconstruir las aristas de las dos mitades y los puentes en nueve bits. [Por qué funciona](../proofs/mitades.md).
 - [ ] Si falla el ensayo, comparar el coste de más permutaciones con el de buscar parejas de 682 y 681 con 170 puentes. Quitar una arista de una pareja ya descartada no basta, por el [argumento de los pares disjuntos](../proofs/mitades.md#alcance-del-primer-ensayo).
 

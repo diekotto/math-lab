@@ -15,6 +15,8 @@
 
 ## Datos de partida
 
+**Consulta del 18 de diciembre de 2026.** Para la [exclusión de dos mitades](proofs/dos-mitades-impares.md) se buscaron combinaciones de «1533», «1532», «Q9», «odd-square», «fully frustrated», «opposite facets», «bridges» y «682». El [teorema 1.4 de Wang](https://arxiv.org/abs/2611.14906) exige paridad impar en todos los cuadrados. Nuestra proposición solo la exige dentro de dos caras opuestas. El [material de Zhou y colaboradores](https://github.com/zhelizhou/hypercube-c4/tree/main/q8) prueba la cota de 682 y aporta un testigo. No se halló allí una clasificación de todos los grafos de 682 ni una exclusión de puentes mixtos. La búsqueda no acredita prioridad.
+
 La [lista original](https://github.com/Bil812/erdos86-q9-c4/blob/main/edges_q9_1532.txt) se conserva [en local](experiments/bil812/edges_q9_1532.txt) con [licencia MIT](experiments/bil812/LICENSE). Único cambio, finales de línea de CRLF a LF. SHA-256 comprobados al descargar.
 
 | Versión | SHA-256 |

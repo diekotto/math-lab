@@ -548,3 +548,17 @@ El [contraste](experiments/contraste_cuadrados_impares.py) confirma las identida
 ¿Es único el máximo en las 62 filas disponibles? El [contraste de la revisión](review/2026-12-18-contraste-cuadrados-impares.md) confirma 60 óptimos únicos y dos empates. En catorce se puede sustituir 188 por 156 y en diecinueve, 118 por 119. Ambas mezclas rompen la paridad impar sin ganar aristas. Nivel 1 para los dos ejemplos reproducibles desde la lista de Bil812. La cobertura de 17 a 19 sigue pendiente. Se repitió el recocido completo en 325,73 s. Solo la semilla 6 llegó a 1532.
 
 **Siguiente comprobación.** Estudiar cuándo se puede [ganar en lugar de empatar](proofs/cuadrados-impares.md#4-consecuencia-para-los-puentes) al tomar puentes del color menor. El barrido sigue en pausa al iniciar 20.
+
+## 18 de diciembre de 2026 · Veinte vértices
+
+¿Aparece una mejora al cambiar veinte posiciones? La ejecución local terminó en 550,2 s y quedó en pausa al iniciar 21. No se reanudó. Se contrastaron los sellos de los 238 bloques, la unión de sus filas y el archivo local `20/certificados.txt` de SHA-256 `e2c1373392e2633b14c12bc362dd61478a014cf59b814991c4b926845057afc1`. Hay diez extensiones, una unión y dos cambios conexos adicionales con 682 aristas. Seis admiten 154 puentes, cuatro admiten 152, dos admiten 150 y uno admite 156.
+
+Con Python 3.15.3, `python3 -B experiments/contraste_cuadrados_impares.py` dio 75 filas en doce archivos. Para cada fila de veinte se aplicó además [verificar](experiments/verificar_corte_ocho.py#L34) con cantidad 20 y el [criterio de caminos alternantes](review/2026-12-18-contraste-cuadrados-impares.md#dos-empates-al-mezclar-colores). En las trece el óptimo es único. Nivel 1 para los máximos de estas parejas fijas con sus archivos locales. Falta contrastar la exhaustividad de 17 a 20.
+
+**Siguiente comprobación.** Seguir el [plan de la ruta A](rutas/construir-1533.md#plan-de-ataque--18-de-diciembre-de-2026) y buscar condiciones de mejora que valgan a cualquier distancia.
+
+## 18 de diciembre de 2026 · Dos mitades con cuadrados impares
+
+¿Basta mezclar puentes? La [prueba](proofs/dos-mitades-impares.md) da como máximo 1532 si existe una dirección con ambas mitades de cuadrados impares. Permite cualquier número de aristas internas, cualquier mezcla de puentes y cualquier distancia al corte. Queda cerrada la hipótesis 6, incluso si se pierden aristas. Nivel 1 por prueba escrita y [revisión interna](review/2026-12-18-dos-mitades-impares.md), bajo la cota general de Zhou y colaboradores para $Q_8$. Novedad pendiente. El [contraste](experiments/contraste_dos_mitades.py) reproduce las identidades en 72 configuraciones.
+
+**Siguiente comprobación.** Buscar una pareja con cuadrados pares en al menos una mitad. La revisión conserva una cara de 682 que cumple esa condición. No hace falta seguir aumentando el tamaño de los cambios de corte.

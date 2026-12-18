@@ -1,0 +1,89 @@
+# Dos mitades con cuadrados impares nunca alcanzan 1533
+
+**Proposición.** Sea $G\subseteq Q_9$ sin ciclos de longitud cuatro. Si existe una dirección en la que **las dos** caras opuestas tienen uno o tres lados elegidos en cada uno de sus cuadrados, entonces $e(G)\le1532$. Los cuadrados que cruzan el corte pueden tener cualquier número de lados de cero a tres. La cota es exacta por [Bil812](../experiments/bil812/edges_q9_1532.txt).
+
+Esto incluye todos los cambios $B\triangle\delta T$ del corte inicial, con cualquier tamaño, con pérdidas interiores y con cualquier mezcla de puentes. Queda abierta la posibilidad de que **en cada dirección** haya al menos una cara con un cuadrado de cero o dos lados.
+
+**Dependencias.** Usamos el [teorema 1.4 de Wang](https://arxiv.org/abs/2611.14906) para la familia de cuadrados impares, también [demostrado aquí](cuadrados-impares.md), y el [teorema 1.2 de Zhou y colaboradores](https://arxiv.org/abs/2611.27284v3) para caras arbitrarias de dimensión ocho. Este último solo interviene en la desigualdad (4). No se presupone que una cara extrema sea de cuadrados impares.
+
+## 1. Dos extensiones auxiliares
+
+Supongamos que caben al menos 1533 aristas. Podemos quitar solo puentes hasta dejar exactamente 1533, ya que las dos caras juntas suman a lo sumo 1364. Identificamos las caras con $Q_8$, llamamos $A,B$ a sus conjuntos de aristas y $I$ a las posiciones con puente. Ponemos $p=|I|$ y $b=\mathbf 1_I$. Ambas caras tienen tamaño par por el recuento de cuadrados de [la sección 1](cuadrados-impares.md#1-dos-mitades-con-682-aristas). Por tanto $p$ es impar.
+
+Para $X=A,B$ escribimos $M_X$ para su matriz de signos, con $+1$ en aristas elegidas, $-1$ en las demás del cubo y ceros fuera de ellas. Sean
+
+$$u_X=6\mathbf1-d_X-b,\quad a_X=\|u_X\|^2,\quad Q_X=u_X^\mathsf{T}(3I_{256}+M_X)u_X,\quad f_X=(a_X+Q_X)/2.$$
+
+Aquí $d_X$ es el vector de grados internos. En una extensión auxiliar conservamos $X$ y los puentes. Elegimos la otra cara de forma que **todos** los cuadrados sean impares. Para ello copiamos $X$ en las aristas con exactamente un extremo en $I$ y lo complementamos en el resto. Así cada cuadrado transversal tiene paridad impar. En la otra cara la paridad se conserva porque se complementan cuatro lados salvo los que cruzan un corte, cuyo número es par.
+
+La [identidad de la forma cuadrática](cuadrados-impares.md#2-un-vector-entero-pequeño) vale para cualquier cara de una configuración de cuadrados impares. En efecto, si $v$ es el vector de déficits de grado respecto de seis en la otra cara, $Dv=-(3I_{256}+M_X)u_X$ con $D$ diagonal de signos. Usando $M_X^2=8I_{256}$ obtenemos $6Q_X=\|u_X\|^2+\|v\|^2=6(1536-m_X)$, donde $m_X$ cuenta las aristas de esta extensión. Por Wang, $m_X\le1532$ y por paridad $m_X$ es impar. En particular
+
+$$Q_X\ge5,\qquad a_X\equiv\sum_x u_X(x)=1536-2|X|-p\equiv1\pmod2.\tag{1}$$
+
+Si $a_X=1$ tendríamos $Q_X=3$. Así $a_X\ge3$.
+
+## 2. Cómo se relacionan las caras reales
+
+Escribimos $e_X(I)$ para las aristas de $X$ dentro de $I$, $e(I)$ para las del cubo dentro de $I$ y $z$ para las de esas últimas ausentes en ambas caras. En $I$ no puede haber aristas comunes elegidas. De aquí $e_A(I)+e_B(I)=e(I)-z$.
+
+Para ver el efecto de esta restricción, sea $c_X$ el número de aristas de $X$ que cruzan $I$ y $c=8p-2e(I)$. Al contar la extensión auxiliar y expandir la norma, usando $\sum_x(d_X(x)-4)^2=512$, obtenemos
+
+$$\begin{aligned}
+Q_X&=512-p+c-2c_X,\\
+a_X&=5632-8|X|-11p+4e_X(I)+2c_X,\\
+f_X&=3072-4|X|-2p+2e_X(I)-e(I).
+\end{aligned}$$
+
+Al sumar y usar $|A|+|B|+p=1533$ queda
+
+$$\boxed{f_A+f_B+2z=12.}\tag{2}$$
+
+Necesitaremos también la versión puntual. Para $x\in I$, sea $z_x$ el número de aristas contadas en $z$ incidentes en $x$. Por $M_X\mathbf1=2d_X-8\mathbf1$ y $M_X^2=8I_{256}$,
+
+$$(4I_{256}+M_X)u_X=4(\mathbf1-b)-M_Xb.$$
+
+Al sumar en $x\in I$ las aristas presentes en una sola cara se cancelan. Resulta
+
+$$[(4I_{256}+M_A)u_A+(4I_{256}+M_B)u_B]_x=2z_x.\tag{3}$$
+
+Para cada una de las ocho coordenadas libres $i$, tomemos uno de sus semicubos $S_i\subseteq Q_8$. En $G$ esto corresponde a una cara de dimensión ocho, incluyendo las dos copias de $S_i$. Si sus aristas interiores y las de la cara opuesta suman respectivamente $e_i,e'_i$, entonces
+$\sum_{x\in S_i}(u_A(x)+u_B(x))=3+e'_i-e_i$. Ambas cifras son a lo sumo 682 por Zhou y colaboradores. El déficit de las 18 caras es $18\cdot682-8\cdot1533=12$. Por tanto, para cualquier elección de los lados,
+
+$$\sum_{i=1}^{8}\left|3-\sum_{x\in S_i}(u_A(x)+u_B(x))\right|\le12.\tag{4}$$
+
+## 3. Restricciones sobre los soportes
+
+**Paridad.** Cada soporte corta las dos clases de paridad de $Q_8$. En cada clase $P$ se tiene $\sum_{x\in P}(d_X(x)-4)^2=256$, por la ortogonalidad de las filas de la matriz de signos entre las dos clases. De ahí
+
+$$\sum_{x\in P}(d_X(x)-5)(d_X(x)-6)=2048-3|X|\ge2.$$
+
+Algún grado difiere de cinco y seis, luego el déficit correspondiente es distinto de cero.
+
+Sea $K$ la matriz ordinaria de adyacencia de $Q_8$. Como $M_X(d_X-4\mathbf1)=4\mathbf1$, módulo dos resulta $K(u_A-u_B)=0$. En cada clase de paridad por separado las posiciones donde $u_A$ y $u_B$ difieren módulo dos forman un conjunto vacío o de al menos ocho vértices.
+
+En efecto, sea $D$ un conjunto no vacío de una sola paridad tal que todo vértice tiene un número par de vecinos en $D$. Su tamaño es par, sumando los números de vecinos sobre una cara de dimensión siete, pues cada punto de $D$ aporta uno o siete. Todo $x\in D$ requiere al menos cuatro compañeros de $D$ a distancia dos, para cubrir sus ocho vecinos por segunda vez. Solo habría que excluir $|D|=6$. Tras llevar $x$ a cero, los compañeros a distancia dos son parejas de direcciones que dan grado impar a cada dirección. Si hay cuatro parejas son disjuntas y cada una tiene a distancia dos como mucho al cero y al sexto vértice. Si hay cinco, los grados son un tres y siete unos, por lo que hay una pareja disjunta de las demás. También esta tiene menos de cuatro compañeros. Contradicción.
+
+**Pesos pequeños.** Por (1) y (2), $3\le a_X\le11$. En el soporte, con pesos $w_i=|u_X(i)|$, guardamos las aristas de contribución negativa $M_X(i,j)u_X(i)u_X(j)<0$. Es un grafo bipartito sin cuadrados. Si $W$ suma los productos de pesos de esas aristas y $W^+$ los de las positivas, entonces
+
+$$f_X=2a_X-W+W^+.$$
+
+Para 3, 5, 7, 8, 9 y 11 vértices las aristas negativas son a lo sumo 2, 4, 7, 9, 10 y 14. Basta tomar partes de tamaños $b\le c$ y usar $\sum_{i=1}^c\binom{d_i}2\le\binom b2$, pues un par tiene a lo sumo un vecino común. A suma fija, el mínimo de la izquierda se obtiene con grados que difieren a lo sumo en uno. Para once vértices los topes por $b=1,\ldots,5$ son 10, 10, 11, 13 y 14.
+
+- Para $a_X=3$, los pesos son tres unos y $f_X\ge4$. Para $a_X=5$, cinco unos dan $f_X\ge6$ con igualdad solo para un árbol de cuatro aristas negativas. Los pesos 2 y 1 dan $W\le2$.
+- Para $a_X=7$, siete unos dan $f_X\ge7$. Un 2 y tres unos dan $W\le6$ porque hay a lo sumo tres aristas. En este último caso $f_X\le8$ exige una estrella de tres hojas con el 2 en el centro.
+- Para $a_X=9,11$ y solo unos, $f_X\le8$ exigiría respectivamente 10 y 14 aristas negativas y ninguna positiva. El grafo así inducido carece incluso de ciclos de seis. Una cuerda cerraría un cuadrado y un ciclo inducido de seis en el cubo es el borde de tres cuadrados de un $Q_3$ con un vértice común, luego tiene producto de signos negativo, incompatible con seis contribuciones negativas. Para ver la descripción del ciclo, se usan tres direcciones dos veces cada una, y sin cuerda los dos vértices omitidos son antípodas. En nueve u once vértices, un grafo de cintura al menos ocho no llega a los recuentos exigidos. Cada vértice fuera de un ciclo mínimo de ocho o diez se une a él a lo sumo una vez, y los tres vértices exteriores como máximo inducen un bosque. Si no hay ciclo la cota es inmediata.
+- Para $a_X=9,11$ con un solo 2 y el resto unos, $W$ debe llegar a 10 o 14. Si hay un ciclo, en los seis u ocho vértices del soporte el grado máximo es a lo sumo dos o cuatro, respectivamente, pues un ciclo mínimo tiene al menos seis vértices y carece de cuerdas. Un vértice exterior a un ciclo de seis tiene como máximo un vecino en él. Así $W\le6+2$ o $9+4$. En un bosque solo se alcanza el valor requerido con una estrella de cinco o siete hojas y centro de peso 2. Dos pesos 2 dejan a lo sumo tres unos, un bosque de peso a lo sumo $4+3\cdot2=10$ para once y $4+2=6$ para nueve. Un peso 3 deja a lo sumo dos unos y tampoco sirve.
+
+Por (1), si $a_X\ge9$ ya tenemos $f_X\ge7$. Así ambas caras tienen $f_X\ge4$ y por (2) ambas tienen $f_X\le8$. En todos los casos anteriores en que sería necesaria una estrella con centro de peso 2, la otra cara tiene $f\le4$ y por tanto $a=3$. Las entradas impares de la estrella están en una sola paridad, mientras que los tres unos de la otra cara ocupan ambas. La diferencia en la paridad del centro tendría entre una y tres posiciones, imposible por la restricción módulo dos.
+
+## 4. Últimos casos
+
+Quedan soportes con pesos unitarios. Por (2), salvo intercambiar caras, sus tamaños solo pueden ser $(3,3),(3,5),(3,7),(5,5)$.
+
+Si los soportes son distintos, su diferencia simétrica tiene al menos ocho puntos en una misma paridad. Cada soporte tiene al menos uno en la otra paridad. Por tanto los tamaños suman diez, hay un único punto común en la otra paridad y los ocho puntos restantes son distintos. En cada soporte todas las aristas inciden en el punto común, así que hay a lo sumo ocho aristas entre los dos. Por (2) hacen falta al menos $2\cdot10-12=8$ aristas negativas. Los ocho vértices son por tanto los ocho vecinos del punto común. En cada dirección el lado que evita el centro contiene exactamente uno de ellos. La suma allí es $1$ o $-1$. El lado izquierdo de (4) es al menos 16, imposible.
+
+Si los soportes coinciden y tienen tamaño cinco, el árbol necesario en cada cara usa a lo sumo cuatro direcciones. En al menos cuatro coordenadas se puede tomar un lado vacío de soporte, lo que ya consume las doce unidades de (4). En cada coordenada restante la suma es par, pues en el soporte se suman dos signos, y el 3 de (4) es impar. Otra contradicción.
+
+Por último, con el mismo soporte de tamaño tres, las seis entradas son positivas porque suman $2(1536-1533)=6$. En cada cara los grados excepcionales solo pueden ser cuatros, situados en $I$. Por el recuento por paridad son $(2048-3|X|)/2$ por clase. Como solo hay tres posiciones, ambas caras tienen 682 aristas y hay dos posiciones comunes del soporte en $I$. En cada una, cada sumando de (3) vale al menos $4-2=2$. Por tanto ambas posiciones tienen $z_x\ge2$ y $z\ge3$ al poder compartir a lo sumo una arista. Esto contradice $z\le2$ de (2).
+
+Queda probada la proposición. En particular, para dos mitades de 682 con cuadrados impares, el [criterio de puentes mixtos](cuadrados-impares.md#4-consecuencia-para-los-puentes) nunca alcanza 169.
