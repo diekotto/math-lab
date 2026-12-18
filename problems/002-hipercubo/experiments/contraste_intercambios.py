@@ -16,7 +16,10 @@ def contrastar(aristas, lineas):
         destinos[i], destinos[j] = j, i
         perm = [sum(1 << d for k, d in enumerate(destinos) if x & (1 << k)) for x in range(256)]
         for t in range(256):
-            a, b, mascara, bits, *campos = next(lineas, "").split()
+            linea = next(lineas, "")
+            if not linea:
+                raise ValueError(f"Falta certificado en {i} {j} {t}")
+            a, b, mascara, bits, *campos = linea.split()
             if (int(a), int(b), int(mascara)) != (i, j, t):
                 raise ValueError(f"Se esperaba {i} {j} {t}")
             # La inversa deshace primero la traslación y luego el intercambio.

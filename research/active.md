@@ -4,7 +4,7 @@
 
 **¿Caben 1533 aristas sin cuadrados en el hipercubo de dimensión nueve?** Comprobadas 1532. En los nueve cortes del ejemplo, cambiar solo los puentes no basta. En el corte 0 las dos mitades tienen 682 aristas y admiten 168 puentes. Falta uno.
 
-**Ruta A en curso** · Solo la identidad admite 168 puentes entre las 7424 transformaciones probadas. Los [28 intercambios con sus desplazamientos](../problems/002-hipercubo/journal.md#18-de-diciembre-de-2026--los-28-intercambios) llegan a 144 como máximo. Queda por [probar otras ocho mitades altas](../problems/002-hipercubo/roadmap.md#2-recolocar-una-mitad).
+**Ruta A en curso** · En las [2048 posiciones de otras ocho mitades altas](../problems/002-hipercubo/journal.md#18-de-diciembre-de-2026--otras-ocho-mitades), el máximo es 141 puentes. En todas, el grupo de color mayor alcanza el óptimo certificado. Volvemos a las dos mitades originales. [Variar el corte](../problems/002-hipercubo/proofs/mitades.md#el-corte-entre-las-dos-mitades) en un conjunto de uno a siete vértices cuesta al menos dos aristas. [Siguiente jugada](../problems/002-hipercubo/roadmap.md#2-recolocar-una-mitad) · Determinar qué cambios de ocho vértices podrían conservar 682.
 
 ## En pausa · 001 · Calentamiento con octógonos
 

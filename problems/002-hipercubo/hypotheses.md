@@ -14,6 +14,20 @@ Los [256 certificados](journal.md#18-de-diciembre-de-2026--los-256-desplazamient
 
 ¿Alguno de los 28 intercambios de dos bits de la mitad alta, seguido de un desplazamiento, deja sitio para 169 puentes? El [máximo entre las 7168 posiciones](journal.md#18-de-diciembre-de-2026--los-28-intercambios) es 144. Las permutaciones más generales siguen abiertas.
 
-## 4. Cambiar la mitad alta · Pendiente
+## 4. Cambiar la mitad alta · Refutada para las ocho caras elegidas
 
-¿Puede la mitad baja del corte 0 admitir 169 puentes con una de las ocho caras de 682 aristas de los cortes 1 a 8? Para comparar, borrar en cada cara el bit fijo, mantener el orden de los otros ocho y probar los 256 desplazamientos. Un fracaso solo excluiría esas ocho elecciones con esa identificación de direcciones.
+Manteniendo el orden de los ocho bits libres y probando todas las traslaciones, el [máximo es 141](journal.md#18-de-diciembre-de-2026--otras-ocho-mitades). La mejor cara fija el bit 2 en cero.
+
+## 5. Permutar la mejor de las ocho caras · Pendiente
+
+¿Permite esa cara 169 puentes si intercambiamos dos direcciones antes de trasladarla? En el ensayo anterior el [grupo de color mayor](proofs/mitades.md#dos-grupos-de-puentes-compatibles) siempre alcanzó el máximo. Contrastar esa igualdad con los emparejamientos también aquí. Si falla, conservar un contraejemplo y seguir buscando con el máximo certificado.
+
+## 6. Variar el corte · En curso
+
+Partimos de las dos caras originales del bit 0. ¿Existe $T$ tal que $B'=B\triangle\delta T$ conserve 682 aristas y $\nu(A\cap B')\le 87$? Los cuadrados siguen teniendo uno o tres lados. Podemos identificar $T$ con su complemento porque tienen el mismo corte.
+
+El [lema local](proofs/mitades.md#cuánto-cuesta-cambiar-el-corte) descarta de uno a siete cambios para esta hipótesis. Con ocho, $B[T]$ debe ser conexo y cumplir
+
+$$e_B(T)-e_{\bar B}(T)=8+\sum_{v\in T}(d_B(v)-5).$$
+
+Clasificar los casos posibles antes de enumerarlos. Si conservan 682, medir el emparejamiento y certificar los puentes. Si permitimos perder $d$ aristas, el umbral baja a $87-d$. Una respuesta negativa para ocho vértices deja abiertos los cambios mayores y las otras familias de mitades.

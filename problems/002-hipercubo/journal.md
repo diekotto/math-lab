@@ -159,8 +159,57 @@ python3 experiments/contraste_intercambios.py < "$datos"
 python3 experiments/controles_intercambios.py < "$datos"
 ```
 
-El [verificador](experiments/verificar_intercambios.py) permuta las coordenadas en cadenas de nueve bits y comprueba los pares y los 4608 cuadrados de cada construcción. El [contraste](experiments/contraste_intercambios.py) busca los lados comunes en la mitad alta original mediante la inversa $P_{ij}(x \oplus t)$ y calcula el flujo máximo. Coinciden fila por fila. Un primer intento de contraste transformaba también los puentes antiguos y produjo una arista inválida (3, 4). Se descartó y se repitió el cálculo completo usando solo las aristas internas y los puentes nuevos.
+El [verificador](experiments/verificar_intercambios.py) permuta las coordenadas en cadenas de nueve bits y comprueba los pares y los 4608 cuadrados de cada construcción. El [contraste](experiments/contraste_intercambios.py) busca los lados comunes en la mitad alta original mediante la inversa $P_{ij}(x \oplus t)$ y calcula el flujo máximo. Coinciden fila por fila. Según la nota de aquella sesión, un primer intento de contraste transformaba también los puentes antiguos y produjo una arista inválida (3, 4). No se conservó el código de ese intento. Se descartó y se repitió el cálculo completo usando solo las aristas internas y los puentes nuevos.
 
 Los [controles](experiments/controles_intercambios.py) revisan las imágenes de los 256 vértices para cada intercambio y comprueban que ambos programas rechazan cinco alteraciones. En el mejor caso, ninguna de las 130816 parejas tiene dos vecinos comunes.
 
 **Nivel 1 · Exclusión local.** Entre las 7424 transformaciones probadas de esta pareja, solo la identidad conserva 1532 aristas. Siguen abiertas otras permutaciones y otras parejas. No se ha establecido novedad. [Próxima comparación](roadmap.md#2-recolocar-una-mitad).
+
+## 18 de diciembre de 2026 · Otras ocho mitades
+
+**Ruta A · ¿Alguna de las otras ocho caras de 682 admite 169 puentes con la mitad baja del corte 0?** El máximo entre las 2048 posiciones es 141. Se alcanza una sola vez, al fijar el bit 2 en cero y aplicar XOR con 2 tras borrar ese bit. El certificado muestra 115 aristas comunes disjuntas y 141 puentes compatibles. El total es $682+682+141=1505$.
+
+| Bit fijo en la cara elegida | Valor | Máximo de puentes | Máscaras que lo alcanzan |
+|---:|---:|---:|---|
+| 1 | 1 | 137 | 4, 62 |
+| 2 | 0 | 141 | 2 |
+| 3 | 0 | 137 | 0 |
+| 4 | 0 | 135 | 14, 61, 146, 154 |
+| 5 | 1 | 137 | 30 |
+| 6 | 1 | 137 | 14 |
+| 7 | 0 | 135 | 103, 121, 144, 213, 236, 241, 247 |
+| 8 | 0 | 135 | 28, 187, 203 |
+
+El [generador](experiments/otras_mitades.py) elige en cada corte la única cara de 682, conserva el orden de los bits libres y aplica las 256 máscaras. Se vuelven a elegir todos los puentes. No apareció el criterio de parada de 169 y se agotaron los ocho bloques. El ensayo anterior de intercambios alcanzaba 144 puentes y la posición original de Bil812, 168.
+
+**Reproducción.** Python 3.15.3, biblioteca estándar, un proceso local por paso y sin azar. Desde esta carpeta, la generación tardó 0,95 s, la verificación 1,06 s y el contraste 2,31 s. Dos ejecuciones dieron certificados idénticos. El [resumen](experiments/otras_mitades.tsv) conserva las frecuencias y el SHA-256 de cada bloque. Cada fila de certificados empieza por el bit fijo y su valor, seguidos del [formato de los desplazamientos](#18-de-diciembre-de-2026--los-256-desplazamientos).
+
+```bash
+set -euo pipefail
+datos="$(mktemp)"
+trap 'rm -f "$datos"' EXIT
+python3 experiments/otras_mitades.py > "$datos"
+python3 experiments/verificar_otras_mitades.py < "$datos" | cmp - experiments/otras_mitades.tsv
+python3 experiments/contraste_otras_mitades.py < "$datos"
+python3 experiments/controles_otras_mitades.py < "$datos"
+```
+
+El [verificador](experiments/verificar_otras_mitades.py) numera por orden creciente los vértices de cada cara, comprueba los pares y revisa los 4608 cuadrados. El [contraste](experiments/contraste_otras_mitades.py) invierte el desplazamiento, reinserta el bit fijo y calcula el flujo máximo. Coinciden en las 2048 filas. Los [controles](experiments/controles_otras_mitades.py) revisan las 18 proyecciones y seis alteraciones. Reconstruyen el mejor caso con dos colores y comprueban que ninguna de las 130816 parejas tiene dos vecinos comunes.
+
+**Nivel 1 · Comprobada para esta muestra.** En todas las posiciones, el mayor de [dos grupos de puentes compatibles](proofs/mitades.md#dos-grupos-de-puentes-compatibles) alcanzó el óptimo certificado. Ambos grupos tienen tamaño impar por la paridad de las aristas en cada dirección. Si alguno llega a 169, tendremos una construcción. Que ambos queden por debajo solo descarta la posición si además se justifica una cota superior. La novedad queda por estudiar. [Próximo ensayo](roadmap.md#2-recolocar-una-mitad).
+
+## 18 de diciembre de 2026 · Variar el corte
+
+**Ruta A · ¿Podemos modificar localmente la mitad alta de Bil812 sin perder sus 682 aristas?** La [revisión de los intercambios](review/2026-12-18-intercambios.md) propuso escribir $B=A\triangle\delta S$ y cambiar algunos vértices de $S$. La [prueba](proofs/mitades.md#el-corte-entre-las-dos-mitades) justifica la representación y excluye todos los cambios de uno a siete vértices que conserven 682. La clave para seis y siete es que un ciclo de seis lados en la mitad obliga a que falte una cuerda del cubo.
+
+**Datos.** En el corte 0, tomando $0\in S$, hay 120 vértices en $S$, 504 aristas en el corte, 430 comunes y 88 pares en un emparejamiento máximo. En cada mitad hay 301 cuadrados con un lado y 1491 con tres. Al cambiar un vértice, quedan 680 aristas en 174 casos, 678 en 80 y 676 en dos.
+
+**Reproducción.** Python 3.15.3, biblioteca estándar, sin azar. El [programa](experiments/corte_delta.py) reconstruye el corte, contrasta sus 1024 posibles aristas y comprueba los 256 cambios individuales. Como control de la prueba examina los 4096 subgrafos de $Q_3$. En los 128 con todas las caras impares comprueba la desigualdad interna para los conjuntos de seis y siete vértices. La demostración cubre también un séptimo vértice fuera del subcubo.
+
+```bash
+python3 experiments/corte_delta.py
+```
+
+**Auditoría.** Repetidos los 256 desplazamientos, los 7168 intercambios y las 2048 posiciones de las otras caras. Se mantienen los máximos. Los nuevos controles detectan [las 13 omisiones ensayadas](review/2026-12-18-intercambios.md#corrección-y-segunda-comprobación).
+
+**Alcance.** Resultado local con prueba escrita y datos comprobados en Python. Lean sigue comprobando el testigo de 1532. Quedan abiertas la novedad y la posibilidad de compensar pérdidas interiores con más puentes. [Siguiente jugada](roadmap.md#2-recolocar-una-mitad) · Caracterizar los cambios de ocho vértices que podrían conservar las 682 aristas antes de ampliar la búsqueda.

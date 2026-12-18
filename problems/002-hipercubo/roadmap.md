@@ -2,7 +2,7 @@
 
 # Romper todos los cuadrados · Hoja de ruta
 
-**Ruta A en curso · 18 de diciembre de 2026.** [Último ensayo](journal.md#18-de-diciembre-de-2026--los-28-intercambios) · [Enunciado](README.md) · [Antecedentes](literature.md)
+**Ruta A en curso · 18 de diciembre de 2026.** [Último resultado](journal.md#18-de-diciembre-de-2026--variar-el-corte) · [Enunciado](README.md) · [Antecedentes](literature.md)
 
 ## 1. Elegir una ruta
 
@@ -15,7 +15,7 @@ El máximo está entre 1532 y 1534 según las [cotas de partida](literature.md#p
 | [C · Descartar 1533](rutas/descartar-1533.md) | El máximo es 1532. También resuelve B. | Pendiente |
 | [D · Construir 1534](rutas/construir-1534.md) | Se alcanza la cota superior. También resuelve A. | Pendiente |
 | [E · Validar 1532 en Lean](rutas/validar-1532.md) | Una prueba formal conecta la lista conocida con el enunciado matemático. | Comprobaciones locales superadas |
-| [F · Automatizar los certificados de puentes](rutas/certificar-puentes.md) | Otros pueden verificar el máximo para dos mitades dadas. | Traslaciones e intercambios del corte 0 |
+| [F · Automatizar los certificados de puentes](rutas/certificar-puentes.md) | Otros pueden verificar el máximo para dos mitades dadas. | Nueve parejas de caras de Bil812 |
 
 A y C son incompatibles, igual que B y D. Si aparece una construcción que contradice una exclusión, auditar las dos antes de seguir. E y F tienen que justificar su aportación propia, incluso si funcionan perfectamente.
 
@@ -23,7 +23,9 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 
 - [x] 2026-12-18 · [Certificar los 256 desplazamientos del corte 0](journal.md#18-de-diciembre-de-2026--los-256-desplazamientos). Solo la identidad admite 168 puentes. Las otras posiciones admiten como máximo 138.
 - [x] 2026-12-18 · [Comprobar los 28 intercambios con sus desplazamientos](journal.md#18-de-diciembre-de-2026--los-28-intercambios). El mejor de los 7168 casos solo alcanza 144 puentes.
-- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Mantener la mitad baja del corte 0 y probar como mitad alta las ocho caras de 682 aristas de los otros cortes. ¿Alguna admite 169 puentes?
+- [x] 2026-12-18 · [Probar otras ocho mitades altas](journal.md#18-de-diciembre-de-2026--otras-ocho-mitades). El máximo de las 2048 posiciones fue 141 puentes.
+- [x] 2026-12-18 · [Reconstruir el corte y acotar los cambios pequeños](journal.md#18-de-diciembre-de-2026--variar-el-corte). Cambiar de uno a siete vértices deja como máximo 680 aristas en la mitad alta original.
+- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). ¿Puede un cambio de ocho vértices conservar 682 aristas? Clasificar primero los subgrafos conexos que podrían lograrlo y estimar el coste de probarlos.
 
 Al explorar una idea lateral, anotar en el [diario](journal.md) qué paso de la ruta podría resolver y qué observación permitiría decidir si merece la pena seguir. Antes de ampliar el cálculo, estimar recursos con una muestra y proponer un límite de parada.
 

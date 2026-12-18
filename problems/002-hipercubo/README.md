@@ -28,6 +28,6 @@ python3 experiments/mitades.py
 python3 experiments/contraste.py
 ```
 
-**Ruta A en curso.** [Los nueve cortes](journal.md) ya tienen todos los puentes que admiten. En el corte 0, ni los desplazamientos ni los [28 intercambios de direcciones](journal.md#18-de-diciembre-de-2026--los-28-intercambios) mejoran las 1532 aristas. Queda por [cambiar de mitad alta](rutas/construir-1533.md).
+**Ruta A en curso.** [Los nueve cortes](journal.md) ya tienen todos los puentes que admiten. En el corte 0, ni los desplazamientos ni los [28 intercambios de direcciones](journal.md#18-de-diciembre-de-2026--los-28-intercambios) mejoran las 1532 aristas. Al [cambiar de mitad alta](journal.md#18-de-diciembre-de-2026--otras-ocho-mitades), el mejor caso llega a 1505. Ahora variamos [el corte entre las mitades originales](proofs/mitades.md#el-corte-entre-las-dos-mitades). Para mantener 682 aristas en la mitad alta hay que cambiar al menos ocho vértices.
 
 🧩 **Automatizable con Lean** · [Palomar](https://palomar-registry.org/about) puede registrar una prueba formal tras comprobarla y superar su revisión automática. Adaptar 1532 a [SqueezeBench](https://github.com/leansolving/SqueezeBench/tree/main/SqueezeBench/Problems/HypercubeC4) sería otra partida.

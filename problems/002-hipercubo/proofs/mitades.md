@@ -40,3 +40,49 @@ Con 1534 el déficit sería 4. Al menos catorce caras y al menos cinco parejas c
 ## Alcance del primer ensayo
 
 En el [corte 0 de Bil812](../journal.md) hay 88 pares disjuntos y 168 puentes compatibles. Cambiar solo los puentes no permite ganar. El argumento tampoco permite ganar si solo quitamos aristas interiores y reajustamos puentes. Quitar $k$ aristas destruye como máximo $k$ de esos pares y recupera a lo sumo $k$ puentes. Recolocar una mitad sí puede cambiar la intersección sin perder aristas.
+
+## Dos grupos de puentes compatibles
+
+Supongamos que en cada mitad **todos los cuadrados tienen uno o tres lados**. Esto se cumple en las caras de [la lista de Bil812](../journal.md) y se conserva al permutar bits o aplicar XOR. La condición es más fuerte que la de la partida.
+
+Queremos asignar un color $c(x)$ en $\{0,1\}$ a cada posición. Al recorrer una arista del cubo cambiamos de color si las dos mitades coinciden sobre ella, tanto si ambas la tienen como si ambas la omiten. En aritmética módulo dos, para los indicadores $a,b$ de presencia en cada mitad,
+
+$$c(x)+c(y)=1+a(xy)+b(xy) \pmod 2.$$
+
+La regla es consistente. Alrededor de un cuadrado la suma de la derecha es par, porque hay cuatro unos constantes y cada mitad aporta un número impar de lados. Por tanto, intercambiar dos pasos consecutivos en direcciones distintas conserva el color final. Dos pasos consecutivos en la misma dirección se cancelan. Ordenando los pasos y cancelando repeticiones, todo camino desde cero hasta $x$ da el mismo color.
+
+Cada arista común cambia el color. Por eso podemos colocar puentes en **todos** los vértices de cualquiera de los dos colores sin cerrar un cuadrado. El grupo mayor da una cota inferior constructiva. Para certificar que es óptima basta un emparejamiento común que cubra el grupo menor. Esto se comprobó en las [2048 posiciones](../journal.md#18-de-diciembre-de-2026--otras-ocho-mitades).
+
+**Por qué salen tamaños impares.** Sumamos la igualdad en las 128 aristas de una misma dirección. Cada vértice aparece una vez. Por tanto, la paridad del tamaño del grupo 1 es la suma módulo dos de los recuentos de aristas de ambas mitades en esa dirección. El otro grupo tiene la misma paridad porque hay 256 posiciones.
+
+En cada dirección la mitad fija tiene un número par de aristas y cada una de las ocho alternativas tiene un número impar, según [los controles](../experiments/controles_otras_mitades.py). Así, incluso tras permutar las direcciones, cada grupo tendrá tamaño impar. La paridad por sí sola no determina el máximo de puentes si el grupo mayor deja de ser óptimo.
+
+## El corte entre las dos mitades
+
+Trabajamos en el corte 0 de Bil812. Llamamos $A$ a la mitad baja y $B$ a la alta, ambas en las mismas coordenadas de $Q_8$. Escribimos $\delta S$ para las aristas de $Q_8$ con un extremo en $S$ y otro fuera, y $\triangle$ para la diferencia simétrica.
+
+**Representación.** Si cada cuadrado tiene uno o tres lados en cada mitad, entonces $B=A\triangle\delta S$ para algún conjunto de vértices $S$, único salvo complemento. En efecto, cada cuadrado tiene un número par de lados en $A\triangle B$. Partimos de $0\in S$ y cambiamos de pertenencia al cruzar una arista de la diferencia. Intercambiar dos pasos consecutivos en direcciones distintas conserva el resultado por esa paridad. Cancelar dos pasos iguales también. Así la pertenencia es independiente del camino, y la elección en cero determina todo el cubo. Equivale a sumar la paridad del vértice al [color anterior](#dos-grupos-de-puentes-compatibles), salvo complementar el resultado.
+
+Cambiar la pertenencia de los vértices de $T$ da $B'=A\triangle\delta(S\triangle T)=B\triangle\delta T$. Todo cuadrado cruza un corte un número par de veces, así que sigue teniendo uno o tres lados. Además $|\delta T|$ es par porque los grados del cubo son ocho y cada arista interna cuenta dos veces. Por tanto $|B'|$ siempre es par. Esta familia no cubre la búsqueda de caras de 681.
+
+### Cuánto cuesta cambiar el corte
+
+En la lista estudiada, [el cálculo](../experiments/corte_delta.py) comprueba $|S|=120$, $|\delta S|=504$, $|A\cap B|=430$ y $\nu(A\cap B)=88$. En $B$ hay 174 vértices de grado 5, 80 de grado 6 y dos de grado 7. Cambiar solo $v$ añade las aristas ausentes incidentes y retira las presentes. La variación es $8-2d_B(v)$, de modo que quedan 680, 678 o 676 aristas, respectivamente.
+
+Sean $e_B(T)$ y $e_{\bar B}(T)$ los números de aristas internas de $T$ presentes y ausentes en $B$, contando solo aristas de $Q_8$. Al sumar las variaciones individuales se cuentan dos veces las internas, que en realidad no cambian. Corrigiéndolas obtenemos
+
+$$
+|B'|-|B|=\sum_{v\in T}(8-2d_B(v))+2e_B(T)-2e_{\bar B}(T)
+\le 2\big(e_B(T)-e_{\bar B}(T)-|T|\big).
+$$
+
+**Lema local.** Para $1\le |T|\le 7$ se cumple $|B'|\le 680$. Basta probar $e_B(T)-e_{\bar B}(T)\le |T|-1$.
+
+- Si $B[T]$ es un bosque, tiene a lo sumo $|T|-1$ aristas. Esto cubre hasta cinco vértices, porque $B$ es bipartito y no tiene cuadrados completos.
+- Si hay un ciclo, debe tener longitud seis. Carece de cuerdas en $B$, pues una cuerda cerraría un cuadrado. Un posible séptimo vértice tiene a lo sumo un vecino en el ciclo. Dos vecinos tendrían la misma paridad y estarían a distancia dos en el ciclo, formando otro cuadrado completo con ese vértice. Así $e_B(T)\le |T|$.
+- Queda probar que al menos una arista del cubo entre los vértices del ciclo está ausente en $B$. El ciclo usa exactamente tres direcciones, pues cambia cada bit un número par de veces y dos direcciones solo dan cuatro vértices. En ese $Q_3$ quedan fuera del ciclo dos vértices de paridad opuesta. Si son adyacentes, entre los seis del ciclo quedan $12-2\cdot3+1=7$ aristas del cubo. La séptima es una cuerda ausente en $B$.
+- Si los dos vértices omitidos son antípodas, las seis aristas del ciclo agotan las internas. En cada una de las tres caras que pasan por un vértice omitido hay dos lados del ciclo. Para que la cara tenga tres lados, de cada pareja de aristas incidentes en ese vértice debe estar presente exactamente una. Eso es imposible para tres aristas. Queda descartado este caso.
+
+La prueba usa el grado mínimo de la mitad de partida y la paridad de sus cuadrados. Para conservar 682 cambiando ocho vértices, $B[T]$ debe ser conexo. Si tuviera varias componentes, aplicaríamos la desigualdad estricta a cada una, y las aristas ausentes entre componentes solo aumentarían la pérdida.
+
+**Alcance.** Para compensar una pérdida de aristas interiores necesitaríamos más puentes. Si $d=682-|B'|$, el [máximo total](#con-las-mitades-fijas) es $1620-d-\nu(A\cap B')$. Llegar a 1533 equivale a $\nu(A\cap B')\le 87-d$. El lema excluye cambios pequeños que mantengan las 682 aristas, sin resolver la pregunta general.
