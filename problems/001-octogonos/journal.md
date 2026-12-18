@@ -192,3 +192,35 @@ Desde esta carpeta se ejecutó `.venv/bin/python -B experiments/fichas.py` con P
 **Contraste.** Se reconstruyeron las dos órbitas desde sus representantes. Se comprobaron 640 y 25 088 conjuntos distintos de marcas sin parejas dobles con el grafo geométrico. Al recorrer ciclos simples y sumar sus pasos en el plano, 40 y 0 conjuntos, respectivamente, presentaron una vuelta en los destinos de los excesos. La inversión de la última S de la primera fila deja intacta la cobertura y rompe la vuelta en las bandas de 5, 11, 17, 23 y 29. Solo se usa la optimalidad conocida de 5 y 11 para el contraejemplo.
 
 **Siguiente comprobación.** Volver a la revisión humana de la propuesta de 165 y 192 para OEIS. La cota inferior de la familia sigue abierta y no condiciona esa ampliación.
+
+## 18 de diciembre de 2026 · Pausa de la partida
+
+Se aparcan la investigación y la vía editorial por el trabajo de validación que supone OEIS. Sin envío. Conservamos la [prueba de 165 para 11 × 11](proofs/once.md), la [prueba de 35 para 5 × 5](proofs/cinco.md) y la [construcción para 6k + 5](review/2026-12-18-octogonos-a-mano.md). La cota inferior general sigue abierta. No se repitieron los cálculos al pausar.
+
+**Al retomar.** ¿Puede haber 390 marcas en 17 × 17? Las [salidas guardadas](experiments/resultados/) dejan el mínimo entre 388 y 391. Antes de ampliar el cálculo, buscar una restricción por filas que no presuponga una vuelta de los excesos. Cerrar 17 solo resolvería ese caso.
+
+## 18 de diciembre de 2026 · ¿Basta el álgebra para excluir 164?
+
+Entrada posterior a la pausa. No cambia la decisión sobre OEIS.
+
+Se relajó el [modelo de fichas](review/2026-12-18-octogonos-a-mano.md#10-forman-siempre-los-excesos-una-línea-cerrada) permitiendo cantidades enteras de fichas, también negativas. Toda solución real es una solución con signo. La [nota](proofs/invariante.md) explica la reducción, el argumento de pesos y los controles.
+
+```bash
+.venv/bin/python -B experiments/invariante.py           # 20 s, condición exacta módulo 2967
+.venv/bin/python -B experiments/invariante_primos.py    # 21 s, pesos módulo 23 y 43
+.venv/bin/python -B experiments/estructura.py           # 5 s, comprobaciones del modelo de fichas
+```
+
+Python 3.15.3, OR-Tools 10.0.0rc1 y NumPy 2.5.5 del entorno. Las tres ejecuciones terminaron sin error.
+
+**Resultado.** En 11 × 11 ningún conjunto de 2, 5 u 8 parejas libres es compatible con fichas enteras. Una solución de 164 marcas sin parejas dobles deja exactamente 8, luego a(11) ≥ 165. Esta exclusión no usa los perfiles ni el cierre de filas. Comparte con la [prueba principal](proofs/once.md) el lema de intercambio y las desigualdades de las parejas vacías.
+
+**Dos implementaciones.** [invariante.py](experiments/invariante.py) invierte con fracciones exactas el operador que queda al eliminar B y comprueba una congruencia módulo D = 2967 = 3 · 23 · 43. [invariante_primos.py](experiments/invariante_primos.py) calcula por Gauss los pesos módulo 23 y 43 con suma cero en cada pieza, de dimensiones 8 y 4, y exige que los huecos sumen cero. Ambas trasladan un hueco al origen y cruzan tríos con cuartetos.
+
+**Controles.** Los 5 y 11 huecos de la banda son compatibles y dejan de serlo al quitar uno. En 5 no hay conjuntos de 2 y sí de 5. En 7 los hay de 5, igual que al resolver la relajación con CP-SAT. En 11, con seis huecos y sin la parte módulo 3, las dos implementaciones devuelven los mismos 1593 conjuntos, que incluyen las 1401 parejas de piezas disjuntas esperadas. La segunda comprueba además que examina 2 · 137 085 620 cuartetos. Su primera versión repartía mal las casillas entre los dos lados y el control de las 1401 parejas lo detectó antes de dar ningún resultado por bueno.
+
+**Otras comprobaciones de [estructura.py](experiments/estructura.py).** El modelo de fichas reproduce a(3)…a(12) con CP-SAT. Los patrones sin huecos son 6 para 3 y 9, 36 para 6 y 12 y ninguno para 4, 5 y 7, siempre con las A en diagonales rectas. El exceso mínimo dentro de k filas consecutivas es 0, 0, 1, 1, 5 para 5 y 0, 0, 1, 2, 2, 2, 8 para 7. Una cota fila a fila no puede dar n excesos.
+
+**Dudas abiertas.** Todo el código es de esta sesión y del mismo autor. Falta la revisión humana de la reducción. CP-SAT no cerró la relajación entera en 11 en 240 s, con mejor valor 11 y cota 5. En 7 la relajación da 5 y el mínimo real es 8, así que el argumento no siempre es ajustado. Para 17, D = 2 · 3 · 101 · 409 y habría que excluir hasta 14 huecos, fuera del alcance de esta búsqueda. No se ha buscado bibliografía sobre este argumento en el grafo.
+
+**Siguiente comprobación.** Al retomar, revisar a mano el lema de pesos y la tabla de piezas de la [nota](proofs/invariante.md). Después, buscar por qué menos de n huecos no pueden sumar cero cuando n = 6k + 5.
