@@ -28,6 +28,6 @@ python3 experiments/mitades.py
 python3 experiments/contraste.py
 ```
 
-**Resultado inicial.** [Los nueve cortes](journal.md) ya tienen todos los puentes que admiten. Al retomar, seguiremos la [ruta A para construir 1533](rutas/construir-1533.md).
+**Ruta A en curso.** [Los nueve cortes](journal.md) ya tienen todos los puentes que admiten. En el corte 0, [desplazar una mitad](journal.md#18-de-diciembre-de-2026--los-256-desplazamientos) tampoco mejora las 1532 aristas. Queda por probar el [intercambio de direcciones](rutas/construir-1533.md).
 
 🧩 **Automatizable con Lean** · [Palomar](https://palomar-registry.org/about) puede registrar una prueba formal tras comprobarla y superar su revisión automática. Adaptar 1532 a [SqueezeBench](https://github.com/leansolving/SqueezeBench/tree/main/SqueezeBench/Problems/HypercubeC4) sería otra partida.

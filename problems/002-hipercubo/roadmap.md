@@ -2,7 +2,7 @@
 
 # Romper todos los cuadrados · Hoja de ruta
 
-**En pausa desde el 18 de diciembre de 2026.** [Punto de retorno](journal.md#18-de-diciembre-de-2026--pausa-de-la-partida) · [Enunciado](README.md) · [Antecedentes](literature.md)
+**Ruta A en curso · 18 de diciembre de 2026.** [Último ensayo](journal.md#18-de-diciembre-de-2026--los-256-desplazamientos) · [Enunciado](README.md) · [Antecedentes](literature.md)
 
 ## 1. Elegir una ruta
 
@@ -10,18 +10,19 @@ El máximo está entre 1532 y 1534 según las [cotas de partida](literature.md#p
 
 | Ruta | Qué resolvería | Estado |
 |---|---|---|
-| [A · Construir 1533](rutas/construir-1533.md) | Sí caben. Junto con B fijaría el máximo en 1533. | Elegida para retomar |
+| [A · Construir 1533](rutas/construir-1533.md) | Sí caben. Junto con B fijaría el máximo en 1533. | En curso |
 | [B · Descartar 1534](rutas/descartar-1534.md) | La cota superior baja a 1533. | Pendiente |
 | [C · Descartar 1533](rutas/descartar-1533.md) | El máximo es 1532. También resuelve B. | Pendiente |
 | [D · Construir 1534](rutas/construir-1534.md) | Se alcanza la cota superior. También resuelve A. | Pendiente |
 | [E · Validar 1532 en Lean](rutas/validar-1532.md) | Una prueba formal conecta la lista conocida con el enunciado matemático. | Comprobaciones locales superadas |
-| [F · Automatizar los certificados de puentes](rutas/certificar-puentes.md) | Otros pueden verificar el máximo para dos mitades dadas. | Nueve cortes comprobados |
+| [F · Automatizar los certificados de puentes](rutas/certificar-puentes.md) | Otros pueden verificar el máximo para dos mitades dadas. | Verificador para los desplazamientos del corte 0 |
 
 A y C son incompatibles, igual que B y D. Si aparece una construcción que contradice una exclusión, auditar las dos antes de seguir. E y F tienen que justificar su aportación propia, incluso si funcionan perfectamente.
 
 ## 2. Recolocar una mitad
 
-- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Probar los 256 desplazamientos por XOR de la mitad alta del corte 0 de Bil812. ¿En alguna posición caben 169 puentes en vez de 168?
+- [x] 2026-12-18 · [Certificar los 256 desplazamientos del corte 0](journal.md#18-de-diciembre-de-2026--los-256-desplazamientos). Solo la identidad admite 168 puentes. Las otras posiciones admiten como máximo 138.
+- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Intercambiar dos de las ocho direcciones de la mitad alta y probar los desplazamientos de cada intercambio. ¿Alguna posición admite 169 puentes?
 
 Al explorar una idea lateral, anotar en el [diario](journal.md) qué paso de la ruta podría resolver y qué observación permitiría decidir si merece la pena seguir. Antes de ampliar el cálculo, estimar recursos con una muestra y proponer un límite de parada.
 

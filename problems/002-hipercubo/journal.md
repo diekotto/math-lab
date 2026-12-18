@@ -83,3 +83,44 @@ Al quitar una arista y pedir 1531 al generador, falló únicamente `longitud` en
 Sigue abierta [la pregunta de las 1533 aristas](README.md#qué-sabemos-y-cómo-se-gana). Hemos reproducido las 1532 de Bil812 y verificado en Lean las comprobaciones sobre esa lista. En los nueve cortes de ese ejemplo, manteniendo fijas las mitades, [los puentes ya son óptimos](proofs/mitades.md). Esto solo descarta cambiar los puentes en esos cortes.
 
 Al retomar, [probar los 256 desplazamientos por XOR de la mitad alta del corte 0](roadmap.md#2-recolocar-una-mitad). Las dos mitades tienen 682 aristas cada una. Buscamos pasar de 168 a 169 puentes. La búsqueda queda pendiente.
+
+## 18 de diciembre de 2026 · Los 256 desplazamientos
+
+**Ruta A · ¿Caben 169 puentes al desplazar la mitad alta del corte 0?** El máximo es 168 y solo se alcanza en la posición original. Las mejores máscaras no nulas son 117 y 121, con 138 puentes. Se han comprobado las 256 posiciones sin podas, con libertad para volver a elegir todos los puentes.
+
+| Máximo de puentes | Máscaras | Total de aristas |
+|---:|---:|---:|
+| 168 | 1 | 1532 |
+| 138 | 2 | 1502 |
+| 136 | 10 | 1500 |
+| 134 | 12 | 1498 |
+| 132 | 42 | 1496 |
+| 130 | 66 | 1494 |
+| 128 | 123 | 1492 |
+
+**Reproducción.** Desde esta carpeta, Python 3.15.3, biblioteca estándar, sin azar. El primer comando regenera los certificados y compara los bytes con los guardados. El segundo los verifica sin importar el generador ni calcular emparejamientos. En local tardaron unos 0,14 y 0,18 segundos respectivamente.
+
+```bash
+set -euo pipefail
+python3 experiments/desplazamientos.py | cmp - experiments/desplazamientos.txt
+python3 experiments/verificar_desplazamientos.py
+```
+
+**Cómo se calcula.** Al quitar el bit 0, cada mitad tiene vértices de 0 a 255. Para cada máscara $t$, el [generador](experiments/desplazamientos.py) aplica $x \mapsto x \oplus t$ a la mitad alta y empareja aristas comunes. Para elegir los puentes parte de los vértices de paridad impar y añade los de paridad par sin pareja. Cada vez que alcanza un vecino impar desde un par añadido, sustituye ese impar por su pareja. El certificado permite comprobar directamente el resultado.
+
+**Cómo se audita.** Cada [fila](experiments/desplazamientos.txt) contiene la máscara decimal, los puentes como entero hexadecimal (bit $x$ para la posición $x$) y las aristas comunes disjuntas en formato `x-y`. El [verificador](experiments/verificar_desplazamientos.py) fija la lista original por SHA-256. Para cada par busca los dos lados en las coordenadas originales. Al extremo bajo $2x$ le corresponde el alto $2(x \oplus t)+1$. Comprueba que los pares no comparten extremos, reconstruye el grafo desplazado y revisa sus 4608 cuadrados. Si hay $m$ pares, a lo sumo caben $256-m$ puentes. En cada fila se exhiben exactamente esos puentes. [Prueba del criterio](proofs/mitades.md#con-las-mitades-fijas).
+
+**Controles.** Se contrastó la elección de puentes en los 4096 subgrafos de un cubo de dimensión tres con los demás vértices aislados. El verificador rechazó seis alteraciones por separado. Faltaba una fila, se repetía una máscara, un par no era común, se repetía un par, faltaba un par o los puentes cerraban un cuadrado pese a conservar el recuento.
+
+**Nivel 1 · Comprobada para esta familia.** Cualquier desplazamiento distinto de cero deja el total en 1502 aristas o menos. Esto deja abiertas las permutaciones de direcciones y otras parejas de mitades. La exclusión es local y no se ha establecido novedad. [Siguiente ensayo de la ruta A](roadmap.md#2-recolocar-una-mitad).
+
+## 18 de diciembre de 2026 · Revisión de los 256 desplazamientos
+
+¿Resiste el ensayo anterior un cálculo hecho de otra manera? Sí. La [revisión](review/2026-12-18-desplazamientos.md) reproduce los certificados byte a byte y los contrasta con un [programa independiente](experiments/contraste_desplazamientos.py) que usa flujo máximo y vecinos comunes. Coinciden las 256 filas. [Los controles](experiments/controles_desplazamientos.py) exigen que ambos programas rechacen once alteraciones por el motivo esperado y comprueban los puentes en los 4096 subgrafos de $Q_3$.
+
+```bash
+python3 experiments/contraste_desplazamientos.py    # 1,1 s
+python3 experiments/controles_desplazamientos.py    # 1,5 s
+```
+
+El nivel 1 se mantiene con el mismo alcance. Son 256 de las 10 321 920 transformaciones relativas de una pareja de mitades. [Corregimos los controles](review/2026-12-18-desplazamientos.md#controles-de-regresión) y separamos el coste de generación del de verificación. La [siguiente jugada](roadmap.md#2-recolocar-una-mitad) no cambia.

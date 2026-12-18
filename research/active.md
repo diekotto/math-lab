@@ -1,10 +1,10 @@
-# Partida en pausa · 002 · Romper todos los cuadrados
+# Partida activa · 002 · Romper todos los cuadrados
 
 18 de diciembre de 2026 · [Objetivo G](../problems/002-hipercubo/README.md) · [Hoja de ruta](../problems/002-hipercubo/roadmap.md) · [Diario](../problems/002-hipercubo/journal.md) · [Otros candidatos](candidates.md) · [Fuentes y formas de verificación](sources.md)
 
 **¿Caben 1533 aristas sin cuadrados en el hipercubo de dimensión nueve?** Comprobadas 1532. En los nueve cortes del ejemplo, cambiar solo los puentes no basta. En el corte 0 las dos mitades tienen 682 aristas y admiten 168 puentes. Falta uno.
 
-**Al retomar** · [Punto de pausa](../problems/002-hipercubo/journal.md#18-de-diciembre-de-2026--pausa-de-la-partida) · [Recolocar una mitad](../problems/002-hipercubo/roadmap.md#2-recolocar-una-mitad). Probar los 256 desplazamientos de la mitad alta del corte 0. Si ninguno funciona, seguirán abiertas otras posiciones y otras parejas.
+**Ruta A en curso** · De [los 256 desplazamientos](../problems/002-hipercubo/journal.md#18-de-diciembre-de-2026--los-256-desplazamientos), solo la posición original admite 168 puentes. Las demás admiten a lo sumo 138. Queda por [intercambiar dos direcciones de la mitad alta](../problems/002-hipercubo/roadmap.md#2-recolocar-una-mitad).
 
 ## En pausa · 001 · Calentamiento con octógonos
 
