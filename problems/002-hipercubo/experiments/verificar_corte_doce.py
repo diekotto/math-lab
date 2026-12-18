@@ -9,11 +9,11 @@ from verificar_corte_ocho import verificar
 from verificar_desplazamientos import leer_original
 
 
-def extensiones(cubo, baja, alta):
-    filas = Path(__file__).with_name("corte_once.txt").read_text().splitlines()
+def extensiones(cubo, baja, alta, archivo, tamano, distintas):
+    filas = Path(__file__).with_name(archivo).read_text().splitlines()
     tamanos = {}
     for fila in filas:
-        base = verificar(fila, cubo, baja, alta, 11)
+        base = verificar(fila, cubo, baja, alta, tamano-1)
         grados = Counter()
         for x, y in cubo:
             if ((x, y) in alta) ^ (x in base) ^ (y in base):
@@ -23,19 +23,23 @@ def extensiones(cubo, baja, alta):
             n = 682 + 8 - 2*grados[v]
             if tamanos.setdefault(t, n) != n:
                 raise ValueError("La extensión repetida da tamaños distintos")
-    if len(filas) != 3 or len(tamanos) != 734:
+    if len(filas) != 3 or len(tamanos) != distintas:
         raise ValueError("Cobertura incompleta de las extensiones")
     print("Extensiones distintas", len(tamanos), dict(sorted(Counter(tamanos.values()).items())))
     return {t for t, n in tamanos.items() if n >= 682}
 
 
-if __name__ == "__main__":
+def comprobar_cobertura(tamano, archivo, anterior, distintas):
     original = leer_original()
     baja, alta = ({(x//2, y//2) for x, y in original if x % 2 == y % 2 == v} for v in (0, 1))
     cubo = {(x, y) for x, y in combinations(range(256), 2) if (x ^ y).bit_count() == 1}
-    filas = Path(__file__).with_name("corte_doce.txt").read_text().splitlines()
-    certificados = [verificar(fila, cubo, baja, alta, 12) for fila in filas]
-    candidatos = extensiones(cubo, baja, alta)
-    candidatos.update(barrido(cubo, alta, 12))
+    filas = Path(__file__).with_name(archivo).read_text().splitlines()
+    certificados = [verificar(fila, cubo, baja, alta, tamano) for fila in filas]
+    candidatos = extensiones(cubo, baja, alta, anterior, tamano, distintas)
+    candidatos.update(barrido(cubo, alta, tamano))
     if certificados != sorted(candidatos):
-        raise SystemExit("Los certificados no coinciden con el barrido de doce vértices")
+        raise SystemExit(f"Los certificados no coinciden con el barrido de {tamano} vértices")
+
+
+if __name__ == "__main__":
+    comprobar_cobertura(12, "corte_doce.txt", "corte_once.txt", 734)

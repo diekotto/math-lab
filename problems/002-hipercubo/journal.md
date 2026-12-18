@@ -347,3 +347,39 @@ python3 experiments/controles_corte_doce.py
 ```
 
 **Exclusión local.** No se ha descartado ganar puentes a costa de aristas interiores. La prueba escrita y los cálculos no establecen novedad y no se han formalizado en Lean. [Siguiente jugada](roadmap.md#2-recolocar-una-mitad) · Con trece vértices, probar las 732 extensiones distintas y estudiar los repartos 5 + 8 y 6 + 7.
+
+## 18 de diciembre de 2026 · Trece vértices
+
+**Ruta A · ¿Puede un cambio de trece vértices conservar 682 aristas en la mitad alta y admitir 169 puentes?** Seis cambios conservan 682. Todos tienen reparto 6 + 7. Cuatro admiten 159 puentes y dos admiten 157. El mejor total es **1523 aristas**.
+
+| Origen en el orden de los [certificados de doce](experiments/corte_doce.txt) | Aristas comunes | Pares disjuntos | Máximo de puentes | Total |
+|---|---:|---:|---:|---:|
+| Primera fila + 34 | 436 | 97 | 159 | 1523 |
+| Primera fila + 97 | 436 | 97 | 159 | 1523 |
+| Segunda fila + 95 | 433 | 99 | 157 | 1521 |
+| Nuevo conjunto con mínimo 67 | 428 | 97 | 159 | 1523 |
+| Tercera fila + 157 | 433 | 99 | 157 | 1521 |
+| Nuevo conjunto con mínimo 82 | 434 | 97 | 159 | 1523 |
+
+Los dos conjuntos adicionales son $\{67,68,69,71,72,74,75,76,98,99,194,202,226\}$ y $\{82,86,144,176,208,210,212,214,218,222,240,242,244\}$. En el primero la intersección baja de 430 a 428 aristas, pero el emparejamiento máximo sube de 88 a 97. Reducir el número de aristas comunes no basta para ganar puentes.
+
+**Las 732 extensiones distintas.** La [generación por inversión del corte](experiments/corte_trece.py) y el [contraste por grados exteriores](experiments/verificar_corte_trece.py) coinciden.
+
+| Fila de doce | 678 aristas | 680 | 682 | Extensiones |
+|---|---:|---:|---:|---:|
+| Primera | 85 | 157 | 2 | 244 |
+| Segunda | 85 | 158 | 1 | 244 |
+| Tercera | 85 | 158 | 1 | 244 |
+
+**Los demás conjuntos.** La [prueba](proofs/mitades.md#cambios-de-trece-vértices) descarta 5 + 8. Para 6 + 7, cualquier solución fuera de las extensiones tiene exactamente un vértice de grado seis en la mitad alta original y los demás de grado cinco. El generador examinó tres formas en 5 + 8 y 54 en 6 + 7 sin usar esa última restricción. El contraste por ciclos recorrió 2120 conjuntos, todos de reparto 6 + 7, y recuperó los mismos dos candidatos adicionales.
+
+**Reproducción.** Python 3.15.3 y biblioteca estándar, sin azar. Repetir primero el [ensayo de doce](#18-de-diciembre-de-2026--doce-vértices). Las tres primeras formas de 6 + 7 tardaron 0,35 s y el contraste desde ocho vértices iniciales tardó 0,09 s. Se agotaron las 57 formas y los 256 inicios con un proceso local. El generador tardó 12,19 s y el contraste 0,75 s.
+
+```bash
+set -euo pipefail
+python3 experiments/corte_trece.py | cmp - experiments/corte_trece.txt
+python3 experiments/verificar_corte_trece.py
+python3 experiments/controles_corte_trece.py
+```
+
+**Certificación y alcance.** Los [seis certificados](experiments/corte_trece.txt) contienen las posiciones, la máscara de puentes y los pares que impiden mejorarla. El flujo coincide. Los [controles](experiments/controles_corte_trece.py) reconstruyen cada grafo desde Bil812 y revisan sus 4608 cuadrados. [Revisión interna](review/2026-12-18-corte-trece.md). Quedan abiertas la novedad, la formalización en Lean y la posibilidad de compensar pérdidas interiores con más puentes. [Siguiente jugada](roadmap.md#2-recolocar-una-mitad) · Con catorce vértices hay 1457 extensiones distintas y tres repartos que estudiar.

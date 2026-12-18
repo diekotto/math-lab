@@ -9,18 +9,21 @@ from verificar_desplazamientos import leer_original
 
 
 def conjuntos(vecinos, tamano=10):
-    """Extiende ciclos hasta diez, once o doce vértices con exceso hasta dos."""
+    """Extiende ciclos hasta diez, once, doce o trece vértices."""
+    limite = 1 if tamano == 13 else 2
+    longitud = {10: 10, 11: 10, 12: 12, 13: 8}[tamano]
+
     # Desde un vértice, cerrar un ciclo. Después añadir caminos entre vértices ya incluidos.
     def camino(t, inicio, nuevos, exceso):
         fin = nuevos[-1] if nuevos else inicio
-        # Con once vértices pueden quedar cinco que cierren otro ciclo en el mismo inicio.
-        if nuevos and ((vecinos[fin] & t) - {inicio} or (len(nuevos) == 5 and inicio in vecinos[fin])):
+        # Se puede volver al inicio cerrando un ciclo de seis u ocho aristas.
+        if nuevos and ((vecinos[fin] & t) - {inicio} or (len(nuevos) in (5, 7) and inicio in vecinos[fin])):
             yield from ampliar(t.union(nuevos), exceso)
         if len(t) + len(nuevos) == tamano:
             return
         for v in vecinos[fin] - t:
             coste = exceso + len(vecinos[v]) - 5
-            if coste <= 2 and v not in nuevos:
+            if coste <= limite and v not in nuevos:
                 yield from camino(t, inicio, nuevos + [v], coste)
 
     def ampliar(t, exceso):
@@ -35,11 +38,11 @@ def conjuntos(vecinos, tamano=10):
         if len(p) >= 6 and x in vecinos[y] and p[1] < y:
             yield from ampliar(frozenset(p), exceso)
         # Con doce, si el ciclo mínimo tiene longitud doce, todos los grados en B son cinco.
-        if len(p) == tamano or (len(p) == 10 and (tamano < 12 or exceso > 0)):
+        if len(p) == longitud or (len(p) == 10 and exceso > 0):
             return
         for v in vecinos[y]:
             coste = exceso + len(vecinos[v]) - 5
-            if coste <= 2 and v > x and v not in p:
+            if coste <= limite and v > x and v not in p:
                 yield from ciclos(p + [v], coste)
 
     for x in range(256):
@@ -72,7 +75,7 @@ def barrido(cubo, alta, tamano=10):
         conteo[reparto, n] += 1
         if n >= 682:
             soluciones.append(tuple(sorted(t)))
-    repartos = {10: ((4, 6), (5, 5)), 11: ((5, 6),), 12: ((5, 7), (6, 6))}[tamano]
+    repartos = {10: ((4, 6), (5, 5)), 11: ((5, 6),), 12: ((5, 7), (6, 6)), 13: ((5, 8), (6, 7))}[tamano]
     for reparto in repartos:
         print(reparto, {n: k for (r, n), k in sorted(conteo.items()) if r == reparto})
     return sorted(soluciones)

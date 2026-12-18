@@ -293,3 +293,62 @@ Con $m=15$ hay ciclos de seis y $r\ge1$. Con $m=16$ hay al menos siete ciclos. N
 Se añaden caminos con interiores nuevos. Una componente de los vértices restantes que sea un árbol se trata como en el [caso de once](#contraste-por-extensión-de-ciclos). Si dos hojas se conectan al mismo vértice elegido, el ciclo que cierran solo puede tener longitud seis, por paridad y tamaño. Si queda una componente con un ciclo, ocupa los seis vértices restantes. Debe haber al menos dos enlaces al primer ciclo. Dos enlaces no pueden compartir extremo porque un vértice con dos vecinos en un ciclo de seis cerraría un cuadrado. Un tramo del segundo ciclo entre los enlaces permite continuar el recorrido. Los conjuntos se deduplican y se verifica su tamaño mediante máscaras de aristas.
 
 Ambos métodos dan los mismos [tres certificados](../experiments/corte_doce.txt). Su optimalidad se comprueba por [pares disjuntos y puentes compatibles](#con-las-mitades-fijas). La conclusión solo cubre los cambios de doce que mantienen 682 aristas en la mitad alta.
+
+## Cambios de trece vértices
+
+**Resultado para el corte 0 de Bil812.** Manteniendo fija la mitad baja, exactamente seis cambios de trece vértices conservan las 682 aristas de la mitad alta. Todos tienen reparto 6 + 7. Cuatro admiten 159 puentes y dos admiten 157. Los [certificados](../experiments/corte_trece.txt) y el [diario](../journal.md#18-de-diciembre-de-2026--trece-vértices) identifican cada caso.
+
+### Separar las extensiones
+
+Cada uno de los [tres cambios de doce](#cambios-de-doce-vértices) tiene 244 extensiones. Sus listas no se solapan porque ningún par de conjuntos comparte once vértices. Como antes, invertir el corte de una posición adicional de grado $d$ en la mitad ya cambiada aporta $8-2d$ aristas. De las 732 posiciones probadas, cuatro tienen grado cuatro y las demás tienen grado mayor.
+
+Supongamos ahora que $T$ no es una extensión y alcanza al menos 682. Retirar cualquier vértice deja a lo sumo 680. Con la [notación anterior](#extensiones-y-condición-local) se requiere
+
+$$p_v-q_v\ge2+e_v,\qquad m-r\ge13+s.$$
+
+En particular, $p_v\ge2$. Un vértice de grado interno dos no puede tocar una arista interna ausente. Separamos por paridad en $X,Y$, con $|X|\le|Y|$. Los vecindarios de $Y$ consumen parejas distintas de $X$ porque no hay cuadrados completos. Solo caben 5 + 8 y 6 + 7. En el segundo reparto, sumando la primera desigualdad en $Y$ obtenemos $m-r\ge14$.
+
+El [generador](../experiments/corte_trece.py) aplica la [enumeración por formas](#reparto-6--6-y-enumeración-por-formas) con trece posiciones, margen inicial $m-13$ y ambos tamaños de $X$. Recorre todas las formas sin asumir conexión, con los siguientes recuentos antes de colocarlas en la mitad alta.
+
+| Reparto | $m=14$ | $m=15$ | $m=16$ | $m=17$ | $m=18$ |
+|---|---:|---:|---:|---:|---:|
+| 5 + 8 | 0 | 0 | 2 | 1 | 0 |
+| 6 + 7 | 5 | 18 | 25 | 5 | 1 |
+
+### Reparto 5 + 8
+
+Los ocho vecindarios de $Y$ consumen al menos ocho de las diez parejas de $X$. A lo sumo uno puede tener tamaño tres y ninguno puede tener tamaño cuatro. Por tanto hay al menos siete parejas que corresponden a vecindarios de tamaño dos. Sobre cinco vértices fuerzan un triángulo, como en el [reparto 5 + 7](#reparto-5--7). Su ciclo de seis necesitaría una cuerda ausente que tocara un vértice de grado interno dos en $Y$, imposible.
+
+### Reparto 6 + 7 y cota del exceso
+
+Para contrastar el cálculo sin depender de la lista de formas probaremos que **$m-r=14$ y $s=1$** fuera de las extensiones. Sea $F$ el grafo sobre los seis vértices de $X$ que une a dos cuando tienen un vecino común en $Y$. Cada vecindario de $Y$ aporta una clique de aristas disjuntas de las de las demás. Un triángulo de $F$ o bien procede de un único vecindario o bien usa tres vecinos distintos y determina un ciclo de seis. En este último caso hay [exactamente una cuerda ausente](#cuánto-cuesta-cambiar-el-corte) en el cubo. Los triángulos formados solo por vecindarios de tamaño dos están prohibidos.
+
+Los siete vecindarios consumen al menos siete de las quince parejas. Una terna consume dos parejas adicionales, un grupo de cuatro consume cinco adicionales y uno de cinco ya excedería el presupuesto.
+
+**Sin grupos de cuatro.** Si hay $t$ ternas, $0\le t\le4$, entonces $m=14+t$ y $F$ tiene $7+2t$ aristas. Sea $C$ el número de ciclos de seis, igual al número de triángulos de $F$ menos $t$. Cada cuerda ausente puede servir a lo sumo a tres de esos ciclos. En efecto, su extremo en $Y$ pertenece a una terna, y entre los extremos hay a lo sumo tres caminos de longitud tres. Dos caminos distintos con esos extremos no pueden compartir un vértice interior porque cerrarían un cuadrado. Cada ciclo con esa cuerda usa dos de los caminos.
+
+- Si $t=0$, basta $r\ge0$.
+- Si $t=1$, la terna no puede ser el único triángulo. En tal caso habría a lo sumo tres aristas cruzadas entre la terna y los otros tres vértices, y a lo sumo dos entre estos últimos. Con las tres de la terna sumarían ocho, pero hay nueve. Luego $r\ge1$.
+- Si $t=2$, faltan cuatro aristas de $K_6$. Cada una destruye cuatro de sus veinte triángulos. Al contar los solapamientos, hay que sumar las parejas de aristas faltantes incidentes y restar los triángulos de aristas faltantes. Hay al menos dos parejas incidentes, pues la suma de grados de las cuatro aristas es ocho sobre seis vértices. Si hay un triángulo faltante, es único y ya aporta tres parejas incidentes. Así sobreviven al menos $20-16+2=6$ triángulos, luego $C\ge4$ y $r\ge2$.
+- Si $t=3$, faltan dos aristas, así que $C\ge20-8-3=9$ y $r\ge3$. Si $t=4$, $C=20-4=16$ y $r\ge6$.
+
+Siempre $r\ge t$, de modo que $m-r\le14$.
+
+**Con un grupo de cuatro.** Sea $D$ ese grupo y $a,b$ los dos vértices restantes de $X$. Puede haber a lo sumo una terna.
+
+- Sin terna hay seis parejas. Si una es $ab$, las otras cinco cruzan hacia $D$, por lo que aparece un triángulo de parejas. Si no está $ab$, ambos vértices se unen por parejas a al menos dos puntos de $D$. Dos de esas parejas desde $a$ y el grupo $D$ forman un ciclo de seis. La cuerda debe ir de $a$ al vértice de $Y$ que representa $D$, ya que los otros dos vértices de $Y$ tienen grado dos. Ocurre lo mismo con $b$. Por tanto $r\ge2$ y $m-r\le16-2=14$.
+- Con terna, esta debe ser $\{a,b,z\}$ con $z\in D$. Las cinco parejas restantes conectan $a,b$ con los tres puntos de $D$ distintos de $z$. Al menos dos de esos puntos están unidos por parejas tanto a $a$ como a $b$. Cada uno fuerza una cuerda ausente hacia el vértice que representa la terna. Allí $p_v=3$ y $q_v\ge2$, contradicción.
+
+Así $m-r=14$. La variación de tamaño es $2(14-13-s)$. Si $s=0$, el tamaño sería 684. Cada vértice de $Y$ tendría $p_v-q_v=2$ porque los siete suman catorce. Retirar uno solo costaría dos aristas, dejando un cambio de doce de tamaño 682, contrario a la hipótesis. Por tanto $s=1$. Además, la suma en $Y$ obliga a que el único vértice de grado seis en la mitad original esté en $X$.
+
+### Cobertura del contraste de trece
+
+El [contraste](../experiments/verificar_corte_trece.py) permite exceso acumulado hasta uno. Como cada $e_v$ es no negativo, ningún candidato del caso anterior puede perderse por esta poda.
+
+**Componentes y caminos de unión.** Si $B[T]$ es inconexo o una arista lo desconecta, uno de los lados tiene a lo sumo seis vértices. Debe contener un ciclo, pues a lo sumo un vértice de ese lado podría quedar con grado inferior a dos. Son exactamente seis vértices y forman un ciclo sin cuerdas presentes. Los dos extremos de su cuerda ausente necesitarían grado interno al menos tres. Una única arista hacia el resto no basta. Esto excluye también dos ciclos unidos por un solo camino.
+
+**Ciclo inicial.** Basta partir de ciclos de seis u ocho. Si el ciclo mínimo fuera de diez o doce, no tendría cuerdas presentes y quedarían a lo sumo tres vértices fuera. Una componente exterior tendría al menos dos enlaces al ciclo. Al unirlos dentro de la componente se obtiene un camino de longitud a lo sumo cuatro. Con el arco más corto del ciclo de diez se cerraría un ciclo de longitud a lo sumo nueve. Para doce solo queda un vértice exterior, y se cerraría uno de longitud a lo sumo ocho. Ambos contradicen la minimalidad.
+
+**Extensión.** Mientras queden vértices, cada componente exterior tiene al menos dos enlaces a los elegidos. Un camino simple dentro de la componente une dos de esos enlaces. Si ambos llegan al mismo vértice elegido, el camino cierra un ciclo de seis u ocho porque quedan a lo sumo siete vértices por añadir. El recorrido admite los dos cierres y también los caminos entre vértices distintos. Deduplicamos por las trece posiciones y calculamos el tamaño por máscaras de aristas.
+
+Los dos métodos recuperan los mismos dos conjuntos adicionales. Junto con las cuatro extensiones, sus emparejamientos y puentes compatibles [certifican los seis máximos](#con-las-mitades-fijas). Esto deja abierta la posibilidad de compensar pérdidas interiores con más puentes.

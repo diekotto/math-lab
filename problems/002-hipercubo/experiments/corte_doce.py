@@ -12,14 +12,14 @@ from otras_mitades import cara
 from verificar_desplazamientos import leer_original
 
 
-def formas(n):
+def formas(n, tamano=12):
     # Cada grupo es el vecindario en X de un vértice de Y.
     def completar(grupos, opciones):
-        if len(grupos) == 12-n:
+        if len(grupos) == tamano-n:
             if all(sum(x in g for g in grupos) >= 2 for x in range(n)):
                 yield grupos
             return
-        faltan = 12-n-len(grupos)
+        faltan = tamano-n-len(grupos)
         for i in range(len(opciones)-faltan+1):
             g = opciones[i]
             resto = [h for h in opciones[i+1:] if len(g & h) < 2]
@@ -35,9 +35,9 @@ def formas(n):
         yield grupos
 
 
-def colocar(grupos, vecinos):
-    n = 12-len(grupos)
-    adj = [set() for _ in range(12)]
+def colocar(grupos, vecinos, tamano=12):
+    n = tamano-len(grupos)
+    adj = [set() for _ in range(tamano)]
     for y, grupo in enumerate(grupos, n):
         for x in grupo:
             adj[y].add(x)
@@ -46,8 +46,8 @@ def colocar(grupos, vecinos):
     # Colocar primero los vértices con más vecinos ya fijados.
     orden = []
     anteriores = []
-    while len(orden) < 12:
-        x = max(set(range(12)) - set(orden),
+    while len(orden) < tamano:
+        x = max(set(range(tamano)) - set(orden),
                 key=lambda v: (len(adj[v].intersection(orden)), len(adj[v])))
         anteriores.append(adj[x].intersection(orden))
         orden.append(x)
@@ -55,7 +55,7 @@ def colocar(grupos, vecinos):
     imagen = {}
 
     def visitar(k, margen):
-        if k == 12:
+        if k == tamano:
             yield frozenset(imagen.values())
             return
         x = orden[k]
@@ -76,18 +76,18 @@ def colocar(grupos, vecinos):
             yield from visitar(k+1, margen-coste)
             del imagen[x]
 
-    yield from visitar(0, sum(map(len, grupos))-12)
+    yield from visitar(0, sum(map(len, grupos))-tamano)
 
 
-def extensiones():
-    filas = Path(__file__).with_name("corte_once.txt").read_text().splitlines()
+def extensiones(archivo="corte_once.txt"):
+    filas = Path(__file__).with_name(archivo).read_text().splitlines()
     for fila in filas:
         base = frozenset(map(int, fila.split()[0].split(",")))
         for v in set(range(256)) - base:
             yield base | {v}
 
 
-if __name__ == "__main__":
+def generar(tamano, archivo, distintas):
     original = leer_original()
     baja, alta = (cara(original, 0, v) for v in (0, 1))
     cubo = {(x, y) for x, y in combinations(range(256), 2) if (x ^ y).bit_count() == 1}
@@ -98,23 +98,23 @@ if __name__ == "__main__":
     if min(map(len, vecinos)) < 5:
         raise ValueError("Grado mínimo insuficiente")
 
-    frecuencia = Counter(extensiones())
-    if frecuencia.total() != 735 or len(frecuencia) != 734:
-        raise ValueError("Se esperaban 734 extensiones distintas")
+    frecuencia = Counter(extensiones(archivo))
+    if frecuencia.total() != 3*(257-tamano) or len(frecuencia) != distintas:
+        raise ValueError(f"Se esperaban {distintas} extensiones distintas")
     casos = dict.fromkeys(frecuencia, "Extensión")
     for n in (5, 6):
-        lista = list(formas(n))
-        otros = {t for g in lista for t in colocar(g, vecinos)} - casos.keys()
-        print((n, 12-n), "· formas y candidatos adicionales", len(lista), len(otros), file=sys.stderr)
+        lista = list(formas(n, tamano))
+        otros = {t for g in lista for t in colocar(g, vecinos, tamano)} - casos.keys()
+        print((n, tamano-n), "· formas y candidatos adicionales", len(lista), len(otros), file=sys.stderr)
         casos.update(dict.fromkeys(otros, "Adicional"))
 
     conteo = Counter()
     for t in sorted(casos, key=sorted):
-        if len(t) != 12:
+        if len(t) != tamano:
             raise ValueError(t)
         nueva = alta ^ delta(cubo, t)
         impares = sum(x.bit_count() % 2 for x in t)
-        conteo[casos[t], min(impares, 12-impares), len(nueva)] += 1
+        conteo[casos[t], min(impares, tamano-impares), len(nueva)] += 1
         if len(nueva) > 682:
             raise ValueError(t)
         if len(nueva) == 682:
@@ -123,3 +123,7 @@ if __name__ == "__main__":
             puentes = puentes_optimos(comunes, pares)
             print(certificado(",".join(map(str, sorted(t))), puentes, pares))
     print("Origen, lado menor y aristas", dict(sorted(conteo.items())), file=sys.stderr)
+
+
+if __name__ == "__main__":
+    generar(12, "corte_once.txt", 734)
