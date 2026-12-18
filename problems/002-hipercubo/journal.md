@@ -530,3 +530,15 @@ En las 62 filas distintas de `experiments/corte_*.txt` y `experiments/resultados
 La [prueba de la cota 1532 para cuadrados impares](proofs/cuadrados-impares.md) es independiente del barrido. Se recalcularon las cotas de la tabla y, para cada partición de 2 a 9 en cuadrados positivos, se sumaron los mayores productos de pesos hasta el límite de aristas de la tabla. El mínimo de la cota inferior fue 4. En ambos testigos de 1532 se comprobó $Hy=-3y$, $\|y\|^2=24$ y el valor 4 de la forma cuadrática en las 18 caras. Pendiente de revisión independiente, sin asignar nivel ni alegar novedad. [Marinari, Parisi y Ritort, p. 4](https://arxiv.org/pdf/cond-mat/9410089#page=4) describen una diferencia de cuatro unidades en dimensión nueve entre la cota y el valor alcanzado. Falta contrastar los trabajos posteriores.
 
 **Siguiente comprobación.** Revisar la prueba y el criterio de puentes mixtos antes de ampliar el cálculo. La paridad de los cuadrados transversales puede cambiar al mezclar colores. El barrido optimiza todos los puentes para cada pareja que alcanza, pero restringe ambas mitades.
+
+## 18 de diciembre de 2026 · Revisión de los cuadrados impares
+
+¿Es correcta y nueva la [cota de 1532 con cuadrados impares](proofs/cuadrados-impares.md)? Correcta, según una [revisión independiente](review/2026-12-18-cuadrados-impares.md) que rederivó cada paso. **No es nueva.** Es el teorema 1.4 de [Wang, arXiv:2611.14906](https://arxiv.org/abs/2611.14906), del 11 de noviembre de 2026, con el mismo esqueleto de vector propio entero y división en mitades.
+
+El [contraste](experiments/contraste_cuadrados_impares.py) confirma las identidades en los dos testigos, recalcula las cotas con máximos exactos y verifica las 62 filas de certificados. En todas, los puentes óptimos son el color mayor. Un [recocido](experiments/recocido_cuadrados_impares.py) independiente de la lista de Bil812 alcanza 1532 en una de ocho semillas y nunca lo supera.
+
+**Nivel.** 1, comprobada, como reproducción de un resultado conocido con una variante de la prueba. Sin aportación propia acreditada. Marinari, Parisi y Ritort obtuvieron 1532 por recocido y no lo proponían como óptimo.
+
+**Dudas abiertas.** Cobertura del barrido en 17 a 19. Dependencia del máximo general de 682 en $Q_8$, que no hemos reproducido. Si Wang o Minamoto describen los óptimos, para valorar el segundo testigo.
+
+**Siguiente comprobación.** Decidir entre estudiar los puentes mixtos, plantear la búsqueda directa de 1533 sin paridad o formalizar $F_9=772$ en Lean. El barrido sigue en pausa.

@@ -2,7 +2,9 @@
 
 **Proposición.** Si en cada cuadrado de $Q_9$ hay exactamente uno o tres lados elegidos, el máximo número de aristas elegidas es 1532. La [lista de Bil812](../experiments/bil812/edges_q9_1532.txt) alcanza esa cifra. La cota superior se demuestra aquí sin enumerar configuraciones.
 
-**Alcance.** Un grafo sin cuadrados completos puede tener cuadrados con cero o dos lados. El argumento exige paridad impar en los 4608 cuadrados, incluidos los que cruzan el corte. Pendientes la revisión independiente y la evaluación de novedad.
+**Alcance.** Un grafo sin cuadrados completos puede tener cuadrados con cero o dos lados. El argumento exige paridad impar en los 4608 cuadrados, incluidos los que cruzan el corte.
+
+**Antecedente.** El resultado es el [teorema 1.4 de Wang](https://arxiv.org/abs/2611.14906), de noviembre de 2026. Esta es una prueba alternativa para $n=9$ con el mismo esqueleto. La [revisión](../review/2026-12-18-cuadrados-impares.md) no encontró errores y compara ambas.
 
 ## 1. Dos mitades con 682 aristas
 

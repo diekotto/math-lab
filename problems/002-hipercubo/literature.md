@@ -6,6 +6,12 @@
 - **Zhou, Ma, Yang, Ren, Yang y Li.** [arXiv:2611.27284v3](https://arxiv.org/html/2611.27284v3), 15 de diciembre de 2026. Teorema 1.2, tabla 1 y §2. El máximo de 682 en $Q_8$ vale para subgrafos sin ciclos de cuatro, sin hipótesis de paridad. Al contar caras da $8f(9) \le 18 \cdot 682$, luego $f(9) \le 1534$. El artículo cita la construcción de Bil812 en [18]. No hemos reproducido los [certificados del artículo](https://github.com/zhelizhou/hypercube-c4).
 - **Bil812 y agentes de DeepSeek Harness.** [An explicit 1532-edge C₄-free subgraph of the 9-dimensional hypercube](https://github.com/Bil812/erdos86-q9-c4), 2026, versión 1.1 según [18]. El repositorio atribuye el valor numérico a [Marinari, Parisi y Ritort](https://arxiv.org/abs/cond-mat/9410089) en 1994 y corrige su atribución inicial. No hemos verificado esa prioridad histórica. Sí comprobamos la lista explícita. Su antigua cota superior de 1584 queda superada por la versión 3 de Zhou y colaboradores.
 
+## Familia de cuadrados impares
+
+- **Wang.** [The frustration index of fully frustrated hypercubes](https://arxiv.org/abs/2611.14906), arXiv:2611.14906v1, 11 de noviembre de 2026. Teorema 1.4, $F_9=772$, equivalente a un máximo de 1532 aristas cuando todo cuadrado tiene uno o tres lados. Proposición 5.4, la cota espectral solo se alcanza si $n$ es potencia de cuatro. Leídas las páginas 1 a 3 y 11 a 14. Sin revisión por pares. [Comparación con nuestra prueba](review/2026-12-18-cuadrados-impares.md#es-nuevo).
+- **Marinari, Parisi y Ritort.** [cond-mat/9410089](https://arxiv.org/pdf/cond-mat/9410089), 1994, p. 4 y nota 2. Recocido hasta $-380$ frente a la cota $-384$ en $D=9$, es decir 1532 frente a 1536. No lo proponen como óptimo. En $D=8$ exhiben el valor equivalente a 682. Leído.
+- **Citados por terceros, sin leer.** Derrida, Pomeau, Toulouse y Vannimenus, J. Physique 40 (1979) 617, para la cota por grados de nuestra sección 1. Minamoto, arXiv:2603.29127v5, para los óptimos con cuadrados impares en dimensiones seis a ocho y la pregunta sobre 1536 en $Q_9$.
+
 ## Datos de partida
 
 La [lista original](https://github.com/Bil812/erdos86-q9-c4/blob/main/edges_q9_1532.txt) se conserva [en local](experiments/bil812/edges_q9_1532.txt) con [licencia MIT](experiments/bil812/LICENSE). Único cambio, finales de línea de CRLF a LF. SHA-256 comprobados al descargar.
