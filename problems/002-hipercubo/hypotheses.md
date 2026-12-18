@@ -42,4 +42,6 @@ La [clasificación](proofs/mitades.md#cambios-de-ocho-vértices) deja dos formas
 
 **Trece vértices.** Cuatro de las 732 extensiones y [dos conjuntos adicionales](proofs/mitades.md#cambios-de-trece-vértices) conservan 682. Todos tienen reparto 6 + 7 y dejan como máximo 159 puentes. En uno de ellos solo hay 428 aristas comunes y aun así el máximo de puentes baja respecto a la identidad.
 
-**Catorce vértices.** Las seis filas de trece admiten 243 extensiones cada una. Añadir 34 y 97 a la primera fila de doce en distinto orden repite un conjunto. Probar las 1457 extensiones distintas. Fuera de ellas, quedan los repartos 5 + 9, 6 + 8 y 7 + 7. Estimar el coste de las formas con siete vértices por lado y revisar la cobertura de componentes separadas y caminos de unión antes de ampliar el cálculo.
+**Catorce vértices.** Siete de las 1457 extensiones conservan 682. Los [recorridos por formas y por grados](proofs/mitades.md#cambios-de-catorce-vértices) excluyen otros casos. Dos tienen reparto 6 + 8 y cinco tienen 7 + 7. El máximo es 158 puentes.
+
+**Quince vértices.** Probar las 1692 extensiones distintas de las siete filas de catorce. Fuera de ellas, quedan 5 + 10, 6 + 9 y 7 + 8. Sigue sirviendo la prueba de conexión porque una componente pequeña tendría a lo sumo siete vértices y el resto como máximo catorce. Medir el coste del recorrido por grados y de la poda por cuerdas antes de ampliar.

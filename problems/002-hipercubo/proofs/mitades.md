@@ -255,7 +255,7 @@ Los siete vecindarios consumen al menos siete de las diez parejas. Pasar de grad
 
 ### Reparto 6 + 6 y enumeración por formas
 
-El [generador](../experiments/corte_doce.py) construye todos los grafos bipartitos necesarios para ambos repartos. Elige $|Y|$ subconjuntos de $X$ de tamaño al menos dos, sin repetir parejas. Exige que cada elemento de $X$ aparezca al menos dos veces. El orden de los subconjuntos solo cambia los nombres de $Y$. Para eliminar los cambios de nombres de $X$ se marcan todas sus permutaciones. Se mantienen diferenciados los lados, incluso cuando tienen el mismo tamaño.
+El [generador](../experiments/corte_doce.py) construye todos los grafos bipartitos necesarios para ambos repartos. Elige $|Y|$ subconjuntos de $X$ de tamaño al menos dos, sin repetir parejas. Exige que cada elemento de $X$ aparezca al menos dos veces. El orden de los subconjuntos solo cambia los nombres de $Y$. Toda forma admite una numeración de $X$ por grados decrecientes. Entre numeraciones así ordenadas basta marcar las permutaciones dentro de cada bloque de igual grado. Se mantienen diferenciados los lados, incluso cuando tienen el mismo tamaño.
 
 | Reparto | $m=12$ | $m=13$ | $m=14$ | $m=15$ | $m=16$ |
 |---|---:|---:|---:|---:|---:|
@@ -352,3 +352,45 @@ El [contraste](../experiments/verificar_corte_trece.py) permite exceso acumulado
 **Extensión.** Mientras queden vértices, cada componente exterior tiene al menos dos enlaces a los elegidos. Un camino simple dentro de la componente une dos de esos enlaces. Si ambos llegan al mismo vértice elegido, el camino cierra un ciclo de seis u ocho porque quedan a lo sumo siete vértices por añadir. El recorrido admite los dos cierres y también los caminos entre vértices distintos. Deduplicamos por las trece posiciones y calculamos el tamaño por máscaras de aristas.
 
 Los dos métodos recuperan los mismos dos conjuntos adicionales. Junto con las cuatro extensiones, sus emparejamientos y puentes compatibles [certifican los seis máximos](#con-las-mitades-fijas). Esto deja abierta la posibilidad de compensar pérdidas interiores con más puentes.
+
+## Cambios de catorce vértices
+
+**Resultado para el corte 0 de Bil812.** Con la mitad baja fija, exactamente siete cambios de catorce vértices dejan al menos 682 aristas en la mitad alta. Todos dejan exactamente 682 y contienen un [cambio de trece](#cambios-de-trece-vértices) que ya las conservaba. Los [certificados](../experiments/corte_catorce.txt) dan cinco máximos de 158 puentes y dos de 156.
+
+### Extensiones y repartos de catorce
+
+Hay $6\cdot243=1458$ maneras de añadir una posición a los seis cambios de trece. Solo las dos primeras filas comparten doce posiciones. Su unión resulta de añadir 34 y 97 a la primera fila de doce en cualquiera de los dos órdenes. Entre las 1457 extensiones distintas, siete conservan el tamaño y las demás pierden dos o cuatro aristas. Se comprueba tanto invirtiendo el corte como por el grado de la posición añadida.
+
+Fuera de estas extensiones, si quedan al menos 682 aristas, quitar cualquier vértice deja a lo sumo 680. La [condición local](#extensiones-y-condición-local) y la fórmula del tamaño dan
+
+$$p_v-q_v\ge 2+e_v=d_B(v)-3,\qquad m-r\ge14+s.$$
+
+Los vecindarios del lado mayor $Y$ consumen parejas distintas del menor $X$. De $14-|X|\le\binom{|X|}2$ quedan 5 + 9, 6 + 8 y 7 + 7. En 5 + 9 todos los vecindarios de $Y$ son parejas, pues una terna y ocho parejas consumirían once de las diez disponibles. Las nueve parejas forman $K_5$ menos una arista. Un triángulo da un ciclo de seis cuya cuerda ausente tocaría un vértice de $Y$ de grado dos, imposible.
+
+### Descartar formas por sus cuerdas
+
+El [generador](../experiments/corte_catorce.py) usa la [enumeración por formas](#reparto-6--6-y-enumeración-por-formas) con margen $m-14$. Genera primero los vecindarios grandes. Cuando solo quedan parejas disponibles, dos de ellas nunca comparten más de un punto y basta tomar combinaciones.
+
+Si las parejas $bc,ac,ab$ de $X$ tienen vecinos comunes $i,j,k$ en $Y$, estos son todos iguales o todos distintos por ausencia de cuadrados. En el segundo caso forman un ciclo de seis. Por el [lema de la cuerda](#cuánto-cuesta-cambiar-el-corte) exactamente una de $ai,bj,ck$ es arista del cubo y falta en $B$. Probamos todas las elecciones para cada ciclo aún sin cuerda. Una misma cuerda puede cubrir varios ciclos. Descartamos una elección si deja dos cuerdas en un ciclo o más de $p_v-2$ en un vértice, pues $q_v\le p_v-2-e_v$. Toda realización válida induce una elección que sobrevive.
+
+| Reparto | Formas | Admiten una elección de cuerdas | Cambios adicionales con al menos 682 |
+|---|---:|---:|---:|
+| 5 + 9 | 1 | 0 | 0 |
+| 6 + 8 | 60 | 3 | 0 |
+| 7 + 7 | 273 | 84 | 0 |
+
+Al colocar las formas supervivientes se comprueban las aristas reales en $B$ sin imponer ninguna elección particular de cuerdas. Se permiten formas desconectadas.
+
+### Contraste por grados pendientes
+
+**Conexión.** Si $B[T]$ fuese inconexo, separamos una componente de tamaño a lo sumo siete del resto. La primera pierde al menos dos aristas por el [lema local](#cuánto-cuesta-cambiar-el-corte) y el resto, de tamaño a lo sumo trece, no gana ninguna por los resultados anteriores. En la fórmula $2(m-r-|T|-s)$, toda arista del cubo entre las partes suma uno a $r$ y ninguna a $m$. Así la unión también pierde al menos dos aristas. El argumento permite aristas cuya retirada desconecta el grafo.
+
+El [contraste](../experiments/verificar_corte_catorce.py) parte de cada posible mínimo de $T$ y solo añade posiciones mayores que ese mínimo. Para el conjunto parcial $U$ calculamos cuánto falta en cada vértice elegido para cumplir la condición local,
+
+$$f_x=\max(0,d_B(x)-3+q_x(U)-p_x(U)).$$
+
+Si $f_x>0$, toda terminación válida debe añadir al menos $f_x$ vecinos de $x$ en $B$, pues $q_x$ no disminuye. Elegimos un vértice con déficit máximo y probamos todos los subconjuntos de ese tamaño entre sus vecinos disponibles. Se pueden añadir más después. La suma de los máximos de $f_x$ en cada paridad, contando cero para un lado vacío, no puede exceder las plazas libres porque los dos lados exigen vecinos de paridades distintas.
+
+Si todos los déficits son cero y faltan posiciones, la conexión garantiza una arista desde $U$ hacia $T\setminus U$. Probamos todos los vecinos exteriores disponibles. Por inducción, toda solución tiene una rama que la alcanza. No hace falta una cota para $s$ ni distinguir ciclos o caminos de unión.
+
+Al llegar a catorce se deduplican los conjuntos y se cuentan directamente las aristas tras el cambio. De los 134 conjuntos conexos que cumplen la condición local, 56 dejan 678 aristas y 78 dejan 680. Los [dos recorridos](../journal.md#18-de-diciembre-de-2026--catorce-vértices) coinciden. El máximo de puentes de cada extensión válida se acredita mediante [pares disjuntos y puentes compatibles](#con-las-mitades-fijas). Queda abierta la posibilidad de compensar pérdidas interiores con más puentes.

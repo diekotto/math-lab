@@ -2,7 +2,7 @@
 
 import sys
 from collections import Counter
-from itertools import combinations, permutations
+from itertools import chain, combinations, permutations, product
 from pathlib import Path
 
 from corte_delta import delta
@@ -15,22 +15,33 @@ from verificar_desplazamientos import leer_original
 def formas(n, tamano=12):
     # Cada grupo es el vecindario en X de un vértice de Y.
     def completar(grupos, opciones):
-        if len(grupos) == tamano-n:
-            if all(sum(x in g for g in grupos) >= 2 for x in range(n)):
-                yield grupos
-            return
         faltan = tamano-n-len(grupos)
+        if not faltan:
+            yield grupos
+            return
         for i in range(len(opciones)-faltan+1):
             g = opciones[i]
+            # Al llegar a las parejas, todas las restantes son compatibles entre sí.
+            if len(g) == 2:
+                for pares in combinations(opciones[i:], faltan):
+                    yield grupos + pares
+                return
             resto = [h for h in opciones[i+1:] if len(g & h) < 2]
-            yield from completar(grupos + [g], resto)
+            yield from completar(grupos + (g,), resto)
 
-    opciones = [frozenset(g) for k in range(2, n+1) for g in combinations(range(n), k)]
+    opciones = [frozenset(g) for k in range(n, 1, -1) for g in combinations(range(n), k)]
     vistas = set()
-    for grupos in completar([], opciones):
-        if frozenset(grupos) in vistas:
+    for grupos in completar((), opciones):
+        grados = [0]*n
+        for g in grupos:
+            for x in g:
+                grados[x] += 1
+        # Ordenar X por grado deja solo las permutaciones dentro de cada bloque.
+        if grados[-1] < 2 or grados != sorted(grados, reverse=True) or frozenset(grupos) in vistas:
             continue
-        for perm in permutations(range(n)):
+        bloques = [[x for x in range(n) if grados[x] == d] for d in sorted(set(grados), reverse=True)]
+        for orden in product(*(permutations(b) for b in bloques)):
+            perm = list(chain.from_iterable(orden))
             vistas.add(frozenset(frozenset(perm[x] for x in g) for g in grupos))
         yield grupos
 
@@ -87,7 +98,7 @@ def extensiones(archivo="corte_once.txt"):
             yield base | {v}
 
 
-def generar(tamano, archivo, distintas):
+def generar(tamano, archivo, distintas, bases=3, filtro=None):
     original = leer_original()
     baja, alta = (cara(original, 0, v) for v in (0, 1))
     cubo = {(x, y) for x, y in combinations(range(256), 2) if (x ^ y).bit_count() == 1}
@@ -99,13 +110,15 @@ def generar(tamano, archivo, distintas):
         raise ValueError("Grado mínimo insuficiente")
 
     frecuencia = Counter(extensiones(archivo))
-    if frecuencia.total() != 3*(257-tamano) or len(frecuencia) != distintas:
+    if frecuencia.total() != bases*(257-tamano) or len(frecuencia) != distintas:
         raise ValueError(f"Se esperaban {distintas} extensiones distintas")
     casos = dict.fromkeys(frecuencia, "Extensión")
-    for n in (5, 6):
+    for n in range(5, tamano//2+1):
         lista = list(formas(n, tamano))
-        otros = {t for g in lista for t in colocar(g, vecinos, tamano)} - casos.keys()
-        print((n, tamano-n), "· formas y candidatos adicionales", len(lista), len(otros), file=sys.stderr)
+        posibles = list(filter(filtro, lista)) if filtro else lista
+        otros = {t for g in posibles for t in colocar(g, vecinos, tamano)} - casos.keys()
+        print((n, tamano-n), "· formas, probadas y adicionales",
+              len(lista), len(posibles), len(otros), file=sys.stderr)
         casos.update(dict.fromkeys(otros, "Adicional"))
 
     conteo = Counter()

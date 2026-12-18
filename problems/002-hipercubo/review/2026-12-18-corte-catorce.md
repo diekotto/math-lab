@@ -1,0 +1,9 @@
+# Revisión interna del cambio de catorce vértices · 18 de diciembre de 2026
+
+¿Puede haber un octavo cambio que mantenga 682 aristas? [Prueba de cobertura](../proofs/mitades.md#cambios-de-catorce-vértices) · [Reproducción](../journal.md#18-de-diciembre-de-2026--catorce-vértices).
+
+- **Extensiones.** El contraste verifica los seis certificados de trece antes de calcular los grados exteriores. Exige que ambos recorridos del único duplicado den el mismo tamaño. La unión de las filas 1 y 2 conserva 682 y cuenta una vez.
+- **Simetrías y cuerdas.** Ordenar por grado solo fija etiquetas dentro del lado menor, sin identificar los lados de 7 + 7. El filtro permite que varios ciclos usen la misma cuerda. El primer intento sin filtro agotó el límite en 7 + 7. Solo se usa como evidencia el recorrido completo con la poda justificada.
+- **Posibles omisiones.** El contraste por grados prescinde de las formas, de las cuerdas y de las restricciones sobre el ciclo más corto. Permite caminos de unión. Comparte con el generador los datos de Bil812, la condición local y la clasificación previa hasta trece. Como control positivo se recuperaron los dos conjuntos de trece ajenos a las extensiones de doce.
+- **Integridad.** En copias temporales el verificador rechazó quitar la última fila y sustituirla por la primera. Para cada uno de los siete certificados se contrastó el tamaño del emparejamiento por flujo y se comprobó que ninguna pareja de vértices de Q9 tiene dos vecinos comunes. Los controles reconstruyen el grafo desde Bil812, comprueban los 4608 cuadrados y exigen rechazar un vértice adicional, una máscara negativa, un par repetido y un puente desplazado.
+- **Alcance.** La cota de 158 puentes corresponde a la mitad baja fija y a los cambios de catorce que conservan las 682 aristas de la mitad alta. Los 134 conjuntos del contraste por grados solo cubren los conexos que cumplen la condición local. No enumeran todas las pérdidas de dos o cuatro aristas.

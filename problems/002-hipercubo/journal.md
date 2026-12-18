@@ -383,3 +383,41 @@ python3 experiments/controles_corte_trece.py
 ```
 
 **Certificación y alcance.** Los [seis certificados](experiments/corte_trece.txt) contienen las posiciones, la máscara de puentes y los pares que impiden mejorarla. El flujo coincide. Los [controles](experiments/controles_corte_trece.py) reconstruyen cada grafo desde Bil812 y revisan sus 4608 cuadrados. [Revisión interna](review/2026-12-18-corte-trece.md). Quedan abiertas la novedad, la formalización en Lean y la posibilidad de compensar pérdidas interiores con más puentes. [Siguiente jugada](roadmap.md#2-recolocar-una-mitad) · Con catorce vértices hay 1457 extensiones distintas y tres repartos que estudiar.
+
+## 18 de diciembre de 2026 · Catorce vértices
+
+**Pregunta.** Con la mitad baja del corte 0 de Bil812 fija, ¿podemos cambiar catorce posiciones de $\delta S$, conservar 682 aristas en la mitad alta y conseguir 169 puentes para alcanzar 1533?
+
+**Resultado.** Solo siete cambios conservan 682 y ninguno mejora el tamaño interior. Cinco admiten 158 puentes y dos admiten 156. El mejor total es 1522. Todas las soluciones son extensiones de los [seis cambios de trece](experiments/corte_trece.txt). Los [certificados de catorce](experiments/corte_catorce.txt) siguen este orden.
+
+| Fila de trece y posición añadida | Reparto | Aristas comunes | Pares disjuntos | Máximo de puentes | Total |
+|---|---|---:|---:|---:|---:|
+| 1 + 97 o 2 + 34 | 7 + 7 | 437 | 98 | 158 | 1522 |
+| 3 + 94 | 7 + 7 | 432 | 100 | 156 | 1520 |
+| 4 + 192 | 6 + 8 | 427 | 98 | 158 | 1522 |
+| 4 + 196 | 7 + 7 | 429 | 98 | 158 | 1522 |
+| 5 + 156 | 7 + 7 | 430 | 100 | 156 | 1520 |
+| 6 + 194 | 6 + 8 | 435 | 98 | 158 | 1522 |
+| 6 + 243 | 7 + 7 | 435 | 98 | 158 | 1522 |
+
+**Cobertura.** Seis filas por 243 posiciones dan 1458 intentos. El único duplicado figura en la primera fila de la tabla. El [generador](experiments/corte_catorce.py) cuenta aristas tras invertir el corte. El [contraste](experiments/verificar_corte_catorce.py) calcula los grados exteriores y busca además conjuntos conexos que cumplan la condición local. La [prueba de cobertura](proofs/mitades.md#cambios-de-catorce-vértices) explica por qué basta. Las últimas dos columnas cuentan solo los conjuntos que pasan ese filtro fuera de las extensiones.
+
+| Reparto | Extensiones con 678 | Con 680 | Con 682 | Otros con 678 | Otros con 680 |
+|---|---:|---:|---:|---:|---:|
+| 5 + 9 | 0 | 0 | 0 | 0 | 0 |
+| 6 + 8 | 257 | 467 | 2 | 21 | 6 |
+| 7 + 7 | 251 | 475 | 5 | 35 | 72 |
+| Total | 508 | 942 | 7 | 56 | 78 |
+
+**Coste y reproducción.** Python 3.15.3 y biblioteca estándar, sin azar. Repetir primero el [ensayo de trece](#18-de-diciembre-de-2026--trece-vértices). Generar las 273 formas de 7 + 7 tardó 2,4 s. El primer intento de colocarlas sin filtrar las cuerdas alcanzó el límite local de 150 s tras completar 5 + 9 y 6 + 8. Al exigir una elección compatible de cuerdas quedaron 87 de las 334 formas. Con el mismo límite por recorrido, un proceso completó la generación en 54,9 s. El contraste por grados tardó 21,9 s.
+
+```bash
+set -euo pipefail
+python3 experiments/corte_catorce.py | cmp - experiments/corte_catorce.txt
+python3 experiments/verificar_corte_catorce.py
+python3 experiments/controles_corte_catorce.py
+```
+
+**Alcance.** Los [controles](experiments/controles_corte_catorce.py) reconstruyen los siete grafos desde Bil812. La [revisión interna](review/2026-12-18-corte-catorce.md) detalla las comprobaciones. Es una clasificación computacional local. Siguen abiertas la compensación de pérdidas interiores con más puentes, la formalización y la novedad.
+
+**[Siguiente jugada](roadmap.md#2-recolocar-una-mitad).** Para quince vértices, las siete filas anteriores dan $7\cdot242=1694$ intentos. Las filas 3 y 4 comparten una extensión y las filas 6 y 7 otra. Probar las 1692 distintas y los repartos 5 + 10, 6 + 9 y 7 + 8.
