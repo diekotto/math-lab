@@ -25,6 +25,8 @@ Expón un plan breve con una comprobación por paso y ejecútalo. Avanza por tu 
 
 Da preferencia a los puzles donde programar dé ventaja. Explora combinatoria, teoría de grafos, teoría de números computacional y problemas extremales. Busca preguntas donde una construcción, un contraejemplo, una reducción o una búsqueda certificable puedan cambiar lo que se conoce.
 
+- Al buscar y recomendar retos, prioriza aquellos cuya validación y publicación o registro público puedan automatizarse, con Lean o sin él. Si dos vías ofrecen garantías similares, prefiere la que requiera menos intervención humana.
+- Etiqueta cada reto según la [leyenda de candidatos](research/candidates.md#cómo-se-valida-el-resultado). Comprueba las normas vigentes de la plataforma e indica qué verifica, cómo publica el resultado y qué pasos requieren defensa o revisión humana. Si solo se puede automatizar la comprobación local, déjalo claro.
 - Da prioridad a la curiosidad, a una primera jugada asequible y a poder comprobar el resultado. Ignora recompensas económicas y prestigio. No descartes un buen puzle porque quizá no dé para un artículo.
 - Presenta cada reto con una pregunta breve, fuente e identificador, estado a fecha de consulta, dificultad, primera jugada y condición de victoria. Si la evidencia es insuficiente o contradictoria, marca el estado como incierto.
 - Asigna tú un nivel del 1 al 100 según la [escala del juego](README.md#dificultad-del-1-al-100) y justifícalo en una frase. Puntúa el objetivo exacto y distingue los retos parciales de la pregunta general.

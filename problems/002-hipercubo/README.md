@@ -1,0 +1,33 @@
+# 002 · Romper todos los cuadrados · 54/100
+
+**¿Podemos conservar 1533 de las 2304 aristas del hipercubo de dimensión 9 sin dejar un solo cuadrado completo?**
+
+Partida G · 18 de diciembre de 2026 · [Hoja de ruta](roadmap.md) · [Diario](journal.md) · [Fuentes](literature.md)
+
+## Tablero
+
+Los 512 vértices de $Q_9$ son las cadenas de nueve bits. Dos se unen si difieren en un bit. Un cuadrado se obtiene al dejar libres dos bits y fijar los otros siete. Hay 4608. Todo ciclo simple de longitud cuatro tiene esta forma, pues cada bit debe cambiar un número par de veces y no podemos desandar un paso.
+
+Buscamos un subconjunto de al menos 1533 aristas que contenga como máximo tres de los cuatro lados de **cada** cuadrado. Se permiten cuadrados con cero, uno o dos lados. No exigimos simetrías.
+
+## Qué sabemos y cómo se gana
+
+La [tabla 1 de Zhou y colaboradores](https://arxiv.org/html/2611.27284v3) deja el máximo entre 1532 y 1534. [Bil812](https://github.com/Bil812/erdos86-q9-c4) proporciona las 1532 aristas. La cota superior depende de que en dimensión ocho quepan como máximo 682. Jugamos el caso finito de [Erdős 86](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/86.lean). La conjetura asintótica queda fuera.
+
+- **Sí.** Dar al menos 1533 aristas distintas, comprobar los extremos y revisar los 4608 cuadrados de forma independiente. Con 1533 aún podría caber una más.
+- **No.** Probar que 1533 son imposibles. Basta excluir ese tamaño porque quitar aristas nunca crea cuadrados. Esto fijaría el máximo en 1532. Si interviene un cálculo, hay que justificar la cobertura y conservar un certificado verificable o una reproducción independiente.
+
+## Primera jugada
+
+Partir el [ejemplo de 1532](experiments/bil812/edges_q9_1532.txt) por cada uno de los nueve bits. ¿Se gana una arista cambiando solo las conexiones entre las dos mitades? [La reducción](proofs/mitades.md) permite calcular el máximo exacto para cada pareja fija. El nivel 54 refleja la dificultad de encontrar dos mitades compatibles o de excluirlas todas.
+
+Desde esta carpeta, con Python 3.15.3 y solo la biblioteca estándar, ejecutar
+
+```bash
+python3 experiments/mitades.py
+python3 experiments/contraste.py
+```
+
+**Resultado inicial.** [Los nueve cortes](journal.md) ya tienen todos los puentes que admiten. Vamos a [recolocar una mitad](hypotheses.md).
+
+🧩 **Automatizable con Lean** · [Palomar](https://palomar-registry.org/about) puede registrar una prueba formal tras comprobarla y superar su revisión automática. Adaptar 1532 a [SqueezeBench](https://github.com/leansolving/SqueezeBench/tree/main/SqueezeBench/Problems/HypercubeC4) sería otra partida.
