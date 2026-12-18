@@ -1,0 +1,10 @@
+# Revisión interna del cambio de doce vértices · 18 de diciembre de 2026
+
+¿Se puede haber perdido un cuarto cambio que mantenga 682 aristas? [Prueba](../proofs/mitades.md#cambios-de-doce-vértices) · [Reproducción](../journal.md#18-de-diciembre-de-2026--doce-vértices).
+
+- **Extensiones.** El generador usa los tres conjuntos de once y el verificador comprueba sus certificados. Ambos dependen de la cobertura del ensayo anterior, que repetimos. El verificador deduplica las extensiones y exige que los dos órdenes de la repetida den el mismo tamaño.
+- **Grado cinco.** Una prueba exploratoria limitó los vecindarios a cuatro. En 6 + 6 también cabe un grupo de cinco y cinco grupos de dos. Ahora se enumeran todos los tamaños desde dos hasta el lado completo. Se repitió el cálculo y un control exige la presencia del grado cinco.
+- **Simetrías.** Ordenar los grupos elimina los nombres del lado mayor. Permutar los nombres del menor conserva los grafos posibles. El generador prueba todas las posiciones de la primera imagen, incluidas las dos paridades. No identifica colocaciones de la mitad alta por simetrías del cubo.
+- **Dos ciclos disjuntos.** La enumeración por formas admite grafos desconectados. El segundo método omite dos ciclos sin enlaces o con uno solo, cubiertos por la prueba de las dos cuerdas ausentes. Un control sintético comprueba que al añadir un segundo enlace sí se recuperan los doce vértices.
+- **Optimalidad.** Para cada certificado se comprueban los pares disjuntos, el flujo máximo y las 130816 parejas de vértices de la construcción. Los [controles](../experiments/controles_corte_doce.py) reconstruyen cada lista desde Bil812 y revisan sus 4608 cuadrados. Se rechazaron doce alteraciones por el motivo previsto. En una copia temporal también se rechazaron listas incompletas y con filas duplicadas.
+- **Alcance.** Los dos cálculos usan la misma lista de Bil812 y las cotas locales de los ensayos previos. Los máximos de puentes se refieren a los tres cambios de doce que mantienen 682, con la mitad baja original fija.

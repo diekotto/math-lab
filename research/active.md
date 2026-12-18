@@ -4,7 +4,7 @@
 
 **¿Caben 1533 aristas sin cuadrados en el hipercubo de dimensión nueve?** Comprobadas 1532. En los nueve cortes del ejemplo, cambiar solo los puentes no basta. En el corte 0 las dos mitades tienen 682 aristas y admiten 168 puentes. Falta uno.
 
-**Ruta A en curso** · Variamos [el corte entre las mitades originales](../problems/002-hipercubo/proofs/mitades.md#el-corte-entre-las-dos-mitades). Entre uno y once cambios, solo [un conjunto de ocho](../problems/002-hipercubo/journal.md#18-de-diciembre-de-2026--ocho-vértices), [dos de diez](../problems/002-hipercubo/journal.md#18-de-diciembre-de-2026--diez-vértices) y [tres de once](../problems/002-hipercubo/journal.md#18-de-diciembre-de-2026--once-vértices) conservan 682 aristas. Ninguno supera los 160 puentes. Sigue abierta la posibilidad de compensar pérdidas interiores con más puentes. [Siguiente jugada](../problems/002-hipercubo/roadmap.md#2-recolocar-una-mitad) · Estudiar las 734 extensiones distintas a doce vértices y los repartos 5 + 7 y 6 + 6.
+**Ruta A en curso** · Al variar [el corte entre las mitades originales](../problems/002-hipercubo/proofs/mitades.md#el-corte-entre-las-dos-mitades) en uno a doce vértices, nueve conjuntos conservan 682 aristas. Los [tres cambios de doce](../problems/002-hipercubo/journal.md#18-de-diciembre-de-2026--doce-vértices) admiten 160, 158 y 158 puentes. Sigue abierta la posibilidad de compensar pérdidas interiores con más puentes. [Siguiente jugada](../problems/002-hipercubo/roadmap.md#2-recolocar-una-mitad) · Probar las 732 extensiones a trece vértices y estudiar los repartos 5 + 8 y 6 + 7.
 
 ## En pausa · 001 · Calentamiento con octógonos
 

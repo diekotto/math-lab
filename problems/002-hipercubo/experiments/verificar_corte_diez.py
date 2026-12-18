@@ -9,7 +9,7 @@ from verificar_desplazamientos import leer_original
 
 
 def conjuntos(vecinos, tamano=10):
-    """Conjuntos de diez u once vértices con grado interno mínimo dos y exceso hasta dos."""
+    """Extiende ciclos hasta diez, once o doce vértices con exceso hasta dos."""
     # Desde un vértice, cerrar un ciclo. Después añadir caminos entre vértices ya incluidos.
     def camino(t, inicio, nuevos, exceso):
         fin = nuevos[-1] if nuevos else inicio
@@ -34,7 +34,8 @@ def conjuntos(vecinos, tamano=10):
         x, y = p[0], p[-1]
         if len(p) >= 6 and x in vecinos[y] and p[1] < y:
             yield from ampliar(frozenset(p), exceso)
-        if len(p) == 10:
+        # Con doce, si el ciclo mínimo tiene longitud doce, todos los grados en B son cinco.
+        if len(p) == tamano or (len(p) == 10 and (tamano < 12 or exceso > 0)):
             return
         for v in vecinos[y]:
             coste = exceso + len(vecinos[v]) - 5
@@ -71,7 +72,7 @@ def barrido(cubo, alta, tamano=10):
         conteo[reparto, n] += 1
         if n >= 682:
             soluciones.append(tuple(sorted(t)))
-    repartos = ((4, 6), (5, 5)) if tamano == 10 else ((5, 6),)
+    repartos = {10: ((4, 6), (5, 5)), 11: ((5, 6),), 12: ((5, 7), (6, 6))}[tamano]
     for reparto in repartos:
         print(reparto, {n: k for (r, n), k in sorted(conteo.items()) if r == reparto})
     return sorted(soluciones)

@@ -315,3 +315,35 @@ python3 experiments/controles_corte_once.py
 ```
 
 **Exclusión local.** No excluye cambios que pierdan aristas interiores y las compensen con puentes. Quedan pendientes la formalización en Lean y el estudio de novedad. [Siguiente jugada](roadmap.md#2-recolocar-una-mitad) · Con doce vértices, separar las 734 extensiones distintas de los demás casos de reparto 5 + 7 o 6 + 6.
+
+## 18 de diciembre de 2026 · Doce vértices
+
+**Ruta A · ¿Puede un cambio de doce vértices conservar 682 aristas en la mitad alta y admitir 169 puentes?** Los tres cambios que conservan 682 tienen reparto 6 + 6. Dos son extensiones de los [cambios de once](#18-de-diciembre-de-2026--once-vértices). El mejor es un conjunto distinto que admite exactamente **160 puentes**.
+
+| Origen | Vértices tras quitar el bit 0 | Comunes | Pares disjuntos | Puentes | Total |
+|---|---|---:|---:|---:|---:|
+| Tres caminos | 6, 36, 37, 38, 69, 70, 71, 78, 101, 108, 109, 110 | 435 | 96 | 160 | 1524 |
+| Primera fila de once + 223 | 11, 15, 26, 27, 130, 134, 135, 143, 146, 154, 207, 223 | 434 | 98 | 158 | 1522 |
+| Tercera fila de once + 149 | 68, 72, 74, 76, 133, 149, 193, 195, 196, 197, 202, 203 | 434 | 98 | 158 | 1522 |
+
+En el primer caso, tres caminos de longitudes 3, 5 y 5 unen 70 con 101. Cambiar el corte retira 35 aristas interiores y añade 35. Basta quitar diez puentes del ejemplo original y añadir los de 78 y 101. Los 96 pares comunes del [certificado](experiments/corte_doce.txt) impiden colocar uno más, incluso eligiendo todos de nuevo.
+
+**Las extensiones.** Se probaron las 735 elecciones. La que añade 132 y 133 al segundo ciclo de diez se repite y deja 680 aristas. El contraste por grados exteriores coincide con la inversión directa del corte.
+
+| Reparto | 676 aristas | 678 | 680 | 682 | Distintas |
+|---|---:|---:|---:|---:|---:|
+| 5 + 7 | 0 | 129 | 237 | 0 | 366 |
+| 6 + 6 | 1 | 123 | 242 | 2 | 368 |
+
+**Fuera de las extensiones.** La [prueba](proofs/mitades.md#cambios-de-doce-vértices) descarta 5 + 7 por las cuerdas de los ciclos de seis. El [generador](experiments/corte_doce.py) prueba cinco formas en 5 + 7 y treinta en 6 + 6. El [contraste](experiments/verificar_corte_doce.py) extiende ciclos sin usar esa clasificación. Revisó 846 conjuntos en 5 + 7 y 32 853 en 6 + 6. Recuperó el mismo candidato adicional. Los dos recorridos se unen por conjunto de vértices, sin sumar sus recuentos. [Revisión y controles](review/2026-12-18-corte-doce.md).
+
+**Reproducción.** Python 3.15.3 y biblioteca estándar, sin azar. Repetir primero el [ensayo de once](#18-de-diciembre-de-2026--once-vértices). Una muestra del contraste con ocho vértices iniciales tardó 0,84 s, unos 27 s estimados para 256. Con un proceso local agotamos las extensiones, las formas y los ciclos hasta doce vértices. El generador tardó 5,83 s y el contraste 6,88 s.
+
+```bash
+set -euo pipefail
+python3 experiments/corte_doce.py | cmp - experiments/corte_doce.txt
+python3 experiments/verificar_corte_doce.py
+python3 experiments/controles_corte_doce.py
+```
+
+**Exclusión local.** No se ha descartado ganar puentes a costa de aristas interiores. La prueba escrita y los cálculos no establecen novedad y no se han formalizado en Lean. [Siguiente jugada](roadmap.md#2-recolocar-una-mitad) · Con trece vértices, probar las 732 extensiones distintas y estudiar los repartos 5 + 8 y 6 + 7.

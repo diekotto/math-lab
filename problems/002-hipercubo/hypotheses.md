@@ -38,4 +38,6 @@ La [clasificación](proofs/mitades.md#cambios-de-ocho-vértices) deja dos formas
 
 **Once vértices.** Solo [tres de las 492 extensiones](journal.md#18-de-diciembre-de-2026--once-vértices) conservan 682 y permiten 159 puentes. Fuera de ellas, el [reparto 5 + 6](proofs/mitades.md#cambios-de-once-vértices) no da más soluciones.
 
-**Doce vértices.** Cada cambio de once que conserva 682 tiene 245 extensiones. De las 735, dos coinciden al añadir 132 y 133 al segundo ciclo en distinto orden. Comprobar las 734 distintas. Para los demás candidatos, retirar cualquier vértice costaría al menos dos aristas, así que el grado interno mínimo es dos. Quedan los repartos 5 + 7 y 6 + 6. Este último permite dos ciclos de seis disjuntos. Al estudiar la cobertura hay que contemplar también conjuntos desconectados y ciclos unidos por una única arista.
+**Doce vértices.** Dos de las 734 extensiones y un tercer conjunto de [tres caminos entre 70 y 101](proofs/mitades.md#cambios-de-doce-vértices) mantienen 682. Todos tienen reparto 6 + 6 y dejan como máximo 160 puentes.
+
+**Trece vértices.** Cada uno de los tres cambios admite 244 extensiones. Son 732 conjuntos distintos porque ninguna pareja de los tres comparte once vértices. Fuera de las extensiones solo quedan los repartos 5 + 8 y 6 + 7 con grado interno mínimo dos. Acotar las aristas ausentes en ambos repartos. Antes de extender el recorrido por ciclos, comprobar la cobertura de componentes separadas y de ciclos unidos por un camino.

@@ -227,3 +227,69 @@ Para no depender de la clasificación por caminos, el [barrido](../experiments/v
 Todo conjunto buscado es conexo, pues dos componentes de grado mínimo dos requerirían doce vértices. Desde un ciclo simple de seis, ocho o diez quedan a lo sumo cinco vértices. Inducen un bosque. Como en el [barrido de diez](#cobertura-y-comprobación), podemos añadir un camino entre dos vértices ya elegidos. Hay una posibilidad adicional. Si las dos hojas elegidas se unen al mismo vértice previo, el nuevo ciclo tiene longitud al menos seis, de modo que usa los cinco vértices restantes. El programa permite cerrar en el origen en ese caso. Así se cubren también dos ciclos de seis con un único vértice común.
 
 Entre los 15 960 conjuntos recorridos, el máximo interior fue 680. El [verificador](../experiments/verificar_corte_once.py) reúne los resultados con las extensiones y contrasta la lista completa con los [certificados](../experiments/corte_once.txt). En cada caso, 97 aristas comunes disjuntas y 159 puentes compatibles suman 256 y [certifican el máximo](#con-las-mitades-fijas).
+
+## Cambios de doce vértices
+
+**Resultado para el corte 0 de Bil812.** Con la mitad baja fija, exactamente tres cambios de doce vértices mantienen las 682 aristas de la mitad alta. Los tres tienen reparto 6 + 6. Dos admiten 158 puentes y el otro, 160. La [comprobación](../journal.md#18-de-diciembre-de-2026--doce-vértices) combina una reducción matemática con dos enumeraciones.
+
+### Extensiones y condición local
+
+Probamos primero todos los conjuntos que contienen uno de los [tres cambios de once](#cambios-de-once-vértices) que conservan 682. Hay $3\cdot245=735$ elecciones. Añadir 132 y 133 al segundo ciclo de diez produce el mismo conjunto en ambos órdenes. Quedan 734 conjuntos distintos. Basta calcular el grado exterior tras el cambio de once, pues añadir $v$ cuesta $2d(v)-8$ aristas. Solo dos extensiones tienen grado cuatro y ninguna lo tiene menor.
+
+Para cualquier otro $T$ que deje al menos 682, retirar un vértice deja a lo sumo 680. Con la [notación de diez](#restricciones-locales), ponemos $e_v=d_B(v)-5\ge0$, $s=\sum_{v\in T}e_v$, $m=e_B(T)$ y $r=e_{\bar B}(T)$. La [variación del tamaño](#cuánto-cuesta-cambiar-el-corte) exige
+
+$$p_v-q_v\ge 2+e_v,\qquad m-r\ge12+s.$$
+
+En particular, el grado interno mínimo en $B[T]$ es dos. Si $p_v=2$ entonces $q_v=e_v=0$. Separamos por paridad en $X,Y$ con $|X|\le |Y|$. Los vecindarios de los vértices de $Y$ consumen parejas distintas de $X$ porque no hay cuadrados completos. Así
+
+$$|Y|\le\sum_{y\in Y}\binom{p_y}2\le\binom{|X|}2.$$
+
+Solo son posibles 5 + 7 y 6 + 6.
+
+### Reparto 5 + 7
+
+Los siete vecindarios consumen al menos siete de las diez parejas. Pasar de grado dos a tres consume dos parejas adicionales y pasar a cuatro consumiría cinco adicionales. Hay dos casos.
+
+- **Siete parejas.** El grafo de esas parejas sobre cinco vértices tiene un triángulo. Sin triángulos, un vértice de grado cuatro dejaría solo sus cuatro aristas, uno de grado máximo tres tendría tres vecinos independientes y habría a lo sumo seis aristas, y con grado máximo dos habría a lo sumo cinco. El triángulo da un ciclo de seis en $B[T]$. Su [cuerda ausente](#cuánto-cuesta-cambiar-el-corte) tocaría un vértice de $Y$ de grado dos, imposible.
+- **Una terna y seis parejas.** Llamemos $abc$ a la terna y $d,e$ a los demás vértices de $X$. Si aparece $de$, las cinco parejas restantes cruzan entre $\{d,e\}$ y $\{a,b,c\}$. Algún vértice de la terna está unido a ambos y se obtiene el mismo triángulo prohibido. Si no aparece $de$, están las seis parejas cruzadas. Las parejas $da,db$ y la terna forman un ciclo de seis. Su cuerda solo puede unir $d$ al vértice que representa la terna, porque los otros dos vértices de $Y$ tienen grado dos. Ocurre lo mismo con $e$. El vértice de la terna tendría $p_v=3$ y $q_v\ge2$, contradicción.
+
+### Reparto 6 + 6 y enumeración por formas
+
+El [generador](../experiments/corte_doce.py) construye todos los grafos bipartitos necesarios para ambos repartos. Elige $|Y|$ subconjuntos de $X$ de tamaño al menos dos, sin repetir parejas. Exige que cada elemento de $X$ aparezca al menos dos veces. El orden de los subconjuntos solo cambia los nombres de $Y$. Para eliminar los cambios de nombres de $X$ se marcan todas sus permutaciones. Se mantienen diferenciados los lados, incluso cuando tienen el mismo tamaño.
+
+| Reparto | $m=12$ | $m=13$ | $m=14$ | $m=15$ | $m=16$ |
+|---|---:|---:|---:|---:|---:|
+| 5 + 7 | 0 | 0 | 3 | 2 | 0 |
+| 6 + 6 | 2 | 4 | 15 | 8 | 1 |
+
+Para cada forma se prueban aplicaciones inyectivas en $B$. El primer vértice puede ocupar cualquiera de las 256 posiciones. Cada siguiente vértice debe ser vecino de todos sus vecinos ya colocados y no puede crear otras aristas de $B$ entre los elegidos. El orden de visita prioriza los vértices con más vecinos fijados. No se presupone conexión.
+
+Se empieza con margen $m-12$. Al colocar $v$ se resta $e_v$ y se resta uno por cada arista interna del cubo ausente en $B$ hacia un vértice ya colocado. Así se cuenta cada ausencia una sola vez. Un margen negativo ya no se recupera. También se poda si las ausencias conocidas violan la condición local en el nuevo vértice o si tocan otro de grado interno dos. Finalmente se invierte $\delta T$ y se cuenta el tamaño de la mitad resultante.
+
+Fuera de las extensiones solo queda un conjunto. En $B[T]$ hay tres caminos de 70 a 101, con interiores disjuntos.
+
+- $70,71,69,101$
+- $70,6,38,36,37,101$
+- $70,78,110,108,109,101$
+
+Aquí $m=13$, $r=0$ y $s=1$. El vértice 101 tiene grado seis en $B$ y los demás, cinco.
+
+### Contraste por ciclos y caminos
+
+El [segundo cálculo](../experiments/verificar_corte_doce.py) evita la clasificación por formas. Para 5 + 7 basta $s\le2$, pues $m\le15$ y con 15 aristas la terna y las seis parejas ya fuerzan un ciclo de seis y, por tanto, $r\ge1$.
+
+Para 6 + 6 el recuento de parejas da $m\le16$. Vamos a justificar también $s\le2$. Basta tratar $m=15,16$. En $B[T]$ el número de caminos de longitud tres orientados de $X$ a $Y$ es
+
+$$P=\sum_{xy\in B[T]}(p_x-1)(p_y-1)\ge m+\sum_{v\in T}p_v(p_v-2)\ge m+3(2m-24).$$
+
+La primera cota descarta los productos no negativos $(p_x-2)(p_y-2)$ y la segunda usa $p_v\ge2$ entero. Los extremos no pueden ser adyacentes en $B[T]$. Hay a lo sumo $36-m$ parejas de extremos. Dos caminos distintos con los mismos extremos tienen interiores disjuntos, pues compartir un vértice interior cerraría un cuadrado. Forman un ciclo de seis. Cada ciclo aparece por sus tres parejas opuestas. Como $\binom{k}{2}\ge k-1$, hay al menos $(P-(36-m))/3$ ciclos.
+
+Con $m=15$ hay ciclos de seis y $r\ge1$. Con $m=16$ hay al menos siete ciclos. Ningún grado llega a cinco, porque un grado cinco y los otros cinco grados dos agotan las quince parejas y solo suman quince aristas. Si todos los ciclos compartieran la única cuerda ausente, entre sus extremos habría a lo sumo cuatro caminos de longitud tres, que formarían a lo sumo seis ciclos. Por tanto $r\ge2$. En ambos casos $s\le m-r-12\le2$.
+
+**Dos ciclos disjuntos.** Si el conjunto es inconexo, cada componente contiene un ciclo y solo caben dos de seis. Si hay una arista cuya retirada desconecta el grafo, cada parte contiene un ciclo, pues a lo sumo un vértice de cada parte queda con grado inferior a dos. De nuevo han de ser dos ciclos de seis. En ambos casos $m\le13$ y faltan al menos sus dos cuerdas distintas, así que $m-r<12$. El contraste puede omitir esos casos.
+
+**Cobertura del recorrido.** Se parte de un ciclo simple. Si el más corto tiene longitud doce, no hay cuerdas presentes, $m=12$ y necesariamente $s=0$. Basta recorrer los ciclos de doce con todos sus vértices de grado cinco. Para los demás se puede empezar con uno de seis, ocho o diez. Las contribuciones a $s$ son no negativas, de modo que se puede detener una rama al superar dos.
+
+Se añaden caminos con interiores nuevos. Una componente de los vértices restantes que sea un árbol se trata como en el [caso de once](#contraste-por-extensión-de-ciclos). Si dos hojas se conectan al mismo vértice elegido, el ciclo que cierran solo puede tener longitud seis, por paridad y tamaño. Si queda una componente con un ciclo, ocupa los seis vértices restantes. Debe haber al menos dos enlaces al primer ciclo. Dos enlaces no pueden compartir extremo porque un vértice con dos vecinos en un ciclo de seis cerraría un cuadrado. Un tramo del segundo ciclo entre los enlaces permite continuar el recorrido. Los conjuntos se deduplican y se verifica su tamaño mediante máscaras de aristas.
+
+Ambos métodos dan los mismos [tres certificados](../experiments/corte_doce.txt). Su optimalidad se comprueba por [pares disjuntos y puentes compatibles](#con-las-mitades-fijas). La conclusión solo cubre los cambios de doce que mantienen 682 aristas en la mitad alta.
