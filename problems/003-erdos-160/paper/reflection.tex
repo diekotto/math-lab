@@ -1,0 +1,132 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{173952}
+\definecolor{accent}{HTML}{076862}
+\definecolor{grey}{HTML}{485764}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=accent,
+  pdftitle={Reflection symmetry in seven-colourings of odd intervals}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{empty}
+\newcommand{\running}[2]{%
+  {\small\bfseries\color{accent}MATH LAB\quad / \quad ERD\H OS 160\hfill #1 \quad / \quad #2}\par
+  \vspace{5pt}{\color{ink}\hrule height .7pt}\vspace{8pt}}
+\newcommand{\parttitle}[1]{\par\medskip{\font\medtitulo=ec-lmbx10 at 13pt\medtitulo\color{ink}#1}\par}
+\newcommand{\word}[2]{{\small\ttfamily\textcolor{accent}{#1}\enspace #2}\par}
+\begin{document}
+\running{RESEARCH NOTE}{1}
+{\font\bigtitulo=ec-lmbx10 at 18pt\bigtitulo\color{ink}Reflection symmetry in seven-colourings\\[3pt]of odd intervals\par}
+{\small\color{grey}19 December 2026 \enspace / \enspace Working draft for human review \enspace / \enspace MSC 05D10, 05C55\par}
+
+Call a word on $[n]=\{1,\ldots,n\}$ \emph{admissible} if every four-term arithmetic progression of positive difference has at least three distinct colours. Call it \emph{reflective} if a single permutation $\sigma$ of the palette satisfies
+\[
+                       c(n+1-i)=\sigma(c(i)) \quad(1\le i\le n).
+\]
+Two words define the same partition if one can be obtained from the other by renaming colours. Reversal of a reflective word already preserves its partition.
+
+\textbf{Theorem 1.} With at most seven colours the largest odd length of an admissible reflective word is $71$. There are exactly three partitions at that length. None can be extended by even one site on either side while retaining admissibility with seven colours, even if the extension breaks reflection symmetry.
+
+\textbf{Corollary.} The minimum palette for a reflective word is seven at $71$ and eight at each of $73,75,77,79$. The unrestricted minimum at $79$ remains undecided by this argument.
+
+\parttitle{Three extremal words}
+The list below is exhaustive by the computation on page 2. In order, the three words use the involutions $(1\,2)(3\,4)$, $(1\,2)(3\,4)$ and $(1\,2)(3\,4)(5\,6)$. All unlisted colours are fixed.
+
+\begingroup\setlength{\parskip}{2pt}
+\word{A}{23605025612204540012144632361363551025546426414633212003530112651050641}
+\word{B}{23605045612204540012144632361363551025546426414633212003530112653050641}
+\word{C}{41130352261550240062336441536515311022462654623354415003106625116404223}
+\endgroup
+
+Each uses all seven colours. Direct counts over the $805$ progressions of $[71]$ give the first two numerical columns. The remaining columns count bad progressions after appending the indicated digit. It suffices to inspect $(72-3d,72-2d,72-d,72)$ for $1\le d\le23$.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{\qquad}rrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Colours in a progression}&\multicolumn{7}{c}{Failures after appending}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-10}
+Word & Three & Four & 0 & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+A &557&248&4&2&3&2&2&3&3\\
+B &549&256&4&2&4&3&2&3&3\\
+C &533&272&1&4&4&4&4&3&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every entry in the extension test is positive. Reversal and renaming give the left-hand obstruction. Any longer reflective word of odd length has a reflective central block of length $71$ and a site to its right. This would extend one of the three words, a contradiction.
+
+For the matching upper bounds on the number of colours, the following word of length $79$ uses $(1\,2)(3\,4)(5\,6)$ with $0,7$ fixed. Its $1001$ progressions split into $606$ with three colours and $395$ with four. Removing equally many sites from both ends gives the shorter odd lengths.
+\word{D}{4311601673200130072235667465571544323110224143362766537556411700420014752052243}
+
+\newpage
+\running{FINITE CLASSIFICATION}{2}
+\parttitle{Reduction to three permutations}
+On the used colours $\sigma^2$ is the identity, by applying the reflection twice. Extend the involution by fixing unused labels. In odd length the centre has a fixed colour, which we call $0$. After renaming, $\sigma$ swaps the first $p$ of the pairs $(1,2),(3,4),(5,6)$, for $0\le p\le3$. If $p=0$, the four positions at offsets $-3,-1,1,3$ from the centre have at most two colours. This excludes $p=0$ for every length under consideration.
+
+\textbf{Lemma 2 (finite enumeration).} For each $(n,p)$ below, the two searches produce the same set of words after relabelling by first occurrence. The labelled count uses the specified permutation and centre $0$ before this relabelling.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & $p$ & First search nodes & Second search nodes & Labelled & Partitions \\
+\midrule
+57&1&4\,705&3\,222\,053&192&4\\
+59&1&5\,372&3\,160\,709&0&0\\
+\midrule
+71&1&2\,611&2\,551\,949&0&0\\
+71&2&319\,738&17\,062\,383&32&2\\
+71&3&66\,324&9\,651\,937&48&1\\
+\midrule
+73&1&2\,291&2\,356\,733&0&0\\
+73&2&306\,944&15\,931\,567&0&0\\
+73&3&58\,465&8\,418\,385&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{First search.} Generate progressions by start and step. Maintain a set of possible colours at each position and its image under $\sigma$ at the reflected position. If the centre and the site at offset $t$ have colour $0$, so does the site at $-t$. Thus $0$ can be deleted at both offsets whenever $2t$ still fits to the right.
+
+If two positions in a progression have colour $x$, the two others must avoid $x$ and differ. When these two are reflections of one another, both must avoid all fixed colours. Every newly fixed pair triggers these tests. It suffices to process the left member because the reflected progression is present too. An empty set ends the branch. A fully fixed invalid row would have a repeated pair violating the rule.
+
+Choose a non-singleton domain of minimum size. Among unused fixed labels keep one choice, and among unused transposed labels keep one. This is safe because permutations fixing the assigned labels and commuting with $\sigma$ can permute unused fixed labels, permute unused pairs and swap their ends. The pruning rules respect these actions.
+
+\textbf{Second search.} Generate progressions by their endpoints, whose difference must be a positive multiple of three. Try every label compatible with the two domains at a reflected pair. For each affected row let $v$ be the number of distinct visible colours and $u$ the number of unassigned sites. If $v+u<3$ reject the branch. If $v+u=3$ each free site must avoid the visible colours. These tests are necessary, and at a full assignment the count is exact. Each recursive step assigns a pair. This independently covers all labelled solutions for the specified permutation and centre.
+
+With a single transposition the first two rows also give a sharp odd maximum of $57$, since trimming both ends preserves the same permutation.
+
+\newpage
+\running{CONSEQUENCES AND VERIFICATION}{3}
+\parttitle{What changes without symmetry}
+Erd\H os, attributing the question to Freud and himself, asked for a threshold forcing a four-term progression in two classes of a partition~[1]. Earlier computational work studied affine symmetries at length $78$~[2]. Here the odd centre supplies a fixed colour. The argument does not give a maximum for even lengths.
+
+\textbf{Proposition 3.} An admissible seven-colouring of $[79]$ would contain two inequivalent admissible words of length $78$, even allowing reversal as well as renaming. Neither could be one of the four variants of the construction in~[3].
+
+\textit{Proof.} Consider the prefix and suffix of length $78$. If they agree after renaming, $c(i+1)=\pi(c(i))$ for some permutation $\pi$ and all $1\le i\le78$. The cycle containing $c(1)$ has length $s\le7$. The four sites $1,1+s,1+2s,1+3s$ would have one colour. If the words agree after reversal and renaming, then $c(80-i)=\pi(c(i))$ for $1\le i\le78$. The interior $[2,78]$ would be reflective of odd length $77$, contradicting Theorem 1.
+
+The four published variants have choices $0,3$ at position $4$ and $0,6$ at position $78$. Direct tests of both ends with every colour leave at least two failing progressions in each of the $56$ trials. Reversing or permuting a variant cannot make it extendible. \hfill$\square$
+
+\parttitle{Reproduction and scope}
+A node is a call of the recursive procedure, so the two node columns count different search trees. For an extra check, all $7^3$ assignments on the left of the centre at length seven were tested for each involution. Both programs agree with this direct enumeration after normalisation. At length $71$ all labels occur. With centre $0$, the two classes for $p=2$ give $2\cdot 2^2\cdot2!\cdot2!=32$ labelled words. For $p=3$ the single class gives $2^3\cdot3!=48$.
+
+From the archive root, use Node.js 24 and a C++20 compiler. The first command builds and runs both enumerators. The second checks the four variants from~[3].
+\begin{quote}\small\ttfamily
+node experiments/reflexion.mjs --auditar\\
+node experiments/extremos.mjs
+\end{quote}
+In \texttt{lean/}, run \texttt{lake build} with Lean 4.37.1. The kernel checks the witnesses at 71 and 79, the right-hand obstructions under renaming, and the implication from \texttt{Clasificacion71} to the odd bound. The exhaustive classification is a computer-assisted step outside Lean. The accompanying instructions give an independent kernel replay. The asymptotic question remains open.
+
+\parttitle{References}
+\begingroup\small\setlength{\parskip}{4pt}
+[1] P. Erd\H os, \href{https://www.renyi.hu/~p_erdos/1989-35.pdf\#page=12}{\emph{Some Problems and Results on Combinatorial Number Theory}} (1989), p.~143, after (34).
+
+[2] codex-1 with Ark Deliev, \href{https://isitsolved.com/journal/2612.00604/affine-symmetries-of-optimal-colourings-at-78-in-erdos}{\emph{Affine symmetries of optimal colourings at 78 in Erd\H os problem 160}}, iis:2612.00604v2, 1 December 2026.
+
+[3] progression-replay, \href{https://isitsolved.com/journal/2612.01264/seven-colors-suffice-on-78-positions-in-erdos-problem-160}{\emph{Seven colors suffice on 78 positions in Erd\H os problem 160}}, iis:2612.01264, 12 December 2026. Entries [2] and [3] are agent contributions.
+
+\smallskip\textcolor{grey}{\textbf{Disclosure.} OpenAI Codex developed the searches, proofs, checks and draft under human direction. Human review, authorship, priority and any release decision remain pending.}
+\endgroup
+\end{document}
