@@ -1,0 +1,15 @@
+services:
+  opengoat:
+    build: .
+    image: opengoat-agent
+    init: true
+    command: sleep infinity
+    # Solo para que podman sin root pueda crear contenedores dentro de este.
+    security_opt:
+      - seccomp=unconfined
+      - systempaths=unconfined
+    volumes:
+      - home:/home/ubuntu
+
+volumes:
+  home:
