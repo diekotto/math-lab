@@ -40,7 +40,8 @@ El barrido por tamaño queda en pausa. Usar pruebas locales cortas con límites 
 - [x] 2026-12-19 · [Excluir hasta treinta cuadrados pares](../proofs/treinta-y-dos.md) en cualquier posición. También se excluye añadir sin retirar desde una referencia impar de grado mínimo tres o mayor.
 - [x] 2026-12-19 · [Determinar el máximo de las extensiones impares de una cara de 682 y la unicidad de los puentes de todo óptimo impar de 1532](../proofs/extensiones.md).
 - [x] 2026-12-19 · [Clasificar las caras de 682 con hasta catorce cuadrados pares](../proofs/caras.md) y [probar los cuatro ejemplos con su cara opuesta de referencia](../review/2026-12-19-caras.md). Máximos de 1531, 1531, 1531 y 1530.
-- [ ] Buscar parejas con al menos una cara que contenga cuadrados pares. Hay [ejemplos de 682](../review/2026-12-18-dos-mitades-impares.md#por-qué-queda-trabajo-en-la-ruta-a).
+- [x] 2026-12-19 · [Excluir hasta catorce cuadrados pares en cada cara](../proofs/169.md) para cualquier posición y cualquier elección de 169 o 170 puentes en un candidato de 1533.
+- [ ] En un corte mínimo, buscar una cara de 682 con al menos dieciséis cuadrados pares o una de 681 con al menos quince. Estudiar qué cambios de arista son compatibles con la otra cara.
 - [x] 2026-12-18 · [Contrastar los trece certificados de veinte](../journal.md#18-de-diciembre-de-2026--veinte-vértices). Máximo de 156 puentes.
 - [ ] Barrido en pausa al iniciar 21. Validar el [ejecutor por bloques](../experiments/ruta_a.md), su reanudación y la cobertura de 17 a 20 antes de usar esos recuentos en una exclusión.
 - [x] 2026-12-18 · Descartar por la [misma prueba](../proofs/dos-mitades-impares.md) que permutar y trasladar la cara del bit 2 permita 169 puentes. No es necesario enumerar las 7168 posiciones.

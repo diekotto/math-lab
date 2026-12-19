@@ -673,3 +673,11 @@ Se extrajo el ZIP en una carpeta limpia. Pasaron los controles del [paquete](pap
 **Nivel 1.** Con [hasta catorce cuadrados pares](proofs/caras.md) solo caben cero, doce o catorce. El último caso procede de añadir dos aristas a un grafo impar de 680. El [control](review/2026-12-19-caras.md) incluye ejemplos con y sin una dirección común a todos los cuadrados pares. Al conservar la cara opuesta de su referencia de 1532, los cuatro casos dan entre 1530 y 1531. Por separado, si una dirección toca todos los cuadrados pares de una cara de 682, hay a lo sumo dos grados excepcionales aunque el número de cuadrados pares sea grande.
 
 **Siguiente comprobación.** En un corte de 169 puentes, permitir cambios simultáneos de las dos caras y estudiar cuánto obliga la cercanía a dos referencias impares. Quedan fuera de la clasificación las caras con más de catorce cuadrados pares.
+
+## 19 de diciembre de 2026 · Los dos lados del corte pueden cambiar
+
+**Nivel 1.** Dos caras de 682, cada una con hasta catorce cuadrados pares, [admiten como máximo 168 puentes](proofs/169.md). En el reparto 682 y 681, gastar uno de los 170 puentes reduce al caso anterior si tampoco se supera el umbral en la cara menor. Por tanto cada corte mínimo de un candidato de 1533 necesita una cara de 682 con al menos dieciséis cuadrados pares o una de 681 con al menos quince. Esto cubre las cuatro construcciones anteriores contra cualquier otra cara de la misma clase. No se ha excluido el caso general.
+
+La [revisión](review/2026-12-19-169.md) contrasta las tablas de pesos con dos normalizaciones diferentes y separa el cierre en Lean de la demostración combinatoria.
+
+**Siguiente comprobación.** Buscar o descartar estructuras de 682 y 681 fuera de estas clases. Comprobar si la reducción se puede extender sin enumerar parejas de caras.

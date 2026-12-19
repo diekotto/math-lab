@@ -47,7 +47,8 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 - [x] 2026-12-19 · [Probar que hacen falta al menos 32 cuadrados pares](proofs/treinta-y-dos.md) y al menos seis cambios desde cualquier grafo impar.
 - [x] 2026-12-19 · [Clasificar las extensiones impares de las caras impares de 682](proofs/extensiones.md) y decidir si dos caras de un óptimo impar de 1532 admiten otros puentes.
 - [x] 2026-12-19 · [Clasificar las caras extremas de ocho dimensiones con hasta catorce cuadrados pares](proofs/caras.md) y acotar los grados si una dirección cubre todos los cuadrados pares.
-- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). En una dirección de 169 o 170 puentes, estudiar cómo una cara de 682 condiciona la otra sin fijar un testigo.
+- [x] 2026-12-19 · [Excluir los cortes mínimos con a lo sumo catorce cuadrados pares por cara](proofs/169.md). [Control de las desigualdades locales en Lean](lean/Hipercubo/Puentes.lean).
+- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Estudiar qué permite superar los catorce cuadrados pares en una cara de 682 o 681 al mantener 169 o 170 puentes.
 
 Al explorar una idea lateral, anotar en el [diario](journal.md) qué paso de la ruta podría resolver y qué observación permitiría decidir si merece la pena seguir. Antes de ampliar el cálculo, estimar recursos con una muestra y proponer un límite de parada.
 
