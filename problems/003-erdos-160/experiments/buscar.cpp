@@ -1,0 +1,253 @@
+#include <algorithm>
+#include <array>
+#include <bit>
+#include <cassert>
+#include <cstdint>
+#include <iostream>
+#include <string>
+#include <vector>
+
+using namespace std;
+using U = uint64_t;
+#ifdef CONTROL_78
+constexpr int N = 78;
+#else
+constexpr int N = 79;
+#endif
+constexpr int K = 7, saltos=(N-1)/3, total=saltos*N - 3*saltos*(saltos+1)/2;
+using Fila = array<int, 4>;
+struct Vecinos { int b, c, d, fila; };
+vector<Fila> filas;
+vector<Vecinos> incide[N];
+vector<array<int,3>> comun[N];
+U tabla[K][K][K], cambio[K][K][K][K];
+U semilla;
+int longitud=0, pares=0;
+int plazo=5, intervalo=10;
+#ifdef REPLICA
+constexpr bool replica=true;
+#else
+constexpr bool replica=false;
+#endif
+
+int espejo(int i) { return i < longitud ? longitud-1-i : i; }
+int permuta(int c) { return c && c<=2*pares ? 1+((c-1)^1) : c; }
+
+int azar(int n) {
+    semilla ^= semilla << 13;
+    semilla ^= semilla >> 7;
+    semilla ^= semilla << 17;
+    return (replica ? semilla : semilla >> 16) % n;
+}
+
+int coste(U v, int c) { return (v >> (8*c)) & 255; }
+int bit(int x) { return 1 << x; }
+
+void preparar() {
+    for (int d = 1; 3*d < N; ++d)
+        for (int i = 0; i + 3*d < N; ++i) {
+            Fila f{i, i+d, i+2*d, i+3*d};
+            for (int j = 0; j < 4; ++j) {
+                incide[f[j]].push_back({f[(j+1)%4], f[(j+2)%4], f[(j+3)%4], int(filas.size())});
+                for (int h=j+1; h<4; ++h) if (f[h]==espejo(f[j])) {
+                    array<int,3> otros{int(filas.size())};
+                    int p=1;
+                    for (int v : f) if (v!=f[j] && v!=f[h]) otros[p++]=v;
+                    comun[f[j]].push_back(otros);
+                }
+            }
+            filas.push_back(f);
+        }
+    // Un byte por color. Cada posición interviene en menos de 85 filas.
+    for (auto &v : incide) assert(v.size()*3 < 256);
+    for (int a=0; a<K; ++a) for (int b=0; b<K; ++b) for (int c=0; c<K; ++c)
+        for (int x=0; x<K; ++x)
+            if (popcount(unsigned(bit(a)|bit(b)|bit(c)|bit(x))) < 3)
+                tabla[a][b][c] |= U(1) << (8*x);
+    for (int a=0; a<K; ++a) for (int x=0; x<K; ++x)
+        for (int b=0; b<K; ++b) for (int c=0; c<K; ++c)
+            cambio[a][x][b][c] = tabla[x][b][c] - tabla[a][b][c];
+}
+
+struct Busqueda {
+    int w[N], tabu[N][K]{}, fallos = 0, mejor = total+1;
+    U puntos[N]{}, extra[N]{};
+    int peso[total]{};
+    string lista;
+
+    int recargo(int j) const { return replica ? int(peso[j]>0) : peso[j]; }
+
+    bool mala(Fila f) const {
+        int mask = 0;
+        for (int i : f) mask |= bit(w[i]);
+        return popcount(unsigned(mask)) < 3;
+    }
+
+    void recalcular(bool penalizar) {
+        int suma = 0;
+        for (int j=0; j<total; ++j) {
+            bool fallo = mala(filas[j]);
+            suma += fallo;
+            if (penalizar) {
+                if (replica && peso[j]==2) peso[j]=1;
+                else peso[j] = fallo ? 2 : max(0, peso[j]-1);
+            }
+        }
+        for (int i=0; i<N; ++i) {
+            U p=0, e=0;
+            for (auto [b,c,d,j] : incide[i]) {
+                U t = tabla[w[b]][w[c]][w[d]];
+                p += t;
+                e += t*recargo(j);
+            }
+            if (fallos) {
+                assert(p == puntos[i]);
+                if (!penalizar) assert(e == extra[i]);
+            }
+            puntos[i] = p;
+            extra[i] = e;
+        }
+        assert(!fallos || fallos == suma);
+        fallos = suma;
+    }
+
+    void cambiar(int i, int x) {
+        int a = w[i];
+        fallos += coste(puntos[i],x) - coste(puntos[i],a);
+        auto &delta = cambio[a][x];
+        for (auto [b,c,d,j] : incide[i]) {
+            U db = delta[w[c]][w[d]], dc = delta[w[b]][w[d]], dd = delta[w[b]][w[c]];
+            puntos[b] += db; puntos[c] += dc; puntos[d] += dd;
+            if (peso[j]) {
+                extra[b] += db*recargo(j); extra[c] += dc*recargo(j); extra[d] += dd*recargo(j);
+            }
+        }
+        w[i] = x;
+    }
+
+    // Si todos los fallos tocan un extremo, quitarlo y completar por el otro.
+    bool desplazar(int lado) {
+        int fuera = lado==1 ? N : -1;
+        U bloqueos=0;
+        for (int d=1; d<=saltos; ++d)
+            bloqueos += tabla[w[fuera-lado*d]][w[fuera-2*lado*d]][w[fuera-3*lado*d]];
+        for (int x=0; x<K; ++x) if (coste(bloqueos,x)==0) {
+            lista.clear();
+            if (lado<0) lista += char('0'+x);
+            for (int i=(lado>0); i<N-(lado<0); ++i) lista += char('0'+w[i]);
+            if (lado>0) lista += char('0'+x);
+            mejor=0;
+            return true;
+        }
+        return false;
+    }
+
+    void extremos() {
+        constexpr bool juntos = (N-1)%3==0;
+        int a=w[0], b=w[N-1], u=w[saltos], v=w[2*saltos];
+#ifndef SIN_DESPLAZAR
+        if (fallos && fallos==coste(puntos[0],a) && desplazar(1)) return;
+        if (fallos && fallos==coste(puntos[N-1],b) && desplazar(-1)) return;
+#endif
+        U izq = puntos[0], der = puntos[N-1];
+        if (juntos) { izq -= tabla[u][v][b]; der -= tabla[a][u][v]; }
+        int centro = fallos - coste(izq,a) - coste(puntos[N-1],b);
+        if (centro >= mejor) return;
+        for (int x=0; x<K; ++x) for (int y=0; y<K; ++y) {
+            int f = centro + coste(izq,x) + coste(der,y);
+            if (juntos) f += coste(tabla[x][u][v],y);
+            if (f >= mejor) continue;
+            mejor = f;
+            lista.clear();
+            for (int c : w) lista += char('0'+c);
+            lista[0] = char('0'+x);
+            lista[N-1] = char('0'+y);
+        }
+    }
+
+    int reflejado(int i, int j, int x) const {
+        int y=permuta(x);
+        U q=puntos[j]+extra[j];
+        int delta=coste(q,y)-coste(q,w[j]);
+        for (auto [r,b,c] : comun[i]) {
+            U a0=tabla[w[b]][w[c]][w[i]], a1=tabla[w[b]][w[c]][x];
+            delta += (1+recargo(r))*(coste(a1,y)+coste(a0,w[j])-coste(a1,w[j])-coste(a0,y));
+        }
+        return delta;
+    }
+
+    template<bool simetria>
+    void buscar(int pasos, bool global, int periodo) {
+        for (int &c : w) c = azar(K);
+        for (int i=0; i<longitud; ++i) {
+            if (i==espejo(i)) w[i]=0;
+            if (i>espejo(i)) w[i]=permuta(w[espejo(i)]);
+        }
+        recalcular(false);
+        extremos();
+        for (int t=1; t<=pasos && mejor; ++t) {
+            if (t%periodo == 0) recalcular(true);
+            if (t%8192 == 0) recalcular(false);
+            int opciones[N*K], n=0, minimo=1000;
+            for (int i=0; i<N; ++i) {
+                int j=simetria ? espejo(i) : i;
+                if (simetria && i<longitud && i>=j) continue;
+                U p = puntos[i] + extra[i];
+                int antes = coste(p,w[i]);
+                if (!global && antes == 0 && (i==j || !coste(puntos[j],w[j]))) continue;
+                // El bit alto de cada byte marca los costes que aún pueden empatar.
+                constexpr U altos=0x0080808080808080ULL, unos=altos>>7;
+                U candidatos=altos;
+                if (!simetria && antes+minimo < 127) {
+                    if (antes+minimo < 0) continue;
+                    candidatos = ~((p|altos) - unos*(antes+minimo+1)) & ~p & altos;
+                }
+                candidatos &= ~(U(128) << (8*w[i]));
+                while (candidatos) {
+                    int c=countr_zero(candidatos)/8;
+                    candidatos &= candidatos-1;
+                    int delta = coste(p,c) - antes + (tabu[i][c] > t ? 500 : 0);
+                    if (simetria && i!=j) delta += reflejado(i,j,c);
+                    if (delta > minimo) continue;
+                    if (delta < minimo) { minimo = delta; n=0; }
+                    opciones[n++] = i*K+c;
+                }
+            }
+            assert(n);
+            int m = opciones[azar(n)], i = m/K;
+            tabu[i][w[i]] = t+plazo+azar(intervalo);
+            cambiar(i,m%K);
+            if (simetria && i!=espejo(i)) cambiar(espejo(i),permuta(m%K));
+            extremos();
+        }
+    }
+};
+
+int main(int argc, char **argv) {
+    assert(argc == 4 || argc == 6 || argc == 8 || argc == 10);
+    if (argc >= 8) {
+        longitud=stoi(argv[6]);
+        pares=stoi(argv[7]);
+        assert(longitud>=0 && longitud<=N && pares>=0 && pares<=3);
+    }
+    if (argc == 10) {
+        plazo=stoi(argv[8]);
+        intervalo=stoi(argv[9]);
+        assert(plazo>0 && intervalo>0);
+    }
+    preparar();
+    semilla = stoull(argv[1]);
+    int repeticiones = stoi(argv[2]), pasos = stoi(argv[3]);
+    bool global = argc >= 6 && stoi(argv[4]) != 0;
+    int periodo = argc >= 6 ? stoi(argv[5]) : 257;
+    assert(periodo > 0);
+    assert(semilla && repeticiones > 0 && pasos > 0 && filas.size() == total);
+    for (int r=0; r<repeticiones; ++r) {
+        U inicio = semilla;
+        Busqueda b;
+        if (longitud) b.buscar<true>(pasos,global,periodo);
+        else b.buscar<false>(pasos,global,periodo);
+        cout << inicio << " " << b.mejor << " " << b.lista << endl;
+        if (!b.mejor) break;
+    }
+}

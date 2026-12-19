@@ -1101,3 +1101,9 @@ resultados_ruta_a/recocido/bloques 41 400000000 0.45 0.2 8 1533 9+4,5 testigo_32
 - Solo aporta un grafo de 682, con 301 cuadrados de un lado y 1491 de tres. En lo leído no hay enumeración ni clasificación de las caras de 682. El caso finito por parejas del paso 4 no sale de este material.
 - La reproducción pide Linux o WSL con GCC y herramientas GNU y usa el `drat-trim` incluido. En este equipo hace falta un contenedor. Antes de ejecutar hay que leer `verify.py` y `analytic/compact/replay.sh` y medir una refutación para estimar el total.
 - Llevar el reparto a nueve dimensiones exige entender la sección 5 y el apéndice B. No basta con cambiar la dimensión en un programa lineal.
+
+## 19 de diciembre de 2026 · Pausa de la partida 002
+
+El jugador confirma que el hipercubo queda en pausa. [1532 aristas están comprobadas](proofs/testigo-320.md). Sigue abierto si caben 1533. Conservamos el [punto de reanudación de A](#19-de-diciembre-de-2026--pausa-de-la-ruta-a) y la [primera lectura del material de Zhou y colaboradores](#19-de-diciembre-de-2026--de-construir-a-descartar) en la ruta C.
+
+Al [retomar C](roadmap.md#al-retomar--descartar-1533), leer `verify.py` y `analytic/compact/replay.sh` de la revisión `5c6602d` antes de medir una refutación. Los certificados de 682 siguen sin reproducir.

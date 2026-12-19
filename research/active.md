@@ -1,10 +1,20 @@
-# Partida activa · 002 · Romper todos los cuadrados
+# Partida activa · 003 · Siete colores para 79
 
-19 de diciembre de 2026 · [Objetivo G](../problems/002-hipercubo/README.md) · [Hoja de ruta](../problems/002-hipercubo/roadmap.md) · [Diario](../problems/002-hipercubo/journal.md) · [Otros candidatos](candidates.md) · [Fuentes y formas de verificación](sources.md)
+19 de diciembre de 2026 · [Erdős 160](../problems/003-erdos-160/README.md) · [Hoja de ruta](../problems/003-erdos-160/roadmap.md) · [Diario](../problems/003-erdos-160/journal.md) · [Antecedentes](../problems/003-erdos-160/literature.md) · [Otros candidatos](candidates.md)
+
+**¿Bastan siete colores para que cada progresión aritmética de cuatro términos entre 1 y 79 tenga al menos tres colores?** Ganamos con una lista válida o con una prueba de imposibilidad. El problema general queda fuera de esta partida.
+
+**[Primer ensayo](../problems/003-erdos-160/roadmap.md#1-comprobar-el-punto-de-partida)** · Reproducir la extensión publicada de 77 a 78 y contrastar el método de los extremos con una comprobación independiente.
+
+**Obstáculo.** La lista de 78 tiene el mismo color en 7, 31 y 55. Añadir 79 por la derecha siempre falla. El [plan de los dos extremos](../problems/003-erdos-160/roadmap.md#2-dejar-libres-los-dos-extremos) deja cambiar las 77 posiciones interiores.
+
+## En pausa · 002 · Romper todos los cuadrados
+
+[Objetivo G](../problems/002-hipercubo/README.md) · [Hoja de ruta](../problems/002-hipercubo/roadmap.md) · [Diario y pausa](../problems/002-hipercubo/journal.md#19-de-diciembre-de-2026--pausa-de-la-partida-002)
 
 **¿Caben 1533 aristas sin cuadrados en el hipercubo de dimensión nueve?** Comprobadas 1532. La [definición y el verificador en Lean](../problems/002-hipercubo/review/2026-12-19-solucion.md) ya están conectados.
 
-**[Ruta C · Descartar 1533](../problems/002-hipercubo/rutas/descartar-1533.md)** · Línea activa desde el [cambio de ruta](../problems/002-hipercubo/journal.md#19-de-diciembre-de-2026--de-construir-a-descartar). [Siguiente jugada](../problems/002-hipercubo/roadmap.md#ruta-activa--descartar-1533) · Reproducir los certificados de 682 de Zhou y colaboradores, de los que dependen la cota de 1534 y el manuscrito. **Bloqueo.** No sabemos cubrir todas las parejas de caras de 682 ni si el reparto de ocho dimensiones deja margen en nueve.
+**[Ruta C · Descartar 1533](../problems/002-hipercubo/rutas/descartar-1533.md)** · [Al retomar](../problems/002-hipercubo/roadmap.md#al-retomar--descartar-1533), leer los dos scripts de verificación de Zhou y colaboradores antes de reproducir los certificados de 682, de los que dependen la cota de 1534 y el manuscrito. **Bloqueo.** No sabemos cubrir todas las parejas de caras de 682 ni si el reparto de ocho dimensiones deja margen en nueve.
 
 **[Ruta A · Construir 1533](../problems/002-hipercubo/rutas/construir-1533.md)** · En pausa, sin descartar. Las búsquedas ancladas al ciclo de 240 posiciones devuelven siempre 1532 y la [búsqueda sin ancla](../problems/002-hipercubo/journal.md#19-de-diciembre-de-2026--recocido-con-giros-por-bloques) vuelve a la familia impar. Queda sin decidir la elección conjunta de los niveles 3 y 4.
 

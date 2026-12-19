@@ -1,0 +1,26 @@
+# Siete colores para 79 · Hipótesis
+
+19 de diciembre de 2026 · [Enunciado](README.md) · [Plan](roadmap.md)
+
+**H1.** Existe una lista de 77 colores para las posiciones 2 a 78 que admite los dos extremos simultáneamente. Una sola pareja válida en una lista sin defectos interiores basta. Para negarlo haría falta cubrir todos los interiores. Los extremos comparten la progresión $(1,27,53,79)$, que puede impedir combinaciones admisibles por separado.
+
+**Control.** Reproducir primero el último paso de la [lista publicada de 78](literature.md#resultados-finitos). Comparar en varias listas, incluidas las dañadas, todos los fallos de cada pareja de extremos con una enumeración directa. Un solo desacuerdo invalida el método de recuento.
+
+**H2.** Alguna de las listas conocidas de 77 o alguna de las ventanas de 77 de la familia publicada de 78 sirve como interior. Se decide enumerando las 49 parejas por lista. Si todas fallan, guardar los conflictos y cambiar también las posiciones interiores.
+
+**H3.** Los puntos que concentran varias progresiones fallidas permiten reparar una lista mediante cambios coordinados. Como primer ensayo, comparar los fallos antes y después de recolorear una zona que los incluya. Recalcular siempre los 1001 casos antes de aceptar una solución. Si se repiten los mismos bloqueos, probar interiores distintos y la [formulación exacta por parejas](roadmap.md#3-si-la-construcción-se-atasca).
+
+**Límites del primer ensayo.** Pruebas locales breves, en un solo núcleo y sin servicios externos de cálculo. Parar ante una discrepancia o una lista válida. Para ampliar la búsqueda, medir antes el coste y acordar un límite.
+
+## Tras las primeras pruebas
+
+- **H2 refutada para las siete listas ensayadas.** Los dos extremos por sí solos dejan al menos dos fallos. [Criterio exacto](proofs/extremos.md).
+- **H3 puesta a prueba.** Si solo se cambian posiciones de algunas clases de color del interior, ¿cuántas clases originales hay que tocar? Una plantilla fija las posiciones de los colores que se conservan y da libertad total al resto, incluidos ambos extremos.
+- **H4.** Una lista nueva podría aparecer al exigir que la inversión de un tramo intercambie parejas de colores. Es una restricción voluntaria para buscar candidatos. El fracaso de esta búsqueda dejaría abierta H1.
+- **Objetivo parcial separado.** Construir una lista de 79 con a lo sumo un fallo, indicando el fallo exacto y dando una prueba formal. Una lista así acota el mínimo de fallos entre cero y uno. La partida exige decidir cuál de esos dos valores se alcanza.
+
+El jugador autorizó hasta 30 minutos de CPU local en un solo núcleo para búsqueda y SAT en conjunto, con parada si aparece una solución y sin gasto externo.
+
+**H5.** Desde una lista con un fallo, ¿cuántas progresiones hay que admitir que fallen temporalmente si se cambia una sola posición por paso? Fijado un tope, recorrer la componente completa del punto de partida. Si aparece una lista válida, conservarla. Si la componente se agota, ese tope es insuficiente para esa lista. Una interrupción deja la pregunta abierta.
+
+**Objetivo parcial sobre las restricciones.** Identificar progresiones que toda demostración de imposibilidad basada en un subconjunto de las 1001 restricciones tendría que incluir. Bastará para cada una una coloración que solo falle en ella. Esto no presupone que las 1001 juntas sean imposibles.

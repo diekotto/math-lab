@@ -1,0 +1,47 @@
+# 003 · Siete colores para 79 · Erdős 160
+
+**¿Podemos pintar los números del 1 al 79 con siete colores de modo que cada grupo de cuatro números igualmente espaciados contenga al menos tres colores distintos?**
+
+19 de diciembre de 2026 · [Hoja de ruta](roadmap.md) · [Diario](journal.md) · [Fuentes](literature.md) · [Ficha de Erdős 160](../../research/erdos/problems/0160.md#valoración)
+
+**Partida en curso.** [Hipótesis y controles](hypotheses.md) · [Estado de la investigación](roadmap.md)
+
+## Cómo se juega
+
+Por ejemplo, 3, 7, 11 y 15 forman una progresión porque el salto siempre es 4.
+
+| Posición | 3 | 7 | 11 | 15 | ¿Vale esta progresión? |
+|---|---|---|---|---|---|
+| Ejemplo A | 🔴 | 🔵 | 🔴 | 🟢 | Sí, hay tres colores |
+| Ejemplo B | 🔴 | 🔵 | 🔴 | 🔵 | No, solo hay dos |
+
+Cada número tiene un único color para todas las progresiones en las que participa. Se puede repetir un color, usar cuatro distintos y repartir los colores de manera desigual. Hay que cumplir la regla para **todos** los saltos posibles, desde $(1,2,3,4)$ hasta $(1,27,53,79)$.
+
+Buscamos una función $c\colon\{1,\ldots,79\}\to\{0,\ldots,6\}$ tal que para todos los enteros $1\le d\le26$ y $1\le a\le79-3d$ se cumpla
+
+$$
+\left|\{c(a),c(a+d),c(a+2d),c(a+3d)\}\right|\ge3.
+$$
+
+Son $\sum_{d=1}^{26}(79-3d)=1001$ progresiones. Una sola con uno o dos colores invalida la lista.
+
+## Qué sabemos
+
+Llamamos $h(N)$ al mínimo de colores que bastan para los números de 1 a $N$. El [problema general](literature.md#enunciado) pide estimar cómo crece $h(N)$. Aquí jugamos únicamente el caso de 79.
+
+- **78 con siete colores.** Hemos reproducido en Lean la [lista publicada el 12 de diciembre](literature.md#resultados-finitos). Anteponiendo un octavo color también tenemos 79 con ocho.
+- **79 con seis.** Schluer documenta que seis ya son insuficientes para 54. Una solución para 79 tendría que servir en sus primeras 54 posiciones. Falta reproducir esos certificados en el laboratorio.
+- **79 con siete.** [No hemos encontrado una respuesta](literature.md#estado-de-la-consulta). Con el resultado de Schluer, las únicas posibilidades son 7 y 8.
+
+El obstáculo se ve en la lista de 78. Los números **7, 31 y 55** llevan el mismo color. Como el salto es 24, el siguiente es **79**. Pongamos el color que pongamos al final, esa progresión tendrá como mucho dos. Cambiar de lista es imprescindible si queremos extenderla por la derecha.
+
+## Cómo ganamos
+
+| Respuesta | Evidencia necesaria | Qué quedaría probado |
+|---|---|---|
+| Sí | Una lista de 79 cifras entre 0 y 6 que supere las 1001 comprobaciones independientes. | $h(79)\le7$. Para afirmar $h(79)=7$ hace falta además justificar la exclusión de seis. |
+| No | Una demostración que cubra todas las coloraciones con hasta siete colores. Si depende de un cálculo, debe poder auditarse de forma independiente. | $h(79)=8$. Además, 78 sería la longitud máxima con siete, porque toda lista más larga contiene las primeras 79 posiciones. |
+
+**Dificultad estimada de la construcción · 50/100.** Comprobar una lista es sencillo. Encontrarla exige coordinar cambios que afectan a muchas progresiones a la vez. Excluirlas todas parece bastante más difícil. El 80/100 de la ficha corresponde al problema general.
+
+🧩 **Automatizable con Lean.** La [meta científica](../../README.md#qué-cuenta-como-victoria) es dejar una respuesta reproducible y, si aporta algo nuevo, publicarla en un registro fechado y citable. [Palomar](literature.md#entrega) es una vía posible. Obtener una verificación local, conseguir el registro y lograr que otros especialistas incorporen el resultado son tres hitos distintos.

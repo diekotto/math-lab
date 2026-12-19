@@ -1,0 +1,98 @@
+#include <algorithm>
+#include <array>
+#include <bit>
+#include <cassert>
+#include <iostream>
+#include <string>
+#include <vector>
+
+using namespace std;
+constexpr int N = 79;
+using Opciones = array<unsigned char,N>;
+vector<array<int,4>> toca[N];
+unsigned color[N];
+
+// Cada casilla vacía añade a lo sumo un color a los ya visibles.
+bool poner(int i, unsigned x, Opciones &libres) {
+    color[i] = x;
+    for (const auto &fila : toca[i]) {
+        unsigned vistos=0;
+        int huecos=0;
+        for (int j : fila) {
+            vistos |= color[j];
+            huecos += !color[j];
+        }
+        int maximo=popcount(vistos)+huecos;
+        if (maximo<3) return false;
+        if (maximo==3 && huecos) {
+            for (int j : fila) if (!color[j]) {
+                libres[j] &= ~vistos;
+                if (!libres[j]) return false;
+            }
+        }
+    }
+    return true;
+}
+
+bool completar(const Opciones &libres, unsigned usados) {
+    int mejor=-1, minimo=10;
+    for (int i=N-1; i>=0; --i) if (!color[i]) {
+        int n=popcount(libres[i]);
+        if (n<minimo || (n==minimo && toca[i].size()>toca[mejor].size())) {
+            mejor=i;
+            minimo=n;
+        }
+    }
+    if (mejor<0) return true;
+    bool nuevo=false;
+    for (unsigned x=128; x; x>>=1) if (libres[mejor] & x) {
+        if (!(usados & x)) {
+            if (nuevo) continue;
+            nuevo=true;
+        }
+        Opciones copia=libres;
+        if (poner(mejor,x,copia) && completar(copia,usados|x)) return true;
+        color[mejor]=0;
+    }
+    return false;
+}
+
+int main(int argc, char **argv) {
+    int k=argc==2 ? stoi(argv[1]) : 7;
+    assert(k==7 || k==8);
+    for (int d=1; d<=26; ++d) for (int i=0; i+3*d<N; ++i) {
+        array<int,4> fila{i,i+d,i+2*d,i+3*d};
+        for (int j : fila) toca[j].push_back(fila);
+    }
+    string w;
+    int casos=0;
+    while (cin >> w) {
+        assert(w.size()==N);
+        Opciones libres;
+        libres.fill((1<<k)-1);
+        fill_n(color,N,0);
+        unsigned usados=0;
+        bool posible=true;
+        bool grupos=w.find_first_of("AB")!=string::npos;
+        for (int i=0; i<N; ++i) if (w[i]!='.') {
+            if (grupos && (w[i]=='A' || w[i]=='B')) {
+                libres[i]&=w[i]=='A' ? 0b0000111 : 0b1111000;
+                continue;
+            }
+            assert(!grupos || (k==8 && w[i]=='7'));
+            assert(w[i]>='0' && w[i]<'0'+k);
+            unsigned x=1u<<(w[i]-'0');
+            usados |= x;
+            if (!poner(i,x,libres)) { posible=false; break; }
+        }
+        assert(!grupos || w.find('.')==string::npos);
+        if (posible && completar(libres,usados)) {
+            for (unsigned x : color) cout << countr_zero(x);
+            cout << endl;
+            return 0;
+        }
+        ++casos;
+    }
+    assert(cin.eof() && casos);
+    cout << casos << " plantillas sin solución" << endl;
+}

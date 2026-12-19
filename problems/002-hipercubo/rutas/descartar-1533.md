@@ -2,7 +2,9 @@
 
 # C · Descartar 1533
 
-## Activa · 19 de diciembre de 2026
+## En pausa · 19 de diciembre de 2026
+
+[Punto de reanudación](../journal.md#19-de-diciembre-de-2026--pausa-de-la-partida-002)
 
 **Por qué ahora.** La [ruta A](construir-1533.md#por-qué-queda-parada) queda en pausa. Todo lo comprobado es compatible con que 1532 sea el máximo, sin demostrarlo. En dimensión ocho el máximo general coincide con el de la familia impar, y en nueve la familia impar se queda en 1532 según las [fuentes](../literature.md#familia-de-cuadrados-impares).
 

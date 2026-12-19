@@ -2,7 +2,7 @@
 
 # Romper todos los cuadrados · Hoja de ruta
 
-**Ruta C activa · 19 de diciembre de 2026.** [Cambio de ruta](journal.md#19-de-diciembre-de-2026--de-construir-a-descartar) · [Punto de reanudación de A](journal.md#19-de-diciembre-de-2026--pausa-de-la-ruta-a) · [Enunciado](README.md) · [Antecedentes](literature.md)
+**[En pausa · 19 de diciembre de 2026](journal.md#19-de-diciembre-de-2026--pausa-de-la-partida-002)** · [Cambio de ruta](journal.md#19-de-diciembre-de-2026--de-construir-a-descartar) · [Punto de reanudación de A](journal.md#19-de-diciembre-de-2026--pausa-de-la-ruta-a) · [Enunciado](README.md) · [Antecedentes](literature.md)
 
 ## 1. Elegir una ruta
 
@@ -12,18 +12,19 @@ El máximo está entre 1532 y 1534 según las [cotas de partida](literature.md#p
 |---|---|---|
 | [A · Construir 1533](rutas/construir-1533.md) | Sí caben. Junto con B fijaría el máximo en 1533. | En pausa |
 | [B · Descartar 1534](rutas/descartar-1534.md) | La cota superior baja a 1533. | Resultados parciales |
-| [C · Descartar 1533](rutas/descartar-1533.md) | El máximo es 1532. También resuelve B. | **Activa.** Resultados parciales |
+| [C · Descartar 1533](rutas/descartar-1533.md) | El máximo es 1532. También resuelve B. | En pausa con resultados parciales |
 | [D · Construir 1534](rutas/construir-1534.md) | Se alcanza la cota superior. También resuelve A. | Pendiente |
 | [E · Validar 1532 en Lean](rutas/validar-1532.md) | Una prueba formal conecta la lista conocida con el enunciado matemático. | [Prueba local verificada](review/2026-12-19-solucion.md). Pendiente comparar antecedentes |
 | [F · Automatizar los certificados de puentes](rutas/certificar-puentes.md) | Otros pueden verificar el máximo para dos mitades dadas. | Nueve parejas de caras de Bil812 |
 
 A y C son incompatibles, igual que B y D. Si aparece una construcción que contradice una exclusión, auditar las dos antes de seguir. E y F tienen que justificar su aportación propia, incluso si funcionan perfectamente.
 
-## Ruta activa · Descartar 1533
+## Al retomar · Descartar 1533
 
 **[Ruta C · Descartar 1533](rutas/descartar-1533.md#plan)** · Cada hito lleva su comprobación en la hoja de la ruta.
 
-- [ ] **Siguiente jugada** · [Reproducir los certificados de 682](rutas/descartar-1533.md#plan) con un verificador propio y anotar si clasifican las caras de 682.
+- [ ] **Siguiente jugada** · Leer `verify.py` y `analytic/compact/replay.sh` de la [revisión ya identificada](journal.md#19-de-diciembre-de-2026--de-construir-a-descartar) antes de medir el coste de una refutación.
+- [ ] [Reproducir los certificados de 682](rutas/descartar-1533.md#plan) con un verificador propio y anotar si clasifican las caras de 682.
 - [ ] Escribir el reparto de ocho dimensiones con sus dependencias y recalcular la cota.
 - [ ] Plantear el mismo reparto en nueve dimensiones y buscar pesos enteros que excluyan 1533.
 - [ ] Cerrar los dos casos del corte, 682 + 682 y 682 + 681.

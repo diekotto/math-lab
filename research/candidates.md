@@ -1,6 +1,6 @@
 # Nueva partida
 
-Revisión del 18 de diciembre de 2026 · [Partida activa G](active.md) · [Cómo se comprueba y registra cada resultado](sources.md)
+Revisión del 18 de diciembre de 2026 · [Partida activa](active.md) · [Cómo se comprueba y registra cada resultado](sources.md)
 
 Recomiendo **G** por la pregunta matemática. Para pasar directamente de un fichero a una clasificación automática, elegiría **H**. Para que el propio catálogo publique una mejora comprobada, **I**. En los tres casos se puede verificar el resultado localmente antes de decidir si lo compartimos.
 

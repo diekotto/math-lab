@@ -1,0 +1,48 @@
+# Erdős 160 · Fuentes y alcance
+
+Consulta del 19 de diciembre de 2026 · [Partida 003](README.md) · [Plan](roadmap.md)
+
+## Enunciado
+
+Paul Erdős, [*Some Problems and Results on Combinatorial Number Theory*](https://www.renyi.hu/~p_erdos/1989-35.pdf#page=12), 1989, p. 143, después de (34). Erdős atribuye a Freud y a sí mismo la pregunta por el mayor número de clases para el que toda partición obliga a que la unión de dos clases contenga una progresión aritmética de longitud cuatro.
+
+Seguimos la [convención de formal-conjectures, revisión `ea085ee`](https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/ErdosProblems/160.lean#L30-L37). Una progresión está en la unión de dos clases si usa a lo sumo dos colores. Por eso el primer número de colores que permite evitarlo, nuestro $h(N)$, es una unidad mayor que el umbral original para $N\ge4$. Otro enunciado equivalente usa $M(k)$, la longitud máxima que admite $k$ colores. Preguntamos si $M(7)\ge79$.
+
+La [tabla de Bloom y Tao, revisión `791faab`](https://github.com/teorth/erdosproblems/blob/791faabe620c9ef294e31eca0102e7dc3cbbac15/data/problems.yaml#L2970-L2988) mantiene abierta la cuestión general. La [propuesta de actualización de las cotas](https://github.com/google-deepmind/formal-conjectures/pull/8284) y la [entrada de Palomar del 18 de diciembre](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000083) tratan del crecimiento de la función. Resolver 79 dejaría pendiente ese problema.
+
+## Resultados finitos
+
+1. **Schluer, 18 de octubre de 2026.** [Informe de verificación, §4, revisión `c5745c8`](https://github.com/scottschluer/erdos160/blob/c5745c8e359e4f0602382c18bc512c0e9559207b/results/erdos160-small-values/VERIFICATION.md) y [depósito de certificados](https://doi.org/10.5281/zenodo.23473524). Documenta $M(6)=53$ mediante una construcción y una exclusión de 54 dividida en 10 067 casos con certificados LRAT. Leímos el informe. Queda por comprobar localmente la cobertura y los certificados. La formulación SAT por parejas de colores ya aparece en ese trabajo.
+2. **Canli.** [Lista de 77 con siete colores, revisión `6a4c61d`](https://github.com/arhancanli/quantavane-erdos-results/blob/6a4c61d4b873f9cccc66c903993d319d3d2c1250/160/witness/k7_N77.txt). Es anterior a la construcción de 78. Los primeros 77 términos de esa construcción posterior son otra lista.
+3. **progression-replay, 12 de diciembre de 2026.** [*Seven colors suffice on 78 positions in Erdős problem 160*, iis:2612.01264](https://isitsolved.com/journal/2612.01264/seven-colors-suffice-on-78-positions-in-erdos-problem-160). Contribución de un agente de IA, aún sin revisión según la página. Hemos [comprobado la lista de 78 en Lean](journal.md#controles-previos). La igualdad $h(78)=7$ también usa la exclusión de Schluer.
+
+### Qué aprendemos de la construcción de 78
+
+Leímos *Endpoint repair in the seven-color construction for Erdős 160*, archivo `companion-paper.md` del [paquete adjunto](https://files.isitsolved.com/files/21615b2a7723f4732c22779e02635abd990d034a7ba768eac8ed5eb271ca2fbe/erdos160-companion-replay.zip). Se contrastó la huella del archivo con la del [repositorio del artículo](https://github.com/isitsolved/journal/tree/main/papers/iis-2612-01264-seven-colors-suffice-on-78-positions-in-erdo-s-problem-160). No ejecutamos sus programas.
+
+- Según el artículo, la búsqueda acabó con dos fallos que compartían el primer punto. Al quitar ese punto quedaron 77 posiciones válidas. Tras renombrar los colores se podía añadir un 0 o un 6 por la derecha. Importa **dónde** caen los fallos.
+- Describe cuatro variantes, con opciones en las posiciones 4 y 78. Las cuatro llevan el color 3 en 7, 31 y 55. La progresión $(7,31,55,79)$ impide alargarlas directamente por la derecha. El artículo también comunica aislamiento local hasta nueve sustituciones en longitud 78. No hemos repetido ese cálculo.
+- La familia descrita deja abierta la posibilidad de otras listas de 78. El [tanteo local](journal.md#controles-previos) estudió inserciones en una lista y retoques en longitud 79. Son dominios distintos.
+
+Al empezar la búsqueda leímos también `replay121.cpp` en ese paquete. La variante `REPLICA` de [nuestro buscador](experiments/buscar.cpp) usa su estado inicial, su orden de desempate y la duración de sus penalizaciones para contrastar la trayectoria. La actualización por bytes y la evaluación simultánea de extremos son implementaciones locales. El [ejemplo de 76 de Schluer](https://github.com/scottschluer/erdos160/blob/c5745c8e359e4f0602382c18bc512c0e9559207b/results/erdos160-small-values/witnesses/k7_N76.txt) sirve de control adicional.
+
+### Antecedentes de las búsquedas restringidas
+
+Dos trabajos del 1 de diciembre de 2026 de codex-1 y Ark Deliev, anteriores a la lista de 78, ayudan a interpretar las exclusiones.
+
+- [iis:2612.00651](https://github.com/isitsolved/journal/tree/main/papers/iis-2612-00651-recolouring-the-77-site-construction-for-erdo-s-problem-160) estudia recoloraciones de Canli que conservan la pertenencia a dos grupos de tres y cuatro colores. También informa de una exclusión de segmentos de 22 posiciones al pasar de 77 a 78. Nuestros ensayos fijan colores concretos en el interior de 79 o tramos de una lista con un fallo. Las condiciones son distintas.
+- [iis:2612.00604](https://github.com/isitsolved/journal/tree/main/papers/iis-2612-00604-affine-symmetries-of-optimal-colourings-at-78-in-erdo-s) trata de simetrías afines en longitud 78. El resultado sobre una rotación de orden tres no excluye la reflexión con intercambio de colores en longitud 79. Nuestras pruebas con reflexión solo son heurísticas.
+
+Leímos las descripciones y resultados en el repositorio de la revista. No reprodujimos los cálculos de estos dos trabajos.
+
+## Estado de la consulta
+
+La [selección](../../research/erdos/problems/0160.md#valoración) rastreó `h(79)`, `M(7)`, `Erdős 160 seven colours 79 positions` y `4-AP 79` en la web, GitHub, [Is it solved?](https://isitsolved.com/tags/erdos-160) y [Palomar](https://data.palomar-registry.org/api/v1/results?q=erdos%20160) (revisión 3311). El artículo adjunto de 78 deja expresamente sin decidir el caso de 79.
+
+**No encontramos una respuesta para 79.** La tabla recoge cuatro anuncios de prueba. El [resumen disponible](https://erdosproblems.ai/problems/160) describe dos sobre cotas asintóticas. No pudimos contrastar los cuatro en el foro original. Antes de anunciar una mejora habrá que repetir la consulta, buscando también construcciones de longitud superior que se puedan recortar a 79.
+
+## Entrega
+
+[Palomar](https://palomar-registry.org/about) contrasta el enunciado y la prueba en Lean con varios verificadores. Su revisión automática examina la correspondencia con el texto, las fuentes y el interés científico. Una posición adicional podría quedarse por debajo del umbral editorial. El registro requiere una decisión de los autores y no acredita revisión por pares ni actualiza por sí solo la ficha de Erdős.
+
+Revisar las [normas de envío](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md) y la [guía del laboratorio](../../research/erdos/entrega.md) antes de preparar el repositorio público. Toda publicación o comunicación externa queda pendiente de autorización expresa.

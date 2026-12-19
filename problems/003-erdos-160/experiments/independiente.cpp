@@ -1,0 +1,108 @@
+#include <array>
+#include <bit>
+#include <cassert>
+#include <fstream>
+#include <iostream>
+#include <string>
+#include <vector>
+
+using namespace std;
+constexpr int N = 79;
+using Estado = array<unsigned, N>;
+vector<array<int,3>> filas[N];
+long long nodos;
+
+// Si dos puntos tienen color x, los otros dos deben evitar x y diferir.
+bool propagar(Estado &s, int nuevo) {
+    int cola[N], fin=0;
+    if (nuevo >= 0) cola[fin++] = nuevo;
+    else for (int i=0; i<N; ++i) if (has_single_bit(s[i])) cola[fin++] = i;
+    auto quitar = [&](int i, unsigned prohibidos) {
+        unsigned antes = s[i];
+        s[i] &= ~prohibidos;
+        if (s[i] != antes && has_single_bit(s[i])) cola[fin++] = i;
+        return s[i] != 0;
+    };
+    for (int h=0; h<fin; ++h) {
+        int i=cola[h];
+        unsigned x=s[i];
+        for (auto [j,k,l] : filas[i]) {
+            if (s[j] == x) {
+                if (!quitar(k,x) || !quitar(l,x)) return false;
+                if (has_single_bit(s[k]) && !quitar(l,s[k])) return false;
+                if (has_single_bit(s[l]) && !quitar(k,s[l])) return false;
+            } else if (s[k] == s[l] && has_single_bit(s[k])) {
+                if (!quitar(j,x | s[k])) return false;
+            }
+        }
+    }
+    return true;
+}
+
+bool completar(Estado s, int nuevo = -1) {
+    ++nodos;
+    if (!propagar(s,nuevo)) return false;
+    int pos=-1, mejor=9;
+    unsigned usados=0;
+    for (int i=0; i<N; ++i) {
+        int n=popcount(s[i]);
+        if (n==1) usados |= s[i];
+        if (n>1 && (n<mejor || (n==mejor && filas[i].size()>filas[pos].size()))) {
+            pos=i;
+            mejor=n;
+        }
+    }
+    if (pos<0) {
+        for (unsigned x : s) cout << countr_zero(x);
+        cout << endl;
+        return true;
+    }
+    // Los colores nuevos del mismo dominio inicial son intercambiables.
+    unsigned nuevos=s[pos] & ~usados;
+    unsigned candidatos=(s[pos] & usados) | (nuevos & -nuevos);
+    for (unsigned colores=candidatos; colores; colores &= colores-1) {
+        s[pos]=colores & -colores;
+        if (completar(s,pos)) return true;
+    }
+    return false;
+}
+
+int main(int argc, char **argv) {
+    assert(argc==2 || argc==3);
+    int paleta=argc==3 ? stoi(argv[2]) : 7;
+    assert(paleta==7 || paleta==8);
+    int total=0;
+    for (int a=0; a<N; ++a) for (int b=a+3; b<N; b+=3) {
+        array<int,4> f{a,(2*a+b)/3,(a+2*b)/3,b};
+        for (int i : f) for (int j : f) if (j!=i) {
+            array<int,3> otros{j};
+            int p=1;
+            for (int k : f) if (k!=i && k!=j) otros[p++]=k;
+            filas[i].push_back(otros);
+        }
+        ++total;
+    }
+    assert(total==1001);
+    ifstream in(argv[1]);
+    string linea;
+    int casos=0;
+    while (in >> linea) {
+        assert(linea.size()==N);
+        Estado inicial;
+        bool grupos=linea.find_first_of("AB")!=string::npos;
+        for (int i=0; i<N; ++i) {
+            char c=linea[i];
+            if (grupos) {
+                assert(c=='A' || c=='B' || (paleta==8 && c=='7'));
+                inicial[i]=c=='A' ? 7u : c=='B' ? 120u : 128u;
+                continue;
+            }
+            assert(c=='.' || ('0'<=c && c<'0'+paleta));
+            inicial[i]=c=='.' ? (1u << paleta)-1 : 1u << (c-'0');
+        }
+        if (completar(inicial)) return 0;
+        ++casos;
+    }
+    assert(in.eof() && casos);
+    cout << casos << " plantillas sin solución, " << nodos << " nodos" << endl;
+}
