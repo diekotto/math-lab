@@ -707,3 +707,9 @@ En la [versión ampliada para revisión](paper/README.md), la sección 6 demuest
 El [manuscrito](paper/README.md) incorpora las restricciones de los cortes de 169 y 170 puentes en la sección 6 y la de los cuadrados separados en la sección 7. Desde una extracción limpia pasaron los programas del archivo, la comprobación de los 4759 certificados, las quince tareas de Lean y la compilación del PDF de 32 páginas. Sigue en nivel 1. No se ha realizado ningún envío.
 
 **Siguiente comprobación.** Buscar una restricción que se aplique a configuraciones con muchos cuadrados pares, incluidas las que no están confinadas cerca de una cara.
+
+## 19 de diciembre de 2026 · Cuántos cuadrados pares se compensan
+
+**Nivel 1.** Al sumar los signos de los caminos de dos pasos, cada cuadrado par aporta una unidad con signo en cada esquina. [Con 1533 aristas, la suma de valores absolutos en cada clase de paridad es al menos ocho](proofs/compensacion.md). Con 1534 es al menos doce. Una [construcción de 1528 con 320 cuadrados pares](review/2026-12-19-compensacion.md) da cero en cada vértice. La prueba combina los vecinos únicos del soporte módulo tres de las desviaciones de grado con la cota de 682 por cara. Se comprobaron los signos directamente en los cuadrados y el lema de vecinos en las cinco primeras dimensiones.
+
+**Siguiente comprobación.** Relacionar el desequilibrio con los grados en las aristas ausentes. La descomposición en cuatro caras impares de dimensión siete deja margen en la primera desigualdad de normas. Falta aprovechar la compatibilidad de los puentes.
