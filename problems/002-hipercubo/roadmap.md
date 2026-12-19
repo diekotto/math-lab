@@ -32,6 +32,7 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 - [x] 2026-12-19 · [Conseguir 169 puentes a costa de dos aristas interiores](journal.md#19-de-diciembre-de-2026--169-puentes-y-dos-conflictos). Total de 1531, con desequilibrio 24 en cada paridad para las dos parejas de 681.
 - [x] 2026-12-19 · [Formalizar la ruta A en Lean](review/2026-12-19-solucion.md) y demostrar que el verificador reconoce las soluciones en orden creciente. Control positivo con tres grafos de 1532 y negativo para el umbral de 1533.
 - [x] 2026-12-19 · [Cruzar 525 caras de 682](journal.md#19-de-diciembre-de-2026--cruce-de-525-caras-de-682). El máximo es 168 puentes. Ninguna pareja de la muestra gana la partida.
+- [x] 2026-12-19 · [Probar en Lean la equivalencia de la ruta A con un certificado de tamaño exacto](review/2026-12-19-solucion.md#de-cualquier-solución-al-certificado-exacto), sin hipótesis de orden sobre la solución original.
 - [ ] **Siguiente jugada** · [Construir una cara nueva a partir de la otra y los puentes](rutas/construir-1533.md#plan-de-construcción). Comprobar si el mismo grafo da 682 + 682 + 169 o 682 + 681 + 170.
 - [ ] [Comprobar y preparar la entrega de las 1533 aristas](rutas/construir-1533.md#cuándo-hemos-terminado).
 

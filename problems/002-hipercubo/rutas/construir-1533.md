@@ -6,7 +6,7 @@
 
 **[1532 con 320 cuadrados pares](../proofs/testigo-320.md). Falta una arista.** La ruta se gana entregando una lista que supere los controles de abajo. Cada intento se mide por el número de aristas del grafo que podemos reconstruir.
 
-**[Definición formal](../lean/Hipercubo/Solucion.lean).** `RutaA` significa `∃ E, EsSolucion 1533 E`. El tamaño es un mínimo. Los pares representan aristas distintas del cubo y la relación de adyacencia no admite un ciclo simple de cuatro vértices. Ya está [probado en Lean](../review/2026-12-19-solucion.md) que el verificador reconoce exactamente las soluciones presentadas en orden creciente. Falta construir una.
+**[Definición formal](../lean/Hipercubo/Solucion.lean).** `RutaA` significa `∃ E, EsSolucion 1533 E`. El tamaño es un mínimo. Los pares representan aristas distintas del cubo y la relación de adyacencia no admite un ciclo simple de cuatro vértices. El teorema [`rutaA_iff`](../review/2026-12-19-solucion.md#de-cualquier-solución-al-certificado-exacto) demuestra en Lean que esto equivale a encontrar una lista creciente de **exactamente 1533** aristas aceptada por el verificador. Falta construir una.
 
 Al [partir una solución por una dirección mínima](../proofs/mitades.md#qué-mitades-merece-la-pena-buscar) basta acertar una de estas dos filas. Escribimos $\nu$ para el emparejamiento máximo de las aristas que coinciden en ambas caras.
 

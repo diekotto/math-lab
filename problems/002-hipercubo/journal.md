@@ -858,3 +858,9 @@ python3 -B cruzar_682.py resultados_ruta_a/cruces/cruzar
 ~~~
 
 **Siguiente comprobación.** Construir directamente la segunda cara a partir de las restricciones de los puentes y de la primera, sin exigir que esté entre las 525. Los umbrales de la [ruta A](rutas/construir-1533.md) siguen pendientes.
+
+## 19 de diciembre de 2026 · Certificado exacto de la ruta A
+
+**Nivel 1.** ¿Limitarse a listas ordenadas de 1533 aristas deja fuera alguna solución? [`extraer` y `rutaA_iff`](lean/Hipercubo/Solucion.lean) demuestran que toda solución de al menos 1533 da un certificado de ese tamaño exacto y que todo certificado aceptado da una solución. Esta vez el enunciado de la equivalencia no presupone que la lista inicial esté ordenada. Se repitieron los [tres controles en limpio y el rechazo de la declaración falsa](review/2026-12-19-solucion.md#reproducción-del-19-de-diciembre-de-2026) con Lean 4.37.1. Ambos teoremas usan solo `propext`, `Classical.choice` y `Quot.sound`.
+
+**Estado.** La condición de victoria está formalizada. El máximo construido sigue en 1532. Seguimos buscando dos caras con suficientes puentes en una misma colocación.

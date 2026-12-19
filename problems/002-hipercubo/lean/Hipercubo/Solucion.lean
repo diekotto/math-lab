@@ -241,6 +241,57 @@ theorem caracterizacion {n : Nat} (ordenada : creciente E = true) :
   · rintro ⟨tam, forma, libre⟩
     exact certificar tam forma ordenada libre
 
+private def antesOIgual (e f : Nat × Nat) : Bool :=
+  decide (e.1 < f.1 ∨ (e.1 = f.1 ∧ e.2 ≤ f.2))
+
+private theorem ordenEstricto (l : List (Nat × Nat)) (h : l.Pairwise Antes) :
+    creciente l = true := by
+  match l with
+  | [] | [_] => rfl
+  | a :: b :: t =>
+    obtain ⟨hab, resto⟩ := List.pairwise_cons.mp h
+    have paso := hab b (by simp)
+    simpa [Antes, creciente, ordenEstricto (b :: t) resto] using paso
+
+private theorem ordenar (h : E.Nodup) : creciente (E.mergeSort antesOIgual) = true := by
+  have pares := List.pairwise_mergeSort (le := antesOIgual)
+    (by intro a b c; simp [antesOIgual]; omega)
+    (by intro a b; simp [antesOIgual]; omega) E
+  have distintos : (E.mergeSort antesOIgual).Pairwise (· ≠ ·) :=
+    (List.mergeSort_perm E antesOIgual).symm.nodup h
+  apply ordenEstricto
+  apply (pares.and distintos).imp
+  rintro ⟨a, b⟩ ⟨c, d⟩ p
+  simp [antesOIgual] at p
+  simp [Antes]
+  omega
+
+/-- De cualquier solución se puede extraer una lista creciente del tamaño exacto. -/
+theorem extraer {n : Nat} (h : EsSolucion n E) :
+    ∃ L, L.length = n ∧ creciente L = true ∧ EsSolucion n L := by
+  let L := (E.take n).mergeSort antesOIgual
+  have largo : L.length = n := by
+    simp only [L, List.length_mergeSort, List.length_take_of_le h.cantidad]
+  have ord : creciente L = true := ordenar (h.distintas.sublist (List.take_sublist n E))
+  have sub : ∀ {e}, e ∈ L → e ∈ E :=
+    fun m => List.mem_of_mem_take ((List.mergeSort_perm (E.take n) antesOIgual).mem_iff.mp m)
+  have incl : ∀ {u v}, Une L u v → Une E u v := fun h => h.imp sub sub
+  refine ⟨L, largo, ord, Nat.le_of_eq largo.symm, sinRepetir ord, ?_, ?_⟩
+  · exact fun u v uv => h.cubo u v (sub uv)
+  · exact fun a b c d ab bc cd da =>
+      h.libre a b c d (incl ab) (incl bc) (incl cd) (incl da)
+
+/-- La búsqueda de un certificado exacto no pierde ninguna solución de la ruta A. -/
+theorem rutaA_iff : RutaA ↔ ∃ L : List (Nat × Nat),
+    L.length = 1533 ∧ creciente L = true ∧ bienFormada L = true ∧
+      sinCuadrados ((List.range 9).map (mascaraDe L)) = true := by
+  constructor
+  · rintro ⟨E, h⟩
+    obtain ⟨L, largo, ord, sol⟩ := extraer h
+    exact ⟨L, largo, ord, ((caracterizacion ord).mp sol).2⟩
+  · rintro ⟨L, largo, ord, forma, libre⟩
+    exact ⟨L, certificar (Nat.le_of_eq largo.symm) forma ord libre⟩
+
 #print axioms aristasDelCubo
 #print axioms sinRepetir
 #print axioms mascaraExacta
@@ -248,5 +299,7 @@ theorem caracterizacion {n : Nat} (ordenada : creciente E = true) :
 #print axioms sinCiclos
 #print axioms certificar
 #print axioms caracterizacion
+#print axioms extraer
+#print axioms rutaA_iff
 
 end Hipercubo
