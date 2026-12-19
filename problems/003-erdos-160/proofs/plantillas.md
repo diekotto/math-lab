@@ -31,3 +31,19 @@ Los dos métodos cubren las 245 elecciones al fijar tres colores. Las 147 elecci
 La [auditoría](../experiments/auditar.cpp) vuelve a generar las filas por punto inicial y salto. Al asignar un color, calcula en cada fila afectada la suma del número de colores ya visibles y el de casillas libres. Si la suma es menor que tres, la fila ya es imposible. Si es tres, cada casilla libre debe añadir un color nuevo. Se eliminan los colores visibles de sus opciones. Toda extensión válida sobrevive a estas dos reglas. Cuando no quedan huecos, la suma coincide con la cantidad de colores de la fila.
 
 Este código usa el orden opuesto para romper empates y representa los colores aún libres por el mayor disponible. Comparte con la primera enumeración el argumento de simetría y las plantillas de entrada. El [diario](../journal.md) detalla la evidencia y sus límites.
+
+## Aplicación a las dos listas de un fallo
+
+En [A y B](un-fallo.md) también se han comprobado las siguientes restricciones. Cada fila de la tabla es una familia distinta. Se permite cambiar todo lo que la plantilla deje libre.
+
+| Información conservada de la lista original | Casos entre ambas | Admiten solución |
+|---|---:|---:|
+| Las posiciones de dos colores elegidos | 42 | 0 |
+| Un tramo de 26 cifras colocado en cualquier posición | 5832 | 0 |
+| La pertenencia de cada posición a uno de dos grupos de 3 y 4 colores | 70 | 0 |
+
+Hay 54 comienzos posibles del tramo de origen y 54 de destino. Reflejar toda la solución cubre también un tramo invertido. Una coincidencia del patrón de igualdades se puede convertir en coincidencia literal renombrando colores.
+
+En el último ensayo se eligen tres colores de la palabra original de 35 formas. En el destino siempre se pueden renombrar los grupos como $\{0,1,2\}$ y $\{3,4,5,6\}$. Los 79 colores individuales pueden cambiar simultáneamente. Cada dominio inicial queda dentro de un solo grupo. El argumento de simetría solo intercambia etiquetas aún libres **del mismo grupo**. La prueba parte de un único reparto de posiciones, como en la [recoloración de Canli](../literature.md#antecedentes-de-las-búsquedas-restringidas), aquí aplicado a A y B.
+
+Sumando las 103 plantillas de los siete interiores, ambos algoritmos descartan las mismas 6047 entradas. Un ensayo adicional que permite una excepción a la pertenencia de grupo en A alcanzó 92 segundos sin completar el lote. No se contabiliza ninguna exclusión de ese ensayo.

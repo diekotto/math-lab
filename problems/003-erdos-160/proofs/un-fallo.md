@@ -1,0 +1,70 @@
+# Cuatro restricciones necesarias y dos listas bloqueadas
+
+Numeramos las posiciones del 1 al 79. Una fila es una progresión aritmética de cuatro términos con salto positivo. Falla si sus cuatro términos usan menos de tres colores.
+
+## Cuatro maneras de acertar 1000 de 1001
+
+Estas son las dos [listas del laboratorio](../experiments/casos.json), leídas de izquierda a derecha.
+
+```text
+A  3402321521256604035614540113432240552023653561464011303224660252346361440552155
+B  5562241042123304154506023361335251654425205400612620136316154401342640561530225
+```
+
+| Lista | Única fila fallida | Colores | Filas con tres colores | Con cuatro |
+|---|---|---|---:|---:|
+| A | 2, 27, 52, 77 | 4, 1, 1, 1 | 683 | 317 |
+| A invertida | 3, 28, 53, 78 | 1, 1, 1, 4 | 683 | 317 |
+| B | 53, 55, 57, 59 | 1, 6, 1, 1 | 683 | 317 |
+| B invertida | 21, 23, 25, 27 | 1, 1, 6, 1 | 683 | 317 |
+
+**Proposición.** Toda colección de filas de este intervalo que impida una coloración válida con siete colores debe contener las cuatro filas de la tabla.
+
+**Prueba.** Si falta alguna, su lista correspondiente sirve para toda la colección. Para verificar cada lista se recorren los comienzos $1\le a\le79-3d$ para $1\le d\le26$, contando los colores distintos en los cuatro términos. Invertir las posiciones mediante $i\mapsto80-i$ conserva el salto y cambia el comienzo a $80-a-3d$. El [control independiente](../experiments/extremos.mjs) comprueba las cuatro listas y el teorema [`cuatroNecesarias`](../lean/Erdos160/Restricciones.lean) verifica la proposición en Lean.
+
+**Alcance.** El mínimo número de fallos es cero o uno. Si se quita cualquiera de esas cuatro filas, el mínimo baja o se mantiene en cero. Aún podría existir una lista que satisfaga todas las filas. Los ejemplos A y B no se obtienen uno de otro renombrando colores o invirtiendo el intervalo, porque sus fallos tienen saltos distintos.
+
+## Cambiar una posición cada vez
+
+**Resultado asistido por ordenador.** Todo camino desde A o B hasta una solución que cambie una sola posición en cada paso debe pasar por una lista con al menos seis fallos. El camino puede ser arbitrariamente largo. Se permite volver a cambiar una posición cuantas veces se quiera.
+
+Para comprobarlo, conectamos dos listas si difieren en una cifra y conservamos únicamente las que dejan como máximo cinco fallos. Desde cada lista inicial guardamos todos los vecinos permitidos y repetimos con cada lista nueva. Se usan cadenas completas para distinguir las listas, sin identificar simetrías. Por inducción sobre la longitud del camino, al agotarse la cola se han visitado todas las listas alcanzables.
+
+| Inicio | 0 fallos | 1 | 2 | 3 | 4 | 5 | Total | Máximo de posiciones cambiadas respecto al inicio |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| A | 0 | 4 | 230 | 5370 | 88 054 | 1 152 666 | 1 246 324 | 39 |
+| B | 0 | 10 | 234 | 3375 | 50 445 | 776 392 | 830 456 | 35 |
+
+Dos enumeraciones independientes reproducen cada columna.
+
+- [C++](../experiments/componente.cpp) genera las filas por sus extremos. Una fila falla exactamente cuando entre sus seis pares de posiciones hay al menos dos pares del mismo color. Con tres o cuatro colores hay a lo sumo un par igual. Con dos o menos, incluso el reparto más equilibrado da dos. Se tabula el fallo para cada posible sustitución. Los costes de los siete colores ocupan un byte cada uno. Ningún punto pertenece a más de $4\cdot26=104$ filas, así que las sumas no desbordan el byte.
+- [JavaScript](../experiments/caminos.mjs) genera las filas por comienzo y salto. Solo cambia el estado de una fila si los otros tres puntos tienen exactamente dos colores. Se resta la contribución del color anterior y se suma la del nuevo. El primer recuento procede del [verificador directo](../experiments/verificar.mjs).
+
+La suma de los recuentos por número de fallos y la máxima distancia coinciden. Ambos recorridos terminaron antes del límite de 1 500 000 listas por componente. Este cálculo carece de formalización en Lean. No descarta soluciones en otras componentes ni caminos que admitan seis fallos o más.
+
+## Cuántas cifras habría que cambiar a la vez
+
+**Resultado asistido por ordenador.** Cualquier lista válida de 79 con siete colores difiere de A en al menos 18 posiciones y de B en al menos 18. El mismo límite se aplica a cada una de sus inversiones y permutaciones de colores, porque se puede aplicar la operación inversa a la presunta solución. Esta prueba admite cambios simultáneos sin limitar los fallos de ninguna lista intermedia.
+
+Se parte de la palabra original. Las posiciones libres aún tienen su valor original. Las demás han recibido su valor definitivo. Un conflicto es una terna monocroma de una fila o dos parejas disjuntas de posiciones iguales en color dentro de una fila. Una fila falla si y solo si contiene un conflicto. En todo conflicto hay que cambiar al menos una posición libre.
+
+1. Si un conflicto no tiene ninguna posición libre, la rama es imposible. Si se encuentran más conflictos con conjuntos libres disjuntos que cambios disponibles, también lo es.
+2. En un conflicto elegido, separar los casos según la **primera** posición libre que se cambia, en el orden de la enumeración. Las anteriores en ese conflicto quedan fijadas en su color original. Para la primera que cambia, ensayar los otros seis colores, fijarla y restar un cambio.
+3. Toda solución dentro del presupuesto sigue alguna rama por inducción. Un cambio solo afecta a las filas incidentes. Si desaparecen todos los conflictos, hay solución. La profundidad está limitada por el número de cambios.
+
+[El primer programa](../experiments/distancia.cpp) conserva una causa por fila fallida, revisa las filas que tocan la cifra elegida y las demás que ya fallaban. [El segundo](../experiments/contrastar-distancia.cpp) conserva directamente los conjuntos de puntos en conflicto. Retira los que tocan la posición cambiada y reconstruye en ella todas las ternas y parejas. Si los cuatro colores son iguales, varias parejas pueden dar el mismo conjunto. Eliminar duplicados no elimina ninguna obligación. Usa el orden inverso para los puntos y los colores.
+
+| Radio 17, sin soluciones | Nodos del primero | Nodos del segundo |
+|---|---:|---:|
+| A | 172 148 845 | 295 372 615 |
+| B | 100 707 241 | 120 222 553 |
+
+Los dos programas recuperan una lista válida al dañar una o dos posiciones del control de ocho colores. Las [instrucciones de reproducción](../experiments/README.md) separan los controles de los recorridos completos.
+
+## Memoria entre puntos de partida
+
+El recorrido de [C++](../experiments/componente.cpp) mantiene las capas anterior, actual y siguiente. Una arista cambia la distancia mínima en el grafo a lo sumo en uno, porque se puede recorrer en ambos sentidos. Tras acabar una capa, los vértices de la anterior ya no pueden reaparecer como vecinos de la siguiente. El límite de 1 500 000 en esta versión es de listas **retenidas a la vez**. La versión de JavaScript conserva la componente entera. La distancia de la tabla es el número de cifras diferentes respecto al inicio, no el número de pasos del camino.
+
+Dentro de una misma ejecución y con el mismo límite de fallos, al agotar una componente sin solución se guardan las listas de hasta dos fallos alcanzadas. Se renombra cada color por orden de aparición y se elige el menor de los dos sentidos de lectura. La coincidencia se decide comparando cadenas completas. Estas transformaciones preservan los fallos y la adyacencia, de modo que desde una lista equivalente tampoco se llega a cero. Nunca se reutiliza una búsqueda interrumpida ni una distancia al origen. Al reiniciar el programa, la memoria empieza vacía.
+
+Con los [113 inicios](../experiments/finalistas.txt) de uno o dos fallos, se agotaron 89 recorridos y se reutilizaron 24. Suman 17 148 430 visitas. Con el tope de cinco fallos ninguno llegó a cero. En los primeros 94 inicios de dos fallos y con tope cuatro, el contraste con y sin memoria pasó de 893 040 visitas a 639 286 y de 2,06 a 1,48 segundos de CPU. Los histogramas de las 78 búsquedas no omitidas coincidieron. Esto mide la repetición al explorar componentes, sin atribuir esa mejora al buscador aleatorio.

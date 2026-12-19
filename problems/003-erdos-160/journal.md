@@ -37,3 +37,15 @@ Tras medir 1,47 segundos de CPU para cuatro millones de cambios, el jugador auto
 **Objetivo parcial, nivel 1.** La [lista `casi`](experiments/casos.json) da 683 progresiones con tres colores, 317 con cuatro y una con dos. Falla exactamente $(2,27,52,77)$, con colores 4, 1, 1 y 1. Hay que cambiar al menos una de las tres últimas posiciones de esa progresión. El mínimo global de fallos está en $\{0,1\}$. Sigue abierta la pregunta original.
 
 El [verificador independiente](experiments/verificar.mjs) rechaza esta lista. En Lean 4.37.1 se comprobaron la [equivalencia general del verificador](lean/Erdos160/Problema.lean) y [el único fallo y los dos controles positivos](lean/Erdos160/Controles.lean). La novedad queda por revisar. Sin envío.
+
+## 19 de diciembre de 2026 · Cambios y memoria
+
+**Pregunta.** ¿Se puede llegar a cero corrigiendo listas con pocos fallos? El [registro de experimentos](experiments/README.md) conserva semillas, parámetros, versiones y comandos de contraste.
+
+**Evidencia experimental.** Las 17 tandas de longitud 79 sumaron 3 046 800 000 pasos. El verificador directo confirmó los recuentos de las 4389 listas finales. Por número de fallos de uno a siete aparecieron 3, 110, 1117, 2575, 533, 43 y 8 listas. Hay 4361 patrones tras normalizar colores y sentidos de lectura. La tercera lista de un fallo solo cambia una posición de A tras renombrar. B falla únicamente en $(53,55,57,59)$. Con las inversiones, [cuatro restricciones son necesarias](proofs/un-fallo.md) para cualquier subsistema imposible. [Lean](lean/Erdos160/Restricciones.lean) comprueba esta implicación.
+
+**Control.** En longitud 78, 480 repeticiones a ciegas dieron dos listas con un fallo y ninguna válida. Con los parámetros publicados y la semilla conocida sí se recuperó la familia de 78. El fracaso a ciegas en un caso con solución desaconseja usar la frecuencia observada para estimar la existencia o el coste de hallar una respuesta para 79.
+
+**Nivel 1, cálculos reproducibles.** Dos enumeraciones concuerdan en las distancias mínimas de [al menos 18 cambios](proofs/un-fallo.md#cuántas-cifras-habría-que-cambiar-a-la-vez) y en la imposibilidad de llegar a cero desde A y B con un máximo de cinco fallos y cambios unitarios. También se descartaron [6047 plantillas](proofs/plantillas.md#aplicación-a-las-dos-listas-de-un-fallo). SAT descartó 245 casos con tres colores fijados. Con un presupuesto de 1000 conflictos por caso quedaban pendientes 134, y con 30 000 no quedó ninguno. El ensayo de una excepción de grupo consumió 92 s y quedó inconcluso.
+
+**Memoria.** En los [113 inicios](experiments/finalistas.txt) se resolvieron 24 repeticiones por equivalencia con recorridos ya agotados. En la primera versión, cinco casos quedaron sin resolver al alcanzar el límite de memoria. El recorrido por capas completó uno con 2 097 955 listas y permitió reconocer los otros cuatro. El [criterio de reutilización](proofs/un-fallo.md#memoria-entre-puntos-de-partida) preserva la alcanzabilidad. Queda abierta la existencia de una solución fuera de los conjuntos cubiertos.

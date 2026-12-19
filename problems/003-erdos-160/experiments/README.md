@@ -1,0 +1,101 @@
+# Comprobaciones de la partida 003
+
+Desde `problems/003-erdos-160`. Node 24.17.0, Apple Clang 21.0.0 con C++20, Python 3.9.6 para generar plantillas y Python 3.13.18 con python-sat 1.9.dev27 para CaDiCaL 3.0.0. Las comprobaciones en C++ conservan las aserciones. Cada ejecutable trabaja en serie.
+
+## Listas y extremos
+
+```bash
+set -euo pipefail
+node experiments/extremos.mjs
+dir=$(mktemp -d)
+for programa in buscar componente distancia contrastar-distancia independiente auditar; do
+  c++ -std=c++20 -O3 -Wall -Wextra "experiments/$programa.cpp" -o "$dir/$programa"
+done
+A=$(sed -n '1p' experiments/finalistas.txt)
+B=$(sed -n '2p' experiments/finalistas.txt)
+{
+  "$dir/buscar" 7731812476877203486 1 700000 1 1733
+  "$dir/buscar" 8397319939506881013 1 700000 1 8191
+  "$dir/buscar" 5135926768719776451 1 700000 1 8191 0 0 6 8
+} | node experiments/contraste.mjs
+```
+
+[El verificador](verificar.mjs) admite una lista como argumento de línea de comandos. Exige 79 cifras de 0 a 6 y sale con error ante cualquier fallo. [Los controles](extremos.mjs) comprueban las listas de referencia, la extensión de 77 a 78, los 56 intentos de alargar las cuatro variantes de 78 y la [descomposición por extremos](../proofs/extremos.md). Las dos primeras listas del archivo son A y B. La tercera difiere de A solo en la posición 72 tras renombrar. Las 110 restantes tienen dos fallos y están ordenadas lexicográficamente.
+
+## Recorridos exactos
+
+Cada bloque presupone las variables y los binarios del anterior. Las cifras de tiempos son mediciones locales orientativas. Ejecutar solo el cálculo que se quiera contrastar.
+
+```bash
+# Unos 41 s. Debe haber 89 histogramas, 24 casos ya cubiertos y ninguna solución.
+"$dir/componente" 5 < experiments/finalistas.txt > "$dir/componentes"
+awk '/histograma/{s+=$1; n++} /Ya cubierta/{m++} END{print n,m,s}' "$dir/componentes"
+# Recuento alternativo de A y B, unos 40 s en total.
+node --single-threaded experiments/caminos.mjs 5 "$A"
+node --single-threaded experiments/caminos.mjs 5 "$B"
+# Radios completos, unos 75 s entre los dos programas y los dos ejemplos.
+for programa in distancia contrastar-distancia; do
+  "$dir/$programa" 17 "$A"
+  "$dir/$programa" 17 "$B"
+done
+```
+
+Para los controles de distancia, tomar como P la cadena `publicada` de [casos.json](casos.json). Pasar como argumentos el radio, la lista y `8`. Con radio cero debe aceptar `7P` y rechazar `0P`. Con radio uno debe reparar `0P`. Con dos debe reparar también `0P` tras sustituir el primer dígito de P por 1. Las dos reparaciones pueden ser diferentes. [Alcance de las exclusiones](../proofs/un-fallo.md).
+
+## Plantillas
+
+```bash
+python3 experiments/plantillas.py 2 | LC_ALL=C sort -u > "$dir/plantillas"
+for lista in casi otra; do
+  python3 experiments/plantillas.py "$lista" 2
+  python3 experiments/plantillas.py ventanas "$lista" 26
+  python3 experiments/plantillas.py separar "$lista" 0
+done >> "$dir/plantillas"
+wc -l "$dir/plantillas"
+"$dir/independiente" "$dir/plantillas"
+"$dir/auditar" < "$dir/plantillas"
+python3 experiments/plantillas.py separar publicada 0 > "$dir/positivo"
+"$dir/independiente" "$dir/positivo" 8
+"$dir/auditar" 8 < "$dir/positivo"
+```
+
+El [generador](plantillas.py) usa puntos para posiciones libres, dígitos para colores fijos y A o B para dominios de tres o cuatro colores. Ambos ejecutables paran ante una solución. Con siete colores se esperan 6047 exclusiones. Con ocho debe aparecer una lista. La [justificación de las podas](../proofs/plantillas.md) es parte de la comprobación.
+
+El modelo SAT es un contraste independiente al fijar **tres** colores, no una prueba de imposibilidad para siete colores sin restricciones. El primer comando compara el modelo con 10 681 asignaciones y comprueba los saltos de 12 a 13 y de 22 a 23. El segundo limita a 30 000 los conflictos por caso. Un caso pendiente no cuenta como exclusión.
+
+```bash
+../../.venv/bin/python experiments/modelo.py
+../../.venv/bin/python experiments/reparar.py 3 30000
+```
+
+## Búsquedas heurísticas
+
+[buscar.cpp](buscar.cpp) toma semilla de 64 bits, repeticiones y pasos, seguidos de tres pares opcionales. Se elige entre mover solo sobre fallos o en toda la lista, junto con el periodo de ajuste de pesos. Se puede fijar la longitud del prefijo reflejado y el número de transposiciones. El último par fija el plazo mínimo de veto de un movimiento inverso y el número de duraciones posibles. Por defecto son 0 y 257, 0 y 0, 5 y 10. Los extremos de la mejor candidata se optimizan aparte, pudiendo romper el reflejo. Cada línea de salida da la semilla al inicio de esa repetición, su mínimo y su lista.
+
+El buscador alterna recálculos directos con actualizaciones incrementales. Cada cambio actualiza los costes de los otros tres puntos de cada progresión afectada. Las sumas están empaquetadas en siete bytes. El código comprueba que tres veces el grado de cada punto cabe en un byte, incluidos los recargos. Al seleccionar un movimiento se descartan costes por encima del mejor mediante el bit alto de cada byte, solo cuando el umbral está entre 0 y 126. Se comprobaron ocho trayectorias idénticas antes y después de esa optimización. Para validar una respuesta solo cuenta el recuento directo.
+
+Las 17 tandas que aportan las 4389 listas se registran aquí para auditoría. No hace falta repetirlas para verificar los resultados. La columna de mínimos indica el número de fallos de la mejor lista de la tanda. Las letras son opciones de compilación. S usa `-DSIN_DESPLAZAR` para las primeras pruebas, R usa `-DREPLICA` y N usa el programa actual sin indicadores. El desplazamiento prueba una extensión por el lado opuesto cuando todos los fallos tocan un extremo.
+
+| Variante | Argumentos | Mínimo | Listas con un fallo | Con dos |
+|---|---|---:|---:|---:|
+| S | 79001 128 700000 | 2 | 0 | 3 |
+| S | 79002 256 700000 | 2 | 0 | 2 |
+| S | 79001 96 700000 1 257 | 2 | 0 | 1 |
+| S | 79003 128 700000 1 61 | 3 | 0 | 0 |
+| S | 79004 180 700000 1 1733 | 1 | 1 | 7 |
+| S | 79005 224 700000 1 8191 | 2 | 0 | 12 |
+| S | 79006 192 700000 1 700001 | 2 | 0 | 7 |
+| S | 79007 512 700000 1 4093 | 2 | 0 | 16 |
+| S | 79010 384 700000 1 1733 | 2 | 0 | 7 |
+| S | 79008 128 700000 1 1733 0 0 3 6 | 2 | 0 | 2 |
+| S | 79009 160 700000 1 1733 0 0 10 14 | 2 | 0 | 2 |
+| S | 79103 40 400000 1 1733 79 3 | 6 | 0 | 0 |
+| S | 79104 45 400000 1 1733 78 3 | 3 | 0 | 0 |
+| R | 79110 420 700000 1 257 | 2 | 0 | 7 |
+| N | 79111 480 700000 1 8191 0 0 5 10 | 1 | 1 | 14 |
+| N | 79112 512 700000 1 8191 0 0 6 8 | 1 | 1 | 14 |
+| N | 79113 504 700000 1 2707 0 0 5 9 | 2 | 0 | 16 |
+
+Para el control ciego de longitud 78 se compiló con `-DCONTROL_78` y se usó `78001 480 700000 1 1733`. Para reproducir la trayectoria conocida, añadir `-DREPLICA` y usar `3343669557280315994 1 700000 1 257`. Contrastar ambas salidas con `node experiments/contraste.mjs 78`. La comparación con la [fuente](../literature.md#qué-aprendemos-de-la-construcción-de-78) es por patrón de igualdades. No todas las tandas son independientes. Los pasos de una trayectoria con espejo pueden mover dos cifras.
+
+Quedan fuera de esas 17 tandas las pruebas breves con semillas 160 y 161, las ocho repeticiones de contraste y los ensayos de 78. Los resultados del buscador son experimentales. El archivo de finalistas permite contrastar los cálculos exactos sin gastar de nuevo el tiempo de descubrimiento.
