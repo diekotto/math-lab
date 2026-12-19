@@ -30,7 +30,9 @@ python3 experiments/mitades.py
 python3 experiments/contraste.py
 ```
 
-**Ruta A en curso.** [Los nueve cortes](journal.md) ya tienen todos los puentes que admiten. En el corte 0, ni los desplazamientos ni los [28 intercambios de direcciones](journal.md#18-de-diciembre-de-2026--los-28-intercambios) mejoran las 1532 aristas. Al [cambiar de mitad alta](journal.md#18-de-diciembre-de-2026--otras-ocho-mitades), el mejor caso llega a 1505.
+**[Ruta A en curso](rutas/construir-1533.md#plan-de-construcción).** Buscamos dos caras de 682 con 169 puentes o una de 682 y otra de 681 con 170. El [argumento de las dos caras impares](proofs/dos-mitades-impares.md) cubre el antiguo barrido por tamaño de corte. La búsqueda actual permite cuadrados con cero o dos lados.
+
+**Ensayos iniciales.** [Los nueve cortes](journal.md) ya tienen todos los puentes que admiten. En el corte 0, ni los desplazamientos ni los [28 intercambios de direcciones](journal.md#18-de-diciembre-de-2026--los-28-intercambios) mejoran las 1532 aristas. Al [cambiar de mitad alta](journal.md#18-de-diciembre-de-2026--otras-ocho-mitades), el mejor caso llega a 1505.
 
 Al [variar el corte entre las mitades originales](proofs/mitades.md#el-corte-entre-las-dos-mitades) en uno a quince vértices, solo veintiséis conjuntos conservan 682 aristas en la mitad alta. Hay [uno de ocho](journal.md#18-de-diciembre-de-2026--ocho-vértices), [dos de diez](journal.md#18-de-diciembre-de-2026--diez-vértices), [tres de once](journal.md#18-de-diciembre-de-2026--once-vértices), [tres de doce](journal.md#18-de-diciembre-de-2026--doce-vértices), [seis de trece](journal.md#18-de-diciembre-de-2026--trece-vértices), [siete de catorce](journal.md#18-de-diciembre-de-2026--catorce-vértices) y [cuatro de quince](journal.md#18-de-diciembre-de-2026--quince-vértices). Ninguno supera los 160 puentes.
 

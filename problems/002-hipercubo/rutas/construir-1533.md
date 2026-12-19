@@ -2,16 +2,27 @@
 
 # A · Construir 1533
 
-## Plan de ataque · 18 de diciembre de 2026
+## Objetivo y marcador · 19 de diciembre de 2026
 
-1. **Fijar el punto de partida.** Contrastar los certificados de veinte sin reanudar el barrido. Una fila válida certifica una pareja fija. Para excluir un dominio hay que justificar también su cobertura.
-2. **Buscar un cambio que gane puentes.** Partir del criterio de los dos colores y deducir condiciones necesarias para una mejora, independientes de la distancia al corte. Contrastar las condiciones con los dos empates y con los dos testigos de 1532.
-3. **Cubrir las posibilidades restantes.** Usar los [déficits de las caras](../proofs/mitades.md#qué-mitades-merece-la-pena-buscar) para tratar las parejas de 682 y 682 con 169 puentes y las de 682 y 681 con 170. Distinguir las restricciones particulares de las condiciones necesarias para todo grafo. Si se demuestra una imposibilidad general, documentarla en la [ruta C](descartar-1533.md).
-4. **Auditar la respuesta y preparar la entrega.** Para una construcción, contrastar las aristas con el enunciado, comprobar los cuadrados y los vecinos comunes y verificar el certificado en Lean. Para una exclusión, revisar todas las hipótesis y la cobertura. Comparar con la literatura y preparar el manuscrito para revisión humana antes de comunicar nada.
+**Mejor testigo verificado, 1532. Falta una arista.** La ruta se gana entregando una lista que supere los controles de abajo. Cada intento se mide por el número de aristas del grafo que podemos reconstruir.
 
-El barrido por tamaño queda en pausa. Usar pruebas locales cortas con límites explícitos y parar cualquier vía que requiera horas de cómputo. El criterio de éxito sigue siendo una respuesta verificable a la pregunta de 1533.
+Al [partir una solución por una dirección mínima](../proofs/mitades.md#qué-mitades-merece-la-pena-buscar) basta acertar una de estas dos filas. Escribimos $\nu$ para el emparejamiento máximo de las aristas que coinciden en ambas caras.
 
-## Conseguir un puente más
+| Cara baja | Cara alta | Puentes necesarios | $\nu$ a lo sumo |
+|---:|---:|---:|---:|
+| 682 | 682 | 169 | 87 |
+| 682 | 681 | 170 | 86 |
+
+## Plan de construcción
+
+1. **Generar caras que puedan servir.** Probar intercambios de aristas que cambien la paridad de cuadrados. Para entrar en la tabla hace falta [alguna cara de 682 con al menos 22 cuadrados pares o una de 681 con al menos 17](../proofs/veinte.md). Empezar por construir caras de 681 que ya no admitan otra arista y emparejarlas con caras de 682. Mantener abierta la primera fila.
+2. **Optimizar el grafo completo.** Variar las caras y recalcular los puentes. Para cada pareja, obtener una cubierta mínima de las aristas comunes y usar su complemento como puentes. El total alcanzable es $|A|+|B|+256-\nu$. Guardar las dos caras y los puentes junto con un emparejamiento que certifique el resultado de esa pareja.
+3. **Comprobar la lista.** Verificar los 512 vértices, las aristas distintas y los 4608 cuadrados. Contrastar mediante vecinos comunes y reproducir en Lean. Una construcción directa en nueve bits también sirve.
+4. **Preparar la entrega.** Comparar la construcción con los antecedentes, documentar su reproducción y dejar el manuscrito para revisión humana.
+
+Usar ensayos locales breves. Si una idea exige horas de cómputo, detenerla y cambiar de método. Las exclusiones generales se siguen en [B](descartar-1534.md) y [C](descartar-1533.md). Una pregunta lateral se guarda para después salvo que resuelva un obstáculo concreto de una construcción.
+
+## Intentos y resultados
 
 - [x] 2026-12-18 · [Comprobar los nueve cortes de Bil812](../journal.md). En el corte 0 hay 682 aristas en cada mitad. Las 88 aristas comunes disjuntas limitan los puentes a 168 y el ejemplo ya los usa todos.
 - [x] 2026-12-18 · [Probar y certificar los 256 desplazamientos por XOR](../journal.md#18-de-diciembre-de-2026--los-256-desplazamientos). La máscara cero reproduce los 88 pares y 168 puentes. Las otras 255 dan al menos 118 pares.
@@ -29,39 +40,13 @@ El barrido por tamaño queda en pausa. Usar pruebas locales cortas con límites 
 - [x] 2026-12-18 · [Comprobar los cambios de dieciséis vértices](../journal.md#18-de-diciembre-de-2026--dieciséis-vértices). Tres admiten 156 puentes y otro admite 168. Este último da un [segundo testigo de 1532](../experiments/testigo_dieciseis.txt) con todos sus cortes saturados de puentes.
 - [x] 2026-12-18 · [Revisar la cota de 1532 con cuadrados impares](../review/2026-12-18-cuadrados-impares.md) y [comprobar los dos empates](../review/2026-12-18-contraste-cuadrados-impares.md) en las 62 filas disponibles.
 - [x] 2026-12-18 · [Excluir dos mitades con cuadrados impares](../proofs/dos-mitades-impares.md) para cualquier mezcla de puentes. Incluye todos los tamaños del corte y las recolocaciones de caras impares.
-- [x] 2026-12-18 · [Caracterizar los grados de todo óptimo impar y excluir quitar cuatro aristas o menos para ganar una](../proofs/rigidez-1532.md), permitiendo añadir aristas en cualquier dirección.
-- [x] 2026-12-19 · [Excluir la simetría que gira una terna de bits](../proofs/giro-tres-coordenadas.md), sin imponer paridad en los cuadrados. [Ejemplos de la búsqueda directa](../experiments/testigos_directos.py).
-- [x] 2026-12-19 · [Acotar la desviación de los grados](../proofs/grados.md) en un grafo arbitrario, sin la hipótesis del giro. Al menos 448 vértices tendrían grado seis.
-- [x] 2026-12-19 · [Excluir hasta cuatro direcciones implicadas en cuadrados pares](../proofs/direcciones.md). La prueba permite cualquier número de cuadrados de cada tipo.
-- [x] 2026-12-19 · [Excluir los cambios de salidas de una cara](../proofs/salidas.md). Dentro del bloque de direcciones que intervienen hacen falta dos cuadrados pares paralelos.
-- [x] 2026-12-19 · [Excluir hasta cinco direcciones](../proofs/cinco.md) con 4759 certificados enteros de desigualdades locales. Quedan de seis a nueve direcciones.
-- [x] 2026-12-19 · [Conservar las aristas elegidas en dos direcciones](../proofs/dos-direcciones.md) de cualquiera de seis testigos descarta 1533. Se caracterizan los empates y se obtienen otros dos ejemplos de 1532 entre esos seis.
-- [x] 2026-12-19 · [Reducir todas las referencias impares de 1531 a las de 1532](../proofs/rigidez-1531.md) mediante una inversión de vértice.
-- [x] 2026-12-19 · [Excluir hasta treinta cuadrados pares](../proofs/treinta-y-dos.md) en cualquier posición. También se excluye añadir sin retirar desde una referencia impar de grado mínimo tres o mayor.
-- [x] 2026-12-19 · [Determinar el máximo de las extensiones impares de una cara de 682 y la unicidad de los puentes de todo óptimo impar de 1532](../proofs/extensiones.md).
-- [x] 2026-12-19 · [Clasificar las caras de 682 con hasta catorce cuadrados pares](../proofs/caras.md) y [probar los cuatro ejemplos con su cara opuesta de referencia](../review/2026-12-19-caras.md). Máximos de 1531, 1531, 1531 y 1530.
-- [x] 2026-12-19 · [Excluir hasta catorce cuadrados pares en cada cara](../proofs/169.md) para cualquier posición y cualquier elección de 169 o 170 puentes en un candidato de 1533.
-- [x] 2026-12-19 · [Encontrar una cara de 682 con veinte cuadrados pares](../proofs/veinte.md) y extender la exclusión a veinte en las caras de 682 y quince en las de 681.
-- [x] 2026-12-19 · [Probar que como máximo seis direcciones tienen una cara impar](../proofs/siete-caras.md) en cualquier candidato. También se excluyen los cambios alrededor de [varios cuadrados separados](../proofs/siete-caras.md#6-varios-cuadrados-separados).
-- [x] 2026-12-19 · [Exigir al menos ocho unidades de desequilibrio por paridad con 1533, y doce con 1534](../proofs/compensacion.md), con independencia del número de cuadrados pares.
-- [x] 2026-12-19 · [Probar que un grado siete requiere cerca un grado menor que seis o un cuadrado de lados opuestos](../proofs/grados-altos.md). Con 1534 queda excluido el grado nueve.
-- [x] 2026-12-19 · [Proyectar la paridad de los grados](../proofs/proyecciones.md). Con 1534 y a lo sumo un cuadrado vacío más que de lados opuestos, los cuadrados pares usan al menos ocho direcciones.
-- [x] 2026-12-19 · [Forzar siete direcciones activas con 1533 si $Z\le O$](../proofs/siete-direcciones.md). El verificador entero solo necesita columnas de ocho vértices.
-- [x] 2026-12-19 · [Excluir las involuciones que fijan algún vértice, las traslaciones de peso uno y dos y el giro de siete coordenadas](../proofs/simetrias-fijas.md).
-- [x] 2026-12-19 · [Clasificar las referencias impares de 1530](../proofs/rigidez-1530.md). Hay cuatro extensiones máximas a distancia tres y una sola a cinco o siete desde una cara impar de 682 con excepciones separadas.
-- [x] 2026-12-19 · [Exigir al menos ocho cambios](../proofs/ocho-cambios.md) sobre toda referencia impar y [cuarenta cuadrados pares](../proofs/cuarenta.md) en el cubo completo.
-- [x] 2026-12-19 · [Excluir hasta tres retiradas](../proofs/tres-retiradas.md) desde cualquier grafo impar de 1530 o 1531. [Control sobre 929 referencias](../review/2026-12-19-tres-retiradas.md).
-- [x] 2026-12-19 · [Excluir 1533 y 1534](../proofs/diagonales.md) cuando los cuadrados pares solo cruzan una partición de dos y siete direcciones y tienen dos lados contiguos. [Verificación de la bola de ocho puntos](../review/2026-12-19-diagonales.md#la-bola-y-el-caso-de-1533).
-- [ ] Estudiar la distribución de los cuadrados pares en las demás caras. En cada corte mínimo hace falta una cara de 682 con al menos 22 cuadrados pares o una de 681 con al menos 17.
-- [x] 2026-12-18 · [Contrastar los trece certificados de veinte](../journal.md#18-de-diciembre-de-2026--veinte-vértices). Máximo de 156 puentes.
-- [ ] Barrido en pausa al iniciar 21. Validar el [ejecutor por bloques](../experiments/ruta_a.md), su reanudación y la cobertura de 17 a 20 antes de usar esos recuentos en una exclusión.
-- [x] 2026-12-18 · Descartar por la [misma prueba](../proofs/dos-mitades-impares.md) que permutar y trasladar la cara del bit 2 permita 169 puentes. No es necesario enumerar las 7168 posiciones.
-- [ ] Si el emparejamiento **máximo** tiene tamaño 87 o menos, obtener una cubierta mínima de vértices. Usar su complemento para elegir 169 puentes y reconstruir las aristas de las dos mitades y los puentes en nueve bits. [Por qué funciona](../proofs/mitades.md).
-- [ ] Si falla el ensayo, comparar el coste de más permutaciones con el de buscar parejas de 682 y 681 con 170 puentes. Quitar una arista de una pareja ya descartada no basta, por el [argumento de los pares disjuntos](../proofs/mitades.md#alcance-del-primer-ensayo).
+- [x] 2026-12-18 · [Contrastar los trece certificados de veinte](../journal.md#18-de-diciembre-de-2026--veinte-vértices). Máximo de 156 puentes. El barrido quedó en pausa al iniciar 21.
+- [x] 2026-12-19 · [Verificar seis ejemplos de 1532](../proofs/dos-direcciones.md) y [construir una cara de 682 con veinte cuadrados pares](../proofs/veinte.md).
+- [ ] Construir una pareja de la tabla y recuperar sus puentes para alcanzar al menos 1533.
+
+El argumento de [dos caras impares](../proofs/dos-mitades-impares.md) cubre el antiguo barrido para cualquier tamaño de cambio, incluidas las permutaciones de bits y las traslaciones. Revisar la cobertura de 17 a 20 solo sería necesario si se quisieran publicar esos recuentos por separado.
 
 ## Cuándo hemos terminado
 
 - [ ] Entregar la lista y verificar extremos, distancia de un bit, ausencia de duplicados y los 4608 cuadrados. Contrastar por separado que ninguna pareja de vértices tiene dos vecinos comunes.
 - [ ] [Publicar](../roadmap.md#3-publicar-la-aportación) la construcción, el método y ambas comprobaciones. Si llegamos a 1534, conservar todas las aristas y pasar a [D](construir-1534.md).
-
-Agotar los desplazamientos de esta pareja deja abiertas las demás. Solo una exclusión general permitiría responder que no caben 1533.

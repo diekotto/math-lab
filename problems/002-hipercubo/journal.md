@@ -783,3 +783,9 @@ El [manuscrito](paper/README.md) incorpora las restricciones de los cortes de 16
 **Nivel 1.** Si todos los cuadrados pares tienen dos lados contiguos elegidos, con 1534 [no bastan tres direcciones para tocarlos todos](proofs/seis-horizontales.md). La suma por columna funciona aunque haya cuadrados pares dentro de ella. Entre 50 313 distribuciones de norma queda una sola forma para las seis columnas marcadas. Las condiciones de grado y de signos en su entorno son contradictorias. [Certificado local y revisión](review/2026-12-19-seis-horizontales.md).
 
 **Siguiente comprobación.** En 1533 con dos direcciones que tocan todos los cuadrados pares de lados contiguos, permitir también cuadrados pares entre esas dos direcciones. La proyección de la columna completa sobrevive, pero se pierde la condición separada de cada diagonal.
+
+## 19 de diciembre de 2026 · Volver a construir 1533
+
+**Revisión del rumbo.** La última jugada propuesta preguntaba por otra exclusión parcial. Las restricciones ya verificadas se conservan en [B](rutas/descartar-1534.md) y [C](rutas/descartar-1533.md#resultados-parciales). El ensayo de [dos direcciones](rutas/side-quest-dos-direcciones.md) se interrumpe con casos pendientes. El mejor testigo sigue en 1532.
+
+**Plan de A.** Construir parejas de caras y recuperar sus puentes. La [fórmula del emparejamiento](proofs/mitades.md#con-las-mitades-fijas) mide el resultado por el tamaño del grafo reconstruido. El barrido por cambios de corte conserva dos caras impares a cualquier distancia. Para salir de esa familia, probar primero caras de 681 obtenidas por intercambio de aristas que no puedan volver a 682 mediante una sola adición. Comprobar si con la cara opuesta se consiguen los 170 puentes.
