@@ -4,7 +4,7 @@
 
 **¿Caben 1533 aristas sin cuadrados en el hipercubo de dimensión nueve?** Comprobadas 1532. En los nueve cortes del ejemplo, cambiar solo los puentes no basta. En el corte 0 las dos mitades tienen 682 aristas y admiten 168 puentes. Falta uno.
 
-**Ruta A en curso** · La [exclusión de dos mitades con cuadrados impares](../problems/002-hipercubo/proofs/dos-mitades-impares.md) cubre los cambios de corte de cualquier tamaño y los puentes mixtos. Barrido en pausa al iniciar 21. [Siguiente jugada](../problems/002-hipercubo/roadmap.md#2-recolocar-una-mitad) · Combinar la [cota general de grados](../problems/002-hipercubo/proofs/grados.md) con el hecho de que los cuadrados pares deben usar [al menos cinco direcciones](../problems/002-hipercubo/proofs/direcciones.md).
+**Ruta A en curso** · La [exclusión de dos mitades con cuadrados impares](../problems/002-hipercubo/proofs/dos-mitades-impares.md) cubre los cambios de corte de cualquier tamaño y los puentes mixtos. Barrido en pausa al iniciar 21. [Siguiente jugada](../problems/002-hipercubo/roadmap.md#2-recolocar-una-mitad) · Contrastar la [cota general de grados](../problems/002-hipercubo/proofs/grados.md) con la necesidad de [cuadrados pares paralelos](../problems/002-hipercubo/proofs/salidas.md) en el bloque de [al menos cinco direcciones](../problems/002-hipercubo/proofs/direcciones.md) que intervienen.
 
 ## En pausa · 001 · Calentamiento con octógonos
 

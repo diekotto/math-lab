@@ -613,3 +613,11 @@ Con Python 3.15.3, `python3 -B experiments/contraste_rigidez.py` identifica los 
 **Nivel 1.** [Revisión interna](review/2026-12-19-direcciones.md). El [contraste](experiments/contraste_direcciones.py) en Python confirma las cotas 22 y 26 en 20 608 bloques y verifica la cuenta de bolas con hasta siete centros. La novedad queda pendiente.
 
 **Siguiente comprobación.** Al pasar a cinco direcciones cada pareja puede tener dos cuadrados pares por bloque. Un ensayo local de patrones en cinco bits confirmó que los recuentos por dirección dejan varias alternativas. No se usa ese ensayo como certificado de cobertura.
+
+## 19 de diciembre de 2026 · Cambiar las salidas de una cara
+
+¿Permitir cuadrados pares que usen las nueve direcciones ya basta para escapar de las restricciones? Si cada pareja da a lo sumo uno dentro del bloque de direcciones implicadas, [una corrección en una cara](proofs/salidas.md) vuelve impares todos los cuadrados. La cuenta de grados y la ecuación de signos lejos de esa cara excluyen 1533. Esto incluye cambiar cualquier subconjunto de las aristas incidentes en un único vértice, aunque el grafo impar del que se parte tenga menos de 1532 aristas.
+
+**Nivel 1.** [Revisión interna](review/2026-12-19-salidas.md) y [control de las tablas](experiments/contraste_salidas.py) con Python. Durante la revisión se detectó una posible duplicación de la cota de los vecinos en la tercera línea. El argumento de los signos con diferencia tres la corrige. Quedan pendientes la revisión de novedad y la verificación externa.
+
+**Siguiente comprobación.** En un candidato tiene que haber cuadrados pares paralelos en posiciones distintas incluso dentro de un bloque. Estudiar cómo se pueden distribuir los cuadrados con dos lados adyacentes, que no afectan directamente a la suma de las desviaciones cuadráticas.

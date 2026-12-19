@@ -40,7 +40,8 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 - [x] 2026-12-19 · [Excluir el giro de tres coordenadas](proofs/giro-tres-coordenadas.md) sin imponer paridad y [comprobar la otra distribución de cortes de los óptimos impares](experiments/testigos_directos.py).
 - [x] 2026-12-19 · [Limitar las desviaciones de grado](proofs/grados.md) sin simetría ni paridad. Con 1533 aristas al menos 448 vértices tendrían grado seis.
 - [x] 2026-12-19 · [Excluir los cuadrados pares confinados a cuatro direcciones](proofs/direcciones.md) combinando recuentos por dirección y paridades de grados.
-- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Analizar las restricciones comunes a las configuraciones que usan cinco o más direcciones en los cuadrados pares.
+- [x] 2026-12-19 · [Excluir una alteración en las salidas de una cara cualquiera](proofs/salidas.md) desde cualquier grafo de cuadrados impares.
+- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Contrastar el límite de grados con la presencia de cuadrados pares paralelos y con la cantidad de lados elegidos en los cuadrados vecinos.
 
 Al explorar una idea lateral, anotar en el [diario](journal.md) qué paso de la ruta podría resolver y qué observación permitiría decidir si merece la pena seguir. Antes de ampliar el cálculo, estimar recursos con una muestra y proponer un límite de parada.
 
