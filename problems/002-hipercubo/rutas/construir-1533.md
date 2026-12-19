@@ -45,6 +45,7 @@ El barrido por tamaño queda en pausa. Usar pruebas locales cortas con límites 
 - [x] 2026-12-19 · [Probar que como máximo seis direcciones tienen una cara impar](../proofs/siete-caras.md) en cualquier candidato. También se excluyen los cambios alrededor de [varios cuadrados separados](../proofs/siete-caras.md#6-varios-cuadrados-separados).
 - [x] 2026-12-19 · [Exigir al menos ocho unidades de desequilibrio por paridad con 1533, y doce con 1534](../proofs/compensacion.md), con independencia del número de cuadrados pares.
 - [x] 2026-12-19 · [Probar que un grado siete requiere cerca un grado menor que seis o un cuadrado de lados opuestos](../proofs/grados-altos.md). Con 1534 queda excluido el grado nueve.
+- [x] 2026-12-19 · [Proyectar la paridad de los grados](../proofs/proyecciones.md). Con 1534 y a lo sumo un cuadrado vacío más que de lados opuestos, los cuadrados pares usan al menos ocho direcciones.
 - [ ] Estudiar la distribución de los cuadrados pares en las demás caras. En cada corte mínimo hace falta una cara de 682 con al menos 22 cuadrados pares o una de 681 con al menos 17.
 - [x] 2026-12-18 · [Contrastar los trece certificados de veinte](../journal.md#18-de-diciembre-de-2026--veinte-vértices). Máximo de 156 puentes.
 - [ ] Barrido en pausa al iniciar 21. Validar el [ejecutor por bloques](../experiments/ruta_a.md), su reanudación y la cobertura de 17 a 20 antes de usar esos recuentos en una exclusión.

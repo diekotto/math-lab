@@ -725,3 +725,9 @@ El [manuscrito](paper/README.md) incorpora las restricciones de los cortes de 16
 **Línea lateral.** Se anotó la [traslación de peso tres](rutas/side-quest-traslacion-tres.md). Dos solucionadores devuelven insatisfacible en 206 casos con la hipótesis adicional de que no haya cuadrados vacíos ni de lados opuestos. No se ha certificado aparte la refutación. Para extenderla habría que sustituir el argumento que localiza una bola con pocos grados excepcionales. La siguiente jugada general se mantiene.
 
 **Manuscrito.** Se incorporaron [las pruebas de grados altos y de compensación](paper/local.tex) y sus dos controles a la [entrega reproducible](paper/README.md). Al extraer el ZIP en un directorio nuevo pasaron los controles, las 15 tareas de Lean y la compilación del PDF de 36 páginas. El ensayo lateral de simetría no interviene en las pruebas. Nivel 1, con la pregunta general pendiente.
+
+## 19 de diciembre de 2026 · Proyecciones binarias
+
+**Nivel 1.** Con 1534 aristas y $Z-O\le1$ los cuadrados pares usan al menos ocho direcciones. Si $Z\le O$, una dirección en la que todos los cuadrados sean impares tiene 172 aristas y empareja en el cubo los vértices de grado impar. El [argumento](proofs/proyecciones.md) aplica la adyacencia binaria a los puentes. Se obtiene una palabra en el núcleo de la misma adyacencia. Las palabras de peso doce sitúan todos los defectos en los vecinos de dos centros, incompatible con la distribución por caras cuando la norma es doce.
+
+**Contraste.** [Revisión independiente de los recuentos](review/2026-12-19-proyecciones.md) sobre 1 792 858 soportes normalizados, diez perfiles y las identidades en 108 cortes. La demostración no requiere cómputo. Queda estudiar las proyecciones con 1533, donde los recuentos de direcciones inactivas son impares.
