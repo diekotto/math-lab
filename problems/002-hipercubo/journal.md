@@ -739,3 +739,9 @@ El [manuscrito](paper/README.md) incorpora las restricciones de los cortes de 16
 **Comprobaciones.** [Verificador entero](paper/wedge.py) y [segundo cálculo](review/2026-12-19-siete-direcciones.md) por matrices. Sobreviven once parejas de correcciones. Diez contradicen la cota de 682 en caras de ocho bits y la restante contradice un grado siete. Pendiente tratar los casos con más cuadrados vacíos y el caso de menos direcciones inactivas.
 
 **Reproducción.** Se añadió la [sección de las proyecciones](paper/projection.tex) al manuscrito, con los dos verificadores en el [paquete de revisión](paper/README.md). Al extraerlo en un directorio nuevo se reprodujeron las pruebas de cálculo, los 4759 certificados, las 15 tareas de Lean y la compilación del PDF de 39 páginas. La sección de proyecciones se comprueba por razonamiento matemático y, en el caso de 1533, por la tabla de matrices. No está formalizada en Lean.
+
+## 19 de diciembre de 2026 · Simetrías con vértices fijos
+
+**Nivel 1.** Quedan excluidas [todas las involuciones con algún vértice fijo, las traslaciones de peso uno o dos y el giro de siete bits](proofs/simetrias-fijas.md) para cualquier mejora de 1532. La última exclusión cuantifica el excedente del reparto de grados en los dos cuadrados fijos. Las pruebas no necesitan búsqueda. [Revisión y contraste de órbitas](review/2026-12-19-simetrias-fijas.md).
+
+**Alcance.** Con una simetría de orden dos que incluya desplazamientos sin puntos fijos hay que revisar qué aristas pueden intercambiar extremos. Quedan por estudiar las órbitas de un giro de cinco bits y, en general, los candidatos sin simetría. No se ha ampliado el barrido de cortes.
