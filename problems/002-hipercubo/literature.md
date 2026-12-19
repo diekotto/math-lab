@@ -61,3 +61,7 @@ Consulta del 19 de diciembre de 2026 con «C4-free», «square-free», «9-cube�
 ## Direcciones con cuadrados transversales impares
 
 El 19 de diciembre de 2026 se volvió a buscar «Q9», «1533», «1534», «C4-free», «binary projection», «directions», «support», «spin» y «symmetry». La cota de [Zhou y colaboradores](https://arxiv.org/abs/2611.27284v3) se usa al restringir los recuentos en cada dirección. La [proyección binaria](proofs/proyecciones.md) y la [identidad entre columnas](proofs/siete-direcciones.md) se aplican cuando todos los cuadrados que usan ciertas direcciones son impares. [Wang](https://arxiv.org/abs/2611.14906v1) trata la hipótesis de que lo sean todos los cuadrados. La búsqueda no identificó un precedente exacto de las dos cotas condicionales. No establece prioridad.
+
+## Tercer nivel y número de cuadrados pares
+
+Consulta del 19 de diciembre de 2026 con «1530», «1531», «1532», «fully frustrated», «9-cube», «1533», «C4-free» y «even squares». El teorema 1.4 de [Wang](https://arxiv.org/abs/2611.14906v1) trata el máximo en los grafos impares. No se localizó una clasificación previa del nivel 1530 ni el límite de cuarenta cuadrados pares para las mejoras. Esta consulta no basta para atribuir prioridad.

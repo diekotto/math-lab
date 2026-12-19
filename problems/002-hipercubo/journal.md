@@ -751,3 +751,9 @@ El [manuscrito](paper/README.md) incorpora las restricciones de los cortes de 16
 **Nivel 1.** La [clasificación de los grafos impares de 1530](proofs/rigidez-1530.md) da tres tipos. Una doble inversión desde un único óptimo de 1532, dos grados nueve o dos grados ocho a distancia tres obtenidos del caso anterior. El argumento nuevo excluye dos soportes unitarios de dieciocho puntos por un recuento de caminos positivos de longitud tres.
 
 **Consecuencia en las caras.** Con dos excepciones de grado cuatro a distancia tres, cinco o siete en una cara impar de 682, el máximo impar de la extensión es 1530 y hay respectivamente cuatro, una o una extensiones. [Contraste con seis óptimos y cuatro testigos del tercer nivel](review/2026-12-19-1530.md). La comprobación de las extensiones usa los vectores módulo tres y cabe en unos segundos. No cubre la elección arbitraria de una cara opuesta con cuadrados pares.
+
+## 19 de diciembre de 2026 · Cuarenta cuadrados pares
+
+**Nivel 1.** Usando la estructura del nivel 1531 se [descartan siete cambios o menos desde cualquier grafo impar](proofs/ocho-cambios.md), sin limitar el número de cuadrados pares. Combinando la distancia, las correcciones y el teorema de los cuadrados separados, [hacen falta al menos 40 cuadrados pares](proofs/cuarenta.md). El nuevo recuento usa grados y vecinos comunes en el grafo de los cambios. [Revisión y control de tablas](review/2026-12-19-cuarenta.md).
+
+**Siguiente comprobación.** En las referencias de 1530 una mejora necesita al menos tres retiradas. Estudiar si las listas admiten esa frontera o si deben ser más. Las cotas superiores e inferiores generales siguen en 1534 y 1532.
