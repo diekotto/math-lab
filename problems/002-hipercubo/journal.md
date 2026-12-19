@@ -681,3 +681,9 @@ Se extrajo el ZIP en una carpeta limpia. Pasaron los controles del [paquete](pap
 La [revisión](review/2026-12-19-169.md) contrasta las tablas de pesos con dos normalizaciones diferentes y separa el cierre en Lean de la demostración combinatoria.
 
 **Siguiente comprobación.** Buscar o descartar estructuras de 682 y 681 fuera de estas clases. Comprobar si la reducción se puede extender sin enumerar parejas de caras.
+
+## 19 de diciembre de 2026 · Reproducción del corte mínimo
+
+En la [versión ampliada para revisión](paper/README.md), la sección 6 demuestra la reducción a más de catorce cuadrados pares en una de las caras del corte mínimo. El segundo apéndice trata las extensiones y la unicidad de los puentes. Se volvieron a extraer los materiales en un directorio vacío y pasaron los controles del paquete, los quince trabajos de Lean y la compilación del PDF de 27 páginas. Se mantiene el nivel 1. Novedad y revisión humana pendientes.
+
+**Siguiente comprobación.** En dimensión ocho, separar los cambios que siguen dentro de las caras ya descartadas de aquellos que permiten más de catorce cuadrados pares.

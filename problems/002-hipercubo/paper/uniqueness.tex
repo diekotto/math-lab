@@ -1,0 +1,56 @@
+\section{Extending an odd facet and changing bridges}\label{sec:unique}
+
+The following two questions distinguish fixing one facet from fixing both. In the first question the entire extension must be odd. In the second, crossing squares may be even.
+
+\begin{theorem}\label{th:extend}
+Let $X\subseteq Q_8$ be odd with $682$ edges. If its two exceptional vertices are neighbours in the cube, the maximum size of an odd extension to $Q_9$ is $1532$. There are exactly $1+j$ such extensions for the fixed labelled facet, where $j$ counts vertices of degree seven in $X$. If the exceptions are not neighbours the maximum is $1530$.
+\end{theorem}
+
+\begin{proof}
+Put $M=M_X$ and $h=d_X-5\one$. At a degree-seven vertex $c$, equation~\eqref{eq:h8} has right hand side $-2$ with just one negative sign in the row. Either the neighbour across the missing edge has degree seven and the others have degree five, or it has degree six and the other neighbours comprise a degree four and six degrees five. Two adjacent degree-four exceptions cannot be joined by a chosen edge since the row would need four with at most three positive contributions and a negative one.
+
+For any bridge indicator $b$ the unique odd extension copies the facet on the cut of $b$ and complements it elsewhere. For $u=6\one-d_X-b$ its size is $1536-q_M(u)$. Taking $b=[d_X\le5]$ leaves only the two exceptions in $u$, with entries $+1$ at degree four and $-1$ at degree seven. Thus $q_M(u)$ is four for adjacent exceptions and six otherwise. Each vertex $c$ of degree seven also permits $u=Me_c-2e_c$, where $e_c$ is a unit column. The neighbour list above makes $b$ binary and direct multiplication gives $q_M(u)=4$.
+
+By Theorem~\ref{th:rigid} the two degree-eight centres in a maximizing extension of size $1532$ cannot both lie in $X$, since that would require two adjacent degree-seven vertices joined by a chosen edge. If both lie outside, the two nonzero entries of $u$ must be the exceptions and be adjacent. This is precisely the first choice of $b$. With one centre in $X$ its internal degree is seven and its star gives the second choice of $u$. This proves the count. Finally, with separated exceptions an extension of size $1531$ could be switched at a degree-four vertex to give $1532$ by Theorem~\ref{th:next}. If that vertex lies outside $X$ the facet is unchanged. If inside it has internal degree four and no bridge. The switch preserves the facet size, its own internal degree and the distant exception. In either case the maximizing extension is impossible.
+\end{proof}
+
+\begin{theorem}\label{th:unique}
+Fix two opposite facets of any odd maximizer of size $1532$ in $Q_9$. The set of bridges is unique among square-free completions of size at least $1532$. For the analogous question in $Q_8$ at $682$ the only possible distinct tie is a single exchange of neighbouring bridge positions.
+\end{theorem}
+
+\begin{proof}
+Write $C$ for the original bridge positions and $X,Y$ for the facets in $Q_n$, $n=8$ or $7$. Put $F=(M_X+M_Y)/2$, so $\norm{Fv}\le\sqrt n\,\norm v$. Nonzero entries occur only across the cut of $C$, with $+1$ denoting a common chosen edge. Write $\rho=F\one=d_X+d_Y-n\one$. If there is a second solution we may drop any excess bridges while keeping at least one new one. Let $D$ be the new positions and $W$ the abandoned ones, both of size $s>0$. At each $x\in D$ all its positive neighbours under $F$ must lie in $W$, so
+\begin{equation}\label{eq:hall}
+   (F\one_W)_x\ge\rho_x,\qquad
+   \sum_{x\in D}\max(0,\rho_x)^2\le ns.
+\end{equation}
+
+For $n=7$ the full degrees at positions of $D$ equal the facet degrees. There are only two exceptions to five and six, giving $\sum_D\rho_x\ge3s-2$. By~\eqref{eq:hall}, $3s-2\le\sqrt7\,s$, hence $s\le5$. We need at least $3s-2$ common chosen edges between $D$ and $W$. Counting neighbour pairs as in Lemma~\ref{lem:weights} gives the bounds $1,3,6,9,12$ for $s=1,\ldots,5$. Thus $s=1$, and both copies of the new bridge position must have degree four with only one common chosen neighbour. Conversely replacing the bridge of that unique neighbour by the new one works.
+
+For $n=8$, away from the central direction joining the two degree-eight vertices no position has two copies of degree five. Thus $\rho_x\ge3$, impossible in~\eqref{eq:hall}. In the central direction translate the projected centres to zero. At unit positions, two degrees five give $F_{x0}=1$, $\rho_x=2$ and two degrees seven give $F_{x0}=-1$, $\rho_x=6$. Mixed degrees require a bridge by oddness. Every remaining position outside $C$ has $\rho_x=4$.
+
+Let $l$ positions of $D$ have two degrees five and let $t=s-l$. Then $l>0$ and $0\in W$. Apply the norm bound to $\one_W+e_0$. On those $l$ positions the image is at least three, and on the rest of $D$ at least four. Thus
+\[
+ 9l+16t\le8(l+t+3),\qquad l+8t\le24.
+\]
+Each of the $l$ positions needs a second positive neighbour besides zero. This is a coordinate pair containing that unit direction. Two of the positions cannot share such a pair since this would close a square with zero in $X$. Reserve one distinct pair for each. Thus $1\le t\le2$.
+
+If the $t$ further positions have weight at least two, only triples can reach the reserved pairs, at most three each. They need four positive neighbours and cannot use zero. This rules out $t=1$. For $t=2$ both triples must use all their pairs and the one extra site in $W$. Map each of the $l$ unit directions to its partner in the reserved pair. All three pairs of a triple must be assigned from within it. Hence each triple is a directed three-cycle of the map. Distinct cycles are disjoint, whereas disjoint triples cannot have a common neighbour.
+
+If a position with two degrees seven occurs,~\eqref{eq:hall} gives $36+4l+16(t-1)\le8(l+t)$. As $l\le7$, this requires $t=1,l=7$. Call the degree-seven direction $h$. Its two copies have no bridge by oddness and choose the other seven links in each facet. Thus $W$ consists of zero and the seven pairs containing $h$. Each link from a degree-five leaf to its pair with $h$ is present by oddness at zero.
+
+Number the seven low directions from zero to six, the central direction seven and $h$ eight. For each pair of low directions exactly one link from the two leaves to that pair is present in each facet. Orient $i\to j$ if the first facet uses the link from $i$. We obtain a tournament with three wins at each vertex, since each leaf has degree five and uses zero and its pair with $h$. The other tournament must be the reverse, to avoid a common chosen neighbour outside $W$.
+
+The following small computation concludes the argument. Label the directions beaten by zero as $1,2,3$. Within the two triples $123$ and $456$ we need only a cycle or a total order. Of the $4\cdot2^9$ choices including the edges between triples, thirteen have three wins per vertex.
+
+For an edge at $x$ in direction $i$ write the sign as
+$(-1)^{|x\bmod 2^i|}z_xz_{x\oplus 2^i}$, using Hamming weight in the exponent, $z_x=\pm1$ and $z_0=1$. Such labels exist because the quotient by the canonical signs has positive product on every square. The degree equations are
+\[
+ \sum_{i=0}^8(-1)^{|x\bmod 2^i|}z_{x\oplus 2^i}=(2d_x-9)z_x .
+\]
+For $a=0,128$ take $z_a=1$, $d_a=8$, and at $a+256$ take signs $-1,1$ respectively and degree seven. At $a+2^i$ for $i<7$ take sign $+1$ and degree five, and at $a+256+2^i$ take the sign of $a+256$. For $i<j<7$ the sign of $2^i+2^j$ is negative precisely for $i\to j$ and is reversed at its translate by $128$. All remaining degrees are six.
+
+The program \texttt{central.py} substitutes these signs. For each row let $B$ be the required sum of the remaining terms and $R$ the sum of absolute values of their coefficients. Reject if $|B|>R$. If $2|c|>R-|B|$ then the term of coefficient $c$ must have the sign of $B$, or neither choice works when $B=0$. Otherwise branch on both signs of a free variable after exhausting forced choices. Ten trees have $31$ nodes, two have $2431$ and one has $2435$. None has a solution.
+\end{proof}
+
+The program \texttt{extensions.py} also checks reconstructions on the six examples in Section~\ref{sec:scope}. It verifies uniqueness of their bridge sets by a separate alternating-path calculation on the common chosen edges.

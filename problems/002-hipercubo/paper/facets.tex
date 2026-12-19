@@ -1,0 +1,120 @@
+\section{Allowing even squares in both facets}\label{sec:near}
+
+This section proves the following sharper cut obstruction. All graphs and embeddings in the statement are labelled.
+
+\begin{theorem}\label{th:169}
+Two square-free subgraphs of $Q_8$, each with $682$ edges and at most fourteen even squares, admit at most $168$ bridges. The bound is attained.
+\end{theorem}
+
+\subsection{The two possible changes}
+For an odd graph $H$ on $Q_8$ let $h=d_H-5\one$. By~\eqref{eq:square},
+\begin{equation}\label{eq:h8}
+ M_Hh=2\one-2h.
+\end{equation}
+At $682$ edges the degree count in Section~\ref{sec:small} gives one exception to degrees five and six on each parity class, of degree four or seven.
+
+\begin{lemma}\label{lem:14}
+Suppose $G\subseteq Q_8$ is square-free, has $682$ edges and at most fourteen even squares. If $G$ is not odd then it has one of the following forms.
+\begin{enumerate}
+\item It has twelve even squares. In an odd graph with $682$ edges, add the missing edge between two vertices of degree four and remove one other side of the unique square this would complete.
+\item It has fourteen even squares, each with two adjacent chosen edges. In an odd graph $H$ with $680$ edges add two disjoint edges $xz,yw$ in distinct directions. In $H$ the vertices $x,y$ have degree three, are neighbours in the cube, and have identical sets of chosen directions. Both $z,w$ have degree four.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The eight-dimensional row of the table in the proof of Lemma~\ref{lem:fill} gives an odd reference $H$ within two edge changes. Its size is even and at most $682$, so there are exactly two changes. For an added edge $uv$ let $c$ count the transverse directions absent at both endpoints in $H$. This edge alone would complete $L=d_H(u)+d_H(v)-7+c$ squares, since two chosen transverse edges force the opposite side by oddness. If $e(H)=682$, then $L\le1$, forcing both degrees four, $c=0$ and $L=1$. The two changes share a square, leaving $2\cdot7-2=12$ even squares.
+
+Now assume $e(H)=680$. Both additions have $L=0$. All degrees are at least three, since switching at a lower degree would exceed $682$. Thus each addition meets a degree-three vertex. Two such vertices must be cube neighbours with an absent edge, since otherwise switching at both gains at least four. There are at most two of them. Two additions between degrees three and four cannot meet. Both would need $c=0$, whereas the square they share has exactly one chosen side in $H$ and contributes to one of the two counts $c$. Hence there are two degree-three vertices $x,y$ and an addition $xz$ to degree four.
+
+Let $w'$ complete the square $yxzw'$ in cyclic order. Each transverse direction at $xz$ occurs at exactly one endpoint. Hence $zw'$ is present and $yw'$ absent. Switching at $x,y$ gives an odd graph $K$ with $682$ edges, degrees four at $x,y$, five at $z$, and the three edges $xz,zw',w'y$. Now $x,z$ choose the same three directions $S$ outside the square.
+
+Write $x_i$ for the neighbour in direction $i$. For $i\in S$, each $x_i$ has degree six in $K$. Indeed, in~\eqref{eq:h8} at $x$ we need four, $y$ supplies one, $z$ supplies zero and only these three neighbours can contribute positively. Each $x_i z_i$ is absent by oddness. Each pair of directions in $S$ needs one omission on the two edges from the corresponding neighbours of $x$ to their common upper neighbour. This uses all three remaining omissions at the $x_i$. Thus every $x_i y_i$ is present. The square at $xy$ implies that $y$ also chooses each direction in $S$. Consequently $x,y$ choose identical directions in $K$ and in $H$. In particular $xy$ would complete three squares in $H$.
+
+The second addition thus joins $y$ to a vertex $w$ of degree four. If $w=w'$, by the same reasoning $w'$ has degree five in $K$ and chooses $S$. At $z$, equation~\eqref{eq:h8} requires two, $x$ supplies minus one and $w'$ zero, so all three $z_i$ have degree six. Each lacks the links to both $x_i$ and $w'_i$. The remaining edges complete a square through $z$, a contradiction. This leaves two disjoint, nonparallel additions. Each turns seven one-edge squares into squares with two adjacent edges.
+\end{proof}
+
+All cases occur. The program \texttt{contraste\_caras.py} gives examples from two hexadecimal sign vectors and checks the squares and the common neighbours directly.
+
+\subsection{Costs and paths of double weights}
+Suppose $169$ bridges are possible. Use $I,b$ as before. For any facet $G$ let
+\[
+ g(G)=3072-4e(G)-2|I|+2e_G(I)-e_Q(I),\qquad
+ \ell_G(v)=-(M_Gb)_v\quad(v\in I).
+\]
+Here $M_G$ is defined by the edge signs even when $G$ is not odd. Let $Z$ count cube edges within $I$ missing in both actual facets $A,B$, and $Z_v$ those incident with $v$. Then
+\begin{equation}\label{eq:real}
+ g(A)+g(B)+2Z=12,\qquad \ell_A(v)+\ell_B(v)=2Z_v .
+\end{equation}
+For an odd reference $H$ put $M=M_H$, $u=6\one-d_H-b$ and $a=\norm{u}^2$. By Section~\ref{sec:pair},
+\[
+ f=g(H)=f_M(u),\qquad \ell_H(v)=[(4\id+M)u]_v\quad(v\in I).
+\]
+Also $2f-a=q_M(u)\ge5$. Indeed the unique odd extension keeping the bridges copies $H$ on the cut of $I$ and complements it elsewhere. Its size is $1536-q_M(u)$, by~\eqref{eq:square} or direct expansion, and is odd and at most $1532$. The sets of odd entries in two reference vectors coincide or differ in at least eight positions on each parity class separately, as in Section~\ref{sec:pair}.
+
+We may replace a facet by any odd graph with $682$ edges introducing no new edge within $I$. If both become odd we have Theorem~\ref{th:pair}. For an unchanged odd facet $g=f$. In the twelve-square case write $e$ for the addition and $r$ for the removal. We may assume $r$ lies inside $I$ by reverting to $H$ otherwise. Then $g=f-2+2[e\subseteq I]$. The change in $\ell$ adds two at both endpoints of $r$ and subtracts two at both endpoints of $e$ only if $e\subseteq I$. In the fourteen-square case we may assume $x,y\in I$, since switching in $H$ at a degree-three vertex outside $I$ gives a valid replacement. With $k$ of $z,w$ outside $I$, we have $g=f-4-2k$.
+
+Suppose $u$ takes the value two on a path $D$ of $l$ vertices, $1\le l\le4$, with distinct directions and all its edges missing in $H$. Suppose all other nonzero entries are units, at most eleven of them. The contribution of $D$ alone to $f$ is $4l+4$. For $v\notin D$ put $a_v=\sum_{x\in D}M_{vx}$. Let $C$ consist of the unit sites with $u_v=-a_v$ and $R$ be the remaining unit sites. Put $s=|R|$.
+
+We record a small local calculation. For $C_0=\{v\notin D:a_v\ne0\}$, the columns after its size count the cube edges in $C_0$ with $M_{vw}a_v a_w=+1,-1$ respectively. The final column minimizes
+\[
+  2+2\epsilon a_v+\sum_{w\in C_0}\min(0,-\epsilon M_{vw}a_w)
+\]
+over $v\notin D$ and $\epsilon\in\{-1,1\}$ with $\epsilon\ne-a_v$.
+\[
+\begin{array}{c|rrrr}
+ l& |C_0| & + & - & \min\\ \hline
+ 1&8&0&0&1\\
+ 2&14&7&0&1\\
+ 3&18&12&0&1\\
+ 4&22&16&0&1
+\end{array}
+\]
+In each row $|a_v|\le1$. To check the table take $D$ to be the first $l$ terms of $(0,1,3,7)$. Start with the canonical signing of Lemma~\ref{lem:fill} and switch at the $j$th vertex of the path, indexed from zero, if $j(j+1)/2$ is odd. This makes the path negative. All odd signings agreeing there differ by switching outside $D$, which only exchanges sign labels in the check. The program \texttt{contraste\_169.py} tests all $256$ positions. The Lean file \texttt{Puentes.lean} checks the inequalities on five bits. The three path directions and two further directions suffice up to permutation, since beyond distance two the expression equals two. For a point outside the path in that five-cube, a neighbour outside the five-cube cannot belong to $C_0$.
+
+Write $W_R$ for the number of negative contributions within $R$ less the number of positive ones. The table and Lemma~\ref{lem:weights}'s edge count yield
+\begin{equation}\label{eq:pathcost}
+ f\ge4l+4+s-W_R,\qquad f\ge4l+4+2s-14 .
+\end{equation}
+Indeed, sites in $C$ cost zero against the path and each remaining site costs at least one including its interactions with $C$. For the second estimate, each remaining site costs at least two against the path and there are at most fourteen negative edges among the unit sites. For $1\le s\le7$ we have $W_R\le s-1$, and $W_R\le8$ for $s=8$. In sizes six, seven and eight the corresponding bipartite bounds $6,7,9$ could be attained in $W_R$ only with no positive edges. The induced support would then have girth at least eight as in Lemma~\ref{lem:weights}, giving the improvement.
+
+\subsection{Excluding fourteen squares}
+Suppose $g\le8$ in this case. The four named vertices exhaust the exceptions to degrees five and six in $H$ by the degree count in Section~\ref{sec:small}. The double weights form the appropriate subpath of $z,x,y,w$ with $l=2+k$. Since $f\le12+2k$, we have $a\le19+4k$, leaving at most eleven unit weights. By~\eqref{eq:pathcost}, $s\le7$ and $f\ge12+4k$ with equality only if $s=0$. Hence $k=0$, $g=8$ and $s=0$. There are no edges inside $C$, since each would contribute positively. The possible sites form seven disjoint pairs, one neighbour of $x$ and one of $y$ in each lateral direction. Taking one site from every pair would give four positive and three negative units by the identical chosen directions of $x,y$. The sum of $u$ would be five, whereas it must be $1536-2\cdot680-169=7$. Thus at most six unit sites occur, including $z,w$ at distance three.
+
+In particular this type costs at least eight. For $g=f$ the lower bound is four by Lemma~\ref{lem:weights}. If $g=f-2\le8$, we have one or two degree-four vertices outside $I$, giving the path of double weights with $f\le10$ and at most $15-4l\le11$ units. For $l=2$,~\eqref{eq:pathcost} gives $s\le6$ and $f\ge12$, impossible. For $l=1$ it gives $s\le8$ and $f\ge8$, so $g\ge6$.
+
+Thus both costs are between four and eight. Opposite a fourteen-square facet we need cost four. This requires three positive units inducing a two-edge path by~\eqref{eq:real} and Lemma~\ref{lem:weights}. The two sets of odd entries must now agree. A difference of eight on one parity class would require a common site on the other, giving at least ten entries counting multiplicity. But agreement is impossible by the distance between $z,w$.
+
+\subsection{An addition not internal to the bridge set}
+Suppose $g=f-2$. Exactly one degree-four vertex $x$ is outside $I$, with $u_x=2$. Write $y\in I$ for the other. The addition is $xy$.
+
+If $g=6$ then $f=8$, so $s=0$ by~\eqref{eq:pathcost}. Apart from $x$, the support consists of an odd number of neighbours with $u_v=-M_{vx}$. The other facet must be of the same type. Indeed $g=f\le6$ would give three or five unit entries meeting both parity classes, violating the modulo two bound on the class of $x$. The two centres have the same parity by that bound, as each has at most seven leaves.
+
+Before the removals, each reference has $\ell_H\ge-2$ on the parity of the leaves. On the other parity, outside the centre, $|\ell_H|\le1$. Only points at distance two can contribute, and two intermediate contributions cancel by oddness. Write $yxvw$ in cyclic order for the square of the addition. The removal is $yw$ or $vw$ since $x\notin I$. At $y$ we have $\ell_H(y)=2$. Removing $yw$ would raise this to four, impossible in~\eqref{eq:real} with $Z=0$. If $vw$ is removed then at $w$ we have $\ell_H(w)=u_y+u_v\ge0$. Raising it by two cannot be compensated on the parity of the centres either.
+
+If $g=7,8$, the other facet has $g=f\le5$ and $Z=0$. Its reference vector has three positive units by Lemma~\ref{lem:weights}. In the first reference split $R$ into $s_0$ sites of the parity of $x$ and $s_1$ of the other parity. Let $t$ be the number of neighbours of $x$ in $R$. The $s_1$ sites cannot interact with $C$ and each of the $t$ neighbours costs four instead of two. Thus
+\[
+ 2\ge f-8\ge s_0+2s_1+2t-W_R .
+\]
+As $s\le8$ and $W_R\le s$, we obtain $t=0$ and $s_1\le2$. If $s_1=2$ the negative edges in $R$ form a forest since one part has size two, a contradiction. When $s_1=0$ we immediately get $s_0\le2$. When $s_1=1$ we need equality since $W_R\le s_0$. Each of the $s_0$ sites must be adjacent to the unique site of the other parity in $R$ and receive $-1$ from $C$. Thus it is at distance two from $x$ with exactly one intermediate neighbour in $C$. If $s_0>0$ the unique opposite site in $R$ is at distance three from $x$. At most two of the three pairs of its coordinates cross the partition given by $C$, so again $s_0\le2$.
+
+Switch the reference at $x$ if needed so that $|C|\le4$. Indeed $t=0$, so switching exchanges $C$ with its complement in the neighbourhood of $x$, leaving $R$ and all signs inside $I$ unchanged. There are now at most five odd entries on either parity in this reference and at most two in the other. Their odd supports coincide. The vectors have equal sums on each parity, so on the parity opposite $x$ the nonzero entries of the first are positive.
+
+On this latter parity choose the site $v\in I$ of the common support given by the degree-four exception of the second reference. The first $\ell_H(v)$ is at least $4-2-2=0$ and the second at least two. The first can only increase in the actual graph. Equality in both bounds is necessary since the second can decrease by at most two. The second facet must add the edge from $v$ to its other degree-four vertex $a'\in I$, while the first cannot remove an edge through $v$. In the first reference $u_{a'}=-1$ since $x$ is already the degree-four exception on that parity. Equality at $v$ forces $va'$ to be present in the first reference, giving a complete crossing square.
+
+\subsection{Equal costs in each facet and its reference}
+We are left with $g=f$ in both facets and at least one exchange inside $I$. By Lemma~\ref{lem:weights} the support sizes are three, five or seven with unit entries. A double weight would require three units on the other side, impossible by the modulo two bound.
+
+If both supports are the same three sites, the two positions in $I$ are the same degree-four exceptions for both references. Only one facet can add the edge between them. The sum of $\ell_H$ on these positions in each reference is at least five, since from eight we lose at most two for their own edge and one for the third point. After the exchange the combined sum is at least six. Their joining edge no longer counts towards $Z$, so $Z\ge3$, whereas $Z\le2$.
+
+For a common support of five sites both costs are six, $Z=0$ and the support induces a tree with all contributions negative. Each vector has one negative entry, on the same parity by equality of sums on each class. In a changed facet the negative entry and the two degree-four sites lie in $I$, so in both references exactly three support sites lie in $I$ and two of them have degree four. If the negative entries differ, the edge added in a changed facet is already present in the other reference, since there it joins opposite signs on the tree. The other facet must remove it and by the same reasoning its addition is precisely the removal of the first. Exchanging these two edges preserves the common edges and would make the two odd references compatible. If the negative sites coincide, only one facet can change. At either endpoint of the addition, the sum of the reference values $\ell_H$ is twice four minus twice the tree degree. To cancel it both degrees must be at least three. Adjacent vertices in a five-vertex tree cannot have degree sum six. Equal supports of size seven exceed the total cost.
+
+Finally, distinct supports require one common point $c$ of one parity and eight distinct sites of the other, as in Section~\ref{sec:pair}. The required eight negative contributions force two stars at $c$ partitioning its neighbours, with $Z=0$. In a changed facet the two exceptions are the centre and a leaf, both in $I$ with positive entries. Equal sums on the class of $c$ force $u_c=1$ in both, so $c$ has degree four in each reference.
+
+At $c$ the two reference values of $\ell_H$ already sum to zero. Hence every removal, like every addition, must meet $c$. At each positive leaf in $I$ the reference containing the leaf contributes three and the other contributes $\pm1$. Cancellation requires an addition there, no removal, and an edge absent from both references.
+
+In a star with $q$ leaves, $(q-2)/2$ leaves are negative since the leaves sum to two. At most one positive leaf lies in $I$, the degree-four exception. If instead the exception is a degree-seven vertex, one negative leaf lies outside $I$ and no positive leaf lies in $I$. Thus $c$ has at most four neighbours in $I$. If there are four, there are two positive leaves in $I$ and the pair of signs towards each of them is $(-1,-1)$ in the references.
+
+In all cases some pair of signs does not occur towards the neighbours in $I$. Switch at $c$ in the references as necessary to take that absent pair to $(+1,+1)$. Both sizes remain $682$. All exchanges met $c$, so the two odd facets are now compatible, contradicting Theorem~\ref{th:pair}. This proves Theorem~\ref{th:169}, with equality supplied by the central cut of the first example in~\cite{bil}.
+
+\subsection{A minimum direction}
+For a square-free graph with $m\ge1533$ edges the smallest direction count is between $m-1364$ and $\lfloor m/9\rfloor=170$ by~\cite[Theorem 1.2]{zhou}. For two facets of size $682$ we can keep only $169$ bridges. The remaining case has $170$ bridges and facet sizes $682,681$. If the smaller facet has at most fourteen even squares, the correction in Lemma~\ref{lem:fill}'s table changes exactly one edge by parity. If this gives $682$, drop a bridge at an endpoint of the changed edge if necessary. If it gives $680$, the deleted edge met a vertex of degree three in the odd reference, by the argument of Lemma~\ref{lem:14}. Switch at that vertex in the reference and drop its bridge if present. In either case we have an odd facet of size $682$ and at least $169$ bridges. By Theorem~\ref{th:169} the opposite facet must have more than fourteen even squares. This proves part 4 of Theorem~\ref{th:general}.

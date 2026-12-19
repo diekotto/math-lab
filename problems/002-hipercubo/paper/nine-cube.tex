@@ -29,7 +29,7 @@ pdftitle={Even squares in dense square-free subgraphs of the nine-cube}}
 \keywords{Hypercube, Tur\'an number, signed adjacency matrix, four-cycle}
 \begin{document}
 \begin{abstract}
-The largest known square-free subgraph of the nine-cube has 1532 edges, and the general upper bound is 1534. We show that any improvement must meet at least 32 squares in an even number of edges. These squares must use at least six coordinate directions and cannot all cross the same cut by a coordinate. Moreover, at least 448 of the 512 vertices must have degree six. We prove a sharp bound for two opposite odd facets and rule out invariance under a three-cycle of coordinates in any improvement. In the class meeting every square oddly we describe the exceptional degrees at the maximum and prove that every graph with one fewer edge has a unique neighbouring maximum under vertex switching. The bound on the number of directions uses a computer-assisted argument with integer certificates. The unrestricted extremal number remains open.
+The largest known square-free subgraph of the nine-cube has 1532 edges, and the general upper bound is 1534. We show that any improvement must meet at least 32 squares in an even number of edges. These squares must use at least six coordinate directions. In every direction with the fewest edges, at least one of the opposite facets must contain more than fourteen such squares. Moreover, at least 448 of the 512 vertices must have degree six. We prove a sharp bound for two opposite odd facets and rule out invariance under a three-cycle of coordinates in any improvement. In the class meeting every square oddly we characterize the exceptional degrees at the maximum and prove that every graph with one fewer edge has a unique neighbouring maximum under vertex switching. The direction bound uses integer certificates. The unrestricted extremal number remains open.
 \end{abstract}
 \maketitle
 
@@ -51,10 +51,11 @@ Suppose $G\subseteq Q_9$ is square-free, $m=e(G)\ge1533$, and $\Delta=1536-m$. T
 \item $G$ has at least $32$ even squares, and differs from every odd subgraph in at least six edges.
 \item $\sum_x(6-d_G(x))^2<22\Delta$. In particular at least $448$ vertices have degree six, or at least $470$ if $m=1534$.
 \item At least six directions occur in the even squares.
+\item In each direction with the fewest edges, at least one of the two opposite facets contains more than fourteen even squares.
 \end{enumerate}
 \end{theorem}
 
-Parts 1 and 2 have direct proofs. Part 3 uses the eight-cube bound of Zhou et al.\ and finite certificates. A further obstruction holds regardless of how many directions occur.
+Parts 1 and 2 have direct proofs. Parts 3 and 4 use the eight-cube bound of Zhou et al. Part 3 also uses finite certificates. A further obstruction holds regardless of how many directions occur.
 
 \begin{theorem}\label{th:pair}
 If $G\subseteq Q_9$ is square-free and the restrictions to some two opposite facets are odd, then $e(G)\le1532$. Equality is attained.
@@ -394,6 +395,8 @@ Now $p=4$, $e(H)=1531$. If three additions meet the unique degree-four vertex $v
 Three additions, two of them disjoint, therefore need the same two removals. The list geometry of Section~\ref{sec:rigidity} uses only the square condition for the following facts. If two additions meet, both common removals have to pass through their common endpoint, and an addition avoiding it can use at most one. For three disjoint additions, sharing two removals requires each pair to have distinct directions and those of the removals to be precisely that pair. This cannot hold for all three pairs.
 \end{proof}
 
+\input{facets}
+
 \section{Concentration of the degrees}\label{sec:degrees}
 We prove part 2 of Theorem~\ref{th:general}. This argument applies to arbitrary square-free $G\subseteq Q_9$. Let $Z$ count empty squares and $O$ count squares with just two opposite edges chosen. Set $r_x=9-d_G(x)$, $y_x=r_x-3$ and $U=\sum_x(r_x-3)(r_x-2)/2$. Counting pairs of incident missing edges by squares, as in~\cite[Lemma 2.4]{zhou}, gives
 \begin{equation}\label{eq:deg}
@@ -718,7 +721,7 @@ Indeed every list entry for an actual addition contains a removed edge. Thus $H$
 In each round the script adds one entry per list, minimizing the sum of prices on the three other sides. A fixed edge has price zero, and each other edge of load $h$ has price $2^h$. It tests the integer loads after each round. There are $212$ ordinary cases. For the other four cases the two references in a pair agree on the specified directions. Split according to the presence of the edge $(12,268)$, using in each branch the reference that agrees on this edge as well, and requiring agreement there. Both branches of each pair certify uniqueness by the same test. The maximum number of rounds is $173$.
 
 \subsection{Verification and limitations}
-The accompanying archive contains the edge lists, programs, reproduction commands and Lean sources. The Lean checks cover one edge list, the reduced arithmetic tables for the degree bound and the closing integer inequalities for the rotation argument. The combinatorial reductions are ordinary mathematical proofs. The enumeration in Section~\ref{sec:five} and the six-example completion checks above are computer-assisted. The eight-dimensional theorem used in Sections~\ref{sec:five} and~\ref{sec:rotation} is also computer-assisted~\cite{zhou}. The results leave open whether the square-free nine-cube can have $1533$ or $1534$ edges.
+The accompanying archive contains the edge lists, programs, reproduction commands and Lean sources. The Lean checks cover one edge list, the local inequalities for double weights in Section~\ref{sec:near}, the reduced arithmetic tables for the degree bound and the closing integer inequalities for the rotation argument. The combinatorial reductions are ordinary mathematical proofs. The enumeration in Section~\ref{sec:five}, the six-example completion checks above and the final case of Theorem~\ref{th:unique} in Appendix~\ref{sec:unique} are computer-assisted. The eight-dimensional theorem used for the minimum direction in Section~\ref{sec:near} and in Sections~\ref{sec:five} and~\ref{sec:rotation} is also computer-assisted~\cite{zhou}. The results leave open whether the square-free nine-cube can have $1533$ or $1534$ edges.
 
 \appendix
 \section{A direct proof for four directions}\label{sec:four}
@@ -746,6 +749,8 @@ At any vertex $x$, the parity of the number of incident even squares is $y_x+\su
  2|A_v|+\sum_{u\sim v}|A_u|\ge16 .
 \]
 Each of the eight odd-weight horizontal vertices is adjacent to two members of $S$. Summing gives at least $32$ odd entries of $y$ away from the zero column. By~\eqref{eq:origin} and~\eqref{eq:deg} this requires $34+Z\le18+2Z$, contradicting $Z\le14$.
+
+\input{uniqueness}
 
 \section*{Use of artificial intelligence}
 OpenAI Codex (GPT-6) was used to develop the arguments, search for counterexamples, write and run the checks, and draft the manuscript. This working version awaits verification by a human author.
