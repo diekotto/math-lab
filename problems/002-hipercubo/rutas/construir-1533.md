@@ -42,6 +42,7 @@ Usar ensayos locales breves. Si una idea exige horas de cómputo, detenerla y ca
 - [x] 2026-12-18 · [Excluir dos mitades con cuadrados impares](../proofs/dos-mitades-impares.md) para cualquier mezcla de puentes. Incluye todos los tamaños del corte y las recolocaciones de caras impares.
 - [x] 2026-12-18 · [Contrastar los trece certificados de veinte](../journal.md#18-de-diciembre-de-2026--veinte-vértices). Máximo de 156 puentes. El barrido quedó en pausa al iniciar 21.
 - [x] 2026-12-19 · [Verificar seis ejemplos de 1532](../proofs/dos-direcciones.md) y [construir una cara de 682 con veinte cuadrados pares](../proofs/veinte.md).
+- [x] 2026-12-19 · [Construir 77 caras maximales de 681 y probar 616 parejas](../journal.md#19-de-diciembre-de-2026--parejas-con-una-cara-de-681). Siete permiten 167 puentes, máximo del ensayo. Dan 1530 aristas.
 - [ ] Construir una pareja de la tabla y recuperar sus puentes para alcanzar al menos 1533.
 
 El argumento de [dos caras impares](../proofs/dos-mitades-impares.md) cubre el antiguo barrido para cualquier tamaño de cambio, incluidas las permutaciones de bits y las traslaciones. Revisar la cobertura de 17 a 20 solo sería necesario si se quisieran publicar esos recuentos por separado.
