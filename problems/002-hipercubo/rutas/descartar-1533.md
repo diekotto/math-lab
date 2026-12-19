@@ -2,6 +2,24 @@
 
 # C · Descartar 1533
 
+## Activa · 19 de diciembre de 2026
+
+**Por qué ahora.** La [ruta A](construir-1533.md#por-qué-queda-parada) queda en pausa. Todo lo comprobado es compatible con que 1532 sea el máximo, sin demostrarlo. En dimensión ocho el máximo general coincide con el de la familia impar, y en nueve la familia impar se queda en 1532 según las [fuentes](../literature.md#familia-de-cuadrados-impares).
+
+<a id="plan"></a>
+
+## Plan
+
+Cada paso tiene una comprobación. Usar ensayos locales breves y estimar recursos antes de ampliar un cálculo.
+
+1. **Reproducir 682.** Descargar los [certificados de Zhou y colaboradores](https://github.com/zhelizhou/hypercube-c4) en una carpeta nueva, fijar la versión y las huellas y leer qué prueba cada archivo. La cota de 1534, la [reducción a dos cortes](../proofs/mitades.md#qué-mitades-merece-la-pena-buscar) y varias partes del [manuscrito](../paper/README.md) dependen de ese teorema y [no lo hemos reproducido](../literature.md#pregunta-y-cotas). *Comprobación.* Un verificador propio con enteros acepta los certificados y rechaza alteraciones. Anotar si el material enumera o clasifica las caras de 682.
+2. **Escribir el reparto de ocho dimensiones.** Dejar en `proofs/` el argumento que excluye 683, con las desigualdades locales que usa y dónde interviene la dimensión. *Comprobación.* Nuestro programa recalcula la cota y las caras de 682 del banco cumplen cada desigualdad.
+3. **Llevarlo a nueve.** Plantear las mismas desigualdades en $Q_9$ y buscar pesos enteros cuya suma dé una cota menor que 1533. Las [restricciones ya probadas](#resultados-parciales) permiten separar casos. *Comprobación.* Los tres testigos de 1532 cumplen todas las desigualdades, la cota obtenida no baja de 1532 y el certificado se verifica sin el optimizador. *Parada.* Si el óptimo de esa familia de desigualdades es 1533 o más, registrar la holgura y qué configuración local la produce.
+4. **Los dos casos del corte.** Si el paso 1 da una clasificación de las caras de 682, la exclusión es un cálculo finito sobre parejas y posiciones. Si no, hay que probar los [lemas de 88 y 87 pares](#cerrar-los-dos-casos) sin clasificar.
+5. **Auditar y publicar.** Según [Cuándo hemos terminado](#cuándo-hemos-terminado).
+
+**Volver a A** si aparece una pareja de caras con cubierta de 87 vértices, si la configuración que da holgura en el paso 3 sugiere una construcción o si una búsqueda sin ancla devuelve un candidato de 1533.
+
 ## Cerrar los dos casos
 
 - [x] 2026-12-18 · [Reducir la exclusión a dos tipos de corte](../proofs/mitades.md#qué-mitades-merece-la-pena-buscar). Si cada mitad admite como máximo 682 aristas, al menos tres cortes de una hipotética solución de 1533 tendrían uno de estos dos tamaños.

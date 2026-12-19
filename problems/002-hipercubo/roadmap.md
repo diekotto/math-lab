@@ -2,7 +2,7 @@
 
 # Romper todos los cuadrados · Hoja de ruta
 
-**Ruta A en pausa · 19 de diciembre de 2026.** [Punto de reanudación](journal.md#19-de-diciembre-de-2026--pausa-de-la-ruta-a) · [Enunciado](README.md) · [Antecedentes](literature.md)
+**Ruta C activa · 19 de diciembre de 2026.** [Cambio de ruta](journal.md#19-de-diciembre-de-2026--de-construir-a-descartar) · [Punto de reanudación de A](journal.md#19-de-diciembre-de-2026--pausa-de-la-ruta-a) · [Enunciado](README.md) · [Antecedentes](literature.md)
 
 ## 1. Elegir una ruta
 
@@ -12,12 +12,22 @@ El máximo está entre 1532 y 1534 según las [cotas de partida](literature.md#p
 |---|---|---|
 | [A · Construir 1533](rutas/construir-1533.md) | Sí caben. Junto con B fijaría el máximo en 1533. | En pausa |
 | [B · Descartar 1534](rutas/descartar-1534.md) | La cota superior baja a 1533. | Resultados parciales |
-| [C · Descartar 1533](rutas/descartar-1533.md) | El máximo es 1532. También resuelve B. | Resultados parciales |
+| [C · Descartar 1533](rutas/descartar-1533.md) | El máximo es 1532. También resuelve B. | **Activa.** Resultados parciales |
 | [D · Construir 1534](rutas/construir-1534.md) | Se alcanza la cota superior. También resuelve A. | Pendiente |
 | [E · Validar 1532 en Lean](rutas/validar-1532.md) | Una prueba formal conecta la lista conocida con el enunciado matemático. | [Prueba local verificada](review/2026-12-19-solucion.md). Pendiente comparar antecedentes |
 | [F · Automatizar los certificados de puentes](rutas/certificar-puentes.md) | Otros pueden verificar el máximo para dos mitades dadas. | Nueve parejas de caras de Bil812 |
 
 A y C son incompatibles, igual que B y D. Si aparece una construcción que contradice una exclusión, auditar las dos antes de seguir. E y F tienen que justificar su aportación propia, incluso si funcionan perfectamente.
+
+## Ruta activa · Descartar 1533
+
+**[Ruta C · Descartar 1533](rutas/descartar-1533.md#plan)** · Cada hito lleva su comprobación en la hoja de la ruta.
+
+- [ ] **Siguiente jugada** · [Reproducir los certificados de 682](rutas/descartar-1533.md#plan) con un verificador propio y anotar si clasifican las caras de 682.
+- [ ] Escribir el reparto de ocho dimensiones con sus dependencias y recalcular la cota.
+- [ ] Plantear el mismo reparto en nueve dimensiones y buscar pesos enteros que excluyan 1533.
+- [ ] Cerrar los dos casos del corte, 682 + 682 y 682 + 681.
+- [ ] Auditar la exclusión de forma independiente y revisar la novedad.
 
 <a id="2-recolocar-una-mitad"></a>
 
@@ -39,7 +49,7 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 - [x] 2026-12-19 · [Elegir conjuntamente el exterior y los enlaces](journal.md#19-de-diciembre-de-2026--elegir-a-la-vez-el-exterior-y-los-enlaces). Máximo de 924 en las 240 zonas locales. La prueba usa enteros y dos simetrías verificadas.
 - [x] 2026-12-19 · [Combinar 13 ternas de exteriores distantes](journal.md#combinar-exteriores-distantes) y [localizar las 400 decisiones](journal.md#cuatrocientas-decisiones) que mantienen el máximo en 1532 para las 240 posiciones del ciclo.
 - [x] 2026-12-19 · [Reconstruir el nivel 4 junto con los enlaces](journal.md#cambiar-los-enlaces-y-el-nivel-4). El máximo se mantiene en 1532 con las capas del nivel 3 fijas.
-- [ ] **Siguiente jugada** · [Elegir conjuntamente las capas de los niveles 3 y 4](rutas/construir-1533.md#plan-de-construcción). Comprobar la compatibilidad de los caminos entre capas durante la construcción. En la posición 3 se necesitan 903 aristas de las 1360 que tocan esos niveles.
+- [ ] En pausa · [Elegir conjuntamente las capas de los niveles 3 y 4](rutas/construir-1533.md#plan-de-construcción). Comprobar la compatibilidad de los caminos entre capas durante la construcción. En la posición 3 se necesitan 903 aristas de las 1360 que tocan esos niveles.
 - [ ] [Comprobar y preparar la entrega de las 1533 aristas](rutas/construir-1533.md#cuándo-hemos-terminado).
 
 Los resultados sobre [descartar 1534](rutas/descartar-1534.md) y [descartar 1533](rutas/descartar-1533.md#resultados-parciales) tienen sus propias hojas de ruta. La [extensión de las dos direcciones](rutas/side-quest-dos-direcciones.md) queda en pausa.

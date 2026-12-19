@@ -1,6 +1,10 @@
 # ¿Dónde buscar la arista que falta?
 
-## Hipótesis activa · Reconstruir dos caras con puentes prefijados
+## Hipótesis activa · El reparto de ocho dimensiones excluye 1533 en nueve
+
+¿Dan las desigualdades locales con las que Zhou y colaboradores excluyen 683 en dimensión ocho, planteadas en $Q_9$, una cota menor que 1533? Se refuta para esa familia de desigualdades si el óptimo lineal es 1533 o más. En ese caso conservar la configuración que da la holgura. Obstáculo central, no hemos reproducido el reparto ni sabemos si la cota de 682 se alcanza con holgura. Seguimiento en la [ruta C](rutas/descartar-1533.md#plan).
+
+## Hipótesis en pausa · Reconstruir dos caras con puentes prefijados
 
 ¿Podemos repartir las aristas de dos caras de 682 de modo que no compartan ninguna arista entre dos posiciones de un conjunto de 169 puentes? En el [ensayo de 169](experiments/puentes_169.py) hay dos conflictos. Quitar una arista por conflicto da 1531. Al recuperar ambas por adición directa se pierde un puente. Probar cambios que retiren y añadan aristas distintas en ambas caras. Comprobar el total en el cubo completo según la [ruta A](rutas/construir-1533.md).
 

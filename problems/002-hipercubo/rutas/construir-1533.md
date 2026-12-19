@@ -4,6 +4,16 @@
 
 ## En pausa · 19 de diciembre de 2026
 
+<a id="por-qué-queda-parada"></a>
+
+**Por qué queda parada.** La partida pasa a la [ruta C](descartar-1533.md#plan). La ruta no se descarta.
+
+- Las búsquedas exactas parten del mismo ciclo de 240 posiciones. Cada una libera más decisiones que la anterior y devuelve 1532. No hay indicio de que la siguiente ampliación cambie el resultado.
+- La jugada pendiente no se decide con las herramientas actuales. La relajación lineal deja unas 70 aristas de margen y una codificación SAT directa no recuperó el control de 1532.
+- La [búsqueda sin ancla](../journal.md#19-de-diciembre-de-2026--recocido-con-giros-por-bloques) alcanza 1532 desde cero y termina en la familia impar aunque disponga de movimientos mixtos.
+
+Son motivos experimentales. No excluyen 1533. Las [condiciones para volver](descartar-1533.md#plan) están en la hoja de C.
+
 **[1532 con 320 cuadrados pares](../proofs/testigo-320.md). Falta una arista.** La ruta se gana entregando una lista que supere los controles de abajo. Cada intento se mide por el número de aristas del grafo que podemos reconstruir.
 
 **[Definición formal](../lean/Hipercubo/Solucion.lean).** `RutaA` significa `∃ E, EsSolucion 1533 E`. El tamaño es un mínimo. Los pares representan aristas distintas del cubo y la relación de adyacencia no admite un ciclo simple de cuatro vértices. El teorema [`rutaA_iff`](../review/2026-12-19-solucion.md#de-cualquier-solución-al-certificado-exacto) demuestra en Lean que esto equivale a encontrar una lista creciente de **exactamente 1533** aristas aceptada por el verificador. Falta construir una.

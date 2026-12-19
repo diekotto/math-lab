@@ -1082,3 +1082,22 @@ resultados_ruta_a/recocido/bloques 41 400000000 0.45 0.2 8 1533 9+4,5 testigo_32
 ~~~
 
 **Lectura.** La búsqueda sin ancla vuelve a la familia impar aunque disponga de movimientos mixtos. En dimensión ocho el máximo general y el impar coinciden en 682 según las [fuentes](literature.md#pregunta-y-cotas). No excluye 1533. La partida sigue en pausa con la misma siguiente jugada, pendiente de decidir si conviene cambiar de ruta.
+
+## 19 de diciembre de 2026 · De construir a descartar
+
+**Decisión del jugador.** La partida 002 se reanuda por la [ruta C](rutas/descartar-1533.md#plan). La [ruta A](rutas/construir-1533.md#por-qué-queda-parada) queda en pausa con su [punto de reanudación](#19-de-diciembre-de-2026--pausa-de-la-ruta-a) intacto.
+
+**Motivo.** Las búsquedas exactas de A están ancladas al ciclo de 240 posiciones y devuelven 1532 al liberar 1040 y 1904 decisiones. La jugada pendiente, con 1360, tiene unas 70 aristas de margen lineal y el SAT directo no recuperó el control. El [recocido sin ancla](#19-de-diciembre-de-2026--recocido-con-giros-por-bloques) vuelve a la familia impar. Nada de esto prueba que 1533 sea imposible. Solo indica que seguir ampliando la misma zona tiene poco rendimiento.
+
+**Dependencia detectada.** La cota de 1534 y las partes del manuscrito que usan el máximo de 682 descansan en un [preprint cuyos certificados no hemos reproducido](literature.md#pregunta-y-cotas). Reproducirlos es la primera jugada de C y también protege lo ya escrito.
+
+**Plan.** Reproducir 682, escribir el reparto de ocho dimensiones, llevarlo a nueve con pesos enteros, cerrar los dos casos del corte y auditar. Cada paso tiene su comprobación y la condición para volver a A en la [hoja de la ruta](rutas/descartar-1533.md#plan).
+
+**Siguiente comprobación.** Descargar los certificados, fijar versión y huellas y decir qué prueba cada archivo antes de escribir el verificador.
+
+**Primera lectura del material, sin reproducir.** Descargada la [revisión `5c6602d`](https://github.com/zhelizhou/hypercube-c4/tree/5c6602d6d6c331430b7bce9039a95e26c64b5636) del 16 de diciembre de 2026, 89 MB, en una carpeta temporal fuera del repositorio. Leídos el README, el índice de verificación y las instrucciones de dimensión ocho. No se ha ejecutado nada.
+
+- La prueba de 682 combina seis maximizaciones enteras de precios locales sobre 90 179 parejas, el lema 5.2, con ocho refutaciones DRAT para los lemas 5.5 a 5.7. Los lemas 5.1, 5.3, 5.4 y 5.8 son argumentos escritos. El propio índice advierte que los registros no equivalen a una revisión independiente.
+- Solo aporta un grafo de 682, con 301 cuadrados de un lado y 1491 de tres. En lo leído no hay enumeración ni clasificación de las caras de 682. El caso finito por parejas del paso 4 no sale de este material.
+- La reproducción pide Linux o WSL con GCC y herramientas GNU y usa el `drat-trim` incluido. En este equipo hace falta un contenedor. Antes de ejecutar hay que leer `verify.py` y `analytic/compact/replay.sh` y medir una refutación para estimar el total.
+- Llevar el reparto a nueve dimensiones exige entender la sección 5 y el apéndice B. No basta con cambiar la dimensión en un programa lineal.
