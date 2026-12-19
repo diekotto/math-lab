@@ -2,7 +2,7 @@
 
 # Romper todos los cuadrados · Hoja de ruta
 
-**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--una-cara-con-veinte-cuadrados-pares) · [Enunciado](README.md) · [Antecedentes](literature.md)
+**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--siete-caras-de-una-vez) · [Enunciado](README.md) · [Antecedentes](literature.md)
 
 ## 1. Elegir una ruta
 
@@ -49,7 +49,8 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 - [x] 2026-12-19 · [Clasificar las caras extremas de ocho dimensiones con hasta catorce cuadrados pares](proofs/caras.md) y acotar los grados si una dirección cubre todos los cuadrados pares.
 - [x] 2026-12-19 · [Excluir los cortes mínimos con a lo sumo catorce cuadrados pares por cara](proofs/169.md). [Control de las desigualdades locales en Lean](lean/Hipercubo/Puentes.lean).
 - [x] 2026-12-19 · [Construir una cara de 682 con veinte cuadrados pares](proofs/veinte.md) y subir a 22 o 17 los mínimos requeridos en una de las caras de 682 o 681, respectivamente.
-- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Combinar las restricciones de varias caras aunque sus intersecciones tengan cuadrados pares.
+- [x] 2026-12-19 · [Excluir siete direcciones con una cara impar en cada una](proofs/siete-caras.md). La prueba permite 32 cambios arbitrarios en torno a un cuadrado.
+- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Estudiar qué se conserva de la prueba de las capas en seis direcciones y cómo restringir la parte que queda fuera.
 
 Al explorar una idea lateral, anotar en el [diario](journal.md) qué paso de la ruta podría resolver y qué observación permitiría decidir si merece la pena seguir. Antes de ampliar el cálculo, estimar recursos con una muestra y proponer un límite de parada.
 

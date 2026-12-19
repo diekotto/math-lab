@@ -693,3 +693,9 @@ En la [versión ampliada para revisión](paper/README.md), la sección 6 demuest
 **Nivel 1.** Construida una cara de 682 que solo tiene grados cinco y seis. Los veinte cuadrados pares son dieciocho con lados adyacentes y dos con lados opuestos. [Clasificación y prueba](proofs/veinte.md) para todas las caras de 682 con hasta veinte. Siguen sin bastar dos de ellas para 169 puentes. En la otra distribución de un corte mínimo se ha excluido también el caso de quince en la cara de 681. La [revisión](review/2026-12-19-veinte.md) distingue la exploración con SAT, la comprobación exhaustiva local y la prueba de compatibilidad.
 
 **Siguiente comprobación.** Buscar una restricción que se aplique a cambios de tamaño arbitrario aprovechando la posición de las caras en varios cortes a la vez. Sigue abierta la existencia de 1533.
+
+## 19 de diciembre de 2026 · Siete caras de una vez
+
+**Nivel 1.** [Siete direcciones con una cara impar en cada una](proofs/siete-caras.md) descartan 1533 sin exigir ningún tamaño para las caras. En particular, en un candidato cada cuadrado debe tener otro disjunto de paridad par. La [auditoría](review/2026-12-19-siete-caras.md) incluye el recorrido de 24 321 referencias locales y la comprobación de las identidades en doce grafos.
+
+**Siguiente comprobación.** Estudiar el caso de seis direcciones y buscar una forma de limitar la masa exterior con independencia del número de caras impares. Quedan fuera del argumento los grafos donde ambas caras de muchas direcciones tengan cuadrados pares.
