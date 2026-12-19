@@ -1,0 +1,88 @@
+\section{Odd graphs two edges below the maximum}\label{sec:third}
+
+\begin{theorem}\label{th:third}
+An odd graph $H$ on $Q_9$ with $1530$ edges has one of the following forms.
+\begin{enumerate}
+\item Some vertex has degree four. Two successive switches, each at a vertex of current degree four, give a unique maximizer.
+\item Two vertices of degree nine are at distance $3,5,7$ or $9$. Their eighteen neighbours have degree five and the remaining vertices have degree six.
+\item Two vertices of degree eight are at distance three. The graph comes from case 2 by switching at the two interior vertices of a chosen path of length three between the centres. The inverse pair is unique.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+A degree below five has to be four since a switch increases the size by $9-2d$. One switch gives $1531$ and Theorem~\ref{th:next} applies. Two distinct maximizers cannot be related by switching at up to four vertices. For a set $S$ of switches the loss is
+\[
+ \sum_{x\in S}(2d_x-9)-2\sum_{xy\subset S}M(x,y),
+\]
+with each edge counted once. Only even sizes of $S$ can tie. Two vertices would require adjacent degree-five leaves joined by a chosen edge. Four vertices have at most three chosen internal edges, so at least three would have degree five. Four such leaves have no chosen edges between them. With three, the fourth vertex would have degree six and be joined to all three, impossible since two already have a common centre. This proves uniqueness in case 1.
+
+Now suppose $y=6\one-d\le1$. On either vertex parity $\sum y=6$, $\sum y^2=18$ and the possible nonzero entries are
+\[
+\begin{array}{c|c|c}
+\text{negative entries}&\text{number of ones}&\text{support modulo three}\\\hline
+-3&9&9\\
+-2,-2&10&12\\
+-2,-1,-1,-1&11&15\\
+\text{six copies of }-1&12&18
+\end{array}
+\]
+Lemma~\ref{lem:ternary} excludes twelve. The next lemma excludes eighteen on both sides. Take the restriction $u$ to a parity with support nine or fifteen modulo three. The other restriction is $-Mu/3$.
+
+With nine, all nine ones are neighbours of a vertex $b$ with the signs of one column up to overall sign. Since $d_b\ne0$, we have $d_b=9$ and $u=Me_b-3e_a$ with $a$ nonadjacent to $b$. The other restriction is $Me_a-3e_b$. Its sum gives $d_a=9$, as in case 2.
+
+With fifteen, $u=Mw$ modulo three where $w=\beta e_b+\gamma e_c$, $\beta,\gamma\in\{\pm1\}$, and $b,c$ are at distance two. The two columns add at $f$, giving $(Mw)_f=2\epsilon$ with $\epsilon=\pm1$, and cancel at the other common neighbour. If the unique $-2$ is at $f$, then $u=Mw$ over the integers and the opposite restriction is $-3w$, impossible. Thus the $-2$ occurs at $a$ adjacent to just one centre, say $b$, and $(Mw)_a=1$. Hence
+\[
+ u=Mw-3\epsilon e_f-3e_a,\qquad -Mu/3=M(\epsilon e_f+e_a)-3w .
+\]
+At $c$ the latter is $-2\gamma$, forcing $\gamma=1$. At $b$ it is $-\beta$. Setting $z=e_a+\beta e_b+\epsilon e_f+e_c$ gives $y=(M-3I)z$. Thus $s=\one+2z$ satisfies $Ms=3s$. By $MM_i+M_iM=2I$ for the matrix $M_i$ of a single direction,
+\[
+ 3s^\mathsf T M_i s=\norm{s}^2=512+8p,
+\]
+where $p$ counts the positive coefficients of $z$. Divisibility by three and $2\le p\le4$ give $p=2$. Hence $\beta=\epsilon=-1$.
+
+The path $a,b,f,c$ has edge signs $-,+,-$ and degrees $8,5,5,8$. Switching at $b,f$ preserves the total and raises both centres to degree nine, giving case 2 by the preceding argument. Their unique missing directions determine the inverse pair. Conversely, in case 2 with centres at distance three, the intermediate edges in their three-cube form a perfect matching of size three by oddness of the squares at the centres. Switching simultaneously at both ends of a matching edge preserves the size and lowers the centres to degree eight. The switched vertices keep degree five. The other intermediate neighbours in that three-cube gain an edge, and the remaining affected neighbours had degree six. This gives case 3.
+\end{proof}
+
+\begin{lemma}
+For an odd signing $M$ of $Q_9$, the eigenspace of eigenvalue $-3$ contains no vector in $\{0,1,-1\}^{512}$ of squared norm $36$.
+\end{lemma}
+\begin{proof}
+Suppose $y$ is such a vector. In any direction $i$ we have $y^\mathsf T M_i y=-12$ by anticommutation. Cut in that direction and take the smaller part $T$ of the support, with $0<t=|T|\le18$. On support edges use signs $-M(x,z)y_x y_z$. The transverse sum of signs is six. The internal signed degree in $T$ is between two and four since the full signed degree is three. For $e$ positive and $r$ negative internal edges,
+\begin{equation}\label{eq:third-net}
+ e=3t/2-3+r .
+\end{equation}
+In particular $t$ is even. The positive edges have minimum degree at least two and contain no square. Thus $t>4$. For six vertices there are at most seven internal edges, forcing $r=0$ and a chordless positive six-cycle.
+
+Every six-cycle uses three directions twice each. The two omitted vertices of its three-cube have opposite parity. If antipodal, the cycle bounds three squares at a vertex and has negative product. Otherwise the cycle has exactly one chord, necessarily negative if the cycle is positive. This excludes $t=6$.
+
+For $t\ge8$, let $k_f$ be the number of positive three-edge paths between the ends of each negative edge $f$. Write $d_x$ for the positive degrees in $T$. Counting unoriented positive paths of length three gives
+\[
+ L=\sum_{xz\text{ positive}}(d_x-1)(d_z-1)
+ \le t^2/4-e-r+\sum_{f\text{ negative}} k_f^2 .
+\]
+Indeed, positive neighbours cannot be endpoints of such a path. Among nonadjacent opposite-parity pairs count one initial path per pair and bound the excess by the number of pairs of paths. Two distinct paths between the same endpoints are internally disjoint by square-freeness. Each resulting positive six-cycle gives two pairs of paths between nonadjacent endpoints and one pair between the ends of its chord. Thus the excess is at most $2\sum_f\binom{k_f}{2}$. The chord endpoints themselves account for $\sum_f k_f$ paths.
+
+Put $a(2)=0$ and $a(d)=d-1$ for $d\ge3$. Then $(d-1)(d'-1)\ge a(d)+a(d')$ and $d\,a(d)\ge6(d-2)$ for $d,d'\ge2$. Hence $L\ge6(2e-2t)$. By~\eqref{eq:third-net},
+\[
+ B(t)=15t/2-39-t^2/4\le\sum_f(k_f^2-14).
+\]
+Using $e+r\le t\log_2(t)/2$ gives the bounds below. The latter inequality follows by splitting a set into parts $u,t-u$ with $u\le t/2$ and using induction with at most $u$ crossing edges. Binary entropy at $u/t$ is at least $2u/t$ by concavity.
+\[
+\begin{array}{c|rrrrrr}
+ t&8&10&12&14&16&18\\\hline
+ B(t)&5&11&15&17&17&15\\
+ r\text{ at most}&1&2&3&4&5&6
+\end{array}
+\]
+Thus $B(t)>2r$ and the largest $k=k_f$ is at least five.
+
+The chord attaining $k$ lies in $k$ squares whose other sides are positive. Their $2k+2$ vertices induce just the chord and those $3k$ positive edges. The set is a product of an edge with a star on $k$ leaves. Each outside vertex has at most one positive neighbour inside, since any two possible neighbours are leaves with a common positive centre. There are $s=t-2k-2\le6$ outside vertices. For $s=0,2,4,6$ they have at most $F(s)=0,1,3,6$ positive edges respectively by square-freeness. Hence
+\[
+ r\le 3k+s+F(s)-(3t/2-3)=F(s)-s/2.
+\]
+Only $s=4,6$ remain. For $k\ge6$ this requires $s=4$, $r\le1$, contradicting the signed degree bound of four at the chord endpoints. Now $k=5$. With $s=4$, $B(16)=17>11r$. Hence $t=18$ and $r\le3$.
+
+Let $j$ count positive edges between the product and the outside. Then $j\ge e-15-6=3+r$. The lower bound on $L$ improves by at least $4+2j$. Indeed each centre of degree $5+q$ contributes surplus $(d-3)(d-4)\ge2+2q$ in $d\,a(d)\ge6(d-2)$. At a leaf with $q\ge1$ outside edges, the product on its edge to the centre exceeds the sum of the two $a$ values by at least $4(1+q)-4-(1+q)\ge2q$. These are distinct edges and the two improvements add. Thus $15+4+2(3+r)\le11r$, requiring $r=3$. The outside then has six positive edges, forming a six-cycle. Each outside vertex has positive degree at most three in total. For the negative chord of this cycle, $k_f\le3$, reducing the upper bound by at least $25-9=16$. This is impossible.
+\end{proof}
+
+The four bit strings in \texttt{third.py} realize all four distances in case 2. At bit $x$ the string specifies whether to switch vertex $x$ in the signing with direction $i$ positive when the sum of the preceding bits is even.

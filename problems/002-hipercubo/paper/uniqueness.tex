@@ -3,7 +3,7 @@
 The following two questions distinguish fixing one facet from fixing both. In the first question the entire extension must be odd. In the second, crossing squares may be even.
 
 \begin{theorem}\label{th:extend}
-Let $X\subseteq Q_8$ be odd with $682$ edges. If its two exceptional vertices are neighbours in the cube, the maximum size of an odd extension to $Q_9$ is $1532$. There are exactly $1+j$ such extensions for the fixed labelled facet, where $j$ counts vertices of degree seven in $X$. If the exceptions are not neighbours the maximum is $1530$.
+Let $X\subseteq Q_8$ be odd with $682$ edges. If its two exceptional vertices are neighbours in the cube, the maximum size of an odd extension to $Q_9$ is $1532$. There are exactly $1+j$ such extensions for the fixed labelled facet, where $j$ counts vertices of degree seven in $X$. If the exceptions are at distance three, five or seven the maximum is $1530$, attained by four extensions at distance three and a unique extension at distance five or seven.
 \end{theorem}
 
 \begin{proof}
@@ -12,6 +12,8 @@ Put $M=M_X$ and $h=d_X-5\one$. At a degree-seven vertex $c$, equation~\eqref{eq:
 For any bridge indicator $b$ the unique odd extension copies the facet on the cut of $b$ and complements it elsewhere. For $u=6\one-d_X-b$ its size is $1536-q_M(u)$. Taking $b=[d_X\le5]$ leaves only the two exceptions in $u$, with entries $+1$ at degree four and $-1$ at degree seven. Thus $q_M(u)$ is four for adjacent exceptions and six otherwise. Each vertex $c$ of degree seven also permits $u=Me_c-2e_c$, where $e_c$ is a unit column. The neighbour list above makes $b$ binary and direct multiplication gives $q_M(u)=4$.
 
 By Theorem~\ref{th:rigid} the two degree-eight centres in a maximizing extension of size $1532$ cannot both lie in $X$, since that would require two adjacent degree-seven vertices joined by a chosen edge. If both lie outside, the two nonzero entries of $u$ must be the exceptions and be adjacent. This is precisely the first choice of $b$. With one centre in $X$ its internal degree is seven and its star gives the second choice of $u$. This proves the count. Finally, with separated exceptions an extension of size $1531$ could be switched at a degree-four vertex to give $1532$ by Theorem~\ref{th:next}. If that vertex lies outside $X$ the facet is unchanged. If inside it has internal degree four and no bridge. The switch preserves the facet size, its own internal degree and the distant exception. In either case the maximizing extension is impossible.
+
+For separated exceptions an odd extension of size $1530$ cannot have a degree four, by the same switching argument using the exclusion of $1531$. In case 2 of Theorem~\ref{th:third} both centres are outside $X$ since their internal degree would be eight. The only degree-five vertices in the fixed facet, counting bridges, are the two copies of the centres. Both exceptions need bridges, so they are exactly those copies. This forces $b=[d_X\le5]$. In case 3 the degree-eight vertices are also outside $X$ because the two separated exceptions have degree four. Their shortest path stays outside, so the switch back to case 2 leaves $X$ intact. This is possible only at distance three and each of the three matching edges gives a different extension.
 \end{proof}
 
 \begin{theorem}\label{th:unique}

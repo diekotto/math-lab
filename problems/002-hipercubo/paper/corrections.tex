@@ -1,0 +1,143 @@
+\section{How many squares must be even?}\label{sec:32}
+\subsection{Correcting a small set of even squares}
+For a subgraph of $Q_n$, let $s$ count its even squares. A \emph{correction} is a set of edges whose toggling leaves every square odd. Any graph has a correction by comparison with the odd graph in which direction $i$ is present when the sum of the bits preceding $i$ is even.
+
+\begin{lemma}\label{lem:fill}
+If a subgraph of $Q_9$ has at most $38$ even squares, then it has a correction of size at most ten.
+\end{lemma}
+\begin{proof}
+A three-cube has an even number of even squares, by counting each edge twice. Hence $s>0$ implies $s\ge n-1$, by taking the $n-2$ three-cubes through one even square.
+
+Choose a direction in the fewest even squares, say $c\le2s/n$. The opposite facets have $a\le b$ even squares, with $a+b+c=s$. The crossing even squares give a set $C$ of $c$ edges of $Q_{n-1}$. Given corrections $U,V$ on the two facets, we have two options.
+\begin{enumerate}
+\item Use $U$ on the first facet and $U\triangle C$ on the second. This corrects the first facet and all crossing squares, hence also the second facet by the three-cube count. The cost is at most $2|U|+c$.
+\item Use $U,V$. The remaining crossing pattern $U\triangle V\triangle C$ meets every square evenly by the same count, so it is a cut of $Q_{n-1}$. Indeed, mark vertices by the parity of the number of these edges on a path from zero. Swapping consecutive steps or cancelling a repeated step leaves the mark unchanged. Toggle the bridges on the smaller side of the cut.
+\end{enumerate}
+A nonempty cut in $Q_k$ has size at least $k$, and at least $2(k-1)$ if its smaller side contains two or more vertices. For the latter bound, split on a coordinate varying on this side. Each facet contains a nonempty proper subset, giving the bound by induction from $k=1$. Thus if $|U|+|V|+c$ is below $n-1$ or $2(n-2)$ the second option takes zero or at most one extra bridge respectively.
+
+The successive bounds we need are
+\[
+\begin{array}{c|c|c}
+ n&\text{upper limit on }s&\text{correction size at most}\\ \hline
+ 6&7&1\\
+ 7&9,\ 12&1,\ 3\\
+ 8&11,\ 14,\ 15,\ 18&1,\ 2,\ 3,\ 4\\
+ 9&38&10
+\end{array}
+\]
+When $a=0$ the first option uses exactly $c$ edges. Two edges share at most one square, so $s\ge(n-1)c-2\binom c2=c(n-c)$. Indeed a square with $j$ corrections loses $2\lfloor j/2\rfloor\le2\binom j2$ from the incidence count. Together with $c\le2s/n$ this gives every entry for $a=0$.
+
+Otherwise $a,b\ge n-2$, excluding $n=6$. For $n=7$ and $s\le12$ both facets have at most seven even squares and $c\le2$, so the second option uses at most two edges. For $n=8$ and $s\le18$ we have $a\le9$ and $b\le12$. If $b\le9$ one edge per facet suffices and $c\le4$. If $b\ge10$ one and three suffice and $c\le2$. Thus no extra bridge is needed. For $s\le15$ we always have $b\le9$ in this case.
+
+For $n=8$ and $s=19,20$ four changes suffice as well. If $a=0$, $c\le5$, and for $s=20$ the correction has even size because each edge lies in seven squares. Otherwise $6\le a\le b$. With $a\le9$ and $c\le2$ use the first option. With $a\le9$ and $c\ge3$ we have $b\le11$. If $b=11$, parity in dimension seven rules it out. If $a=10$ then $b=10$ and $c=0$. Ten even squares in $Q_7$ need at most two changes by the preceding argument with $c\le2$. Thus the second option takes at most four changes, as an extra bridge is possible only when the smaller correction has size one.
+
+For $n=9$ we have $c\le8$. When $a\le11$ or $c\le2$, use the first option with one or four changes on the smaller facet, respectively. If $a\ge12$, $c\ge3$ and $b>20$, then $a+c\le17$ gives $a\le14$, $c\le5$, so $4+c\le9$ suffices. For $b\le20$ we have $|U|+|V|+c\le16$. Any cut of $Q_8$ with at most sixteen edges has smaller side of size at most two. Indeed $j$ vertices induce at most $j\log_2(j)/2$ edges by induction on a coordinate split and concavity of binary entropy. Thus the cut has size at least $j(8-\log_2 j)>16$ for $3\le j\le128$ by concavity. The second option takes at most $4+4+2=10$ changes.
+\end{proof}
+
+\subsection{The cost of adding edges}
+Let $G$ have $m\ge1533$ edges and be square-free. Given an odd graph $H$, let $P=E(G)\setminus E(H)$ and $R=E(H)\setminus E(G)$, of sizes $p,r$. All degrees below refer to $H$. For $e=xy\in P$, the number of squares in which $e$ was the only absence satisfies
+\[
+ L_e=d_x+d_y-8+c_e\le r
+\]
+as in Section~\ref{sec:rigidity}. Two additions meeting at a vertex contribute one unit to $c_e$ for exactly one of them, since their square had one chosen edge in $H$. In particular $t$ additions at a vertex require their $c_e$ to sum to at least $\binom t2$.
+
+\begin{lemma}\label{lem:add}
+If $r=0$, then $p>7$ and some degree in $H$ is at most two.
+\end{lemma}
+\begin{proof}
+Write $g_x=4-d_x$. At $x$ assign each pair of additions to the member $e$ whose $c_e$ it contributes to. Let $j_{x,e}$ count such assignments. Since $L_e=0$,
+\[
+ j_{x,e}+j_{y,e}\le c_e=g_x+g_y.
+\]
+Thus the amounts $(1+g_x-j_{x,e})_+$ at the endpoints sum to at least two, where $z_+=\max(0,z)$. If $t$ terms at $x$ are positive, their $j$ values sum to at least $\binom t2$. The total at $x$ is at most $t(1+g_x)-\binom t2$. This gives zero for $g_x<0$ and at most $1,3,6$ for $g_x=0,1,2$ respectively.
+
+Toggling at $x$ gains $2g_x+1$ edges. On either parity class all positive gains can be taken simultaneously and sum to at most $1532-e(H)\le p-1$. If $p\le7$ we cannot have $g_x\ge3$, and at most one vertex has $g_x=2$. Two such vertices would gain at least eight together even after allowing for their possible common edge. The total amount is therefore at most $2(p-1)+1<2p$, a contradiction. When the minimum degree is at least three, the same count applies to any $p$.
+\end{proof}
+
+\begin{lemma}\label{lem:low}
+In an odd graph of size $1531$ there is no chosen edge between vertices of degree five. Each vertex of degree six is joined to at most one vertex of degree five.
+\end{lemma}
+\begin{proof}
+In an odd maximizer $K$ two degree-five leaves cannot be joined, and any vertex joined to two such leaves must be their common degree-eight centre by parity and square-freeness. By Theorem~\ref{th:next} we switch at a degree-five leaf $z$ of $K$. New degree-five vertices were degree-six neighbours joined to $z$. They are all of one parity and cannot be joined to old degree-five leaves since two leaves in $K$ have no second chosen common neighbour.
+
+If a current degree-six vertex $v$ is opposite to $z$ in parity, its degree-five neighbours are old leaves and $v$ had degree five, six or seven in $K$. On the same parity as $z$, it had degree six and can be joined to at most one old and one new leaf, since two new ones would share both $v$ and $z$ in $K$. Having both would give a chosen path with degrees $5,6,6,5$ in $K$ ending at $z$. The end leaves belong to opposite stars with centres $a,b$. Write the leaves as $a^i,b^j$ using superscripts for bit changes. Here $i\ne j$ since the old leaf kept degree five when $z$ was switched. The path has length three and must stay in the three-cube of the leaves and centres. Since the steps to a centre or to the opposite leaf do not reach degree six, the path must be
+\[
+ a^i,\ a^{ij},\ b^{ij},\ b^j .
+\]
+Together with the chosen path via $a,b$ this forms a chordless six-cycle, bounding three squares at a vertex. Its product must be negative, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:distance}
+Every correction of $G$ has size at least eight.
+\end{lemma}
+\begin{proof}
+For odd $H$ of size $h$ and minimum degree at least four, the number $n_4$ of degree-four vertices satisfies
+\[
+\begin{array}{c|rrrr}
+ h&1528&1529&1530&1531\\\hline
+ n_4\text{ at most}&5&4&2&1
+\end{array}
+\]
+Indeed each parity contains at most $1532-h$ such vertices by simultaneous switching. If switching one class of them gives a maximizer, each degree four in the opposite class must increase. Reaching five, six or seven requires at least one, two or three chosen links to the new degree-five leaves respectively, all impossible. At most one can reach eight since it requires four common neighbours. If $h=1528$ and we switch three on one side, Lemma~\ref{lem:low} similarly excludes reaching five and six. At most one stays at four and at most one reaches seven, needing all three neighbours. This proves the bounds. At $1530$ two degree-four vertices cannot be neighbours. If joined, switching both gains four. If unjoined, switching one gives a chosen edge between two vertices of degree five at $1531$.
+
+Suppose $p+r\le7$. Theorem~\ref{th:rigid} excludes $h=1532$. Thus $p-r\ge2$ and Lemma~\ref{lem:add} leaves $r=1,2$.
+
+\smallskip\noindent\emph{One removal.}
+Now $3\le p\le6$ and $h\ge1534-p\ge1528$, so every degree is at least three. In the subfamily of additions between degrees at least four only the degree pairs $4,5$ with $c_e=0$ and $4,4$ with $c_e\le1$ occur. For the incidences $t_x$ in this family at degree-four vertices we have
+\[
+ \sum_{d_x=4}\binom{t_x}2\le\#\{\text{additions between two degrees four}\}.
+\]
+Using $t_x\le1+\binom{t_x}2$ bounds the family by $n_4$. If all degrees are at least four the table suffices.
+
+A degree three requires $p\ge5$. If there is exactly one, switching there gives degree six at size $1531$ or $1532$. By Lemma~\ref{lem:low} and the property of maximizers, at most one degree-four vertex was adjacent to it, since each such vertex must become a degree-five vertex joined to it. At most one other degree four can remain at $1531$ and none at $1532$. Thus at least four additions meet the degree-three vertex. For $t$ such additions, $\sum c_e\le t+1$ by the degree pairs, less than $\binom t2$.
+
+Two degree-three vertices can occur only for $p=6$ and $h=1528$ with a missing edge between them. Switching both gains at least four with equality requiring this absence. Both then become degree-five leaves of a maximizer. There were no degree-four vertices since each could only rise to five with a chosen link to a new leaf. Thus every addition meets one of the two vertices. Apart from their common edge, additions at either vertex have $c_e\le1$. There are at most three at each, and three force all three to have $c_e=L_e=1$. If the common edge is not added we need three at each, so the sole removal would have to meet both, impossible. Otherwise the five other additions split three and two. The three exhaust their $c_e$ among themselves. The central addition therefore has $c_e\ge3$ and $L_e=1$. At least one of the other two additions also has $L_e=1$. Again the removal must meet both degree-three vertices.
+
+\smallskip\noindent\emph{Two removals.}
+Here $p=4,5$ and $h\ge1535-p$. There are at most $p-3$ degree-four vertices and they are nonadjacent. A list with $L_e\le1$ goes from degree four to five and has $c_e=0$, giving at most one such list per degree-four vertex. Thus at least three lists use both removals.
+
+Their additions must share an endpoint by the list geometry in Section~\ref{sec:rigidity}. If two meet, their common removals pass through that endpoint and any addition avoiding it can use at most one. For three disjoint additions, sharing two removals forces the three directions to be pairwise distinct and each pair to be the directions of the two removals. This is impossible. At the common endpoint all three additions must have $c_e=1$ and degree pair $4,5$, so the centre has degree four. Four additions there are impossible. Outside it only short lists remain, at most one per other degree-four vertex, giving at most $3+(p-3)-1<p$ in total.
+\end{proof}
+
+\subsection{Pairing the corrections}
+\begin{proof}[Proof of Theorem~\ref{th:general}, part 1]
+The distance follows from Lemma~\ref{lem:distance}. The number $s$ is even by summing chosen edges over $4608$ squares, eight times per edge. Suppose $s\le38$. A minimum correction $F$ has size $8\le f\le10$ by Lemma~\ref{lem:fill}. It has degree at most four since switching at a vertex preserves all square parities. Pair as many corrections as possible within each square, disjointly in that square. The resulting graph $J$ on the $f$ changes is simple and
+\[
+ s=8f-2e(J),\qquad e(J)\ge4f-19 .
+\]
+A triangle in $J$ requires three edges with a common endpoint. Three parallel edges cannot be pairwise adjacent in the transverse cube. If two are parallel and the third meets both, all three lie in one square, which cannot pair an edge twice. Three distinct directions require pairwise incidence and the cube has no triangles. An outside edge pairs with at most one member of a star, since at most one square contains it and the centre.
+
+Consider any group of $n$ changes with maximum degree two in the cube. Its graph of pairings is triangle-free and has at most two common neighbours per pair. For incident changes, a common neighbour would have to pass through their meeting point or pair twice in one square. For parallel changes the only possibilities are two intermediate positions at transverse distance one from both. For disjoint nonparallel changes the nearest endpoints must be adjacent, leaving at most two simultaneous possibilities by the geometry of Section~\ref{sec:rigidity}. Thus the number $l$ of internal pairings satisfies
+\[
+ \sum_v\binom{d_v}2\le2\left(\binom n2-l\right),\qquad (2l/n)^2+2l/n\le2(n-1),
+\]
+where the $d_v$ are pairing degrees. This gives
+\[
+\begin{array}{c|rrrrrrr}
+ n&4&5&6&7&8&9&10\\\hline
+ l\text{ at most}&4&5&8&10&12&15&18
+\end{array}
+\]
+For eight the count would allow thirteen, requiring degrees four twice and three six times, with equality at every nonadjacent pair. Each degree-three vertex would have eight continuations through its three neighbours. It must see both degree-four vertices. But neither can see all six.
+
+Thus a maximum star has size $p=3,4$. Remove it and first suppose the $n=f-p$ remaining changes have maximum degree two. If $u$ of them pair with a star edge, the table and $\binom p2+u+l\ge4f-19$ leave only $(f,p,u)=(8,3,5),(8,4,3),(8,4,4),(9,3,6)$. Translate the centre to zero. The $u$ edges run from singletons $i$ to pairs $ij$. Two can pair with one another only if they start at the same singleton. If they end at the same pair their square was already used, and parallel ones with distinct initial points are at distance two. Their internal links thus form a matching. For $u=n$ we get $e(J)\le\binom p2+n+\lfloor n/2\rfloor$. For $u=n-1$ the last edge links to at most one end of each matched pair by triangle-freeness, so $e(J)\le\binom p2+2(n-1)$. Both bounds fall short in the applicable cases.
+
+Otherwise take a maximum star of size $q\ge3$ among the remaining edges. The $h=f-p-q$ residual changes avoid both centres. They have at most $\min(4,\binom h2)$ internal pairings. Indeed $h=4$ is possible only for $p=q=3$, where a star of three can receive at most one pairing from the fourth change.
+
+For centres at distance one there are at most $q$ links between the stars and each residual change can pair with at most one star. An edge adjacent to both centres without meeting them is opposite the edge between the centres in a single square. At distance two, at most two second-star edges can reach neighbours of the first centre. A residual change pairing with both stars must have an endpoint adjacent to both centres by parity. Beyond distance two the stars cannot link. Adding respectively $q+h$, $2+2h$ and $2h$ to the internal bounds gives
+\[
+\begin{array}{c|c|ccc|c}
+ f&p,q&1&2&>2&4f-19\\\hline
+ 8&4,4&16&14&12&13\\
+ 8&4,3&13&13&11&13\\
+ 8&3,3&12&13&11&13\\
+ 9&4,4&17&16&14&17\\
+ 9&4,3&15&16&14&17\\
+ 9&3,3&15&17&15&17\\
+ 10&4,4&19&19&17&21\\
+ 10&4,3&18&20&18&21\\
+ 10&3,3&17&20&18&21
+\end{array}
+\]
+In each surviving case one square meets every change. At distance one there is at most one residual edge, which must pair with a star if present, putting an endpoint on a square through the two centres. At distance two every residual edge must pair with both stars, putting an endpoint on the square with the centres as a diagonal. Every even square contains a change. This contradicts the single-square case of part 5, proved independently in Section~\ref{sec:separated}.
+\end{proof}
