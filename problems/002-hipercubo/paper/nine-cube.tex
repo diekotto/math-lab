@@ -82,7 +82,7 @@ Every odd subgraph of $Q_9$ with $1531$ edges is obtained in exactly one way by 
 If a square-free $G\subseteq Q_9$ is invariant under a three-cycle of coordinates fixing the remaining six coordinates, then $e(G)\le1532$.
 \end{theorem}
 
-The proof of Theorem~\ref{th:pair} combines the spectral approach in~\cite{wang} with an identity for joining edges and a cancellation along paths of length three. A support bound modulo three in Section~\ref{sec:rigidity} gives Theorem~\ref{th:next}. Together with Theorem~\ref{th:rigid}, this yields the obstruction to correcting a small set of even squares in Section~\ref{sec:32}. Section~\ref{sec:near} studies pairs of dense facets. Section~\ref{sec:separated} bounds the squared norm carried by the first two layers around a square. The degree estimate in Section~\ref{sec:degrees} adapts a discharging argument from~\cite{zhou} to dimension nine. Sections~\ref{sec:stars} and~\ref{sec:balance} further constrain high degrees and signed contributions of even squares. Section~\ref{sec:five} treats the possible sets of even squares in a five-dimensional factor by local inequalities. Under additional bounds on empty squares, Section~\ref{sec:projection} sharpens the direction requirement using binary projections of degree parities and an identity for signed adjacency matrices. The proof of Theorem~\ref{th:rotation} in Section~\ref{sec:rotation} uses the eight-cube bound and a separate count in six dimensions. Section~\ref{sec:scope} gives examples and identifies sets of edges that determine their completions.
+The proof of Theorem~\ref{th:pair} combines the spectral approach in~\cite{wang} with an identity for joining edges and a cancellation along paths of length three. A support bound modulo three in Section~\ref{sec:rigidity} gives Theorem~\ref{th:next}. Together with Theorem~\ref{th:rigid}, this yields the obstruction to correcting a small set of even squares in Section~\ref{sec:32}. Section~\ref{sec:near} studies pairs of dense facets. Section~\ref{sec:separated} bounds the squared norm carried by the first two layers around a square. The degree estimate in Section~\ref{sec:degrees} adapts a discharging argument from~\cite{zhou} to dimension nine. Sections~\ref{sec:stars} and~\ref{sec:balance} further constrain high degrees and signed contributions of even squares. Section~\ref{sec:five} treats the possible sets of even squares in a five-dimensional factor by local inequalities. Under additional bounds on empty squares, Section~\ref{sec:projection} sharpens the direction requirement using binary projections of degree parities and an identity for signed adjacency matrices. The proof of Theorem~\ref{th:rotation} in Section~\ref{sec:rotation} uses the eight-cube bound and a separate count in six dimensions. We also exclude involutions with fixed vertices, short translations and seven-cycles in Theorem~\ref{th:fixed}. Section~\ref{sec:scope} gives examples and identifies sets of edges that determine their completions.
 
 \section{Small vectors in an odd facet}\label{sec:small}
 
@@ -558,7 +558,7 @@ The validity of the proof depends on the coverage of the enumeration and the str
 
 \input{projection}
 
-\section{A three-cycle of coordinates}\label{sec:rotation}
+\section{Symmetries of the nine-cube}\label{sec:rotation}
 
 \subsection{The four layers}
 Write $Q_9=Q_3\times Q_6$. Suppose that $G$ is invariant under the cycle on the first three coordinates. At successive weights in $Q_3$ its eight restrictions parallel to $Q_6$ are
@@ -695,6 +695,8 @@ Round $22+4w-2g(23-w)$ up to get the lower bound on $E$. Use $E\le5w$ for the la
 \end{array}
 \]
 The first row would require equality in~\eqref{eq:smallw}, so $u=23-w=19$ and $p=q=u$. Once again~\eqref{eq:rho} gives $\rho_X+\rho_Y\le16$. All cases contradict~\eqref{eq:last}. This proves Theorem~\ref{th:rotation}.
+
+\input{fixed}
 
 \section{Examples and scope}\label{sec:scope}
 For a self-contained witness attaining equality in Theorem~\ref{th:pair}, label vertices by the integers $0,\dots,511$ and number their bits from zero, least significant first. Let $s_x$ be bit $x$ of the following hexadecimal integer, read as the concatenation of the two lines.

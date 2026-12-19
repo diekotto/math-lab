@@ -18,6 +18,7 @@ python3 -B paper/balance.py
 python3 -B paper/stars.py
 python3 -B paper/projection.py
 python3 -B paper/wedge.py
+python3 -B paper/fixed.py
 directorio=$(mktemp -d)
 c++ -O3 -std=c++20 -Wall -Wextra -pedantic paper/square.cpp -o "$directorio/square"
 "$directorio/square"
@@ -44,6 +45,7 @@ fi
 - [Cuadrados separados](square.cpp) calcula las dos tablas de la prueba de las capas. Tras las restricciones iniciales se consideran 24 321 referencias locales. [Comprobación de las identidades](square.py) en las 55 296 posiciones de doce grafos.
 - [Contribuciones](balance.py) contrasta el recuento en los cuadrados, comprueba los vecinos únicos en dimensiones hasta cinco y reproduce el ejemplo de 1528 con 320 cuadrados pares. [Estrellas](stars.py) incluye el ejemplo de radio dos y los controles del argumento de grado nueve.
 - [Proyecciones](projection.py) contrasta los soportes binarios y las sumas por corte. [La matriz antisimétrica](wedge.py) descarta dos extremos libres, una columna adicional, siete marcas y el extremo siete. Con el extremo cero quedan once parejas tratadas en el texto.
+- [Simetrías](fixed.py) contrasta las órbitas de aristas y los vértices fijos de las involuciones con puntos fijos y del giro de siete coordenadas.
 - [Correcciones](../experiments/contraste_treinta_y_dos.py), [grados](../experiments/contraste_grados.py) y [cuatro direcciones](../experiments/contraste_direcciones.py) contrastan las tablas y cuentas auxiliares de tres argumentos matemáticos.
 - [Cinco direcciones](../experiments/contraste_cinco.py) compila el [enumerador](../experiments/patrones_cinco.cpp) y comprueba los 4759 certificados con enteros. El mínimo del paquete es 735 952, estrictamente mayor que 600 000. Para rehacer la búsqueda de coeficientes ejecutar `python3 -B experiments/contraste_cinco.py`. La búsqueda usa coma flotante para proponer enteros y puede variar según la plataforma. Basta que todos los certificados sean aceptados. La prueba requiere también la cobertura de la enumeración.
 - [Giro.lean](../lean/Hipercubo/Giro.lean) comprueba el cierre aritmético del giro bajo sus desigualdades combinatorias. [Grados.lean](../lean/Hipercubo/Grados.lean) comprueba las tablas reducidas y la conclusión aritmética de la cota de grados. El proyecto incluye, por separado, la comprobación de la primera lista de Bil812. Las pruebas combinatorias completas están en el manuscrito. El argumento del corte mínimo, los dos perfiles de 1534, la cota de desequilibrio, las secciones de cinco direcciones, de proyecciones y del giro y el primer apéndice usan la cota externa de 682 de Zhou y colaboradores.
@@ -52,7 +54,7 @@ fi
 El paquete para revisión se genera tras ejecutar los controles, desde el mismo directorio en Bash o Zsh. Se excluyen intencionadamente la carta y los resultados de exploración.
 
 ```sh
-zip -q -X -FS paper/nine-cube.zip paper/{nine-cube.tex,facets.tex,separated.tex,local.tex,projection.tex,uniqueness.tex,nine-cube.pdf,check.py,levels.py,pairs.py,central.py,extensions.py,four.py,balance.py,stars.py,projection.py,wedge.py,square.cpp,square.py,README.md,cinco.txt} \
+zip -q -X -FS paper/nine-cube.zip paper/{nine-cube.tex,facets.tex,separated.tex,local.tex,projection.tex,fixed.tex,uniqueness.tex,nine-cube.pdf,check.py,levels.py,pairs.py,central.py,extensions.py,four.py,balance.py,stars.py,projection.py,wedge.py,fixed.py,square.cpp,square.py,README.md,cinco.txt} \
   experiments/bil812/{LICENSE,edges_q9_1532.txt,q9b_spin_6.txt} experiments/testigo_dieciseis.txt \
   experiments/{mitades,desplazamientos,contraste_cuadrados_impares,contraste_caras,contraste_169}.py \
   experiments/contraste_{treinta_y_dos,grados,direcciones,cinco}.py experiments/{patrones,coeficientes}_cinco.cpp \

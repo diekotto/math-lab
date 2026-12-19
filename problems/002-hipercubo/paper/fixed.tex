@@ -1,0 +1,34 @@
+\subsection{Other coordinate symmetries}\label{sec:fixed}
+
+\begin{theorem}\label{th:fixed}
+A square-free $G\subseteq Q_9$ with $m\ge1533$ cannot be invariant under any involution of the cube fixing a vertex, under translation by a vector of weight one or two, or under a seven-cycle of coordinates fixing the remaining two.
+\end{theorem}
+
+\begin{proof}
+Write $y_x=6-d_G(x)$ and $P=\sum_x\max(y_x,0)$. By Theorem~\ref{th:general} and~\eqref{eq:deg},
+\[
+ 2P-2\Delta=\sum_x|y_x|\le V<22\Delta,\qquad P\le12\Delta-1\le35.
+\]
+Every direction contains at least $m-1364$ edges by~\cite[Theorem 1.2]{zhou}.
+
+\emph{Involutions with a fixed vertex.}
+Translate a fixed point to zero. A cube automorphism fixing zero permutes its neighbours, which together with zero determine every vertex by distances. Hence an involution swaps $q$ disjoint pairs of coordinates for $1\le q\le4$. For a given pair, a proportion $2^{1-q}$ of its $128$ squares have equal bits within every other pair. Each such square is reflected in a diagonal, so at most two of its edges can be chosen. For $q\le2$ this gives at most $384-128\cdot2^{1-q}\le320$ edges in the two directions, whereas we need at least $338$.
+
+There are $2^{9-q}$ fixed vertices. For each pair, the two fixed endpoints of the diagonal of a reflected square contribute at most two in total to the degrees in these two directions. Thus the mean degree from paired directions at fixed vertices is at most $q$. For $q=3$ the free directions on the fixed set form disjoint three-cubes, each having at most nine edges by counting squares. Then $P\ge64(6-3-18/8)=48$, a contradiction.
+
+For $q=4$ the same argument gives $P\ge32(6-4-1)=32$, forcing $m=1533$. Only the sixteen edges on the fixed vertices in the free direction are fixed, since the permutation preserves parity. An odd number of these edges must be chosen. At least one is absent and both its endpoints have even degree. The sum $S$ of $y$ over fixed vertices is at least $34$. There $y^2\ge2y-1$, with an improvement of one for even $y$. Elsewhere $y^2\ge-y$. Hence
+\[
+ V\ge (2S-32+2)+(S-6)\ge66,
+\]
+again impossible.
+
+\emph{Short translations.}
+Translation by a vector of weight two interchanges opposite sides in every square using these two bits. They give at most $256$ edges. For weight one the two facets are identical. The $256-p$ positions without a bridge cover every edge of a facet, where $p$ is the bridge count. On both copies of these positions the sum of $y$ is at most $12(256-p)-(m-p)\le-320$, impossible.
+
+\emph{A seven-cycle.}
+The fixed edges lie in two squares on the free coordinates, with the other bits all zero or all one. At most six of them are chosen. Reduction modulo seven gives zero chosen fixed edges if $m=1533$ and one if $m=1534$. In the latter case the two free directions have counts congruent to zero and one modulo seven, both at least $170$. But $175+176+7\cdot170>1534$.
+
+Thus $m=1533$. Each fixed vertex has degree zero or seven, and two zeros would cost $72$ in $V$. Let $b\in\{1,2\}$ count the fixed squares on which all four corners have degree seven. Each such corner has seven neighbours in the rotating directions. Their common degree in these directions is at most four, since they have seven edges to the corner and at most one edge to each of the $21$ vertices at distance two in that seven-cube. The $28$ neighbours of the square form seven squares on the free bits. Thus their contribution to $\sum y$ is at least $28(6-4)-2\cdot7\cdot3=14$. For $b=2$ the two neighbourhoods are disjoint, giving $P\ge28$ and $V\ge50$. For $b=1$ the eight fixed points contribute $43$ to $V$ and $-1$ to $\sum y$. Off the fixed set the sum is seven with at least fourteen positive units, so $V\ge43+28-7=64$.
+
+Put $D=Z-O=(V-18)/2$. The slack in~\eqref{eq:discharge} is $8-D/3$. In each of the $b$ squares, every side has multiplicity one, since the two sides at any corner are its only absences. In each rotating direction all four links are present, forcing a missing side in the translate and hence an incidence of type $O$. Each such incidence contributes at least $4/9$ to this empty square. None of its sides is special, so no surplus is transferred from it. We require slack at least $b(7\cdot4/9-1)=19b/9$. For $b=2$ we have $D\ge16$, giving slack at most $8/3$. For $b=1$ we have $D\ge23$, giving slack at most $1/3$. Both are impossible.
+\end{proof}
