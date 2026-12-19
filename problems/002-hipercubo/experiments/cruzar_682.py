@@ -76,12 +76,12 @@ def normalizar(m, origenes):
     return min(map(desde, origenes))
 
 
-def ciclo(g):
+def pasos(g):
     m = mascaras(g, 9)
     anterior, centro = [x for x, v in enumerate(m) if v.bit_count() == 8]
     inicio = m.copy()
     for _ in range(240):
-        yield normalizar(m, (anterior, centro))
+        yield tuple(m), (anterior, centro)
         siguiente = centro ^ (511 ^ m[centro])
         hojas = [centro ^ (1 << i) for i in range(9)
                  if centro ^ (1 << i) not in (anterior, siguiente)]
@@ -95,6 +95,11 @@ def ciclo(g):
         if m == inicio:
             return
     raise ValueError("Ciclo sin cerrar")
+
+
+def ciclo(g):
+    for m, centros in pasos(g):
+        yield normalizar(m, centros)
 
 
 def etiqueta(h):

@@ -17,6 +17,8 @@ Al [partir una solución por una dirección mínima](../proofs/mitades.md#qué-m
 
 ## Plan de construcción
 
+**Intento actual.** En la [partición por niveles](../journal.md#la-parte-compartida) conservamos 608 aristas de una región de 256 vértices. La otra región y los enlaces deben sumar 925. Hemos conseguido 604 + 320. Los [780 intercambios que llegan a 605](../journal.md#construcciones-con-605-en-el-exterior) fallan por los mínimos por eje o por incompatibilidad de enlaces. Elegir conjuntamente los enlaces y el exterior. Esta partición solo guía la búsqueda.
+
 1. **Generar caras que puedan servir.** Probar intercambios de aristas que cambien la paridad de cuadrados. Para entrar en la tabla hace falta [alguna cara de 682 con al menos 22 cuadrados pares o una de 681 con al menos 17](../proofs/veinte.md). El testigo de 320 ya da dos caras de 682 con 120 cuadrados pares cada una. El [intercambio de 169 puentes](../experiments/puentes_169.py) rompe la [compensación](../proofs/compensacion.md), a costa de dos aristas interiores. Probar reconstrucciones simultáneas de las dos caras con los puentes prefijados.
 2. **Optimizar el grafo completo.** Variar las caras y recalcular los puentes. Para cada pareja, obtener una cubierta mínima de las aristas comunes y usar su complemento como puentes. El total alcanzable es $|A|+|B|+256-\nu$. Guardar las dos caras y los puentes junto con un emparejamiento que certifique el resultado de esa pareja.
 3. **Comprobar la lista.** Verificar los 512 vértices, las aristas distintas y los 4608 cuadrados. Contrastar mediante vecinos comunes y reproducir en Lean. Una construcción directa en nueve bits también sirve.
@@ -51,7 +53,9 @@ Usar ensayos locales breves. Si una idea exige horas de cómputo, detenerla y ca
 - [x] 2026-12-19 · [Cruzar 525 caras de 682 con permutaciones y traslaciones](../journal.md#19-de-diciembre-de-2026--cruce-de-525-caras-de-682). Las 57 mejores colocaciones retenidas dan 168 puentes. Queda abierta la construcción con otras caras.
 - [x] 2026-12-19 · [Construir y distinguir 1052 caras de 682](../journal.md#19-de-diciembre-de-2026--construir-caras-desde-siete-dimensiones). Las 57 extensiones guardadas del nuevo ensayo tienen 1532 aristas. Quedan posiciones y caras sin estudiar.
 - [x] 2026-12-19 · [Variar los puentes de la cara de 206](../journal.md#19-de-diciembre-de-2026--la-cara-de-206-y-el-falso-1533). De 682 + 679 + 169 a 682 + 680 + 170. Máximo de 1532 si solo varían las 78 estrellas del ensayo.
-- [ ] Construir una pareja de la tabla y recuperar sus puentes para alcanzar al menos 1533.
+- [x] 2026-12-19 · [Construir 1080 grafos de 1531](../journal.md#estrellas-compatibles) con al menos 169 aristas en cada eje. La mezcla de estrellas con los 240 grafos de partida no produjo 1533.
+- [x] 2026-12-19 · [Construir exteriores de 605 y comprobar sus enlaces](../journal.md#construcciones-con-605-en-el-exterior). En los 540 intercambios que superan el filtro de cuatro ejes quedan como máximo 317 de los 320 enlaces necesarios.
+- [ ] Construir un grafo de al menos 1533 aristas y recuperar la lista completa.
 
 El argumento de [dos caras impares](../proofs/dos-mitades-impares.md) cubre el antiguo barrido para cualquier tamaño de cambio, incluidas las permutaciones de bits y las traslaciones. Revisar la cobertura de 17 a 20 solo sería necesario si se quisieran publicar esos recuentos por separado.
 

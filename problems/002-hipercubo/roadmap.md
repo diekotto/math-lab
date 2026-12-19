@@ -2,7 +2,7 @@
 
 # Romper todos los cuadrados · Hoja de ruta
 
-**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--la-cara-de-206-y-el-falso-1533) · [Enunciado](README.md) · [Antecedentes](literature.md)
+**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--construir-desde-las-dos-regiones-de-256-vértices) · [Enunciado](README.md) · [Antecedentes](literature.md)
 
 ## 1. Elegir una ruta
 
@@ -35,7 +35,8 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 - [x] 2026-12-19 · [Probar en Lean la equivalencia de la ruta A con un certificado de tamaño exacto](review/2026-12-19-solucion.md#de-cualquier-solución-al-certificado-exacto), sin hipótesis de orden sobre la solución original.
 - [x] 2026-12-19 · [Reunir 1052 caras de 682 en órbitas distintas](journal.md#19-de-diciembre-de-2026--construir-caras-desde-siete-dimensiones) y reconstruir 57 extensiones de 1532 a partir de las 82 caras añadidas en la primera etapa.
 - [x] 2026-12-19 · [Variar los puentes de la cara de 206 y reconstruir 1532](journal.md#19-de-diciembre-de-2026--la-cara-de-206-y-el-falso-1533). El valor 1533 de la relajación viola la condición de estrella en 17 caras de dimensión tres.
-- [ ] **Siguiente jugada** · [Reconstruir las dos caras y sus puentes](rutas/construir-1533.md#plan-de-construcción) desde los cuatro grafos de 1531 que ya tienen al menos 169 aristas en cada eje. Conservar esos nueve mínimos al buscar las dos aristas que faltan.
+- [x] 2026-12-19 · [Verificar 1080 grafos de 1531 con los nueve mínimos](journal.md#estrellas-compatibles) y [780 intercambios en la partición por niveles](journal.md#construcciones-con-605-en-el-exterior). El mejor grafo comprobado sigue teniendo 1532.
+- [ ] **Siguiente jugada** · [Elegir conjuntamente el exterior y los enlaces](rutas/construir-1533.md#plan-de-construcción). Con 608 aristas interiores necesitamos otras 925. Usar las incompatibilidades de enlaces durante la elección del exterior y comprobar el total.
 - [ ] [Comprobar y preparar la entrega de las 1533 aristas](rutas/construir-1533.md#cuándo-hemos-terminado).
 
 Los resultados sobre [descartar 1534](rutas/descartar-1534.md) y [descartar 1533](rutas/descartar-1533.md#resultados-parciales) tienen sus propias hojas de ruta. La [extensión de las dos direcciones](rutas/side-quest-dos-direcciones.md) queda en pausa.

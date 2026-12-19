@@ -913,3 +913,52 @@ La segunda fila de la tabla alcanza la cota. Para mejorar hay que cambiar al men
 **Reproducción.** Ejecutar `python3 -B experiments/estrellas_206.py` desde la carpeta del problema. Solo requiere la biblioteca estándar de Python. Se comprobó con 3.15.3 y se rechazaron ocho alteraciones de los datos, incluida la supresión de los nueve pesos de caras tridimensionales. Los puntos y pesos se obtuvieron por programación lineal con HiGHS. La comprobación de la cota usa enteros.
 
 **Siguiente comprobación.** En todo grafo de 1533 cada eje tiene al menos 169 aristas por la [cota en ocho dimensiones](proofs/mitades.md#qué-mitades-merece-la-pena-buscar). Las 57 extensiones anteriores tienen un eje con 168. Los cuatro [grafos de 1531](experiments/puentes_169.py) ya tienen al menos 169 en cada uno. Reconstruir en torno a estos últimos imponiendo los nueve mínimos durante la búsqueda.
+
+## 19 de diciembre de 2026 · Construir desde las dos regiones de 256 vértices
+
+**Pregunta.** ¿Podemos conservar al menos 169 aristas en cada eje y alcanzar 1533 sin fijar las dos caras de un corte? Ese mínimo es necesario porque las dos caras de cualquier eje tienen [a lo sumo 682 aristas cada una](proofs/mitades.md#qué-mitades-merece-la-pena-buscar). En los 57 ejemplos de la [construcción desde siete dimensiones](#19-de-diciembre-de-2026--construir-caras-desde-siete-dimensiones) hay un eje con 168.
+
+### Estrellas compatibles
+
+El [generador](experiments/mezclar_estrellas.py) recorre las 240 posiciones del [ciclo que parte del ejemplo de 320](experiments/puentes_169.py) conservando las etiquetas. En 90 posiciones, dos vértices sin puente del eje mínimo tienen solo dos conflictos cada uno y comparten un vecino con puente. En cada posición podemos añadir uno de sus puentes o añadir ambos retirando el común. Quedan dos conflictos. Al eliminar en cada uno una de las dos copias de su arista interior salen cuatro grafos por elección.
+
+**Nivel 1.** Hay 1080 listas distintas de 1531 aristas. Las cuatro anteriores están incluidas. En 720 hay dos ejes de 169 y en 360 hay uno. Todas alcanzan al menos 169 en cada eje. Se verificaron los 4608 cuadrados de cada lista y se contrastaron aparte por pares de vecinos. Contamos grafos etiquetados. Pueden coincidir tras una simetría.
+
+En cada vértice permitimos elegir cualquier estrella observada allí en los 1320 grafos. Hay 8808 opciones sumadas sobre los 512 vértices. Un literal por arista exige que ambos extremos coincidan y una cláusula por cuadrado impide completarlo. Para contar aristas se usa la suma de grados en cada paridad. Si la estrella elegida tiene grado $d$ y el máximo ofrecido es $D$, se activan $D-d$ unidades de coste. Se limita la suma a la de los máximos menos el objetivo. Se exigen también los nueve mínimos.
+
+El control recupera 1531. CaDiCaL devuelve insatisfacible para 1533. Es evidencia experimental restringida a esas opciones. No se ha certificado la traza negativa. Reproducir con `python -B experiments/mezclar_estrellas.py` desde la carpeta del problema en un entorno con Python 3.13.18 y `python-sat==1.9.dev27`. Se usó CaDiCaL 1.9.5 con un límite de 40 000 conflictos por llamada y parada explícita si el resultado queda sin decidir. El ensayo tardó seis segundos.
+
+### La parte compartida
+
+En la numeración de `inicio()` escribimos $v=x+16(y\mathbin{\mathrm{xor}}1)$, con $0\le x<16$ y $0\le y<32$. Cada $y$ da una capa $Q_4$ y su nivel es el peso de Hamming de $y$. El interior son los niveles 0, 1 y 2. El exterior son los niveles 3, 4 y 5. Hay 480 enlaces posibles entre los niveles 2 y 3. En el programa de estrellas el bit 3 se traslada al final para comparar las cuatro listas antiguas.
+
+| Listas | Interior | Enlaces | Exterior | Total |
+|---:|---:|---:|---:|---:|
+| 240 | 608 | 320 | 604 | 1532 |
+| 1080 | 608 | 320 | 603 | 1531 |
+| Objetivo si conservamos las dos primeras cifras | 608 | 320 | 605 | 1533 |
+
+Las **mismas 608 aristas** están fijas en todas las listas. Las 96 estrellas de niveles 0 y 1 son idénticas. Cada uno de los 160 vértices de nivel 2 conserva sus aristas interiores y elige dos de sus tres enlaces al exterior. La mezcla de estrellas también hereda estas restricciones.
+
+**Por qué cambiar solo el interior no gana.** Para cada uno de los 240 conjuntos de enlaces del ciclo, 608 es el máximo interior. La prueba utiliza dos cuentas.
+
+1. Toda capa tiene a lo sumo 24 aristas por los 24 cuadrados con tres lados como máximo y tres cuadrados por arista. En la capa central sea $h$ su tamaño y en una vecina $b$. Si $h\le8$, el centro, sus cinco vecinas y los enlaces entre ellas suman a lo sumo $8+5(24+16)=208$. Si $h>8$, hay al menos $h+b-32$ aristas comunes entre el centro y cada vecina. Para cada arista común debe faltar algún enlace en uno de sus extremos. Una ausencia cubre a lo sumo cuatro. Luego las seis capas con sus enlaces suman a lo sumo $h+5(16+24-(h+24-32)/4)=210-h/4<208$, usando que la expresión crece con $b$.
+2. Las diez capas de nivel 2 aportan a lo sumo 240 aristas. De cada vértice de nivel 1 salen cuatro posibles aristas hacia el 2. El [control de la frontera](experiments/capas_605.py) comprueba en cada terna que hay dos que cerrarían un cuadrado con los enlaces fijados hacia el nivel 3. Por tanto caben como máximo dos por vértice. Se llega a $208+240+80\cdot2=608$.
+
+### Construcciones con 605 en el exterior
+
+**Nivel 1.** El [segundo programa](experiments/capas_605.py) conserva el interior y libera **los 480 enlaces**. Las 240 partes exteriores de 604 carecen de alta directa. Para quitar una arista y poner dos, cada alta debe completar por sí sola un único cuadrado exterior y las dos deben compartir la baja. Si completase dos, estos solo compartirían la propia alta. Tras comprobar todos los cuadrados exteriores de cada cambio, quedan 780 intercambios que llegan a 605, contados por posición de partida.
+
+En 240 falta el mínimo de 169 en alguno de los cuatro ejes de $x$, que ningún enlace puede aumentar. En el resto, cada cuadrado mixto con sus dos lados internos elegidos impide elegir juntos sus dos enlaces. Se agrupan los enlaces en parejas incompatibles sin reutilizar ninguno. El programa comprueba cada pareja reconstruyendo directamente sus cuatro vértices, incluso cuando los enlaces son contiguos. No hace falta que el emparejamiento sea máximo.
+
+| Intercambios | Parejas disjuntas verificadas | Enlaces a lo sumo |
+|---:|---:|---:|
+| 420 | 163 | 317 |
+| 60 | 164 | 316 |
+| 60 | 166 | 314 |
+
+El control sobre el grafo inicial da 160 pares y los 320 enlaces existentes alcanzan esa cota. Reproducir con `python3 -B experiments/capas_605.py` desde la carpeta del problema, Python 3.15.3 y biblioteca estándar. Tardó dos segundos.
+
+**Alcance.** Se ha comprobado el intercambio de una baja y dos altas desde esos exteriores con el interior común. Los ensayos exploratorios cambiando las capas de ambos lados y la orientación de sus enlaces tampoco mejoraron 1532. No se atribuye cobertura a estos últimos.
+
+**Siguiente comprobación.** Construir el exterior junto con los enlaces, dejando que varíen sus dos recuentos. Con el interior de 608 hacen falta **925 entre ambos**. Usar las parejas incompatibles para guiar la elección de las aristas exteriores antes de fijarlas. Una construcción directa de 1533 sigue siendo suficiente.
