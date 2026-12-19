@@ -33,7 +33,8 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 - [x] 2026-12-19 · [Formalizar la ruta A en Lean](review/2026-12-19-solucion.md) y demostrar que el verificador reconoce las soluciones en orden creciente. Control positivo con tres grafos de 1532 y negativo para el umbral de 1533.
 - [x] 2026-12-19 · [Cruzar 525 caras de 682](journal.md#19-de-diciembre-de-2026--cruce-de-525-caras-de-682). El máximo es 168 puentes. Ninguna pareja de la muestra gana la partida.
 - [x] 2026-12-19 · [Probar en Lean la equivalencia de la ruta A con un certificado de tamaño exacto](review/2026-12-19-solucion.md#de-cualquier-solución-al-certificado-exacto), sin hipótesis de orden sobre la solución original.
-- [ ] **Siguiente jugada** · [Construir una cara nueva a partir de la otra y los puentes](rutas/construir-1533.md#plan-de-construcción). Comprobar si el mismo grafo da 682 + 682 + 169 o 682 + 681 + 170.
+- [x] 2026-12-19 · [Reunir 1052 caras de 682 en órbitas distintas](journal.md#19-de-diciembre-de-2026--construir-caras-desde-siete-dimensiones) y reconstruir 57 extensiones de 1532 a partir de las 82 caras añadidas en la primera etapa.
+- [ ] **Siguiente jugada** · [Construir una cara a partir de la otra y los puentes](rutas/construir-1533.md#plan-de-construcción). Variar los puentes de la cara de 206 cuadrados pares y comprobar si el mismo grafo da 682 + 682 + 169 o 682 + 681 + 170.
 - [ ] [Comprobar y preparar la entrega de las 1533 aristas](rutas/construir-1533.md#cuándo-hemos-terminado).
 
 Los resultados sobre [descartar 1534](rutas/descartar-1534.md) y [descartar 1533](rutas/descartar-1533.md#resultados-parciales) tienen sus propias hojas de ruta. La [extensión de las dos direcciones](rutas/side-quest-dos-direcciones.md) queda en pausa.

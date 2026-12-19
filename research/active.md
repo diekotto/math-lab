@@ -4,7 +4,7 @@
 
 **¿Caben 1533 aristas sin cuadrados en el hipercubo de dimensión nueve?** La [definición y el verificador en Lean](../problems/002-hipercubo/review/2026-12-19-solucion.md) ya están conectados. Comprobadas 1532. En el [testigo con 320 cuadrados pares](../problems/002-hipercubo/proofs/testigo-320.md) hay dos caras de 682 y 168 puentes en el corte 2. Falta una arista.
 
-**[Ruta A · Construir 1533](../problems/002-hipercubo/rutas/construir-1533.md)** · El [barrido por cortes](../problems/002-hipercubo/proofs/dos-mitades-impares.md) queda cerrado para esta búsqueda. [Siguiente jugada](../problems/002-hipercubo/roadmap.md#2-construir-1533-aristas) · Construir una cara fuera de las [525 ya cruzadas](../problems/002-hipercubo/journal.md#19-de-diciembre-de-2026--cruce-de-525-caras-de-682) a partir de la otra y los puentes. El [intercambio de 169](../problems/002-hipercubo/experiments/puentes_169.py) da 681 + 681 + 169 = 1531. Para ganar sirven 682 + 682 + 169 o 682 + 681 + 170.
+**[Ruta A · Construir 1533](../problems/002-hipercubo/rutas/construir-1533.md)** · El [barrido por cortes](../problems/002-hipercubo/proofs/dos-mitades-impares.md) queda cerrado para esta búsqueda. [Siguiente jugada](../problems/002-hipercubo/roadmap.md#2-construir-1533-aristas) · Partir de la cara de 206 cuadrados pares entre las [1052 caras de 682](../problems/002-hipercubo/journal.md#19-de-diciembre-de-2026--construir-caras-desde-siete-dimensiones) y variar los puentes al construir la cara opuesta. El [intercambio de 169](../problems/002-hipercubo/experiments/puentes_169.py) da 681 + 681 + 169 = 1531. Para ganar sirven 682 + 682 + 169 o 682 + 681 + 170.
 
 ## En pausa · 001 · Calentamiento con octógonos
 
