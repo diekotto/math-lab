@@ -4,6 +4,8 @@
 
 **Equivalencia.** Para cualquier cuadrado $C$ de $Q_9$ hay siete caras opuestas a él, una por cada bit fijo. Un cuadrado disjunto de $C$ está en alguna de ellas, pues debe fijar uno de esos siete bits al valor contrario. Así en cualquier candidato de 1533, **cada cuadrado del cubo tiene otro cuadrado disjunto con cero o dos lados elegidos**. Se excluye, entre otras cosas, cambiar arbitrariamente las 32 aristas que tocan los cuatro vértices de $C$ desde cualquier referencia impar.
 
+**Extensión.** La misma cota vale si existe una familia de cuadrados a distancia mutua al menos tres que toca todos los cuadrados pares. La distancia entre dos caras es el mínimo de las distancias de Hamming entre sus vértices. La familia puede tener cualquier tamaño. El apartado 6 da la reducción.
+
 La prueba usa la [clasificación de los dos primeros niveles impares](rigidez-1531.md) y una tabla local de enteros. Es independiente del límite de 682 en dimensión ocho.
 
 ## 1. Completar desde el exterior
@@ -81,5 +83,53 @@ Si ambos centros distan uno, su arista es paralela a un lado de $C$. Entre los t
 Con $g=2$, $H$ se obtiene de un óptimo impar al invertir en una hoja de grado cinco. La hoja pasa a grado cuatro, su centro a siete y el otro centro sigue en ocho. Todo el soporte está en las bolas de radio uno de esos tres vértices. Fuera de ellos cada peso cuadrático es a lo sumo uno. En efecto, la hoja correspondiente del otro centro queda de grado seis, por la paridad del cuadrado de ambos centros con las dos hojas. Los demás vecinos alterados tenían grado seis.
 
 Ninguno de esos tres vértices pertenece a $C$, por la tabla. Cada bola aporta a las dos primeras capas como máximo cuatro vértices, incluido su centro si lo alcanza. Los dos centros de bola con peso cuatro pueden añadir en total seis unidades de peso sobre la cuenta de vértices. Así $W\ge30-12-6=12$, otra contradicción.
+
+## 6. Varios cuadrados separados
+
+### Separar las correcciones
+
+Si todo cuadrado par toca un cuadrado de la familia, toca exactamente uno. Dividimos el conjunto de cuadrados pares según el cuadrado de la familia que tocan. Cada parte sigue teniendo tamaño par al restringirla a cualquier cubo de dimensión tres.
+
+En efecto, la afirmación para la unión se sigue contando cada arista dos veces. La única dificultad sería un cubo de dimensión tres que tocase dos cuadrados de la familia. En ese caso los toca solo en dos vértices opuestos. Añadimos una cuarta dirección que no pertenezca al cubo ni a ninguno de los dos cuadrados. La copia trasladada del cubo no toca ninguno de los dos cuadrados, y todos sus puntos distan a lo sumo dos de uno de los dos vértices originales. Por tanto tampoco puede tocar un tercer cuadrado de la familia. Cada uno de los otros seis cubos laterales del nuevo $Q_4$ toca solo uno. Sumando las paridades en las otras siete caras de dimensión tres se obtiene la buscada en la primera, pues cada cuadrado está en dos caras.
+
+Cualquier lista de cuadrados de paridad par en cada cubo de dimensión tres es la lista de cuadrados pares de algún grafo, sin pedir que sea admisible. Para verlo, partimos de signos con todos los cuadrados impares. Se corrige por inducción en una cara de codimensión uno, se fijan todos los puentes y se toma cada arista opuesta para imponer la paridad del cuadrado transversal. Los cubos de dimensión tres dan las paridades que faltan. El inicio en dimensión dos es inmediato.
+
+Usando esto para cada parte y aplicando el apartado 1 a ese grafo auxiliar, conseguimos una corrección de sus paridades que solo cambia aristas que tocan el cuadrado correspondiente. La suma módulo dos de esas correcciones lleva $G$ a una referencia impar. Se pueden volver a optimizar los cuatro signos de cada cuadrado por separado. Fijada la referencia, también podemos maximizar las elecciones de $G$ en cada grupo de aristas sin perder tamaño ni completar cuadrados, pues ningún cuadrado toca dos grupos.
+
+### El precio de cada cambio
+
+Conservamos solo los grupos con ganancia estrictamente positiva sobre $H$, ya que los demás se pueden dejar iguales a la referencia. Para un cuadrado conservado llamamos $a$ a su ganancia real en aristas. Al elegir los lados centrales se conservan todos los lados de $H$ disponibles, completando hasta el máximo permitido. En caso de cuatro disponibles se pueden conservar los de $H$ porque son a lo sumo tres.
+
+Ahora, en cada grupo, se alcanza el lado derecho de (2). El precio local es $L=c+\sum_x l_x-6a$. Los entornos de radio uno de los distintos cuadrados son disjuntos. Si $W_*$ suma $v^2$ fuera de todos ellos, se sigue
+
+$W_*+\sum L\le 6(1536-|H|)-6\sum a\le18.$
+
+La parte local del mismo programa, antes de exigir (1) o las cotas por paridad, da las siguientes condiciones para $a>0$, $L\le12$.
+
+| $L$ | Ganancias posibles | Información usada |
+|---:|---|---|
+| 6 | 1 | Se retira como máximo una arista de $H$ |
+| 8 | 1, 2 | Para dos, los perfiles son 5556 o 5566 |
+| 10, 12 | 1, 2, 3 | No se requiere la lista de perfiles |
+
+No hay otros precios por debajo de trece. En toda la tabla $w$ tiene entradas en $\{-1,0,1\}$ y no es cero. El límite de las ramas del programa es el del apartado 4, más permisivo que exigir $L\le12$. En la salida, las filas que empiezan por `Local` dan $a,L$, el máximo de retiradas y los perfiles centrales ordenados.
+
+Así quedan a lo sumo tres grupos. Un solo grupo ya se ha excluido. Si hay al menos dos, todos tienen precio a lo sumo doce.
+
+### El coste de las segundas capas
+
+En uno de los grupos, llamemos libres a las direcciones exteriores $i$ para las cuales todos los $x_{ij}$ de su segunda capa, con $j\ne i$, quedan fuera de los entornos de radio uno de los demás grupos. Un segundo grupo solo puede quitar direcciones libres si está a distancia tres. En tal caso hay tres bits que las dos caras fijan de forma opuesta y para llegar a distancia uno hay que cambiar dos de esos tres bits. Se pierden a lo sumo tres direcciones por grupo adicional.
+
+Escribamos $\Lambda=(3I-A)\mathbb Z^4$. Todo vector no nulo de $\Lambda$ tiene norma $\ell^1$ al menos cinco. En efecto, si $b=(3I-A)z$ tiene norma $\ell^1$ a lo sumo cuatro, entonces $7z=(3I+A)b$ da $\|z\|_1\le20/7$. Con norma $\ell^1$ de $z$ igual a uno el producto tiene norma $\ell^1$ cinco. Con norma $\ell^1$ igual a dos se comprueban un doble, dos entradas vecinas o dos opuestas, con norma resultante al menos seis.
+
+Los $b_i$ del apartado 2 pertenecen a $w+\Lambda$. Como $1\le\|w\|_1\le4$, ninguno puede ser nulo. Si $\|w\|_1=2$ o $3$, cada uno tiene norma $\ell^1$ al menos dos. Para cualquier conjunto $F$ de direcciones libres,
+
+$\sum_{i\in F}\|b_i\|_1\le 2W_*.$
+
+En efecto, cada entrada de la segunda capa aporta a lo sumo dos veces su valor absoluto. La igualdad exige que cada aportación no nula se cuente en ambos extremos de su arista de incidencia, así que $\sum_{i\in F} b_i=0$. Esto es imposible con cuatro direcciones libres. Daría $4w\in\Lambda$ y también $7w\in\Lambda$ por $A^2=2I$, luego $w\in\Lambda$.
+
+Con tres grupos queda una dirección libre y $W_*=0$, imposible. Con dos hay al menos cuatro direcciones libres, de modo que $W_*\ge3$. Si uno tiene perfil 5556 o 5566, aplicando la cota doble a cuatro direcciones en él se obtiene $W_*\ge5$. La suma de los dos precios no supera quince, así que solo quedan $6+6$ y $6+8$. En este último caso el segundo grupo no puede ganar dos porque entonces $W_*\le4$ y necesitaría cinco.
+
+En consecuencia ambas ganancias son uno, $|H|\ge1531$ y en el grupo de precio seis se retira a lo sumo una arista para ganar otra. Con 1532 esto contradice la [exclusión de hasta cuatro retiradas](rigidez-1532.md#4-imposibilidad-de-ganar-con-cuatro-retiradas-o-menos). Con 1531 [hay un único grado cuatro](rigidez-1531.md) y todos los demás son mayores. Cada adición requiere al menos una retirada y, si solo hay una, tiene que unir ese grado cuatro a un grado cinco sin ausencias transversales comunes. Dos adiciones así no pueden tocarse, porque su cuadrado impar exige una ausencia común en una de ellas. Esto agota los casos.
 
 [Reproducción y revisión](../review/2026-12-19-siete-caras.md).

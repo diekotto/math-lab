@@ -699,3 +699,5 @@ En la [versión ampliada para revisión](paper/README.md), la sección 6 demuest
 **Nivel 1.** [Siete direcciones con una cara impar en cada una](proofs/siete-caras.md) descartan 1533 sin exigir ningún tamaño para las caras. En particular, en un candidato cada cuadrado debe tener otro disjunto de paridad par. La [auditoría](review/2026-12-19-siete-caras.md) incluye el recorrido de 24 321 referencias locales y la comprobación de las identidades en doce grafos.
 
 **Siguiente comprobación.** Estudiar el caso de seis direcciones y buscar una forma de limitar la masa exterior con independencia del número de caras impares. Quedan fuera del argumento los grafos donde ambas caras de muchas direcciones tengan cuadrados pares.
+
+**Extensión del mismo día, nivel 1.** Se ha descartado incluso que todos los cuadrados pares toquen [una familia de cuadrados a distancia mutua al menos tres](proofs/siete-caras.md#6-varios-cuadrados-separados). El cálculo de la tabla local se comparte con el caso de uno solo. El argumento controla el posible solapamiento entre las capas de distintos cuadrados.

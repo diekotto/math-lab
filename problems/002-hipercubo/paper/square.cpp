@@ -6,6 +6,7 @@
 #include <iostream>
 #include <map>
 #include <stdexcept>
+#include <set>
 #include <vector>
 
 using namespace std;
@@ -57,7 +58,27 @@ int central, norm, rounding;
 long long references = 0;
 map<array<int,3>, long long> survivors;
 
+struct Local {
+    set<int> profiles;
+    int removed = 0;
+};
+map<array<int,2>, Local> multiple;
+
 void finish(int gain, int budget) {
+    Row sorted = deficit;
+    sort(sorted.rbegin(),sorted.rend());
+    int profile = 0;
+    for (int d : sorted) profile = 10*profile + 6-d;
+    if (budget >= 6) {
+        int lost = 0;
+        for (int x = 0; x < 4; ++x) {
+            lost += bits(bridge[x] & ~chosen[x]);
+            if (signH[x] > 0 && (vertical[x] & chosen[x] & chosen[(x+1)%4])) ++lost;
+        }
+        auto& m = multiple[{gain,18-budget}];
+        m.profiles.insert(profile);
+        m.removed = max(m.removed, lost);
+    }
     for (; gain >= 1 && budget >= 0; --gain, budget -= 6) {
         for (int x : {0,1})
             if (sq(deficit[x])+sq(deficit[x+2])+rowBound[x+1]+rowBound[(x+3)%4]
@@ -66,10 +87,6 @@ void finish(int gain, int budget) {
             int r = 18+6*gain-norm-w;
             int extra = rounding + ((3*r-rounding)%4+4)%4;
             if (7*w < 2*r+3*extra-7*norm) continue;
-            Row sorted = deficit;
-            sort(sorted.rbegin(),sorted.rend());
-            int profile = 0;
-            for (int d : sorted) profile = 10*profile + 6-d;
             ++survivors[{gain, profile, budget}];
             break;
         }
@@ -148,6 +165,17 @@ int main() {
         columns(0,0);
     }
     cout << "References " << references << '\n';
+    for (auto& [key, m] : multiple) {
+        auto [gain, cost] = key;
+        cout << "Local " << gain << ' ' << cost << ' ' << m.removed;
+        for (int d : m.profiles) cout << ' ' << d;
+        cout << '\n';
+        if (cost < 6 || (cost == 6 && (gain != 1 || m.removed > 1)))
+            throw runtime_error("Unexpected cheap configuration");
+        for (int d : m.profiles)
+            if (d == 6666 || d%10 > 7 || (cost <= 8 && gain > 2) || (cost == 8 && gain == 2 && d != 5556 && d != 5566))
+                throw runtime_error("Unexpected central degrees");
+    }
     for (auto [key, count] : survivors) {
         auto [gain, d, w] = key;
         cout << gain << ' ' << d << ' ' << w << ' ' << count << '\n';

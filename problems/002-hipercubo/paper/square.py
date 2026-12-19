@@ -1,7 +1,7 @@
 """Cross-check the layer identities for all square locations in twelve odd graphs."""
 
 from collections import Counter
-from itertools import combinations
+from itertools import combinations, product
 
 from levels import degrees, invert
 from pairs import BITS, witnesses
@@ -52,7 +52,20 @@ def check_layers(graph):
     return counts.total()
 
 
+def lattice():
+    for a in (1, -1):
+        for z in product(range(-2, 3), repeat=4):
+            size = sum(map(abs, z))
+            if size not in (1, 2):
+                continue
+            e = [a, -a, -a, -a]
+            out = [3*z[i]-e[i]*z[(i+1) % 4]-e[i-1]*z[i-1] for i in range(4)]
+            if sum(map(abs, out)) < 4+size:
+                raise ValueError((z, out))
+
+
 if __name__ == "__main__":
+    lattice()
     for cycles, h in witnesses():
         low = next(x for x, d in sorted(degrees(h).items()) if d == 5)
         print(cycles, check_layers(h), check_layers(invert(h, low)))
