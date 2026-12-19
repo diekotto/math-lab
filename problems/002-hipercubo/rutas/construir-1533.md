@@ -48,6 +48,7 @@ Usar ensayos locales breves. Si una idea exige horas de cómputo, detenerla y ca
 - [x] 2026-12-19 · [Igualar 1532 con 320 cuadrados pares](../proofs/testigo-320.md). En el corte 2 hay dos caras de 682 y 168 puentes. Verificados los nueve cortes y la [lista](../experiments/testigo_320.txt).
 - [x] 2026-12-19 · [Construir cuatro grafos con 169 puentes](../journal.md#19-de-diciembre-de-2026--169-puentes-y-dos-conflictos). Dos dan 681 + 681 + 169. En ambos, reponer las dos aristas interiores reduce el máximo a 168 puentes.
 - [x] 2026-12-19 · [Formalizar la condición de victoria](../review/2026-12-19-solucion.md) y comprobar tres listas de 1532 en Lean. Las tres quedan por debajo del umbral.
+- [x] 2026-12-19 · [Cruzar 525 caras de 682 con permutaciones y traslaciones](../journal.md#19-de-diciembre-de-2026--cruce-de-525-caras-de-682). Las 57 mejores colocaciones retenidas dan 168 puentes. Queda abierta la construcción con otras caras.
 - [ ] Construir una pareja de la tabla y recuperar sus puentes para alcanzar al menos 1533.
 
 El argumento de [dos caras impares](../proofs/dos-mitades-impares.md) cubre el antiguo barrido para cualquier tamaño de cambio, incluidas las permutaciones de bits y las traslaciones. Revisar la cobertura de 17 a 20 solo sería necesario si se quisieran publicar esos recuentos por separado.

@@ -833,3 +833,28 @@ Retiramos el puente 181 y colocamos los de 53 y 189. Quedan dos conflictos, $(49
 **Ruta A.** ¿Permite intercambiar una cara de siete dimensiones y sus enlaces alcanzar 1533? Los intentos con representantes del catálogo de Minamoto y tres caras fijas no mejoraron 1532. Son exploratorios. La siguiente comprobación es construir la cara y sus dos conjuntos de enlaces a la vez sin restringir la cara a ese catálogo.
 
 **Resultado lateral de nivel 1.** Dos grafos de 1532 contienen [cuatro caras de 304 en órbitas ausentes del catálogo](rutas/side-quest-caras-304.md). La comprobación cubre las 19 866 entradas. Es independiente del número de órbitas comunicado por el autor. El estudio en siete dimensiones queda aparcado.
+
+## 19 de diciembre de 2026 · Cruce de 525 caras de 682
+
+**Pregunta.** ¿Podemos elegir dos de estas caras y colocarlas de manera que admitan 169 puentes? El [generador](experiments/cruzar_682.py) usa la lista de Bil812 y cinco variaciones del [cambio en seis capas](proofs/testigo-320.md#un-cambio-en-seis-capas). En los dos vértices adyacentes de grado ocho se elige el de mayor índice. Se invierte el corte de ese centro y sus siete vecinos elegidos de grado cinco. Se pierden siete aristas en el centro y una por hoja al sumar las inversiones individuales, pero las siete interiores se conservaron y hay que devolver catorce. El centro y su anterior vecino por la única ausencia son la siguiente pareja. En estos ejemplos la lista vuelve al comienzo tras ocho pasos en un caso y 240 en los demás.
+
+Tras mover un centro al origen, ordenamos los ejes por incidencias a cada distancia y deshacemos empates con los grados y el índice original. Conservamos la menor lista sobre los dos centros. Verificamos los 4608 cuadrados de cada una de las 57 listas distintas. De sus cortes extraemos 426 caras de 682 con una normalización similar. El origen se elige entre los grados distintos de cinco y seis. Una sola ronda de añadir una arista bloqueada por un único cuadrado y quitar otro lado de ese cuadrado da 99 caras más. Estas cifras cuentan listas normalizadas y pueden incluir isomorfismos.
+
+**Filtros del [cruce](experiments/cruzar_682.cpp).** Para cada pareja sin orden, incluida la repetición, permitimos permutar ocho bits y trasladar por XOR. Basta conservar las colocaciones compatibles con 1533, pues si hubiera más de 169 puentes se podrían quitar los sobrantes.
+
+- En cada eje la suma debe alcanzar 169 por la [cota de 682](proofs/mitades.md#qué-mitades-merece-la-pena-buscar). Si ni siquiera emparejar los recuentos menores con los mayores lo permite, los $k$ menores de una cara no tienen $k$ compañeros suficientes en la otra para algún $k$.
+- Marcamos en cada cara los vértices de grado al menos seis. Cada posición con marcas distintas fuerza un vértice de grado final distinto de seis, con puente o sin él. Hay [a lo sumo 64](proofs/grados.md). Agrupar por marcas y recuentos solo comparte estos dos filtros.
+- En la intersección se buscan caminos aumentantes hasta encontrar 89 pares o agotar el lado de paridad par. A partir de 89 no se puede ni empatar. Para cada resultado menor, Python reconstruye las caras, los puentes y el [certificado de optimalidad](proofs/mitades.md#con-las-mitades-fijas). Contrasta también los 4608 cuadrados y los vecinos comunes.
+
+**Nivel 1, ensayo local.** 222 grupos, 16 521 986 colocaciones tras los filtros y 57 con 88 pares. Ninguna con 87 o menos. Se reconstruyen 57 grafos de 1532, sin afirmar que sean todos los empates posibles. En cada uno, al retirar por separado cada arista del emparejamiento todavía existen 88 pares. Quitar una arista ajena al emparejamiento también los conserva. Por tanto, en **esas 57 colocaciones**, quitar dos aristas interiores y añadir una deja al menos 87 pares y a lo sumo 169 puentes. Harían falta 170.
+
+Reproducción desde la carpeta del problema, en un núcleo local con Python 3.15.3 y Apple Clang 21.0.0. La ejecución completa tardó 33 segundos. El cruce tiene un límite de 60 segundos. Cada fila indica los dos índices desde cero, las discrepancias de grado, el tamaño del emparejamiento, la traslación y las imágenes de los ocho ejes de la segunda cara.
+
+~~~sh
+mkdir -p experiments/resultados_ruta_a/cruces
+cd experiments
+c++ -std=c++20 -O3 -Wall -Wextra -Wpedantic cruzar_682.cpp -o resultados_ruta_a/cruces/cruzar
+python3 -B cruzar_682.py resultados_ruta_a/cruces/cruzar
+~~~
+
+**Siguiente comprobación.** Construir directamente la segunda cara a partir de las restricciones de los puentes y de la primera, sin exigir que esté entre las 525. Los umbrales de la [ruta A](rutas/construir-1533.md) siguen pendientes.
