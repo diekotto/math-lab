@@ -53,3 +53,7 @@ El 19 de diciembre de 2026 se volvió a buscar «hypercube», «nine-cube», «C
 ## Cambios locales y umbrales de 22 y 17
 
 Nueva consulta del 19 de diciembre de 2026 con «C4-free», «1533», «682», «9-cube», «1534», «odd-square», «extremal», «parity» y «hypercube». Se localizaron de nuevo [Zhou y colaboradores](https://arxiv.org/abs/2611.27284v3) y [Bil812](https://github.com/Bil812/erdos86-q9-c4). No se identificó en esas fuentes una clasificación hasta veinte cuadrados pares en ocho dimensiones ni la restricción de [cuadrados separados](proofs/siete-caras.md). La búsqueda no demuestra novedad.
+
+## Grados y compensación
+
+Consulta del 19 de diciembre de 2026 con «C4-free», «square-free», «9-cube», «1533», «1534», «degree», «imbalance» y «even squares». El recuento de estrellas en caras de dimensión tres usa el lema 2.3 de [Zhou y colaboradores](https://arxiv.org/abs/2611.27284v3). El [argumento local](proofs/grados-altos.md) combina los recuentos en dos puntos vecinos. La [cota sobre la compensación](proofs/compensacion.md) usa además el máximo en dimensión ocho. No se encontró una enunciación previa de estas dos restricciones en las fuentes consultadas. No se presupone prioridad.

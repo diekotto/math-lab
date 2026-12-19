@@ -1,0 +1,107 @@
+\section{Vertices of large degree}\label{sec:stars}
+
+\begin{theorem}\label{th:high}
+A vertex of degree seven in a square-free subgraph of $Q_9$ has a vertex of degree at most five within cube distance three, or some neighbour lies on a square of type $O$. At $1534$ edges the maximum degree is at most eight, and degree eight requires $Z>O$. If $m=1534$ and $Z=O=0$, the only possible counts in degrees four to seven are
+\[
+  (0,8,500,4)\quad\text{and}\quad(1,5,503,3).
+\]
+\end{theorem}
+
+\subsection{Local counts}
+At a vertex $x$ of degree $d$ let $S$ and $R$ be its chosen and missing directions, $r=|R|$. Superscripts indicate flipped bits. As each pair in $S$ allows at most one far edge,
+\[
+ \sum_{j\in S}d_{x^j}\le d(1+r)+\binom d2,\qquad
+ \sum_{j\in S}y_{x^j}\ge d(d-7)/2.
+\]
+At degree seven with all chosen neighbours of degree at least six, all these neighbours have degree six and use both directions in $R$. In particular no square of type $O$ contains $x$.
+
+Let $W_x$ consist of pairs $ij$ for which $x^{ij}$ is joined to $x^i$ and $x^j$. Counting links from the neighbours in $R$, with $Z_x,O_x$ the counts through $x$, gives
+\[
+ |W_x|=\sum_{i\in R}d_{x^i}-\binom r2+Z_x-O_x,\qquad
+ \binom d3+\sum_{ij\in W_x}(d_{x^{ij}}-2)\le84 .
+\]
+For a pair in $R$ one subtracts one from the number of links unless the square is empty. For a mixed pair the link from the neighbour in $R$ fails to give a member of $W_x$ only in type $O$. The inequality counts stars of three edges with centres of the parity of $x$ in the three-faces through $x$, as in~\cite[Lemma 2.3]{zhou}. Two such centres in a three-face would complete a square.
+
+Suppose all other vertices within distance three of a degree-seven vertex $v$ have degree at least six. Its two missing neighbours have degrees at most seven by the first count. They cannot both have degree seven, since $|W_v|\ge13$ would give $35+4\cdot13>84$. Let $x=v^i$ be either missing neighbour of degree six. Suppose $O_x=0$. Then $|W_x|\ge7+6+6-3=16$. The seven directions used by $v$ give seven pairs through $i$ in $W_x$, whose centres have degree six. They occupy all $28$ triples through $i$. The remaining $56$ triples must accommodate $\binom63=20$ stars at $x$ and at least four per remaining pair. This forces exactly nine remaining pairs and every triple occupied. Among the eight directions besides $i$, six are in $S$. To cover all triples with one of the other two and two from $S$, each of those two needs at least five pairs to $S$, since there are no pairs of $W_x$ within $S$. Nine pairs cannot suffice. The example in \texttt{stars.py} shows that radius two would fail.
+
+\subsection{The maximum degree at 1534}
+Write $D=Z-O$ and $T=\sum_x y_x(y_x-1)/2=4+D$. Each parity class has sum two in $y$. At a degree-eight vertex the other parity has at least four positive units, hence at least two negative ones. Thus $T\ge3+2$, proving $D>0$.
+
+Suppose the origin has degree nine. The other parity has at least nine positive units and seven negative ones. Thus $T\ge6+7$ and $D\ge9$. The three units of $U$ at the origin have no recipient in Section~\ref{sec:degrees}. Hence $D\le2(U-3)/3$ and $D\le10$. Equality would again force $Z=0$ by the equality argument there. Indeed the origin is in no empty square or square of type $O$, and all the remaining contributions would have to be used.
+
+So $D=9$ and $T=13$. Equality in the preceding degree counts forces all nine neighbours of the origin to have degree five, seven other vertices of their parity to have degree seven and the rest of that parity degree six. In the parity of the origin there are five vertices of degree five and all others besides the origin have degree six. Each point of weight two has exactly one missing link to layer one by equality in the neighbour count. At least four vertices $v$ in layer one have no missing edge to a degree-five vertex.
+
+Fix such a $v$. Each of its four missing edges receives $1/6$ from $v$. Each empty square through $v$ has the other three degrees at least six, as its opposite corner has weight three. Thus all multiplicities are one or two and there is no special edge in the square. No edge through $v$ can receive a reduced share from a square of type $O$. Its endpoints have weights one and two, and a transverse translate cannot have these same two weights. A strong edge must run between weights one and two, since all degree-five vertices of odd weight are in layer one. On each far edge, between weights two and three, at most one such reduction is possible. Only the two translations lowering both weights could work, and one gives an edge through $v$.
+
+If any missing edge at $v$ is in no empty square, $1/6$ is lost. Otherwise make a graph on the four missing directions using the empty pairs as edges. All degrees are one or two. Either two degree-two vertices are adjacent or the graph is a perfect matching.
+\begin{itemize}
+\item In the former case the corresponding square receives $1/6$ from $v$. If both far multiplicities are one, \eqref{eq:H} gives at least four incidences each worth at least $1/4$. Otherwise there are at least five at $2/9$ or more. At least $1/6$ is left over.
+\item In the matching case each of two squares receives $1/3$ from $v$. If zero or two far multiplicities are two, at least two or four incidences respectively give at least $8/9$ in total. With one far multiplicity two, there are at least three incidences and only one can give less than $1/4$. Each square has surplus at least $1/3+2/9+2/4-1=1/18$.
+\end{itemize}
+This leaves at least $1/9$ unused per such $v$. No empty square contains two of them, as it would contain the origin. The total of at least $4/9$ exceeds the available $2(U-3)/3-D=1/3$, a contradiction.
+
+\subsection{The two profiles}
+If $Z=O=0$ then $T=4$ and the maximum degree is at most seven. Each direction has at least $170$ edges by~\cite{zhou}, so at least five directions have exactly $170$ with $682$ on both facets. For any facet $F$, the square identity in dimension eight gives
+\[
+ \sum_{x\in F}(d_F(x)-5)(d_F(x)-6)/2=2+3(682-e(F)).
+\]
+A facet of size $682$ cannot contain an internal degree below four. A vertex of degree four must use four directions with more than $170$ edges each. This forces exactly four directions of size $171$. In each the vertex must belong to the facet of size $681$. Two such vertices would cost six units in that facet, exceeding five. With $n_j$ vertices of degree $j$, the equations $n_4+n_7=4$ and $2n_4+n_5-n_7=4$ now give the two profiles in Theorem~\ref{th:high}.
+
+\section{How far even squares can cancel}\label{sec:balance}
+
+For any square-free subgraph of $Q_9$ let $M$ be its signed adjacency matrix and set
+\[
+ c=(M^2-9\id)\one/2=-(3\id+M)y.
+\]
+At a vertex $x$, an empty square contributes $1$ to $c_x$, a square of type $O$ contributes $-1$, and an odd square contributes zero. A square with two adjacent edges contributes $1$ if $x$ meets just one of them and $-1$ otherwise. These signs follow by multiplying along the two paths to the opposite corner. There can be substantial cancellation. The example in \texttt{balance.py} has 1528 edges and 320 even squares using all nine directions, with $c=0$.
+
+\begin{theorem}\label{th:balance}
+For each parity class $P$, $\sum_{x\in P}|c_x|\ge8$ if $m=1533$ and $\sum_{x\in P}|c_x|\ge12$ if $m=1534$.
+\end{theorem}
+
+\begin{lemma}
+For $t$ vertices of one parity in $Q_n$, at least $t(n-t)$ vertices have exactly one neighbour among the $t$.
+\end{lemma}
+\begin{proof}
+Induct from $n=0$. If some coordinate splits the set into parts of sizes $b,d\ge2$, at most $d$ unique neighbours on the first side can be spoiled by vertices on the second, and conversely. This gives
+\begin{equation}\label{eq:split}
+ b(n-1-b)+d(n-1-d)-t=t(n-t)+2bd-2t.
+\end{equation}
+Otherwise translate the majority bits to zero. The supports are disjoint. Of the $nt$ incidences with neighbours, at most $t^2$ go to repeated neighbours. Indeed, for odd weights only the $k$ unit vectors can share neighbours, accounting for at most $k+k(k-1)$ incidences at zero and the pairs. For even weights only zero and a pair can share a neighbour, accounting for at most $4(t-1)\le t^2$ incidences if $t>0$.
+\end{proof}
+
+For $n=9$ and $t=8,9$ the lower bounds improve to $16,10$ respectively unless all points are neighbours of a common vertex. In~\eqref{eq:split} take $b=2$ for the worst case. In the disjoint case use $k\le t-1$ or the bound $4(t-1)$.
+
+\begin{proof}[Proof of Theorem~\ref{th:balance}]
+In the parity class opposite to $P$ put $a=\sum y_x^2$ and let $T$ consist of the $t$ points with $3\nmid y_x$. Then $t\le a$, $t\equiv a\bmod3$, and $a\equiv\Delta\bmod2$. Each unique neighbour of $T$ contributes to $L=\sum_P|c_x|$, by reduction modulo three. With $N=\sum_P\max(0,-c_x)$ the sums of $y$ on the two classes give
+\[
+ L=2N+\sum_P c_x=2N+2a-6\Delta .
+\]
+From any origin, with $|x|$ denoting distance to it, we also have
+\begin{equation}\label{eq:distance}
+ \sum_x |x|y_x\ge\Delta+12 .
+\end{equation}
+In fact the facet away from the origin in direction $i$ has at most $682$ edges by~\cite{zhou}, so the sum of $y$ there is at least $1536-1364-p_i$, where $p_i$ counts edges in direction $i$. Sum over $i$.
+
+First let $\Delta=3$ and $L\le6$. Then $a=7,9,11$. The lemma excludes $1\le t\le8$, leaving $t=0,9,11$.
+
+If $t=0$ the only nonzero weight opposite $P$ is a three at some $o$. On $P$, $y$ differs from $-M e_o$ by a vector of sum zero and $\ell^1$ norm at most two. Taking origin $o$ gives at most $3+8$ in~\eqref{eq:distance}.
+
+If $t=9$, nine unit weights at neighbours of a common origin contribute three to~\eqref{eq:distance}. On $P$ each positive unit in layer two costs at least one in $N$ since $|(My)_x|\le2$ there. In layers four, six and eight each unit costs three. This adds at most $8N/3\le8$.
+
+For $t=11$, if the smaller side of some split has $b=3,4,5$ points, that side alone gives $b(8-b)-(11-b)\ge7$ unique neighbours. Otherwise translate the majority bits to zero. Each bit occurs at most twice, giving total weight at most eighteen. Even weights would require twenty. Thus there are two or three points of weight at least three, the others being units. Each heavy point has at least six neighbours of weight at least four. Two heavy points share at most two, giving at least eight unique neighbours when there are two. With three heavy points they are all triples. Two triples sharing a neighbour use two common bits, necessarily those of the two missing units. Only one pair can do so. At least $18-4$ neighbours are unique.
+
+Now let $\Delta=2$ and $L\le10$. We have $2\le a\le10$, $t>0$ and the lemma excludes $2\le t\le7$. The remaining pairs $(a,t)$ are as follows.
+
+\emph{The pair $(4,1)$.} A single weight two has nine unique neighbours. A nonzero weight on $P$ elsewhere would cost at least three more. With that point of weight two as origin the sum in~\eqref{eq:distance} is only two.
+
+\emph{The pair $(8,8)$.} The eight unit weights have a common neighbour. With that origin the eight unique neighbours are in layer two. A weight farther away on $P$ would cost at least three more. Since $y_0\ge-3$, the left side of~\eqref{eq:distance} is at most $2+2(2+3)=12$.
+
+\emph{The pair $(10,1)$.} There is a three at the origin and a minus one at $v$. Now $N\le1$ and on $P$ we have $y=-M e_0+(M e_v-c)/3$. The last term is integral and has no positive entry, since one would require $c_x\le-2$. The first term contributes only three to~\eqref{eq:distance}.
+
+\emph{The pair $(10,10)$.} All ten weights have absolute value one, and $N\le1$. A split with smaller side of size at least three gives at least twelve unique neighbours by~\eqref{eq:split}. Again translate so each bit occurs at most twice. For even weights we must have zero and nine pairs, each bit used twice. Of the $9\cdot7$ incidences between pairs and triples at most $2\cdot9$ go to repeated triples, as only nine pairs of edges meet.
+
+For odd weights there are $h$ heavy points of weight at least three and $10-h$ units, where $1\le h\le4$. For $h\ge2$ there are at least $6h$ incidences with neighbours of weight at least four. Two heavy points sharing a neighbour use at least two common bits among the $h-1$ missing units. For $h=2$ no pair can do so, and for $h=3,4$ at most one pair can. At least twelve neighbours are unique.
+
+This leaves nine units and one heavy point $v$. Any positive weight on $P$ needs two neighbours in $T$, since $N\le1$. Away from zero this is possible only at pairs. If $|v|=3$, only its three pairs can have three neighbours in $T$. Elsewhere in layer two each positive unit costs at least one in $N$, as does each extra unit on the three pairs. This gives at most $2+2+2(3+N)\le12$ in~\eqref{eq:distance}. If $|v|\ge5$ all pairs cost at least one per positive unit, giving at most $2+8+2N\le12$. This proves both bounds since $L$ is even.
+\end{proof}

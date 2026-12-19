@@ -723,3 +723,5 @@ El [manuscrito](paper/README.md) incorpora las restricciones de los cortes de 16
 **Siguiente comprobación.** Relacionar las posiciones de estos grados con las caras de 682 que se necesitan en varias direcciones a la vez. Sigue abierta la mejora de 1532.
 
 **Línea lateral.** Se anotó la [traslación de peso tres](rutas/side-quest-traslacion-tres.md). Dos solucionadores devuelven insatisfacible en 206 casos con la hipótesis adicional de que no haya cuadrados vacíos ni de lados opuestos. No se ha certificado aparte la refutación. Para extenderla habría que sustituir el argumento que localiza una bola con pocos grados excepcionales. La siguiente jugada general se mantiene.
+
+**Manuscrito.** Se incorporaron [las pruebas de grados altos y de compensación](paper/local.tex) y sus dos controles a la [entrega reproducible](paper/README.md). Al extraer el ZIP en un directorio nuevo pasaron los controles, las 15 tareas de Lean y la compilación del PDF de 36 páginas. El ensayo lateral de simetría no interviene en las pruebas. Nivel 1, con la pregunta general pendiente.
