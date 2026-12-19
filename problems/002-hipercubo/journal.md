@@ -645,3 +645,11 @@ Con Python 3.15.3, `python3 -B experiments/contraste_rigidez.py` identifica los 
 **Nivel 1.** Prueba matemática y [contraste](review/2026-12-19-1531.md) mediante `python3 -B paper/levels.py`. En 84 inversiones se recuperó la lista inicial. Falta establecer la novedad.
 
 **Siguiente comprobación.** Usar la clasificación para limitar las modificaciones que pueden ganar desde un grafo impar cualquiera. Mantener el estudio de las caras de 682 con cuadrados pares.
+
+## 19 de diciembre de 2026 · Al menos 32 cuadrados pares
+
+¿Cuánto debe alejarse de la paridad impar una mejora de 1532? [Necesita al menos 32 cuadrados pares](proofs/treinta-y-dos.md) y al menos seis aristas de diferencia con cualquier referencia impar. Un patrón con hasta treinta se corrige con seis cambios. En el caso límite la geometría fuerza tres cambios con un extremo común incluso al descartar uno de los seis. En la vuelta desde la referencia se usan los grados excepcionales de 1531 y 1532.
+
+**Nivel 1.** Prueba matemática sin la cota externa de 682. La [revisión](review/2026-12-19-treinta-y-dos.md) incluye el contraste de la tabla con `python3 -B experiments/contraste_treinta_y_dos.py`. La prueba excluye también añadir cualquier número de aristas sin retirar ninguna a un grafo impar de grado mínimo al menos tres. Novedad pendiente.
+
+**Siguiente comprobación.** En las caras de 682 estudiar qué ocurre cuando todos sus cuadrados pares tienen una dirección común y cómo afecta a los puentes.

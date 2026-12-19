@@ -1,0 +1,11 @@
+# Revisión de la exclusión hasta treinta cuadrados pares
+
+**Dominio.** [Prueba](../proofs/treinta-y-dos.md). Los grafos de partida no tienen restricción de paridad. La corrección puede añadir y retirar aristas. Al final todos los cuadrados tienen un número impar de lados y por eso la referencia corregida es admisible. Ninguna inversión intermedia se aplica a un grafo arbitrario como si fuera impar.
+
+**Control independiente de la tabla.** Desde el problema ejecutar `python3 -B experiments/contraste_treinta_y_dos.py`. En lugar de la división manual por tamaños del texto, el control recorre las particiones $(a,b,c)$ desde dimensión dos. Admite casos que no tienen por qué realizarse. Descarta $b-a>(n-2)c$ porque los dos patrones en las caras difieren exactamente en los cuadrados que contienen un número impar de las $c$ aristas de $C$. Cada una de esas aristas toca $n-2$ cuadrados en una cara. Se recuperaron las ocho cotas superiores, incluida la de seis cambios.
+
+**Caso extremo.** En el grafo de emparejamientos, contar todas las parejas dentro de un cuadrado de tres o cuatro cambios daría una identidad incorrecta. Se eligen solo una o dos parejas disjuntas, respectivamente. El control de los grafos de seis vértices sin triángulos con al menos nueve aristas da las diez copias etiquetadas de $K_{3,3}$. Su imposibilidad geométrica se justifica en el texto. Una estrella de tres que se conserva al quitar una arista basta para el caso de cinco adiciones y una retirada.
+
+**Dos retiradas.** Para usar la geometría de dos listas se exige que las dos retiradas sean necesarias por separado para cada adición considerada. Por eso se seleccionan tres adiciones con $L_e=2$. El razonamiento de dos aristas disjuntas en la [prueba de rigidez](../proofs/rigidez-1532.md#3-qué-hace-falta-quitar) solo usa que cada lista contenga una retirada por cuadrado y que no hubiese un cuadrado completo en la referencia.
+
+**Alcance.** La cuenta sin retiradas se aplica sin límite al número de adiciones si el mínimo grado de la referencia impar es tres o más. En el caso general se ha excluido distancia a lo sumo cinco, más la forma particular de seis cambios usada en la prueba. No se ha descartado toda distancia seis ni todo patrón de 32 cuadrados pares.

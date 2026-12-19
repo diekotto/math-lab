@@ -2,7 +2,7 @@
 
 # Romper todos los cuadrados · Hoja de ruta
 
-**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--todos-los-impares-de-1531) · [Enunciado](README.md) · [Antecedentes](literature.md)
+**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--al-menos-32-cuadrados-pares) · [Enunciado](README.md) · [Antecedentes](literature.md)
 
 ## 1. Elegir una ruta
 
@@ -44,6 +44,7 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 - [x] 2026-12-19 · [Excluir los patrones de cinco direcciones](proofs/cinco.md). Las dos identidades de las columnas permiten comprobar las 4758 clases con aritmética entera.
 - [x] 2026-12-19 · [Excluir las mejoras que conservan las aristas de dos direcciones](proofs/dos-direcciones.md) en seis ejemplos no isomorfos de 1532 y determinar los empates.
 - [x] 2026-12-19 · [Clasificar todos los grafos de 1531 con cuadrados impares](proofs/rigidez-1531.md) por su único óptimo vecino.
+- [x] 2026-12-19 · [Probar que hacen falta al menos 32 cuadrados pares](proofs/treinta-y-dos.md) y al menos seis cambios desde cualquier grafo impar.
 - [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). En una dirección de 169 o 170 puentes, estudiar cómo una cara de 682 condiciona la otra sin fijar un testigo.
 
 Al explorar una idea lateral, anotar en el [diario](journal.md) qué paso de la ruta podría resolver y qué observación permitiría decidir si merece la pena seguir. Antes de ampliar el cálculo, estimar recursos con una muestra y proponer un límite de parada.
