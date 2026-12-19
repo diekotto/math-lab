@@ -827,3 +827,9 @@ Retiramos el puente 181 y colocamos los de 53 y 189. Quedan dos conflictos, $(49
 **Nivel 1.** Para listas en orden estricto, `caracterizacion` prueba la equivalencia del validador con esa definición para cualquier umbral. La [revisión y los controles](review/2026-12-19-solucion.md) cubren la lista de Bil812, la de dieciséis y la de 320 cuadrados pares. Las tres dan 1532. Lean rechaza el recuento inflado a 1533 y cuatro listas defectuosas. El resultado depende solo de los axiomas habituales declarados en la revisión. Queda por comparar la formalización con otras existentes.
 
 **Estado de la construcción.** Los ensayos de reconstrucción con los 169 puentes no han mejorado el ejemplo de 1531. El máximo acreditado para la ruta sigue en 1532. Ninguno de estos ensayos establece el óptimo global. La próxima comprobación es construir a la vez dos caras y sus puentes permitiendo cambiar las posiciones que provocaban los dos conflictos. El objetivo sigue siendo una lista que satisfaga `EsSolucion 1533`.
+
+## 19 de diciembre de 2026 · Piezas de siete dimensiones
+
+**Ruta A.** ¿Permite intercambiar una cara de siete dimensiones y sus enlaces alcanzar 1533? Los intentos con representantes del catálogo de Minamoto y tres caras fijas no mejoraron 1532. Son exploratorios. La siguiente comprobación es construir la cara y sus dos conjuntos de enlaces a la vez sin restringir la cara a ese catálogo.
+
+**Resultado lateral de nivel 1.** Dos grafos de 1532 contienen [cuatro caras de 304 en órbitas ausentes del catálogo](rutas/side-quest-caras-304.md). La comprobación cubre las 19 866 entradas. Es independiente del número de órbitas comunicado por el autor. El estudio en siete dimensiones queda aparcado.

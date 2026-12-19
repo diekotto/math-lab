@@ -69,3 +69,7 @@ Consulta del 19 de diciembre de 2026 con «1530», «1531», «1532», «fully f
 ## 1532 con cuadrados pares
 
 El 19 de diciembre de 2026 se buscaron «Q9», «1532», «320», «even squares», «C4-free», «non-odd» y «hypercube», y «Q8», «682» y «192» para la cara. La lista de [Bil812](https://github.com/Bil812/erdos86-q9-c4) conservada aquí tiene solo cuadrados impares. [Wang, teorema 1.4](https://arxiv.org/abs/2611.14906v1) trata esa familia. El [nuevo ejemplo del laboratorio](proofs/testigo-320.md) alcanza el mismo tamaño con 320 cuadrados pares. La búsqueda no permite afirmar que sea el primer ejemplo de 1532 fuera de la familia impar.
+
+## Catálogo de 304 aristas en siete dimensiones
+
+El 19 de diciembre de 2026 se consultó la [pregunta sobre las órbitas en la versión 5 de Minamoto](https://github.com/minamominamoto/c4free-hypercube/blob/main/c4free_hypercube_v5.tex#L3312-L3319). El [censo del autor](https://github.com/minamominamoto/c4free-hypercube/blob/main/q7_orbit_census.json) da 180 órbitas. Leímos las tres partes del catálogo completo y comprobamos sus huellas y el [histograma de cuadrados pares](rutas/side-quest-caras-304.md). No recalculamos la clasificación del autor. Las consultas «304-edge», «Q7», «orbits», «even squares», «Minamoto», «180» y «184» no permitieron establecer prioridad.
