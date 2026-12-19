@@ -75,7 +75,8 @@ Para repetir el control de Lean, en **una copia** del problema, ejecutar
 ~~~sh
 python3 -B experiments/generar_lean.py experiments/testigo_320.txt 1532
 cd lean
-lake build Hipercubo.Comprobacion
+lake build
+lake env lean Control1532.lean
 ~~~
 
-El generador de Lean reemplaza la lista de esa copia. El núcleo comprueba la longitud, el orden, la validez, la coherencia de las máscaras y la ausencia de cuadrados completos. El recuento por tipo se comprueba en Python. El [paso a un enunciado abstracto sobre grafos](../rutas/validar-1532.md) queda aparte.
+El generador de Lean reemplaza la lista de esa copia. El núcleo comprueba la longitud, el orden, la validez, la coherencia de las máscaras y la ausencia de cuadrados completos. El recuento por tipo se comprueba en Python. La [prueba en Lean](../review/2026-12-19-solucion.md) deduce que el grafo tiene 1532 aristas distintas del cubo y carece de ciclos simples de longitud cuatro.

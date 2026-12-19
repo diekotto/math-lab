@@ -819,3 +819,11 @@ Retiramos el puente 181 y colocamos los de 53 y 189. Quedan dos conflictos, $(49
 **Nivel 1.** Con Python 3.15.3, ejecutar `python3 -B experiments/puentes_169.py` desde esta carpeta. El [programa](experiments/puentes_169.py) comprueba los 4608 cuadrados, los vecinos comunes y el emparejamiento de 87 aristas frente a 169 puentes. En las dos parejas de 681, cada cara admite una sola adición. Al reponer cualquiera de ellas o las dos, los nuevos emparejamientos certifican un máximo de 168 puentes. La mejor reconstrucción sigue en 1532. Esto solo mide adiciones directas a estas parejas.
 
 **Siguiente comprobación.** Reconstruir ambas caras permitiendo sustituciones interiores. Con los 169 puentes prefijados, cada arista entre dos posiciones de puente puede aparecer en una cara como máximo. Verificar el total resultante antes de conservar un candidato.
+
+## 19 de diciembre de 2026 · Definición formal de la ruta A
+
+**Pregunta.** ¿Qué prueba exactamente el validador para una lista cualquiera? La [proposición abierta](lean/Hipercubo/Solucion.lean) es `RutaA := ∃ E, EsSolucion 1533 E`. El tamaño es un mínimo y el grafo se define mediante pares sin repetir en el cubo. La ausencia de ciclos simples de cuatro vértices se enuncia con la relación simétrica de adyacencia.
+
+**Nivel 1.** Para listas en orden estricto, `caracterizacion` prueba la equivalencia del validador con esa definición para cualquier umbral. La [revisión y los controles](review/2026-12-19-solucion.md) cubren la lista de Bil812, la de dieciséis y la de 320 cuadrados pares. Las tres dan 1532. Lean rechaza el recuento inflado a 1533 y cuatro listas defectuosas. El resultado depende solo de los axiomas habituales declarados en la revisión. Queda por comparar la formalización con otras existentes.
+
+**Estado de la construcción.** Los ensayos de reconstrucción con los 169 puentes no han mejorado el ejemplo de 1531. El máximo acreditado para la ruta sigue en 1532. Ninguno de estos ensayos establece el óptimo global. La próxima comprobación es construir a la vez dos caras y sus puentes permitiendo cambiar las posiciones que provocaban los dos conflictos. El objetivo sigue siendo una lista que satisfaga `EsSolucion 1533`.

@@ -1,6 +1,8 @@
 -- Generado por experiments/generar_lean.py a partir de experiments/bil812/edges_q9_1532.txt. No editar.
 namespace Hipercubo
 
+def declaradas : Nat := 1532
+
 /-- Las 1532 aristas de Bil812, como (menor, mayor) y en orden creciente. -/
 def aristas : List (Nat × Nat) := [
   (0, 1), (0, 2), (0, 4), (0, 16), (0, 32), (0, 128), (1, 9), (1, 17),

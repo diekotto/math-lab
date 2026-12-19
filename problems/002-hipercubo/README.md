@@ -21,6 +21,8 @@ La [tabla 1 de Zhou y colaboradores](https://arxiv.org/html/2611.27284v3) deja e
 
 ## Ruta A · Construir 1533
 
+La [definición en Lean](lean/Hipercubo/Solucion.lean) es `RutaA := ∃ E, EsSolucion 1533 E`. La [equivalencia del verificador con el enunciado](review/2026-12-19-solucion.md) está demostrada. La existencia a ese umbral sigue abierta.
+
 El [mejor grafo de la ruta](proofs/testigo-320.md) suma **682 + 682 + 168 = 1532** en el corte 2. El [intercambio de puentes](experiments/puentes_169.py) alcanza **681 + 681 + 169 = 1531** en otro grafo. Cada suma corresponde a una pareja concreta. Para ganar hay que lograr [682 + 682 + 169 o 682 + 681 + 170](rutas/construir-1533.md#plan-de-construcción) en la misma construcción, o entregar directamente al menos 1533 aristas válidas.
 
 ## Primera jugada

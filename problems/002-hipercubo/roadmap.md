@@ -2,7 +2,7 @@
 
 # Romper todos los cuadrados · Hoja de ruta
 
-**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--169-puentes-y-dos-conflictos) · [Enunciado](README.md) · [Antecedentes](literature.md)
+**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--definición-formal-de-la-ruta-a) · [Enunciado](README.md) · [Antecedentes](literature.md)
 
 ## 1. Elegir una ruta
 
@@ -14,7 +14,7 @@ El máximo está entre 1532 y 1534 según las [cotas de partida](literature.md#p
 | [B · Descartar 1534](rutas/descartar-1534.md) | La cota superior baja a 1533. | Resultados parciales |
 | [C · Descartar 1533](rutas/descartar-1533.md) | El máximo es 1532. También resuelve B. | Resultados parciales |
 | [D · Construir 1534](rutas/construir-1534.md) | Se alcanza la cota superior. También resuelve A. | Pendiente |
-| [E · Validar 1532 en Lean](rutas/validar-1532.md) | Una prueba formal conecta la lista conocida con el enunciado matemático. | Comprobaciones locales superadas |
+| [E · Validar 1532 en Lean](rutas/validar-1532.md) | Una prueba formal conecta la lista conocida con el enunciado matemático. | [Prueba local verificada](review/2026-12-19-solucion.md). Pendiente comparar antecedentes |
 | [F · Automatizar los certificados de puentes](rutas/certificar-puentes.md) | Otros pueden verificar el máximo para dos mitades dadas. | Nueve parejas de caras de Bil812 |
 
 A y C son incompatibles, igual que B y D. Si aparece una construcción que contradice una exclusión, auditar las dos antes de seguir. E y F tienen que justificar su aportación propia, incluso si funcionan perfectamente.
@@ -30,7 +30,8 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 - [x] 2026-12-19 · [Probar 616 parejas con una cara de 681 que ya no admite otra arista](journal.md#19-de-diciembre-de-2026--parejas-con-una-cara-de-681). Máximo de 167 puentes, faltan tres.
 - [x] 2026-12-19 · [Construir y comprobar 1532 con 320 cuadrados pares](proofs/testigo-320.md). En el corte 2 se alcanzan 682 + 682 + 168.
 - [x] 2026-12-19 · [Conseguir 169 puentes a costa de dos aristas interiores](journal.md#19-de-diciembre-de-2026--169-puentes-y-dos-conflictos). Total de 1531, con desequilibrio 24 en cada paridad para las dos parejas de 681.
-- [ ] **Siguiente jugada** · [Reconstruir simultáneamente las dos caras](rutas/construir-1533.md#plan-de-construcción) con los 169 puentes prefijados. Comprobar si ambas alcanzan 682.
+- [x] 2026-12-19 · [Formalizar la ruta A en Lean](review/2026-12-19-solucion.md) y demostrar que el verificador reconoce las soluciones en orden creciente. Control positivo con tres grafos de 1532 y negativo para el umbral de 1533.
+- [ ] **Siguiente jugada** · [Construir las dos caras y los puentes a la vez](rutas/construir-1533.md#plan-de-construcción). Variar las posiciones de los dos conflictos y verificar si el mismo grafo da 682 + 682 + 169 o 682 + 681 + 170.
 - [ ] [Comprobar y preparar la entrega de las 1533 aristas](rutas/construir-1533.md#cuándo-hemos-terminado).
 
 Los resultados sobre [descartar 1534](rutas/descartar-1534.md) y [descartar 1533](rutas/descartar-1533.md#resultados-parciales) tienen sus propias hojas de ruta. La [extensión de las dos direcciones](rutas/side-quest-dos-direcciones.md) queda en pausa.

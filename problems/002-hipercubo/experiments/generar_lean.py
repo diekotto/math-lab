@@ -25,6 +25,7 @@ mascaras = [hex(sum(1 << u for u, v in aristas if v - u == 1 << i)) for i in ran
 filas = [", ".join(f"({u}, {v})" for u, v in aristas[k:k + 8]) for k in range(0, len(aristas), 8)]
 texto = (f"-- Generado por experiments/generar_lean.py{fuente}. No editar.\n"
          "namespace Hipercubo\n\n"
+         f"def declaradas : Nat := {esperadas}\n\n"
          f"/-- Las {esperadas} aristas{autor}, como (menor, mayor) y en orden creciente. -/\n"
          "def aristas : List (Nat × Nat) := [\n  " + ",\n  ".join(filas) + "]\n\n"
          "/-- Una máscara por dirección: el bit `u` indica la arista entre `u` y `u + 2^i`. -/\n"
