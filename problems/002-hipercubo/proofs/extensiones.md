@@ -7,7 +7,7 @@ Llamamos *impar* a un grafo que elige uno o tres lados de cada cuadrado. Estos r
 **Teorema.** En una cara impar $A\subseteq Q_8$ con 682 aristas hay exactamente dos vértices de grado distinto de cinco o seis. Sus grados son cuatro o siete. El máximo de aristas de una extensión impar a $Q_9$ vale
 
 - **1532** si esos vértices son vecinos del cubo. Hay exactamente $1+q$ extensiones de ese tamaño, siendo $q$ el número de grados siete.
-- **1530** en otro caso. Los dos grados son cuatro.
+- **1530** en otro caso. Los dos grados son cuatro. La [clasificación del tercer nivel](rigidez-1530.md) da cuatro extensiones máximas a distancia tres y solo una a distancia cinco o siete.
 
 Fijamos la posición de $A$ y las etiquetas de los vértices. La distancia se mide en el cubo, aunque la arista no esté elegida.
 

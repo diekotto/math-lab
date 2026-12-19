@@ -745,3 +745,9 @@ El [manuscrito](paper/README.md) incorpora las restricciones de los cortes de 16
 **Nivel 1.** Quedan excluidas [todas las involuciones con algún vértice fijo, las traslaciones de peso uno o dos y el giro de siete bits](proofs/simetrias-fijas.md) para cualquier mejora de 1532. La última exclusión cuantifica el excedente del reparto de grados en los dos cuadrados fijos. Las pruebas no necesitan búsqueda. [Revisión y contraste de órbitas](review/2026-12-19-simetrias-fijas.md).
 
 **Alcance.** Con una simetría de orden dos que incluya desplazamientos sin puntos fijos hay que revisar qué aristas pueden intercambiar extremos. Quedan por estudiar las órbitas de un giro de cinco bits y, en general, los candidatos sin simetría. No se ha ampliado el barrido de cortes.
+
+## 19 de diciembre de 2026 · Las referencias de 1530
+
+**Nivel 1.** La [clasificación de los grafos impares de 1530](proofs/rigidez-1530.md) da tres tipos. Una doble inversión desde un único óptimo de 1532, dos grados nueve o dos grados ocho a distancia tres obtenidos del caso anterior. El argumento nuevo excluye dos soportes unitarios de dieciocho puntos por un recuento de caminos positivos de longitud tres.
+
+**Consecuencia en las caras.** Con dos excepciones de grado cuatro a distancia tres, cinco o siete en una cara impar de 682, el máximo impar de la extensión es 1530 y hay respectivamente cuatro, una o una extensiones. [Contraste con seis óptimos y cuatro testigos del tercer nivel](review/2026-12-19-1530.md). La comprobación de las extensiones usa los vectores módulo tres y cabe en unos segundos. No cubre la elección arbitraria de una cara opuesta con cuadrados pares.
