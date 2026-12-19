@@ -637,3 +637,11 @@ Con Python 3.15.3, `python3 -B experiments/contraste_rigidez.py` identifica los 
 **Nivel 1.** Para cada uno de los seis testigos y sus imágenes por simetrías del cubo hay que quitar aristas en al menos ocho direcciones para mejorar. La [prueba por cargas de cuadrados](proofs/dos-direcciones.md) también determina los empates con dos direcciones conservadas. Se comprobaron los 212 casos ordinarios y cuatro ramas excepcionales con `python3 -B paper/pairs.py` en cuatro segundos. [Revisión interna](review/2026-12-19-dos-direcciones.md). No se ha establecido la novedad.
 
 **Siguiente comprobación.** En un candidato de 1533 tomar una dirección de 169 o 170 aristas. Al menos una cara tiene 682. Estudiar las restricciones de la otra cara sin suponer la coincidencia con ninguno de los seis ejemplos.
+
+## 19 de diciembre de 2026 · Todos los impares de 1531
+
+¿Da más libertad partir de una arista menos? [Todo grafo impar de 1531](proofs/rigidez-1531.md) tiene un único vértice de grado cuatro. Invertir sus nueve aristas da el único óptimo impar del que procede por este cambio. El mismo lema sobre soportes módulo tres recupera la cota de Wang y la rigidez en 1532.
+
+**Nivel 1.** Prueba matemática y [contraste](review/2026-12-19-1531.md) mediante `python3 -B paper/levels.py`. En 84 inversiones se recuperó la lista inicial. Falta establecer la novedad.
+
+**Siguiente comprobación.** Usar la clasificación para limitar las modificaciones que pueden ganar desde un grafo impar cualquiera. Mantener el estudio de las caras de 682 con cuadrados pares.
