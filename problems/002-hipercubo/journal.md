@@ -621,3 +621,11 @@ Con Python 3.15.3, `python3 -B experiments/contraste_rigidez.py` identifica los 
 **Nivel 1.** [Revisión interna](review/2026-12-19-salidas.md) y [control de las tablas](experiments/contraste_salidas.py) con Python. Durante la revisión se detectó una posible duplicación de la cota de los vecinos en la tercera línea. El argumento de los signos con diferencia tres la corrige. Quedan pendientes la revisión de novedad y la verificación externa.
 
 **Siguiente comprobación.** En un candidato tiene que haber cuadrados pares paralelos en posiciones distintas incluso dentro de un bloque. Estudiar cómo se pueden distribuir los cuadrados con dos lados adyacentes, que no afectan directamente a la suma de las desviaciones cuadráticas.
+
+## 19 de diciembre de 2026 · Seis direcciones como mínimo
+
+¿Puede haber 1533 aristas si los cuadrados pares usan cinco direcciones? [No](proofs/cinco.md). Se clasificó la posición de los cuadrados pares en un bloque de cinco bits. Para cada patrón, dos identidades de las columnas verticales permiten sumar desigualdades locales. Cada clase da una cota estrictamente mayor que seis para la suma de las desviaciones de grado.
+
+**Nivel 1.** El [control independiente de los coeficientes](experiments/contraste_cinco.py) se ejecuta con `python3 -B experiments/contraste_cinco.py`. Las 4758 clases cubren 16 533 088 patrones. El mínimo entero fue 735 952 frente a 600 000. La [auditoría](review/2026-12-19-cinco.md) documenta la corrección del prototipo y el contraste de cobertura sin normalizar distancias. La dependencia externa es la cota de Zhou y colaboradores en dimensión ocho. La prioridad sigue pendiente.
+
+**Siguiente comprobación.** Investigar si se pueden controlar los términos mixtos cuando las columnas contienen cuadrados pares. La clasificación de patrones en cinco direcciones ya no basta y no se extrapola su coste a seis o más.

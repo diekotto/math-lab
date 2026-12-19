@@ -2,7 +2,7 @@
 
 # Romper todos los cuadrados · Hoja de ruta
 
-**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--direcciones-de-los-cuadrados-pares) · [Enunciado](README.md) · [Antecedentes](literature.md)
+**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--seis-direcciones-como-mínimo) · [Enunciado](README.md) · [Antecedentes](literature.md)
 
 ## 1. Elegir una ruta
 
@@ -41,7 +41,8 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 - [x] 2026-12-19 · [Limitar las desviaciones de grado](proofs/grados.md) sin simetría ni paridad. Con 1533 aristas al menos 448 vértices tendrían grado seis.
 - [x] 2026-12-19 · [Excluir los cuadrados pares confinados a cuatro direcciones](proofs/direcciones.md) combinando recuentos por dirección y paridades de grados.
 - [x] 2026-12-19 · [Excluir una alteración en las salidas de una cara cualquiera](proofs/salidas.md) desde cualquier grafo de cuadrados impares.
-- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Contrastar el límite de grados con la presencia de cuadrados pares paralelos y con la cantidad de lados elegidos en los cuadrados vecinos.
+- [x] 2026-12-19 · [Excluir los patrones de cinco direcciones](proofs/cinco.md). Las dos identidades de las columnas permiten comprobar las 4758 clases con aritmética entera.
+- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Estudiar los términos mixtos de las columnas cuando se permiten cuadrados pares en seis o más direcciones.
 
 Al explorar una idea lateral, anotar en el [diario](journal.md) qué paso de la ruta podría resolver y qué observación permitiría decidir si merece la pena seguir. Antes de ampliar el cálculo, estimar recursos con una muestra y proponer un límite de parada.
 
