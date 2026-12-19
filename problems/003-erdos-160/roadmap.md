@@ -25,19 +25,26 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 
 - [x] 2026-12-19 · [Contrastar los fallos para cada pareja](experiments/extremos.mjs) con el recuento directo, incluidos un control de ocho colores y listas dañadas.
 - [x] 2026-12-19 · [Ensayar otros interiores](journal.md#19-de-diciembre-de-2026--un-fallo). Queda un solo fallo en la mejor lista encontrada.
-- [ ] **Siguiente jugada** · Comparar la búsqueda de 79 con un control a ciegas sobre 78, tratando de escapar de los ejemplos bloqueados.
-- [ ] Registrar listas, semillas, tiempo y conflictos. Si reaparecen los mismos bloqueos, revisar qué cambios los provocan antes de ampliar la búsqueda. Estimar recursos y acordar un límite de parada antes de cualquier cálculo intensivo.
+- [x] 2026-12-19 · [Comparar con el control ciego sobre 78](journal.md#19-de-diciembre-de-2026--cambios-y-memoria). Las 480 repeticiones fallaron incluso a esa longitud, donde sabemos que existe solución.
+- [x] 2026-12-19 · [Conservar semillas, parámetros y finalistas](experiments/README.md) y [evitar repetir componentes agotadas](proofs/un-fallo.md#memoria-entre-puntos-de-partida).
 
 ## 3. Si la construcción se atasca
 
 - [x] 2026-12-19 · [Modelo SAT por parejas de colores](experiments/modelo.py) y contraste con enumeración directa en cuatro casos pequeños.
 - [x] 2026-12-19 · [Reparaciones conservando clases de color](proofs/plantillas.md). Los casos excluidos son restringidos.
+- [x] 2026-12-19 · [Cuatro filas necesarias, barrera de cinco fallos y distancia de al menos 18](proofs/un-fallo.md). Dos enumeraciones concuerdan en las cotas locales.
+- [x] 2026-12-19 · [Insertar en las cuatro variantes de 78 exige al menos 13 cambios](proofs/un-fallo.md#insertar-en-las-cuatro-variantes-de-78).
+- [x] 2026-12-19 · [Determinar el máximo impar bajo reflexión](proofs/reflexion.md) y su consecuencia para dos ventanas consecutivas de 78.
+- [x] 2026-12-19 · [Clasificar los 147 patrones de la columna de los extremos](proofs/columna.md) y localizar los 19 huecos bloqueados entre las finalistas.
+- [ ] **Siguiente jugada** · Buscar exteriores de 72 posiciones que satisfagan sus 684 filas y eviten los [bloqueos de la columna](proofs/columna.md#por-qué-se-atascan-las-dos-listas). Cuando se bloquee un hueco, prohibir la repetición de ese patrón de igualdades en los puntos implicados. Contrastar cada descarte con la enumeración directa en casos pequeños y completar las cinco filas internas. Antes de ampliar el cálculo, revisar el [presupuesto](journal.md#19-de-diciembre-de-2026--cierre-del-cálculo).
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.
 
 ## 4. Verificar y preparar la entrega
 
-- [x] 2026-12-19 · [Equivalencia en Lean para todo tamaño y toda paleta](lean/Erdos160/Problema.lean) y [control de la lista con un fallo](lean/Erdos160/Controles.lean).
+- [x] 2026-12-19 · [Equivalencia en Lean para todo tamaño y toda paleta](lean/Erdos160/Problema.lean) y [comprobación de las cuatro filas](lean/Erdos160/Restricciones.lean).
+- [x] 2026-12-19 · [Nota, revisión y reproducción desde el ZIP limpio](review/2026-12-19.md). La [prueba formal de reflexión](lean/Erdos160/Reflexion.lean) presupone la clasificación finita que se comprobó en C++.
+- [ ] Para la aportación sobre reflexión, revisar la clasificación con una persona, resolver autoría, novedad y licencia, y decidir si interesa un depósito reproducible. Cualquier envío requiere autorización expresa.
 
 - [ ] **Si encontramos una lista**, guardar las 79 cifras, verificar longitud, paleta y las 1001 progresiones sin depender del buscador. Demostrar en Lean que el verificador con índices desde cero refleja el enunciado desde uno, compilar el teorema y revisar sus axiomas. Justificar por separado la cota de seis si afirmamos el mínimo exacto.
 - [ ] **Si hay una exclusión**, auditar la cobertura completa y repetir la comprobación del certificado con un verificador independiente. Conservar también el ejemplo de ocho colores.

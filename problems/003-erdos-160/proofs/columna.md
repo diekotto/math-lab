@@ -46,6 +46,18 @@ Las cuatro juntas prohíben los siete colores. En B ocurre lo mismo en 53 con la
 
 Para producir un bloqueo mínimo se procesa una fila tras otra. Para cada uno de los 128 subconjuntos de colores se guarda la lista más corta de filas ya procesadas que prohíben exactamente ese conjunto. Añadir la fila siguiente solo requiere tomar la unión de las prohibiciones. Por inducción basta guardar una lista mínima por conjunto. Se comprueba por separado que cada posible color falla en al menos una fila del bloqueo devuelto. En estos exteriores hay 19 huecos bloqueados, tres por una terna monocroma y dieciséis por cuatro ternas. El programa imprime todos los certificados.
 
+## Qué bloqueos hay que recordar
+
+Sin ternas monocromas, construimos un grafo con los siete colores como vértices. Cada terna de dos colores aporta una arista entre ellos. Las ternas de tres colores no aportan aristas. El hueco está bloqueado exactamente cuando el grafo no tiene vértices aislados.
+
+**Lema.** Si un conjunto de ternas bloquea el hueco y ninguna se puede quitar, o bien es una sola terna monocroma, o bien su grafo es una unión disjunta de estrellas que cubre los siete colores.
+
+En efecto, no puede haber dos copias de una arista. Cada arista tiene al menos un extremo de grado uno, pues en otro caso se podría quitar sin dejar vértices aislados. Una componente conexa no puede tener dos vértices de grado mayor que uno, ya que el primer paso de un camino mínimo entre ambos los uniría o llevaría a otro vértice de grado al menos dos. Luego cada componente es una estrella, incluida la de una sola arista. Recíprocamente, quitar cualquier arista de una estrella aísla una hoja.
+
+Las únicas particiones de siete en tamaños de componentes de al menos dos son $3+2+2$, $4+3$, $5+2$ y $7$. Dan respectivamente cuatro, cinco, cinco y seis aristas. El argumento vale para cualquier número de colores ajustando la suma.
+
+Esto permite guardar como prohibición el patrón de igualdades de los puntos exteriores de un bloqueo, incluidas las igualdades **entre** ternas. Si reaparece en los mismos puntos tras renombrar colores, se vuelven a prohibir los siete. Guardar solo la forma del grafo sin comprobar los colores que coinciden entre ternas podría provocar descartes incorrectos.
+
 ## Reproducción
 
 ```bash

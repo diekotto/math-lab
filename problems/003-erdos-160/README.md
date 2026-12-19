@@ -4,7 +4,13 @@
 
 19 de diciembre de 2026 · [Hoja de ruta](roadmap.md) · [Diario](journal.md) · [Fuentes](literature.md) · [Ficha de Erdős 160](../../research/erdos/problems/0160.md#valoración)
 
-**Partida en curso.** [Hipótesis y controles](hypotheses.md) · [Estado de la investigación](roadmap.md)
+**Partida en curso.** [Hipótesis y controles](hypotheses.md) · [Experimentos](experiments/README.md) · [Revisión interna](review/2026-12-19.md)
+
+**El caso libre sigue abierto.** Dos [listas de 79 con siete colores](proofs/un-fallo.md) aciertan 1000 de 1001 progresiones. Una solución tendría que cambiar al menos 18 posiciones de cada una. Si se parte de las cuatro variantes de 78 ya publicadas, cualquier inserción exige al menos 13 cambios de las cifras antiguas.
+
+**Resultado parcial exacto.** Si leer la lista al revés equivale a renombrar los colores, la mayor longitud impar con siete colores es **71**. Hay tres formas de conseguirla. En 79 con esa condición hacen falta **ocho**. [Prueba en español](proofs/reflexion.md) · [Nota en inglés](paper/reflection.tex) · [Cómo reproducirla](paper/README.md).
+
+Desde esta carpeta, `bash paper/verify.sh` reproduce la clasificación mediante dos enumeradores y comprueba la parte formal con Lean y con-ron. La clasificación completa sigue fuera de Lean. Para repetir solo las comprobaciones de las listas simétricas basta `node experiments/reflexion.mjs`.
 
 ## Cómo se juega
 

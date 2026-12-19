@@ -67,3 +67,11 @@ El [verificador independiente](experiments/verificar.mjs) rechaza esta lista. En
 **Pregunta.** ¿Qué patrones en 1, 14, 27, 40, 53, 66 y 79 merecen explorarse? La [reducción a 684 filas exteriores, 312 cruces y cinco internas](proofs/columna.md) da 147 clases posibles tras renombrar e invertir. **Nivel 1.** Dos recuentos concuerdan. Las 113 finalistas ocupan 63 clases y una tiene la columna inválida. El control de ocho colores sí se completa.
 
 Ninguno de los 113 exteriores admite solución al cambiar solo la columna. Los 12 que satisfacen todas las filas exteriores reúnen 19 huecos bloqueados. Se guardó la [regla para producir certificados mínimos](experiments/columna.mjs). El ensayo dirigido sobre las 84 clases ausentes consumió 17,42 s de CPU y dejó como mínimo tres fallos. Ensayar una clase no la descarta. El buscador sigue reproduciendo las listas A y B con las semillas originales.
+
+## 19 de diciembre de 2026 · Cierre del cálculo
+
+**Presupuesto.** El registro local suma 1654,73 s de CPU (27 min 35 s redondeados) entre búsquedas, SAT y comprobaciones medidas, incluida la repetición desde el paquete limpio. El contador comenzó tras los primeros tanteos breves. Se reservó margen para ellos y para los controles auxiliares. Se respetaron los 30 minutos de búsqueda y SAT, con las ejecuciones en serie en un núcleo. Sin AWS ni gasto externo, sin procesos pendientes. No extrapolamos un plazo de solución a partir de los fallos, visto el control ciego de 78.
+
+**Balance.** El caso de 79 con siete colores sigue pendiente. La [nota del máximo impar con reflexión](paper/README.md) está comprobada localmente, nivel 1. La [revisión interna](review/2026-12-19.md) distingue el recuento en C++ de las deducciones en Lean. No se envió a una plataforma ni se contactó con especialistas. La [revisión bibliográfica](literature.md#búsqueda-del-resultado-parcial) no acredita prioridad.
+
+**Al retomar.** Cada bloqueo mínimo de un hueco se explica mediante una terna monocroma o una [unión de estrellas](proofs/columna.md#qué-bloqueos-hay-que-recordar). En la [siguiente jugada](roadmap.md#3-si-la-construcción-se-atasca), reutilizar esas prohibiciones al construir las 72 posiciones exteriores y contrastar la cobertura en casos pequeños. Las 147 clases de la columna siguen abiertas.

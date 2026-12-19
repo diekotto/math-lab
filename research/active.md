@@ -4,9 +4,9 @@
 
 **¿Bastan siete colores para que cada progresión aritmética de cuatro términos entre 1 y 79 tenga al menos tres colores?** Ganamos con una lista válida o con una prueba de imposibilidad. El problema general queda fuera de esta partida.
 
-**[Primer ensayo](../problems/003-erdos-160/roadmap.md#1-comprobar-el-punto-de-partida)** · Reproducir la extensión publicada de 77 a 78 y contrastar el método de los extremos con una comprobación independiente.
+**[Caso libre en curso](../problems/003-erdos-160/roadmap.md#3-si-la-construcción-se-atasca).** Las [dos mejores listas](../problems/003-erdos-160/proofs/un-fallo.md) dejan un fallo entre 1001. La [clasificación bajo reflexión](../problems/003-erdos-160/proofs/reflexion.md) da máximo impar 71 y mínimo ocho en 79 con esa simetría. [Nota y verificación](../problems/003-erdos-160/review/2026-12-19.md) pendientes de revisión humana.
 
-**Obstáculo.** La lista de 78 tiene el mismo color en 7, 31 y 55. Añadir 79 por la derecha siempre falla. El [plan de los dos extremos](../problems/003-erdos-160/roadmap.md#2-dejar-libres-los-dos-extremos) deja cambiar las 77 posiciones interiores.
+**Obstáculo.** Al dejar libres siete posiciones, 12 exteriores de 72 pasan sus 684 filas pero bloquean al menos un hueco. Al retomar, buscar exteriores que eviten esas [configuraciones de colores](../problems/003-erdos-160/proofs/columna.md). [Tanda local terminada](../problems/003-erdos-160/journal.md#19-de-diciembre-de-2026--cierre-del-cálculo). Sin AWS.
 
 ## En pausa · 002 · Romper todos los cuadrados
 
