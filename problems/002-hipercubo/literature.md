@@ -57,3 +57,7 @@ Nueva consulta del 19 de diciembre de 2026 con «C4-free», «1533», «682», �
 ## Grados y compensación
 
 Consulta del 19 de diciembre de 2026 con «C4-free», «square-free», «9-cube», «1533», «1534», «degree», «imbalance» y «even squares». El recuento de estrellas en caras de dimensión tres usa el lema 2.3 de [Zhou y colaboradores](https://arxiv.org/abs/2611.27284v3). El [argumento local](proofs/grados-altos.md) combina los recuentos en dos puntos vecinos. La [cota sobre la compensación](proofs/compensacion.md) usa además el máximo en dimensión ocho. No se encontró una enunciación previa de estas dos restricciones en las fuentes consultadas. No se presupone prioridad.
+
+## Direcciones con cuadrados transversales impares
+
+El 19 de diciembre de 2026 se volvió a buscar «Q9», «1533», «1534», «C4-free», «binary projection», «directions», «support», «spin» y «symmetry». La cota de [Zhou y colaboradores](https://arxiv.org/abs/2611.27284v3) se usa al restringir los recuentos en cada dirección. La [proyección binaria](proofs/proyecciones.md) y la [identidad entre columnas](proofs/siete-direcciones.md) se aplican cuando todos los cuadrados que usan ciertas direcciones son impares. [Wang](https://arxiv.org/abs/2611.14906v1) trata la hipótesis de que lo sean todos los cuadrados. La búsqueda no identificó un precedente exacto de las dos cotas condicionales. No establece prioridad.

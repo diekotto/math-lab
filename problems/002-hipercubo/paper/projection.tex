@@ -1,0 +1,124 @@
+\section{Projections along directions with only odd squares}\label{sec:projection}
+
+Call a direction \emph{inactive} if every square involving it is odd. This is a condition on the squares crossing a cut. The squares inside the two facets are unrestricted.
+
+\begin{theorem}\label{th:projection}
+Let $G\subseteq Q_9$ be square-free. Write $Z$ for the number of empty squares and $O$ for the number with two opposite edges.
+\begin{enumerate}
+\item If $m=1534$ and $Z\le O+1$, at most one direction is inactive. If $Z\le O$, an inactive direction has $172$ edges and the two ends of each cube edge in that direction have degrees of the same parity.
+\item If $m=1533$ and $Z\le O$, at most two directions are inactive.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Binary projections}
+Write $y=6\one-d$, $V=\sum_x y_x^2=6\Delta+2Z-2O$, and $K_n$ for ordinary cube adjacency in dimension $n$. An inactive direction $i$ has $p_i$ joining edges with indicator $b_i$ on $Q_8$. Write $J_i$ for the positions where the sum of the two values of $y$ is odd. Summing the eight odd squares through a joining position gives, over the binary field,
+\[
+ \one_{J_i}=K_8 b_i,\qquad K_8\one_{J_i}=0.
+\]
+Indeed the joining position itself occurs eight times, each neighbouring one once, and each incident internal edge once. The $128$ squares in directions $i,j$ have a total of $p_i+p_j$ edges. Thus all direction counts have the parity of $m$.
+
+For a facet $F$ perpendicular to any direction $j$, the bound of~\cite{zhou} gives
+\begin{equation}\label{eq:facey}
+ \sum_{x\in F}y_x=1536-2e(F)-p_j\ge172-p_j,\qquad p_j\ge172-\Delta.
+\end{equation}
+Read $b_i(x)$ by dropping bit $i$. For an inactive $i$ let $B_i$ comprise all vertices projecting to even weight, and $t$ count the chosen joining positions of odd weight. Then
+\begin{equation}\label{eq:projection}
+ \sum_{b_i(x)=0}y_x=512+\Delta-3p_i,\qquad
+ \sum_{x\in B_i}y_x=2t-p_i+\Delta .
+\end{equation}
+To see this, half the total signed internal degree at a pair with values $y_0,y_1$ is $2-y_0-y_1$ if chosen, $4-y_0-y_1$ otherwise. Between like positions the two internal signs cancel, while between unlike positions they agree. Thus the sum of the first expression over chosen positions equals the sum of the second over missing positions. One can also restrict the first sum to even positions and the second to odd ones. These two equalities give~\eqref{eq:projection}.
+
+Every binary vector in the kernel of $K_8$ has weight divisible by four on each parity class. Indeed every such vector is an image. Cut in one direction, copy its values on one facet to the opposite facet and put zero elsewhere. Applying $K_8$ recovers the first facet, which determines the rest by the kernel equation, since $K_8^2=0$. Each column has weight eight and two columns meet in zero or two places, proving the divisibility by addition.
+
+\begin{lemma}\label{lem:projection}
+A nonempty support in a single parity class in this kernel, of size at most fourteen, is the neighbourhood of one vertex or the symmetric difference of the neighbourhoods of two vertices at distance two.
+\end{lemma}
+\begin{proof}
+Its size $s$ is at most twelve by divisibility. Let $b$ be the smallest of its sixteen facet counts, so $1\le b\le6$. The $b$ points determine the opposite facet by $K_7$. Counting unique neighbours as in Section~\ref{sec:balance} gives $s\ge b(8-b)$. For $b=1$ we get one column, and for $b=2$ two columns which must intersect. Only $b=6$ remains, with equality. A split into parts of sizes at least two in the seven-cube improves the bound by at least $2\cdot2\cdot4-12=4$ by~\eqref{eq:split}. In the disjoint case equality requires six units after translation. Their image consists of the six pairs containing the seventh bit, giving a facet count of two in any of the first six directions.
+\end{proof}
+
+\subsection{The case of 1534 edges}
+Here $V\le14$ and $\sum y=4$. For an inactive $i$ one parity of $J_i$ is empty, since each nonempty part needs eight points. Thus $b_i$ on the parity mapping to the empty part has weight divisible by four. Since $p_i$ is even, the other weight is even too. A sum of an even number of columns cannot be a single column. Indeed the binary vector sum of the positions in any column is the all-ones vector.
+
+Consequently $J_i$ is empty, in which case $4\mid p_i$ and $p_i=172$ by~\eqref{eq:facey}, or it has twelve points. In the latter case translate one of the two centres to zero. On the six coordinates where the centres agree each projected point has weight one. Writing $r(x)$ for weight on these six coordinates, we have
+\[
+  \sum_x r(x)y_x\ge 6\cdot2-4=8
+\]
+by~\eqref{eq:facey} since $\sum_j(p_j-170)=4$. If $V\le12$ all the nonzero weights lie above these points, giving only four.
+
+Now suppose $i,j$ are both inactive. If $J_i$ is empty the odd weights of $y$ are paired in direction $i$, forcing $J_j$ empty as well, since it cannot contain adjacent points. If both have twelve points, partition into squares in directions $i,j$. Each projection has at most one point per square by parity. Thus twelve squares have one or three odd weights, and in each other square all four weights have the same parity. As $V\le14$, only unit weights are possible off zero, with at most one triple. In each of the twelve squares choose a marked vertex projecting onto $J_i$. It has $r=1$, and the at most two additional marked vertices satisfy $|r-1|\le1$. This gives $\sum ry\le6$, a contradiction.
+
+If both projections are empty then $p_i=p_j=172$ and all other directions have $170$ edges. In each of the same squares all four weights have like parity. Each square therefore costs a multiple of four in $V$, so at most three have nonzero weights. Give these squares the integer labels half their respective weight sums. The labels sum to two and on either side of every other direction sum to one by~\eqref{eq:facey}. Hence the labels are $1,1$ or $1,1,0$. Indeed with three distinct positions at least two are isolated by some coordinate and have label one.
+
+In each of $i,j$ the missing positions must account for a sum of $-2$ by~\eqref{eq:projection}. A square labelled one cannot contribute negatively. Its two parallel pairs would have sums at most $-2$ and at least four, costing at least ten units of $V$ before counting the other square, whereas $V$ is a multiple of four at most twelve. Hence a square labelled zero must contribute negatively in both directions. Its cost is four, so its two negative units would have to be adjacent in both directions. This proves part 1.
+
+\subsection{The case of 1533 edges}
+Here $V\le18$ and the weight sum on each parity class is three. There are at most six negative units, counted with multiplicity. Suppose three directions are inactive, and write $Q_9=Q_6\times Q_3$ with those directions vertical. For each of them, \eqref{eq:facey} and \eqref{eq:projection} give
+\[
+  p_i\in\{169,171,173\}.
+\]
+Each $J_i$ occupies exactly one parity. Odd $p_i$ excludes an empty projection. If both parts were nonempty, one would be a sum of evenly many columns and need at least twelve points by Lemma~\ref{lem:projection}, leaving fewer than eight for the other. Translate so all $J_i$ have odd parity. Flipping one vertical bit reverses the other two projection parities and flipping a horizontal bit reverses all three. Now $4\mid t$ in~\eqref{eq:projection}, whence
+\begin{equation}\label{eq:mod8}
+  \sum_{x\in B_i}y_x\equiv3-p_i\pmod8.
+\end{equation}
+
+Mark the odd entries of $y$. In each vertical column number the positions from $0$ to $7$ by their three bits and group them into levels by weight. A pair projecting to even weight must have equal marks. In a column of even horizontal parity this identifies the marks in levels zero and one and those in levels two and three. In an odd column it identifies all six marks in the two middle levels. Define the following subsets of $Q_6$.
+\begin{itemize}
+\item $U$ consists of even columns with unequal marks on the two groups.
+\item $A,C$ consist of odd columns with the mark at $0,7$, respectively, differing from the common middle mark.
+\end{itemize}
+In $J_i$ the remaining vertical bits are $01,10$ over $U$, $00$ over $A$ and $11$ over $C$. Reading $K_8\one_{J_i}=0$ gives, in binary notation,
+\[
+  K_6\one_A=K_6\one_C=0,\qquad \one_A+\one_C=K_6\one_U .
+\]
+Both $|A|,|C|$ are even by summing over a facet. The number of marks on a facet with vertical bit one is odd by~\eqref{eq:facey} and has parity $|U|+|C|$. Thus $|U|$ is odd. Also $4|U|+|A|+|C|\le18$. If $|U|=3$, its three neighbourhoods have binary sum of weight at least ten. The weight is $18-4P+4R$, where $P$ counts pairs at distance two and $R$ counts common neighbours of all three. If $P=3$ there is a common neighbour. Thus $|U|=1$.
+
+Move this even column to the origin and if necessary complement the three vertical bits together to mark precisely $0,1,2,4$ there. This preserves the projection parities. The symmetric difference $A\triangle C$ is the six neighbours of the origin in $Q_6$. If both sets are nonempty each has at least six points by the unique-neighbour bound in dimension six. Equality requires a neighbourhood by~\eqref{eq:split} and the disjoint case as before. Two neighbourhoods cannot meet in three places, so $|A|+|C|=14$. All weights off zero are units, and outside the origin column they occur only at positions $0,7$ in odd columns.
+
+If one set is empty the minimum pattern consists of a common endpoint $e=0$ or $7$ marked in each of the six neighbouring columns, in addition to the four marks over the origin. There are three possibilities.
+\begin{enumerate}
+\item Add a full column of eight marks.
+\item Replace one neighbouring mark by the other seven positions of its column.
+\item Keep the ten marks, start with unit weights on them, and allow at most two corrections by $\pm2$ anywhere.
+\end{enumerate}
+Indeed complementing all marks in a single column costs six or eight extra units outside the origin. An entry of magnitude three costs eight extra units and an even nonzero entry costs at least four. Thus the first two cases only permit unit nonzero weights.
+
+\subsection{An identity on the vertical columns}
+Let $H$ sign the edges of $Q_3$ in direction $i$ by $(-1)^{\sum_{j<i}v_j}$ at $v$, and let $T$ be diagonal with entries $(-1)^{|v|}$. Thus $H^2=3\id$ and $HT=-TH$. In each column $x$ choose a vector $s_x$ of eight signs converting the vertical signs to $H$ by switching. This is possible by oddness of the vertical squares and path independence. All mixed squares are odd too, so after switching the block between neighbouring columns is $R_{xz}T$ for a signing $R$ of $Q_6$.
+
+Write $S,Y$ for the matrices with columns $s_x$ and $Y_x=y_x\odot s_x$, respectively, using entrywise multiplication by the eight weights of column $x$. Put $D=T(3\id-H)$. The signed degree equation becomes
+\[
+  S R=D S-2T Y,\qquad D^2=6\id,\qquad DT=3\id+H=L.
+\]
+Use subscripts $0,1$ for even and odd horizontal parity. With $R_{01}$ the corresponding block of $R$, multiplying twice gives
+\[
+ S_0(R_{01}R_{01}^{\T}-6\id)S_0^{\T}
+ =-2LY_0 S_0^{\T}-2T Y_1 S_1^{\T}D^{\T}+4T Y_1Y_1^{\T}T .
+\]
+The left side and the last summand are symmetric. Writing $a\wedge b=ab^{\T}-ba^{\T}$, we obtain
+\begin{equation}\label{eq:wedge}
+ \sum_{x\ \mathrm{even}} L Y_x\wedge s_x+
+ \sum_{x\ \mathrm{odd}} T Y_x\wedge LT s_x=0.
+\end{equation}
+In an odd column a weight at $e$ affects only row and column $e$ of its term.
+
+\subsection{The finite check and the last cases}
+Delete from~\eqref{eq:wedge} the rows and columns of the free endpoints in odd columns. If both endpoints occur this leaves only the origin column. If only $e$ is deleted, we retain that column and the additional terms listed above. The program \texttt{wedge.py} tries all $16$ sign choices for the four weights at the origin column, and all $128$ vertical sign vectors up to negation. For an additional column it likewise tries all weights and signs. Two corrections may use independent signs even in the same column. For $e=0$ in the correction case we also require that the weights on global even parity sum to three, since the six neighbouring marks then have odd parity. For $e=7$ we omit this constraint.
+
+We pack the strictly upper triangular entries as coefficients in base $128$. The absolute values in any tested sum are at most $36$, so zero can be tested exactly. For two corrections we test their sums for membership in the set of negated values of the origin column. The following counts are of unordered correction pairs in the last two rows. A zero in any row means no cancellation.
+\[
+\begin{array}{lr}
+\text{Both endpoints free}&0\\
+\text{Eight marks in an extra column of either parity}&0\\
+\text{Seven marks in a neighbouring column}&0\\
+\text{Corrections with }e=7&0\\
+\text{Corrections with }e=0&11
+\end{array}
+\]
+Denote a correction by $(p,v,a)$, adding $a$ at position $v$ in a column of parity $p$. Ten pairs consist of $(0,0,2)$ with either no other correction, the same correction, $(1,0,\pm2)$ or $(0,j,\pm2)$ for $j=1,2,4$. The last is $(0,7,2)$ with $(1,7,2)$.
+
+In the first ten choose a vertical direction $i$ different from that of $j$ if the latter occurs. Let $a_i=\pm1$ be the initial weight of the vertical neighbour of the origin along $i$. The origin and corrections on global even parity sum to three and all project to even parity. Only $a_i$ contributes in addition to these in $B_i$. Thus $3+a_i\equiv3-p_i\pmod8$, forcing $a_i=-1$ and $p_i=169$. But the facet with bit $i$ one sums to $-1$ and needs at least three by~\eqref{eq:facey}.
+
+In the last pair the origin has weight one. For each $i$ only one correction enters $B_i$, so its sum is again $3+a_i$. All three $a_i$ are negative and all three $p_i$ equal $169$. Among the six horizontal neighbours of the origin five have weight one and one has weight minus one, by the sum on odd parity. Each $J_i$ is the neighbourhood of zero, so adding the indicator of zero to $b_i$ modulo two gives a kernel vector of weight divisible by four. Thus the three vertical edges at the origin are chosen.
+
+There are ten positive units. By~\eqref{eq:projection} missing positions in each vertical direction must have weight sum eight. The origin already uses one positive unit on a chosen position, so at most one negative unit can lie on missing positions in that direction. In the three vertical squares through the origin exactly three distinct edges are missing, each incident with a negative neighbour. This uses all the allowance. Therefore the five positive horizontal neighbours lack all vertical edges. The origin has degree five and uses two horizontal directions. On each horizontal edge towards a positive neighbour the mixed squares have just one vertical edge, so their two horizontal signs agree. Thus every vertical neighbour of the origin has at most three horizontal edges, allowing a change towards the negative neighbour. Its degree is at most six but should be seven. This proves part 2.
