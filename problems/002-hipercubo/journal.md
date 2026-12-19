@@ -713,3 +713,11 @@ El [manuscrito](paper/README.md) incorpora las restricciones de los cortes de 16
 **Nivel 1.** Al sumar los signos de los caminos de dos pasos, cada cuadrado par aporta una unidad con signo en cada esquina. [Con 1533 aristas, la suma de valores absolutos en cada clase de paridad es al menos ocho](proofs/compensacion.md). Con 1534 es al menos doce. Una [construcción de 1528 con 320 cuadrados pares](review/2026-12-19-compensacion.md) da cero en cada vértice. La prueba combina los vecinos únicos del soporte módulo tres de las desviaciones de grado con la cota de 682 por cara. Se comprobaron los signos directamente en los cuadrados y el lema de vecinos en las cinco primeras dimensiones.
 
 **Siguiente comprobación.** Relacionar el desequilibrio con los grados en las aristas ausentes. La descomposición en cuatro caras impares de dimensión siete deja margen en la primera desigualdad de normas. Falta aprovechar la compatibilidad de los puentes.
+
+## 19 de diciembre de 2026 · Los grados siete, ocho y nueve
+
+**Nivel 1.** Una arista ausente desde un grado siete que solo tenga vecinos elegidos de grado al menos seis satura 28 ternas al contar estrellas en el otro extremo. [La cuenta](proofs/grados-altos.md) fuerza un grado inferior a seis en tres pasos o un cuadrado de lados opuestos junto a un vecino. El [control de radio dos](review/2026-12-19-grados-altos.md) demuestra que la distancia importa. Se obtuvo el argumento al investigar 323 casos exploratorios y se eliminó la dependencia del cálculo.
+
+**Con 1534 aristas** no hay grado nueve por el excedente no utilizable en el reparto entre cuadrados. Un grado ocho requiere más cuadrados vacíos que de lados opuestos. Si no hay ninguno de esos dos tipos quedan solo los perfiles $(0,8,500,4)$ y $(1,5,503,3)$, contando grados cuatro a siete. Son restricciones y no ejemplos.
+
+**Siguiente comprobación.** Relacionar las posiciones de estos grados con las caras de 682 que se necesitan en varias direcciones a la vez. Sigue abierta la mejora de 1532.

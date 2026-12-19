@@ -1,0 +1,18 @@
+# Revisión · Estrellas y grados altos
+
+**Referencia.** [Prueba](../proofs/grados-altos.md). El lema local de grado siete no presupone una densidad. La parte de 1534 que descarta el grado nueve usa el reparto específico de dimensión nueve. La lista de dos perfiles usa además la cota externa para $Q_8$ y la exclusión de cuadrados vacíos y de lados opuestos.
+
+## Puntos en los que se podría perder un caso
+
+- **Dirección ausente.** En la cuenta de parejas sobre $R$, si las dos direcciones faltan en la base y también faltan ambos lados lejanos hay que restituir una unidad. Con una sola dirección ausente la corrección por dos lados opuestos tiene signo negativo. Los cuadrados de dos lados contiguos no generan corrección en esta cuenta.
+- **Ternas ya ocupadas.** Partiendo de una dirección ausente de un grado siete con todos sus vecinos elegidos de grado al menos seis, las siete parejas por esa dirección se obtienen por saturación en el vértice de grado siete. Los otros centros no pueden ocupar una sola terna que contenga esa dirección, incluso si hay cuadrados de dos lados opuestos en la zona.
+- **Radio.** No bastan dos pasos en la afirmación local. El ejemplo de 223 aristas del control tiene el origen de grado siete, grado seis en los 45 puntos a distancia uno o dos y ningún cuadrado vacío ni de lados opuestos por el origen o por sus vecinos. A distancia tres el grado es como máximo tres. Se obtuvo fijando el torneo cíclico de siete puntos con saltos $1,2,3$ y resolviendo las restricciones locales en las dos primeras capas. La máscara incluida permite comprobarlo sin el solucionador. No se afirma que el ejemplo tenga una extensión de 1533.
+- **Igualdad en el reparto.** Al descontar las tres unidades del origen de grado nueve no se altera ninguna incidencia del reparto. El razonamiento que descarta la igualdad usa los cuadrados vacíos, las aristas ausentes en ellos, las de enfrente en los de lados opuestos y la falta de pérdidas entre esos vértices. Ninguno puede ser el origen.
+- **Sin gasto doble.** En el caso de nueve unidades de diferencia entre cuadrados vacíos y de lados opuestos, cada cuadrado vacío por un vecino del origen sin vecino de grado cinco a través de una ausencia tiene una sola esquina con cuatro ausencias. No hay en él reserva por una arista especial y no puede contener a otro vecino del origen. Si se descuenta una incidencia perdida de un vértice no se necesita contar además un excedente en sus cuadrados.
+- **Perfiles.** La suma de los déficits de las dieciocho caras de 1534 es cuatro. Si un grado cuatro exige que las cuatro direcciones que elige tengan más de 170 aristas, no sobra ningún déficit. Por ello las cuatro direcciones quedan fijadas simultáneamente para cualquier otro grado cuatro.
+
+## Reproducción
+
+Ejecutar `python3 -B paper/stars.py` desde la carpeta del problema. Revisa las identidades de vecinos, parejas y ternas en todos los vértices de nueve grafos. Ensaya directamente los ocho patrones de multiplicidades con la misma multiplicidad en las dos ausencias que tocan al vecino del origen. Los precios se calculan con fracciones exactas y se permite en cada lado lejano hasta una parte reducida. Para las tablas originales se conserva `python3 -B experiments/contraste_grados.py`.
+
+Durante la exploración se ensayaron también 323 patrones locales con simetrías reducidas. Ninguna conclusión de la [prueba](../proofs/grados-altos.md) depende de esa enumeración. La restricción local deja abierta la posibilidad de tener un cuadrado de lados opuestos junto a un vecino. Una prueba por búsqueda que los permita libremente no llegó a completarse en la muestra breve y se detuvo.

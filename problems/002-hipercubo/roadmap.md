@@ -51,7 +51,8 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 - [x] 2026-12-19 · [Construir una cara de 682 con veinte cuadrados pares](proofs/veinte.md) y subir a 22 o 17 los mínimos requeridos en una de las caras de 682 o 681, respectivamente.
 - [x] 2026-12-19 · [Excluir siete direcciones con una cara impar en cada una](proofs/siete-caras.md). La prueba permite cambios arbitrarios alrededor de [varios cuadrados separados](proofs/siete-caras.md#6-varios-cuadrados-separados).
 - [x] 2026-12-19 · [Acotar el desequilibrio en cada clase de paridad](proofs/compensacion.md) y construir un ejemplo de 1528 con 320 cuadrados pares que se compensan.
-- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Combinar la restricción de los vecinos únicos con las de los grados de los extremos de las aristas ausentes.
+- [x] 2026-12-19 · [Excluir el grado nueve con 1534 y acotar el entorno de cualquier grado siete](proofs/grados-altos.md). Con 1534 y sin cuadrados vacíos ni de lados opuestos quedan solo dos perfiles de grados.
+- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Cruzar las restricciones locales de grados con la posición de las caras de 682 en varias direcciones.
 
 Al explorar una idea lateral, anotar en el [diario](journal.md) qué paso de la ruta podría resolver y qué observación permitiría decidir si merece la pena seguir. Antes de ampliar el cálculo, estimar recursos con una muestra y proponer un límite de parada.
 
