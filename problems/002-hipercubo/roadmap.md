@@ -2,7 +2,7 @@
 
 # Romper todos los cuadrados · Hoja de ruta
 
-**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--1532-con-320-cuadrados-pares) · [Enunciado](README.md) · [Antecedentes](literature.md)
+**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--169-puentes-y-dos-conflictos) · [Enunciado](README.md) · [Antecedentes](literature.md)
 
 ## 1. Elegir una ruta
 
@@ -19,7 +19,9 @@ El máximo está entre 1532 y 1534 según las [cotas de partida](literature.md#p
 
 A y C son incompatibles, igual que B y D. Si aparece una construcción que contradice una exclusión, auditar las dos antes de seguir. E y F tienen que justificar su aportación propia, incluso si funcionan perfectamente.
 
-## 2. Recolocar una mitad
+<a id="2-recolocar-una-mitad"></a>
+
+## 2. Construir 1533 aristas
 
 **[Ruta A · Construir 1533](rutas/construir-1533.md)**
 
@@ -27,7 +29,8 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 - [x] 2026-12-19 · [Comprobar seis testigos de 1532](proofs/dos-direcciones.md) y [construir una cara de 682 con veinte cuadrados pares](proofs/veinte.md).
 - [x] 2026-12-19 · [Probar 616 parejas con una cara de 681 que ya no admite otra arista](journal.md#19-de-diciembre-de-2026--parejas-con-una-cara-de-681). Máximo de 167 puentes, faltan tres.
 - [x] 2026-12-19 · [Construir y comprobar 1532 con 320 cuadrados pares](proofs/testigo-320.md). En el corte 2 se alcanzan 682 + 682 + 168.
-- [ ] **Siguiente jugada** · [Variar el cambio por capas](rutas/construir-1533.md#plan-de-construcción) para ganar una arista. Comprobar el total y el [desequilibrio necesario](proofs/compensacion.md).
+- [x] 2026-12-19 · [Conseguir 169 puentes a costa de dos aristas interiores](journal.md#19-de-diciembre-de-2026--169-puentes-y-dos-conflictos). Total de 1531, con desequilibrio 24 en cada paridad para las dos parejas de 681.
+- [ ] **Siguiente jugada** · [Reconstruir simultáneamente las dos caras](rutas/construir-1533.md#plan-de-construcción) con los 169 puentes prefijados. Comprobar si ambas alcanzan 682.
 - [ ] [Comprobar y preparar la entrega de las 1533 aristas](rutas/construir-1533.md#cuándo-hemos-terminado).
 
 Los resultados sobre [descartar 1534](rutas/descartar-1534.md) y [descartar 1533](rutas/descartar-1533.md#resultados-parciales) tienen sus propias hojas de ruta. La [extensión de las dos direcciones](rutas/side-quest-dos-direcciones.md) queda en pausa.

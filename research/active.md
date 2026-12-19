@@ -2,9 +2,9 @@
 
 19 de diciembre de 2026 · [Objetivo G](../problems/002-hipercubo/README.md) · [Hoja de ruta](../problems/002-hipercubo/roadmap.md) · [Diario](../problems/002-hipercubo/journal.md) · [Otros candidatos](candidates.md) · [Fuentes y formas de verificación](sources.md)
 
-**¿Caben 1533 aristas sin cuadrados en el hipercubo de dimensión nueve?** Comprobadas 1532. En los nueve cortes del ejemplo, cambiar solo los puentes no basta. En el corte 0 las dos mitades tienen 682 aristas y admiten 168 puentes. Falta uno.
+**¿Caben 1533 aristas sin cuadrados en el hipercubo de dimensión nueve?** Comprobadas 1532. En el [testigo con 320 cuadrados pares](../problems/002-hipercubo/proofs/testigo-320.md) hay dos caras de 682 y 168 puentes en el corte 2. Falta una arista.
 
-**[Ruta A · Construir 1533](../problems/002-hipercubo/rutas/construir-1533.md)** · El [barrido por cortes](../problems/002-hipercubo/proofs/dos-mitades-impares.md) queda cerrado para esta búsqueda. [Siguiente jugada](../problems/002-hipercubo/roadmap.md#2-recolocar-una-mitad) · El [testigo de 1532 con 320 cuadrados pares](../problems/002-hipercubo/proofs/testigo-320.md) tiene 682 + 682 + 168 en el corte 2. Variar las capas y recuperar los puentes. Para ganar sirven 682 + 682 + 169 o 682 + 681 + 170.
+**[Ruta A · Construir 1533](../problems/002-hipercubo/rutas/construir-1533.md)** · El [barrido por cortes](../problems/002-hipercubo/proofs/dos-mitades-impares.md) queda cerrado para esta búsqueda. [Siguiente jugada](../problems/002-hipercubo/roadmap.md#2-construir-1533-aristas) · Reconstruir ambas caras con los [169 puentes prefijados](../problems/002-hipercubo/experiments/puentes_169.py). De momento suman 681 + 681 + 169 = 1531. Para ganar sirven 682 + 682 + 169 o 682 + 681 + 170.
 
 ## En pausa · 001 · Calentamiento con octógonos
 

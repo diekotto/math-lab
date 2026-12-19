@@ -1,5 +1,11 @@
 # ¿Dónde buscar la arista que falta?
 
+## Hipótesis activa · Reconstruir dos caras con puentes prefijados
+
+¿Podemos repartir las aristas de dos caras de 682 de modo que no compartan ninguna arista entre dos posiciones de un conjunto de 169 puentes? En el [ensayo de 169](experiments/puentes_169.py) hay dos conflictos. Quitar una arista por conflicto da 1531. Al recuperar ambas por adición directa se pierde un puente. Probar cambios que retiren y añadan aristas distintas en ambas caras. Comprobar el total en el cubo completo según la [ruta A](rutas/construir-1533.md).
+
+## Hipótesis anteriores
+
 ## 1. Cambiar solo los puentes · Refutada para el ejemplo de Bil812
 
 Si en algún corte los puentes originales dejan margen, podemos sustituirlos por un conjunto independiente mayor en la intersección de las dos mitades. Los [nueve certificados](journal.md) descartan esta posibilidad para la lista estudiada.
@@ -52,4 +58,4 @@ La [clasificación](proofs/mitades.md#cambios-de-ocho-vértices) deja dos formas
 
 **Dieciséis vértices.** Dos extensiones y dos cambios adicionales mantienen 682. El [entorno de los dos centros de grado siete](proofs/mitades.md#un-segundo-testigo-de-1532) recupera los 168 puentes pese a elevar las aristas comunes de 430 a 438. El grafo resultante tiene tres ciclos de seis menos que el original. En los nueve cortes los puentes ya son óptimos. Queda por investigar qué cambios interiores admite este segundo testigo.
 
-**Diecisiete vértices.** Probar las 959 extensiones distintas y estudiar 6 + 11, 7 + 10 y 8 + 9. La conexión sigue siendo necesaria. Una componente de tamaño hasta siete pierde aristas y, si todas tienen al menos ocho vértices, solo cabe la separación en ocho y nueve. Todo cambio de nueve pierde aristas y ninguno de tamaño inferior a diecisiete gana. Estimar de nuevo el coste de los dos recorridos.
+**Diecisiete a veinte vértices.** Se contrastaron los [certificados disponibles](journal.md#18-de-diciembre-de-2026--veinte-vértices). La exclusión de dos caras impares evita tener que prolongar este barrido para la ruta A.

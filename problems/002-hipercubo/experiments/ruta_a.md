@@ -1,4 +1,6 @@
-# Ruta A · Búsqueda desatendida
+# Ruta A · Barrido histórico por cortes
+
+**Cerrado para construir 1533.** Este ejecutor conserva dos caras con todos los cuadrados impares. La [cota de 1532](../proofs/dos-mitades-impares.md) cubre cualquier tamaño de cambio. Conservamos los comandos para reproducir los ensayos. La [ruta A actual](../rutas/construir-1533.md) utiliza otras caras.
 
 El [ejecutor](ruta_a.py) busca 1533 aristas sin cuadrados en el corte 0 de Bil812. Fija la mitad baja y busca cambios de la mitad alta que conserven 682 aristas y admitan al menos 169 puentes. **No cubre las mitades que pierden aristas interiores ni demuestra una exclusión general.** Parte de los [resultados hasta dieciséis](../proofs/mitades.md#cambios-de-dieciséis-vértices).
 
@@ -12,7 +14,7 @@ Para ver los repartos y el número de bloques por tamaño sin compilar ni buscar
 python3 problems/002-hipercubo/experiments/ruta_a.py --plan --hasta 20
 ```
 
-Para iniciar o reanudar, este ejemplo fija como límites el tamaño 20 y una hora de cálculo. Son parámetros de ejemplo. El tiempo real por tamaño es desconocido.
+Para iniciar o reanudar, este ejemplo fija como límites el tamaño 20 y una hora de cálculo. Son parámetros de ejemplo. El [diario](../journal.md#18-de-diciembre-de-2026--veinte-vértices) recoge la ejecución hasta veinte.
 
 ```bash
 python3 problems/002-hipercubo/experiments/ruta_a.py --hasta 20 --minutos 60

@@ -15,7 +15,7 @@ Al [partir una solución por una dirección mínima](../proofs/mitades.md#qué-m
 
 ## Plan de construcción
 
-1. **Generar caras que puedan servir.** Probar intercambios de aristas que cambien la paridad de cuadrados. Para entrar en la tabla hace falta [alguna cara de 682 con al menos 22 cuadrados pares o una de 681 con al menos 17](../proofs/veinte.md). El testigo de 320 ya da dos caras de 682 con 120 cuadrados pares cada una. Probar otras formas de unirlas y variar el patrón de cuadrados pares para [romper la compensación](../proofs/compensacion.md).
+1. **Generar caras que puedan servir.** Probar intercambios de aristas que cambien la paridad de cuadrados. Para entrar en la tabla hace falta [alguna cara de 682 con al menos 22 cuadrados pares o una de 681 con al menos 17](../proofs/veinte.md). El testigo de 320 ya da dos caras de 682 con 120 cuadrados pares cada una. El [intercambio de 169 puentes](../experiments/puentes_169.py) rompe la [compensación](../proofs/compensacion.md), a costa de dos aristas interiores. Probar reconstrucciones simultáneas de las dos caras con los puentes prefijados.
 2. **Optimizar el grafo completo.** Variar las caras y recalcular los puentes. Para cada pareja, obtener una cubierta mínima de las aristas comunes y usar su complemento como puentes. El total alcanzable es $|A|+|B|+256-\nu$. Guardar las dos caras y los puentes junto con un emparejamiento que certifique el resultado de esa pareja.
 3. **Comprobar la lista.** Verificar los 512 vértices, las aristas distintas y los 4608 cuadrados. Contrastar mediante vecinos comunes y reproducir en Lean. Una construcción directa en nueve bits también sirve.
 4. **Preparar la entrega.** Comparar la construcción con los antecedentes, documentar su reproducción y dejar el manuscrito para revisión humana.
@@ -44,6 +44,7 @@ Usar ensayos locales breves. Si una idea exige horas de cómputo, detenerla y ca
 - [x] 2026-12-19 · [Verificar seis ejemplos de 1532](../proofs/dos-direcciones.md) y [construir una cara de 682 con veinte cuadrados pares](../proofs/veinte.md).
 - [x] 2026-12-19 · [Construir 77 caras maximales de 681 y probar 616 parejas](../journal.md#19-de-diciembre-de-2026--parejas-con-una-cara-de-681). Siete permiten 167 puentes, máximo del ensayo. Dan 1530 aristas.
 - [x] 2026-12-19 · [Igualar 1532 con 320 cuadrados pares](../proofs/testigo-320.md). En el corte 2 hay dos caras de 682 y 168 puentes. Verificados los nueve cortes y la [lista](../experiments/testigo_320.txt).
+- [x] 2026-12-19 · [Construir cuatro grafos con 169 puentes](../journal.md#19-de-diciembre-de-2026--169-puentes-y-dos-conflictos). Dos dan 681 + 681 + 169. En ambos, reponer las dos aristas interiores reduce el máximo a 168 puentes.
 - [ ] Construir una pareja de la tabla y recuperar sus puentes para alcanzar al menos 1533.
 
 El argumento de [dos caras impares](../proofs/dos-mitades-impares.md) cubre el antiguo barrido para cualquier tamaño de cambio, incluidas las permutaciones de bits y las traslaciones. Revisar la cobertura de 17 a 20 solo sería necesario si se quisieran publicar esos recuentos por separado.

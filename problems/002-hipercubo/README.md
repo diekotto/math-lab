@@ -19,6 +19,10 @@ La [tabla 1 de Zhou y colaboradores](https://arxiv.org/html/2611.27284v3) deja e
 
 **[Manuscrito para revisión](paper/README.md).** Cualquier mejora necesita al menos [40 cuadrados pares](proofs/cuarenta.md) repartidos entre [seis o más direcciones](proofs/cinco.md) y al menos [448 vértices de grado seis](proofs/grados.md). En cada dirección mínima [una cara de 682 tiene al menos 22 cuadrados pares o una de 681 tiene al menos 17](proofs/veinte.md). Además [ninguna familia de cuadrados suficientemente separados](proofs/siete-caras.md) puede tocarlos todos. Quedan excluidas las [parejas de caras opuestas impares](proofs/dos-mitades-impares.md) y la [simetría de un giro de tres coordenadas](proofs/giro-tres-coordenadas.md). También se caracterizan los dos primeros niveles de la [familia impar](proofs/rigidez-1531.md).
 
+## Ruta A · Construir 1533
+
+El [mejor grafo de la ruta](proofs/testigo-320.md) suma **682 + 682 + 168 = 1532** en el corte 2. El [intercambio de puentes](experiments/puentes_169.py) alcanza **681 + 681 + 169 = 1531** en otro grafo. Cada suma corresponde a una pareja concreta. Para ganar hay que lograr [682 + 682 + 169 o 682 + 681 + 170](rutas/construir-1533.md#plan-de-construcción) en la misma construcción, o entregar directamente al menos 1533 aristas válidas.
+
 ## Primera jugada
 
 Partir el [ejemplo de 1532](experiments/bil812/edges_q9_1532.txt) por cada uno de los nueve bits. ¿Se gana una arista cambiando solo las conexiones entre las dos mitades? [La reducción](proofs/mitades.md) permite calcular el máximo exacto para cada pareja fija. El nivel 54 refleja la dificultad de encontrar dos mitades compatibles o de excluirlas todas.
@@ -30,7 +34,7 @@ python3 experiments/mitades.py
 python3 experiments/contraste.py
 ```
 
-**[Ruta A en curso](rutas/construir-1533.md#plan-de-construcción).** Buscamos dos caras de 682 con 169 puentes o una de 682 y otra de 681 con 170. El [argumento de las dos caras impares](proofs/dos-mitades-impares.md) cubre el antiguo barrido por tamaño de corte. La búsqueda actual permite cuadrados con cero o dos lados.
+El [argumento de las dos caras impares](proofs/dos-mitades-impares.md) cubre el antiguo barrido por tamaño de corte. La búsqueda actual permite cuadrados con cero o dos lados.
 
 **Ensayos iniciales.** [Los nueve cortes](journal.md) ya tienen todos los puentes que admiten. En el corte 0, ni los desplazamientos ni los [28 intercambios de direcciones](journal.md#18-de-diciembre-de-2026--los-28-intercambios) mejoran las 1532 aristas. Al [cambiar de mitad alta](journal.md#18-de-diciembre-de-2026--otras-ocho-mitades), el mejor caso llega a 1505.
 

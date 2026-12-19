@@ -807,3 +807,15 @@ El [manuscrito](paper/README.md) incorpora las restricciones de los cortes de 16
 **Contrastes.** Coinciden la extensión por una cara y el cambio en seis capas. La lista tiene 624 cuadrados con un lado, 320 con dos contiguos y 3664 con tres. Ninguna pareja de vértices tiene más de un vecino común. Lean 4.37.1 verificó la lista y las máscaras en una copia limpia con los siete controles de `Hipercubo.Comprobacion` y únicamente `propext` y `Classical.choice` entre los axiomas declarados. En el corte 2 los 88 pares disjuntos certifican 168 puentes. Cada cara tiene 682 aristas y 120 cuadrados pares. En los nueve cortes se alcanza el máximo para la pareja dada.
 
 **Siguiente comprobación.** En esta lista `paper/balance.py` da compensación cero en cada vértice. Variar las capas para conseguir [desequilibrio](proofs/compensacion.md) y una arista más. La condición de victoria sigue en 1533.
+
+## 19 de diciembre de 2026 · 169 puentes y dos conflictos
+
+**Pregunta.** ¿Podemos ganar un puente en una pareja de caras de 682 con cuadrados pares? Las variaciones por capas volvieron a dar empates en 1532 con compensación cero. Buscamos entonces un cambio que deje elegir 169 puentes y medimos su coste interior.
+
+**Construcción.** En el [testigo de 320](proofs/testigo-320.md) invertimos las aristas del corte de los vértices 109, 301, 333, 381, 364, 365, 367 y 493. El nuevo punto de partida tiene 1532 aristas. Al borrar el bit 3, las dos caras tienen 682 aristas, 414 comunes y 88 comunes disjuntas. De las 88 posiciones sin puente, las dos con menos vecinos entre los puentes en el grafo común son 53 y 189. La primera tiene vecinos 49 y 181. La segunda tiene 181 y 188.
+
+Retiramos el puente 181 y colocamos los de 53 y 189. Quedan dos conflictos, $(49,53)$ y $(188,189)$. Para cada uno elegimos en qué cara quitar su copia. Esto produce cuatro grafos de 1531 aristas. Si quitamos una en cada cara, las caras tienen 681 aristas y 127 cuadrados pares cada una. La [masa del desequilibrio](proofs/compensacion.md) vale 24 en cada paridad. Se cumple esa condición necesaria para mejorar, pero faltan dos aristas.
+
+**Nivel 1.** Con Python 3.15.3, ejecutar `python3 -B experiments/puentes_169.py` desde esta carpeta. El [programa](experiments/puentes_169.py) comprueba los 4608 cuadrados, los vecinos comunes y el emparejamiento de 87 aristas frente a 169 puentes. En las dos parejas de 681, cada cara admite una sola adición. Al reponer cualquiera de ellas o las dos, los nuevos emparejamientos certifican un máximo de 168 puentes. La mejor reconstrucción sigue en 1532. Esto solo mide adiciones directas a estas parejas.
+
+**Siguiente comprobación.** Reconstruir ambas caras permitiendo sustituciones interiores. Con los 169 puentes prefijados, cada arista entre dos posiciones de puente puede aparecer en una cara como máximo. Verificar el total resultante antes de conservar un candidato.
