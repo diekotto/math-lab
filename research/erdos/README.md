@@ -8,6 +8,18 @@ node research/erdos/pull.mjs
 
 Regenera los dos archivos. Sin dependencias. `git diff` enseña qué ha cambiado desde la última vez.
 
+## Fichas
+
+```bash
+node research/erdos/pull.mjs && node research/erdos/fichas.mjs
+```
+
+[`fichas.mjs`](fichas.mjs) crea `problems/NNNN.md` por cada problema abierto. Incluye los `falsifiable`, `verifiable` y `decidable`, y los `not provable` y `not disprovable`, que siguen abiertos aunque ZFC no pueda probarlos o refutarlos.
+
+En una ficha que ya existe solo toca las filas `Estado`, `Estado desde` y `Prueba formal`, y al final resume qué ha cambiado. El resto se puede editar a mano, `Dificultad` incluida. Si un problema se resuelve, su ficha se conserva. Para rehacer una ficha con el enunciado actual, bórrala y vuelve a lanzarlo.
+
+La dificultad y los pasos para publicar una solución están en [entrega.md](entrega.md).
+
 ## De dónde sale
 
 - **Estado, premio, etiquetas y OEIS.** [Tabla de Bloom y Tao](https://github.com/teorth/erdosproblems), Apache-2.0.
