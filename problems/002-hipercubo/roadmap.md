@@ -58,8 +58,8 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 - [x] 2026-12-19 · [Clasificar las referencias impares de 1530 y contar sus extensiones desde caras de 682 con excepciones separadas](proofs/rigidez-1530.md).
 - [x] 2026-12-19 · [Subir a 40 cuadrados pares](proofs/cuarenta.md) y a [ocho cambios desde cualquier grafo impar](proofs/ocho-cambios.md).
 - [x] 2026-12-19 · [Excluir tres retiradas desde los niveles impares 1531 y 1530](proofs/tres-retiradas.md).
-- [x] 2026-12-19 · [Excluir 1534 si los cuadrados pares tienen dos lados contiguos y cruzan una partición de dos direcciones frente a siete](proofs/diagonales.md).
-- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Para 1533 en la misma familia, resolver el [caso de la bola de ocho puntos](proofs/diagonales.md#5-qué-cambia-con-1533).
+- [x] 2026-12-19 · [Excluir 1533 y 1534 si los cuadrados pares tienen dos lados contiguos y cruzan una partición de dos direcciones frente a siete](proofs/diagonales.md).
+- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Estudiar las [sumas por mitad](proofs/diagonales.md#una-condición-por-dirección-horizontal) sin imponer la partición de dos y siete direcciones.
 
 Al explorar una idea lateral, anotar en el [diario](journal.md) qué paso de la ruta podría resolver y qué observación permitiría decidir si merece la pena seguir. Antes de ampliar el cálculo, estimar recursos con una muestra y proponer un límite de parada.
 

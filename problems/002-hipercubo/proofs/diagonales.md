@@ -1,8 +1,8 @@
 # Dos direcciones frente a siete
 
-**Teorema.** Partamos las nueve direcciones en dos verticales y siete horizontales. Supongamos que en un grafo sin cuadrados completos todos los cuadrados pares tienen dos lados contiguos elegidos y usan una dirección de cada grupo. Entonces hay a lo sumo **1533** aristas.
+**Teorema.** Partamos las nueve direcciones en dos verticales y siete horizontales. Supongamos que en un grafo sin cuadrados completos todos los cuadrados pares tienen dos lados contiguos elegidos y usan una dirección de cada grupo. Entonces hay a lo sumo **1532** aristas.
 
-Puede haber cuadrados pares en las catorce parejas de direcciones mixtas, con cualquier distribución. La conclusión excluye 1534 en esta familia. Para un candidato de 1533 queda una restricción distinta sobre sus diagonales, al final. Usamos la cota externa de [682 en dimensión ocho](../literature.md#pregunta-y-cotas). La prueba no depende de una enumeración informática.
+Puede haber cuadrados pares en las catorce parejas de direcciones mixtas, con cualquier distribución. El caso de 1534 se descarta a mano y el de 1533 mediante una verificación finita. Usamos la cota externa de [682 en dimensión ocho](../literature.md#pregunta-y-cotas).
 
 ## 1. Dónde pueden estar los grados distintos de seis
 
@@ -96,7 +96,7 @@ $q_{P,z}=\sum_{x\in P}\frac{(5-2d_v)y-y^2}{2},$
 
 donde los valores se toman en $(x,z)$, al expandir resulta
 
-$q_{P,z}=2\sum_{x\in P}\big(3[d_v=0]+[d_v=1]\big)-96.$
+$q_{P,z}=\sum_{x\in P}\big(3[d_v=0]+[d_v=1]\big)-48.$
 
 Sumando en una diagonal,
 
@@ -104,6 +104,60 @@ $q_{P,z}+q_{P,\bar z}=3l_P-32\equiv1\pmod3.\tag{3}$
 
 En particular, en cada diagonal y en cada paridad horizontal debe haber algún $y$ no nulo. En la diagonal de proyección vacía, esa exigencia cuesta al menos dos unidades de norma por paridad, cuatro en total. Con dieciséis marcas en la otra se excedería el total de dieciocho.
 
-Por tanto, con 1533, **una diagonal se proyecta en una bola de ocho puntos y la otra se proyecta en el vacío**. La identidad y el coste por diagonal solo necesitan que las filas y columnas sean impares. Queda por resolver el caso de la bola.
+Por tanto, con 1533, **una diagonal se proyecta en una bola de ocho puntos y la otra se proyecta en el vacío**. La identidad y el coste por diagonal solo necesitan que las filas y columnas sean impares.
+
+## 6. La bola de ocho puntos
+
+Llamemos $A$ a la diagonal con bola y $B$ a la otra. Trasladamos el centro al origen. Para una parte cualquiera de una columna escribimos
+
+$h=\sum y,\qquad v=\sum y^2,\qquad R=\sum \big(y^2+(2d_v-2)y\big).$
+
+Los subíndices $x$ indican la columna completa. Llamamos $F_{xi}=\sum_z \sigma_i(x,z)y(x,z)$ a la suma con signos en una dirección horizontal $i$. Si $x^i$ es el vecino por ese bit, entonces
+
+$|F_{xi}|\le v_x,\quad \sum_i F_{xi}=3h_x-v_x-R_x,\quad
+\sum_i F_{x^i i}=-(3h_x-v_x+R_x).\tag{4}$
+
+La primera cota usa $|y|\le y^2$. La segunda suma los signos horizontales $5-2d_v-2y$. La tercera es la cancelación en la columna de (1), ahora sin dividir por dos. Al sumar (4) con signos alternos por paridad horizontal resulta $\sum_x(-1)^{|x|}R_x=0$.
+
+### Balances por paridad
+
+Usamos $a_P,b_P$ para $h$ en las diagonales $A,B$ de la paridad horizontal $P$ y $r_P,s_P$ para sus valores de $R$. Las paridades completas dan $a_0+b_1=a_1+b_0=3$. Por (3),
+
+$3a_P-r_P=3b_P-s_P=6l_P-64.$
+
+Así $r_0-r_1=s_0-s_1$. La identidad alterna de (4) da $r_0=r_1$ y $s_0=s_1$.
+
+En cada columna, la aportación a $s_P$ es un múltiplo de cuatro no negativo. En efecto, los dos valores de $y$ de $B$ tienen la misma paridad y solo uno lleva coeficiente lineal no nulo, igual a $2$ o $-2$. Si ambos son impares, un cuadrado de al menos uno compensa el posible $-1$ del otro término. Si ambos son pares, cada término es no negativo. Además, $b_P$ es par, luego $s_P\equiv4\pmod6$. Como $R\le3v$ y en $B$ quedan a lo sumo diez unidades de norma, $s_0+s_1\le30$. Por tanto
+
+$s_0=s_1=4.\tag{5}$
+
+### Una condición por dirección horizontal
+
+Los siete recuentos horizontales $p_i$ son impares. Tienen la misma paridad y la suma de los dos verticales es par. En la mitad $x_i=1$ ponemos $Y_i=\sum h_x$ y $V_i=\sum v_x$. Las dos mitades tienen a lo sumo 682 aristas internas, de donde $|Y_i-3|\le p_i-169$. Como cada uno de los nueve recuentos vale al menos 169,
+
+$\sum_{i\text{ horizontal}}|Y_i-3|\le1533-9\cdot169=12.\tag{6}$
+
+Al sumar las dos igualdades de (4) en esa mitad y restar la segunda de la primera, las direcciones internas se cancelan. La diferencia entre las sumas de $F_{xi}$ en las dos mitades es $6Y_i-2V_i$. Su suma es $6p_i-1024$, por la identidad $\sum \sigma_i(3-2y)=512$ de la sección 4. Así
+
+$\sum_{x_i=1}F_{xi}=3p_i-512+3Y_i-V_i\equiv 1+3Y_i-V_i\pmod6.\tag{7}$
+
+La norma $v_x$ es impar en los ocho puntos de la bola y par en el resto. Su suma es 18. Quedan cinco incrementos de dos unidades, con repeticiones permitidas. **Cada uno de los siete bits tiene que valer uno en algún incremento.** Si faltara un bit, su mitad lejana solo contendría una entrada $y=\pm1$ en el vecino del origen. En (7) la izquierda valdría $\pm1$ y la derecha sería tres módulo seis.
+
+### Verificación finita
+
+Se enumeran las cinco posiciones de los incrementos, los perfiles de sus columnas y los de la bola. Las demás columnas tienen $h=v=R=0$. El procedimiento solo usa enteros y condiciones necesarias.
+
+1. Escribir las cinco posiciones en una matriz de cinco filas y siete columnas binarias. Cada columna es una máscara de 1 a 31. Se pueden ordenar simultáneamente las máscaras y las posiciones como enteros crecientes, con empates. Basta tomar la mayor cadena binaria por filas entre todas las permutaciones de filas y columnas, leyendo primero las filas y columnas de mayor índice. Una inversión en cualquier orden permitiría aumentarla. Las permutaciones de filas renombran los incrementos y las de columnas permutan las coordenadas del cubo conservando la bola.
+2. En cada posición con $v_x>0$ probar los cuatro enteros $y$ entre $-3$ y $3$ con esa suma de cuadrados, con norma par en $B$. El rango basta porque $v_x\le11$. En cada diagonal colocar primero la entrada de menor grado vertical, de modo que ambos pares de grados sean $(j,j+1)$ para el mismo $j=0,1$. Guardar las sumas de $h,R$ de cada diagonal. Exigir (5), las dos sumas globales de tres, $r_0=r_1$ y $3a_P-r_P=3b_P-s_P$.
+3. Para cada destino $t$ poner $m_t=\sum_{x\sim t}v_x$ y $D_t=-(3h_t-v_t+R_t)$. Exigir $|D_t|\le m_t$. Para $t=x^i$, (4) acota $F_{xi}$ en la intersección
+
+   $[-v_x,v_x]\ \cap\ [D_t-(m_t-v_x),D_t+(m_t-v_x)].$
+
+   Sumar los extremos por columna y comprobar que el intervalo contiene $3h_x-v_x-R_x$. Se puede anticipar esta prueba antes de elegir los perfiles vecinos usando solo $[-v_x,v_x]$ cuando $v_t>0$ y el intervalo completo cuando $v_t=0$, pues entonces $D_t=0$.
+4. Sumar los extremos también por mitad lejana en su dirección de corte y exigir que admitan el residuo (7). Comprobar (6).
+
+[El programa en C++](../paper/ball.cpp) recorre 1 019 224 matrices ordenadas, deja 9522 tras las cotas anticipadas y comprueba 77 745 perfiles con los balances. **Ninguno sobrevive.** [El segundo programa](../paper/ball.py) usa otro orden de posiciones y calcula directamente los sumandos de (3). También devuelve cero. Los recuentos intermedios incluyen repeticiones y no cuentan grafos.
+
+Quedan excluidos 1533 y 1534 en esta familia. La cota de 1532 se alcanza con cualquier óptimo impar. La hipótesis permite un número arbitrario de cuadrados pares de lados contiguos entre los dos grupos de direcciones. No cubre las demás distribuciones de cuadrados pares.
 
 [Revisión y contrastes](../review/2026-12-19-diagonales.md)

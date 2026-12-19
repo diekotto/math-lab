@@ -91,6 +91,12 @@ def columns():
         for j in (0, 1):
             if (project[x][j] + sum(project[x ^ (1 << i)][j] for i in range(7))) % 2:
                 raise ValueError((x, j))
+    for i in BITS[2:]:
+        half = [x for x in range(512) if x & i]
+        count = sum(sign(x, i) == 1 for x in half)
+        flow = sum(sign(x, i)*y[x] for x in half)
+        if flow != 3*count-512+sum((3-y[x])*y[x] for x in half):
+            raise ValueError((i, count, flow))
     for parity in (0, 1):
         bases = [4*x for x in range(128) if x.bit_count() % 2 == parity]
         low = 0

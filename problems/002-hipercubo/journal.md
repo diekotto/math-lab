@@ -771,3 +771,9 @@ El [manuscrito](paper/README.md) incorpora las restricciones de los cortes de 16
 **Nivel 1.** Si todos los cuadrados pares tienen dos lados contiguos y usan una de dos direcciones verticales y una de las otras siete horizontales, [no caben 1534](proofs/diagonales.md). Se proyectan los grados impares por las dos diagonales de cada columna y se suman los desequilibrios de los cuadrados pares en ella. Con 1534 se necesitarían dos grupos de tres parejas incompatibles con la suma de grados en las aristas verticales. [Revisión y contrastes](review/2026-12-19-diagonales.md).
 
 **Para 1533** queda una bola de radio uno en una proyección diagonal y la otra vacía. La identidad de las filas horizontales obliga a tener desviaciones en cada diagonal y en cada paridad horizontal. Estudiar la distribución de las diez unidades de norma además de las ocho exigidas por la bola. Las demás distribuciones de cuadrados pares siguen abiertas.
+
+## 19 de diciembre de 2026 · La bola de ocho puntos
+
+**Nivel 1.** En la partición de dos direcciones frente a siete, [también quedan excluidas 1533](proofs/diagonales.md#6-la-bola-de-ocho-puntos) si todos los cuadrados pares tienen dos lados contiguos y cruzan los dos grupos. Las sumas por mitad dejan una congruencia módulo seis. Al repartir la norma sobrante, los cinco incrementos deben cubrir las siete direcciones. [Dos enumeraciones con órdenes distintos](review/2026-12-19-diagonales.md#la-bola-y-el-caso-de-1533) descartan los perfiles, en torno a uno y cuatro segundos respectivamente.
+
+**Siguiente comprobación.** Examinar qué restricciones de las sumas por mitad sobreviven sin la partición. La respuesta para un grafo general de 1533 sigue abierta.
