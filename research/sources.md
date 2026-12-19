@@ -32,6 +32,8 @@ También miré [FrontierMath Erdős](https://github.com/epoch-research/LeanOpenP
 
 ## Cómo leer Erdős
 
+Para buscar en local, la [base de los 1221 problemas](erdos/README.md) reúne estados y enunciados.
+
 El 6 de octubre de 2026 [Thomas Bloom anunció](https://terrytao.wordpress.com/2026/10/06/changes-to-the-erdos-problems-web-site/) la suspensión de nuevos comentarios en las fichas y anuncios de pruebas. Ofreció actualizar la web manualmente por correo y enlazar formalizaciones verificadas por Palomar. Valora exposiciones comprensibles con independencia del uso de IA. No pude comprobar directamente en el foro si se han reabierto los anuncios. La antigua guía de la wiki para anunciar pruebas de IA dejó de actualizarse en junio.
 
 La web principal dejó de mostrar estados. Para filtrar usamos la tabla o sus [datos YAML](https://github.com/teorth/erdosproblems/blob/main/data/problems.yaml). Ambos proceden de la misma base y cuentan como una sola fuente. La tabla se regenera al aceptar una PR. Eso automatiza la edición de la tabla, sin arbitrar la demostración.
