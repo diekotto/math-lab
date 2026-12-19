@@ -721,3 +721,5 @@ El [manuscrito](paper/README.md) incorpora las restricciones de los cortes de 16
 **Con 1534 aristas** no hay grado nueve por el excedente no utilizable en el reparto entre cuadrados. Un grado ocho requiere más cuadrados vacíos que de lados opuestos. Si no hay ninguno de esos dos tipos quedan solo los perfiles $(0,8,500,4)$ y $(1,5,503,3)$, contando grados cuatro a siete. Son restricciones y no ejemplos.
 
 **Siguiente comprobación.** Relacionar las posiciones de estos grados con las caras de 682 que se necesitan en varias direcciones a la vez. Sigue abierta la mejora de 1532.
+
+**Línea lateral.** Se anotó la [traslación de peso tres](rutas/side-quest-traslacion-tres.md). Dos solucionadores devuelven insatisfacible en 206 casos con la hipótesis adicional de que no haya cuadrados vacíos ni de lados opuestos. No se ha certificado aparte la refutación. Para extenderla habría que sustituir el argumento que localiza una bola con pocos grados excepcionales. La siguiente jugada general se mantiene.
