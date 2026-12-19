@@ -24,3 +24,10 @@ El jugador autorizó hasta 30 minutos de CPU local en un solo núcleo para búsq
 **H5.** Desde una lista con un fallo, ¿cuántas progresiones hay que admitir que fallen temporalmente si se cambia una sola posición por paso? Fijado un tope, recorrer la componente completa del punto de partida. Si aparece una lista válida, conservarla. Si la componente se agota, ese tope es insuficiente para esa lista. Una interrupción deja la pregunta abierta.
 
 **Objetivo parcial sobre las restricciones.** Identificar progresiones que toda demostración de imposibilidad basada en un subconjunto de las 1001 restricciones tendría que incluir. Bastará para cada una una coloración que solo falle en ella. Esto no presupone que las 1001 juntas sean imposibles.
+
+## Resultados y objetivo de reflexión
+
+- **H1 sigue abierta.** Las búsquedas sin restricciones llegaron a un fallo.
+- **H3 y H5.** Las [exclusiones de plantillas](proofs/plantillas.md) y [de correcciones](proofs/un-fallo.md) acotan las reparaciones. Permitir cinco fallos en una trayectoria de cambios unitarios no basta desde ninguno de los 113 inicios analizados.
+- **H4, objetivo parcial.** Para longitud impar, determinar el máximo con siete colores cuando invertir el intervalo equivale a renombrar colores. La [clasificación](proofs/reflexion.md) da 71 y tres formas. La simetría de todo el intervalo queda descartada en 79.
+- **H6.** ¿Hay dos particiones válidas de 78 distintas, incluso al invertir y renombrar, cuyo sufijo y prefijo de 77 tengan el mismo patrón de igualdades y cuyos extremos satisfagan la fila común? El lema de las [dos ventanas](proofs/reflexion.md#consecuencia-para-el-caso-libre-de-79) prueba que la condición de ser distintas es necesaria. Si la unión usa como máximo siete etiquetas y pasa esa fila, las dos ventanas garantizan las otras mil progresiones. Una colección incompleta de ventanas solo sirve para buscar ejemplos.

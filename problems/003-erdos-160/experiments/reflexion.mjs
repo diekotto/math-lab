@@ -1,0 +1,86 @@
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import casos from './simetricas.json' with { type: 'json' }
+import { verificar } from './verificar.mjs'
+
+const colores = '0123456'
+const imagen = ['01234567', '02134567', '02143567', '02143657']
+const extremas = [...casos.dos, ...casos.tres]
+
+function comprobar(w, n, p, k = 7) {
+  const { fallos } = verificar(w, n, k)
+  assert.deepEqual(fallos, [])
+  assert.equal(w[(n - 1) / 2], '0')
+  for (let i = 0; i < n; i++) assert.equal(w.at(-1 - i), imagen[p][w[i]])
+}
+
+function formas(listas) {
+  return new Set(listas.map(w => {
+    const orden = [...new Set(w)]
+    return [...w].map(c => orden.indexOf(c)).join('')
+  }))
+}
+
+for (const w of casos.una) comprobar(w, 57, 1)
+for (const w of casos.dos) comprobar(w, 71, 2)
+for (const w of casos.tres) comprobar(w, 71, 3)
+comprobar(casos.ocho, 79, 3, 8)
+assert.equal(formas(extremas).size, 3)
+for (const w of extremas) {
+  assert.equal(new Set(w).size, 7)
+  const derecha = [...colores].map(c => verificar(w + c, 72).fallos.length)
+  assert(derecha.every(x => x > 0))
+  assert([...colores].every(c => verificar(c + w, 72).fallos.length > 0))
+  console.log(w, 'fallos a la derecha', derecha.join(' '))
+}
+console.log('Testigos de 57, 71 y 79 comprobados. Ningún extremo admite prolongar los tres de 71.')
+
+// Control directo de todas las palabras con centro 0 y reflexión dada en longitud 7.
+function pequenas(p) {
+  const validas = []
+  for (const a of colores) for (const b of colores) for (const c of colores) {
+    const w = a + b + c + '0' + imagen[p][c] + imagen[p][b] + imagen[p][a]
+    if (!verificar(w, 7).fallos.length) validas.push(w)
+  }
+  return validas
+}
+
+function auditar(dir, nombre) {
+  const bin = join(dir, nombre)
+  execFileSync('c++', ['-std=c++20', '-O3', join(import.meta.dirname, nombre + '.cpp'), '-o', bin])
+  function comparar(n, p, esperadas, total) {
+    const listas = execFileSync(bin, [String(n), String(p)], { encoding: 'utf8' }).trim().split('\n')
+    const resumen = listas.pop()
+    assert.equal(resumen.split(' nodos ')[0], [n, p, 'total', listas.length].join(' '))
+    assert.equal(new Set(listas).size, listas.length)
+    for (const w of listas) comprobar(w, n, p)
+    assert.deepEqual(formas(listas), formas(esperadas))
+    if (nombre === 'recontar') assert.equal(listas.length, total)
+    else if (n !== 7) assert.equal(listas.length, esperadas.length)
+    console.log(nombre, resumen)
+  }
+  for (let p = 0; p <= 3; p++) {
+    const control = pequenas(p)
+    comparar(7, p, control, control.length)
+  }
+  comparar(57, 1, casos.una, 192)
+  comparar(59, 1, [], 0)
+  comparar(71, 1, [], 0)
+  comparar(71, 2, casos.dos, 32)
+  comparar(71, 3, casos.tres, 48)
+  for (let p = 1; p <= 3; p++) comparar(73, p, [], 0)
+}
+
+if (process.argv.length > 2) {
+  assert.deepEqual(process.argv.slice(2), ['--auditar'])
+  const dir = mkdtempSync(join(tmpdir(), 'erdos160-'))
+  try {
+    auditar(dir, 'reflexion')
+    auditar(dir, 'recontar')
+  } finally {
+    rmSync(dir, { recursive: true })
+  }
+}
