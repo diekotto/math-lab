@@ -2,7 +2,7 @@
 
 # Romper todos los cuadrados · Hoja de ruta
 
-**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--seis-direcciones-como-mínimo) · [Enunciado](README.md) · [Antecedentes](literature.md)
+**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--conservar-dos-direcciones) · [Enunciado](README.md) · [Antecedentes](literature.md)
 
 ## 1. Elegir una ruta
 
@@ -42,7 +42,8 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 - [x] 2026-12-19 · [Excluir los cuadrados pares confinados a cuatro direcciones](proofs/direcciones.md) combinando recuentos por dirección y paridades de grados.
 - [x] 2026-12-19 · [Excluir una alteración en las salidas de una cara cualquiera](proofs/salidas.md) desde cualquier grafo de cuadrados impares.
 - [x] 2026-12-19 · [Excluir los patrones de cinco direcciones](proofs/cinco.md). Las dos identidades de las columnas permiten comprobar las 4758 clases con aritmética entera.
-- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Estudiar los términos mixtos de las columnas cuando se permiten cuadrados pares en seis o más direcciones.
+- [x] 2026-12-19 · [Excluir las mejoras que conservan las aristas de dos direcciones](proofs/dos-direcciones.md) en seis ejemplos no isomorfos de 1532 y determinar los empates.
+- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). En una dirección de 169 o 170 puentes, estudiar cómo una cara de 682 condiciona la otra sin fijar un testigo.
 
 Al explorar una idea lateral, anotar en el [diario](journal.md) qué paso de la ruta podría resolver y qué observación permitiría decidir si merece la pena seguir. Antes de ampliar el cálculo, estimar recursos con una muestra y proponer un límite de parada.
 

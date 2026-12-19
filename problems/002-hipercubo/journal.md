@@ -629,3 +629,11 @@ Con Python 3.15.3, `python3 -B experiments/contraste_rigidez.py` identifica los 
 **Nivel 1.** El [control independiente de los coeficientes](experiments/contraste_cinco.py) se ejecuta con `python3 -B experiments/contraste_cinco.py`. Las 4758 clases cubren 16 533 088 patrones. El mínimo entero fue 735 952 frente a 600 000. La [auditoría](review/2026-12-19-cinco.md) documenta la corrección del prototipo y el contraste de cobertura sin normalizar distancias. La dependencia externa es la cota de Zhou y colaboradores en dimensión ocho. La prioridad sigue pendiente.
 
 **Siguiente comprobación.** Investigar si se pueden controlar los términos mixtos cuando las columnas contienen cuadrados pares. La clasificación de patrones en cinco direcciones ya no basta y no se extrapola su coste a seis o más.
+
+## 19 de diciembre de 2026 · Conservar dos direcciones
+
+¿Puede ganarse una arista dejando intactos dos conjuntos de aristas elegidas por dirección? Al estudiar configuraciones con cuadrados pares entre dos grupos de coordenadas apareció una inversión sin pérdida. En los óptimos impares con una dirección de 174 aristas se puede [invertir el corte exterior al entorno de un cuadrado](proofs/dos-direcciones.md#1-inversión-para-cualquier-óptimo-impar-con-una-dirección-de-174). Aplicado a los grafos de 7736 y 7733 ciclos de seis, produce otros de 7737 y 7742. Hay al menos seis clases distintas de grafos de 1532.
+
+**Nivel 1.** Para cada uno de los seis testigos y sus imágenes por simetrías del cubo hay que quitar aristas en al menos ocho direcciones para mejorar. La [prueba por cargas de cuadrados](proofs/dos-direcciones.md) también determina los empates con dos direcciones conservadas. Se comprobaron los 212 casos ordinarios y cuatro ramas excepcionales con `python3 -B paper/pairs.py` en cuatro segundos. [Revisión interna](review/2026-12-19-dos-direcciones.md). No se ha establecido la novedad.
+
+**Siguiente comprobación.** En un candidato de 1533 tomar una dirección de 169 o 170 aristas. Al menos una cara tiene 682. Estudiar las restricciones de la otra cara sin suponer la coincidencia con ninguno de los seis ejemplos.
