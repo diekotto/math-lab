@@ -661,3 +661,9 @@ Con Python 3.15.3, `python3 -B experiments/contraste_rigidez.py` identifica los 
 Se extrajo el ZIP en una carpeta limpia. Pasaron los controles del [paquete](paper/README.md#reproducción), incluida la lectura independiente de los enteros, los 13 trabajos del proyecto Lean y la compilación del PDF de 20 páginas. No se verificaron en Lean las reducciones combinatorias generales. Queda la revisión humana, la novedad y cualquier decisión de publicación. La pregunta de 1533 permanece abierta.
 
 **Siguiente comprobación.** En una cara de 682 con los cuadrados pares en un corte común, comparar las dos extensiones impares y medir las desviaciones de grado que puede admitir el candidato.
+
+## 19 de diciembre de 2026 · Cuándo una cara se prolonga hasta 1532
+
+**Nivel 1.** Una [cara impar de 682](proofs/extensiones.md) se prolonga a un óptimo impar de 1532 exactamente cuando sus dos grados excepcionales están en posiciones vecinas. En la muestra de 17 a 20 hay 34 de estas caras y diez cuyo máximo impar es 1530. En todo óptimo impar de 1532 los puentes son únicos dadas las dos caras, incluso admitiendo cuadrados transversales pares. La [revisión](review/2026-12-19-extensiones.md) describe la prueba asistida para el caso de trece torneos y el contraste por emparejamiento. En dimensión ocho hay un intercambio posible y reaparece el ejemplo de 682 con doce cuadrados pares.
+
+**Siguiente comprobación.** En una cara extrema con cuadrados pares, acotar los grados y los cambios de puente cuando las dos subcaras de un corte son impares. Quedan abiertas las parejas generales de la ruta A.

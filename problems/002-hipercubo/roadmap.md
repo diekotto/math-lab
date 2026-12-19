@@ -45,6 +45,7 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 - [x] 2026-12-19 · [Excluir las mejoras que conservan las aristas de dos direcciones](proofs/dos-direcciones.md) en seis ejemplos no isomorfos de 1532 y determinar los empates.
 - [x] 2026-12-19 · [Clasificar todos los grafos de 1531 con cuadrados impares](proofs/rigidez-1531.md) por su único óptimo vecino.
 - [x] 2026-12-19 · [Probar que hacen falta al menos 32 cuadrados pares](proofs/treinta-y-dos.md) y al menos seis cambios desde cualquier grafo impar.
+- [x] 2026-12-19 · [Clasificar las extensiones impares de las caras impares de 682](proofs/extensiones.md) y decidir si dos caras de un óptimo impar de 1532 admiten otros puentes.
 - [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). En una dirección de 169 o 170 puentes, estudiar cómo una cara de 682 condiciona la otra sin fijar un testigo.
 
 Al explorar una idea lateral, anotar en el [diario](journal.md) qué paso de la ruta podría resolver y qué observación permitiría decidir si merece la pena seguir. Antes de ampliar el cálculo, estimar recursos con una muestra y proponer un límite de parada.
