@@ -759,3 +759,9 @@ El [manuscrito](paper/README.md) incorpora las restricciones de los cortes de 16
 **Siguiente comprobación.** En las referencias de 1530 una mejora necesita al menos tres retiradas. Estudiar si las listas admiten esa frontera o si deben ser más. Las cotas superiores e inferiores generales siguen en 1534 y 1532.
 
 **Reproducción.** [Manuscrito y paquete](paper/README.md) actualizados con el límite de cuarenta y la clasificación de 1530. En un directorio nuevo se reprodujeron los controles de los ejemplos, los 4759 certificados, las quince tareas de Lean y la compilación del PDF de 45 páginas. Las dos pruebas nuevas son argumentos matemáticos en el texto, con las dependencias de cálculo que se detallan en él.
+
+## 19 de diciembre de 2026 · Tres retiradas
+
+**Nivel 1.** Una mejora a 1533 desde un grafo impar de 1530 o de 1531 [requiere al menos cuatro retiradas](proofs/tres-retiradas.md). La prueba usa las coincidencias que pueden tener las listas de cuadrados que cerraría cada adición. A partir de 1530 hacen falta también siete adiciones y desde 1531 seis. [Control directo en 929 referencias](review/2026-12-19-tres-retiradas.md), independiente del argumento sobre las coincidencias.
+
+**Siguiente comprobación.** Las exclusiones locales siguen dejando fuera a los candidatos alejados de toda referencia impar. Volver a las condiciones de las caras extremas sin limitar por adelantado el tamaño del cambio.
