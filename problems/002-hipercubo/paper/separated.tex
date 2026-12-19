@@ -1,0 +1,107 @@
+\section{Changes meeting separated squares}\label{sec:separated}
+
+We prove part 5 of Theorem~\ref{th:general}. Distance between faces is minimum Hamming distance between their vertices. Suppose $e(G)\ge1533$ and every even square meets a member of a family of squares at pairwise distance at least three. In particular we allow a single square $C$. This last case is equivalent to having an odd facet in each of seven distinct directions. Indeed, the seven facets opposite $C$ contain every square disjoint from $C$.
+
+\subsection{Localizing an odd reference}
+For a single $C$, there is an odd graph $H$ agreeing with $G$ on edges disjoint from $C$. Compare the signs on the seven opposite facets with the canonical odd signing. The differences are cuts given by vertex signs. Normalize at a common vertex of the seven facets. Their pairwise intersections are connected, so the vertex signs agree there. The four remaining signs on $C$ are free.
+
+For a family, separate the even squares according to which member they meet. Each part still meets each three-cube in an even number of squares. Indeed, this holds for the union. A three-cube meeting two members can do so only in two antipodal vertices. Extend to a four-cube in a direction outside the three-cube and the two members. The translate meets neither member and every translated vertex is within distance two of one of the original antipodes. Thus the four-cube meets no third member. Each lateral three-cube meets only one member. Summing the parities for the other seven three-cubes gives the assertion for the original one.
+
+Any prescribed set of even squares satisfying the three-cube parity rule can be realized by edge signs, allowing complete squares for this observation. Construct the signing on one facet inductively, fix the bridges, and take each opposite edge as required by the crossing square. The three-cube rule supplies the remaining parities. The start in dimension two is immediate. Hence the single-square argument supplies a correction for each part supported on edges meeting its member. Adding the corrections modulo two gives an odd reference $H$.
+
+Optimize the four vertex signs on each member to maximize the size of $H$. For fixed reference, maximize the number of edges of $G$ meeting each member, preserving square-freeness. These choices are independent since no square meets two members. Revert to $H$ in any group with zero gain. Some group remains by the odd bound.
+
+\subsection{An integer inequality from the first two layers}
+Write $v=6\one-d_H$, $M=M_H$ and $g=1533-e(H)\ge1$. Then $Mv=-3v$ and each parity class carries squared norm $9+3g$. Fix a remaining member $C$. Let $A=M[C]$, $w=v|_C$, $c=\norm{w}^2$. For the seven directions outside $C$ write $x_i$ for the neighbour of $x\in C$ in direction $i$ and put
+\[
+ z_i(x)=M(x,x_i)v(x_i),\quad r=\sum_i\norm{z_i}^2,\quad W=18+6g-c-r.
+\]
+Thus $W$ is the squared norm at distance at least two from $C$.
+
+The eigenvector equation gives $\sum_i z_i=-(3I+A)w$. Apply the equation at $x_i$ and multiply by $M(x,x_i)$. The contribution from its copy of $C$ uses $-A$ by the square sign rule. The contributions from a vertex $x_{ij}$ have opposite signs at $x_i$ and $x_j$. Thus the vectors
+\[
+ b_i=(3I-A)z_i+w
+\]
+are oriented incidence sums on the complete graph of the seven directions, separately at each $x$. Its incidence matrix times its transpose is $7I-J$, with $J$ all ones. It follows that $\sum_i\norm{b_i}^2\le7W$.
+
+Put $D=\sum_i\norm{(A-I)z_i}^2$. Expanding using $A^2=2I$ gives
+\begin{equation}\label{eq:layer}
+ 7W\ge 2r+3D-7c,\qquad
+ D\ge\norm{(I-2A)w}_1,\qquad D\equiv3r\pmod4.
+\end{equation}
+Indeed, the first lower bound is the sum of the squared norms of $b_i$. The vectors $(A-I)z_i$ sum to $(I-2A)w$, and $D=3r-2\sum_i z_i^\mathsf T A z_i$.
+
+\subsection{A finite local estimate}
+At each $x\in C$ let $P_x,Q_x$ be the sets of exterior directions chosen by $H,G$ respectively. The sign of the edge in copy $i$ above $xy\in C$ is
+$-M(x,y)M(x,x_i)M(y,y_i)$.
+Thus $xy$ is forbidden in $G$ if such an edge is present with $i\in Q_x\cap Q_y$. Count the allowed edges and truncate at three to obtain $t$. If $H$ uses $t_H$ central edges, the gain at this member is
+\[
+ a=t-t_H+\sum_{x\in C}(|Q_x|-|P_x|)>0.
+\]
+Retain all allowed central edges of $H$ when there is a choice.
+
+Fix $x$ and split the directions according to membership in $P_x$. In each same-group pair exactly one far side of the square at $x$ is missing in $H$. In a cross pair either both or neither are missing. If both directions also belong to $Q_x$, both far sides of a cross pair must be missing. If the two groups have sizes $s,7-s$ with $u_1,u_2$ choices from $Q_x$, the number $j$ of cross pairs with both omissions satisfies $u_1u_2\le j\le s(7-s)$.
+
+For a group of size $n$ and $u$ choices from $Q_x$ let $V$ count omissions incident with its $n$ vertices in the copies of $C$, and $U$ the count at the $u$ chosen positions. For each of the $n$ vertices, $v(x_i)$ counts omissions within its copy and towards the second layer, minus $q$, where $q=3$ in $P_x$ and $q=2$ outside. The sum $L$ of these entries and the sum $B$ restricted to the $u$ positions satisfy
+\[
+ L=\binom n2+V+j-qn,\qquad
+ \binom u2+U+u_1u_2-qu\le B\le L-\binom{n-u}2-(V-U)+q(n-u).
+\]
+For each $B$ distribute $B$ and $L-B$ as evenly as possible among the respective numbers of integers to minimize their sum of squares. Minimize separately in both groups and then over their common $j$. This gives a lower bound $l_x$ for $\sum_i v(x_i)^2$. Write $p=c+\sum_x l_x-6a$.
+
+The computation in \texttt{paper/square.cpp} uses the following domains.
+\begin{enumerate}
+\item Choose one or three sides of $C$ in $H$, fixing the exceptional side by symmetry. Order the seven columns of the $P_x$ as four-bit vectors, giving $2\binom{22}7$ initial patterns. Keep the $24\,321$ satisfying
+\[
+ \sum_{x\in S}(2d_H(x)-9)-2\sum_{xy\subseteq S} M(x,y)\ge0
+ \quad(S\subseteq C)
+\]
+by optimality of the vertex signs. In particular $d_H(x)\ge5$ on $C$.
+\item Try each $Q_x$ as a seven-bit mask. To bound $a$ above before all four choices are made, count all undecided directions as present and subtract only central edges already forbidden. For a lower bound on $p$ take the least $l_x-6|Q_x|$ independently for each remaining row. Discard branches with upper bound below one on $a$ or lower bound above eighteen on $p$. This suffices even for several members, as we first establish locally that $p\ge6$ for every positive gain.
+\item For a single member, try $1\le g\le a$ and put $\overline W=18+6g-c-\sum_x l_x$. Check the lower bounds for the norms on both parity classes against $9+3g$, placing $l_x$ opposite $x$. Require some $0\le W\le\overline W$ satisfying~\eqref{eq:layer} with $r=18+6g-c-W$ and the least allowed $D$.
+\end{enumerate}
+For step 2 alone the results for $p\le12$ are as follows. In all four rows $w$ is nonzero with entries in $\{-1,0,1\}$. A string of four digits lists the central degrees in increasing order.
+\[
+\begin{array}{c|c|l}
+ p&a&\text{Further restriction used}\\\hline
+ 6&1&\text{at most one removal from } H\\
+ 8&1,2&\text{for gain two, degrees }5556\text{ or }5566\\
+ 10&1,2,3&\\
+ 12&1,2,3&
+\end{array}
+\]
+Step 3 gives the following counts, counting each local choice and $g$ once if any $W$ works.
+\[
+\begin{array}{c|r|c|c|c}
+ g&\text{count}&\text{central degrees}&\max\overline W&\text{profiles for }\overline W=12\\\hline
+ 1&28\,536&5\text{ to }7&12&5567,\ 5666\\
+ 2&128&5\text{ to }6&10&\text{none}\\
+ \ge3&0& & &
+\end{array}
+\]
+
+\subsection{One member}
+For $g=1$ the two adjacent degree-eight centres of Theorem~\ref{th:rigid} are outside $C$. A centre at distance one has only three neighbours at distance at most one, a centre at distance two has two, and a more distant one has none. If one centre is at distance at least two, at most $4+3+2=9$ units of squared norm are within distance one, giving $W>12$. If both are at distance one, their edge is parallel to a side of $C$ and each of the three-neighbour counts includes the other centre. Thus $W\ge24-8-4=12$. Exactly two vertices of $C$ are leaves and the other two have degree six, contrary to both profiles allowing twelve.
+
+For $g=2$, Theorem~\ref{th:next} gives $H$ by switching at a degree-five leaf of an odd maximizer. The leaf now has degree four and the two centres have degrees seven and eight. The support lies in the three radius-one balls about these vertices. Elsewhere in the balls all weights have magnitude at most one. Indeed, the corresponding leaf of the other centre becomes degree six by the sign rule on the square of the centres and leaves. Other changed neighbours had degree six. None of the three ball centres lies in $C$. Each ball meets the first two layers in at most four vertices. The two weights of magnitude two add six units above this vertex count. Thus $W\ge30-12-6=12$, again impossible.
+
+\subsection{Several members}
+The closed radius-one neighbourhoods of the remaining members are disjoint. Writing $W_*$ for squared norm outside their union, we have
+\[
+ W_*+\sum p\le6(1536-e(H))-6\sum a\le18 .
+\]
+Thus at most three members remain, and if at least two remain then each has $p\le12$.
+
+For a member $C$, call a direction $i$ free if every $x_{ij}$ lies outside all these neighbourhoods. Another member can preclude freedom only at distance three, and then only in the three directions fixed oppositely by the two members. Indeed, two of those three bits must change to get within distance one.
+
+Every nonzero vector in $\Lambda=(3I-A)\mathbb Z^4$ has $\ell^1$ norm at least five. If $b=(3I-A)z$ had norm at most four, $7z=(3I+A)b$ would give $\norm z_1\le20/7$. For norm one the image has norm five. For norm two, checking a double entry, two adjacent entries or two opposite entries gives at least six. Since $1\le\norm w_1\le4$, the vectors $b_i\in w+\Lambda$ are nonzero. For $\norm w_1=2,3$ each has norm at least two.
+
+For any set $F$ of free directions the incidence sums give
+\[
+ \sum_{i\in F}\norm{b_i}_1\le 2W_*.
+\]
+Equality requires every nonzero contribution counted at both ends of its incidence edge, so $\sum_{i\in F}b_i=0$. This cannot happen with four free directions, since then $4w\in\Lambda$, while $7w\in\Lambda$ by $A^2=2I$, contradicting $w\notin\Lambda$.
+
+With three members at least one free direction remains, but $W_*=0$. With two there are at least four free directions, giving $W_*\ge3$. At a member with degrees $5556$ or $5566$ we obtain $W_*\ge5$. Thus the only possible prices are $6+6$ and $6+8$, and in the latter case gain two is excluded since it would require five units with only four available.
+
+Both gains are therefore one, $e(H)\ge1531$, and the member of price six removes at most one edge. Applied alone this change contradicts Theorem~\ref{th:rigid} at $1532$. At $1531$ there is exactly one degree-four vertex and all others have larger degree. An addition requires a removal, and with one removal every addition must join the degree-four vertex to a degree-five vertex with no common transverse omission. Two such additions cannot meet since their odd square would entail a common omission for one of them. This proves part 5.

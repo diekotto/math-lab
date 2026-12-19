@@ -1,6 +1,6 @@
 # Even squares in dense square-free subgraphs of the nine-cube
 
-**Versión interna del 19 de diciembre de 2026.** El [manuscrito](nine-cube.tex) demuestra restricciones para cualquier mejora de 1532. Se necesitan al menos 32 cuadrados pares, seis direcciones implicadas en ellos y 448 vértices de grado seis. En cada dirección mínima, una cara debe contener más de catorce cuadrados pares. También clasifica los grados de los óptimos impares y el paso de 1532 a 1531. La existencia de 1533 en general sigue abierta. No se ha enviado el trabajo. La autoría, la revisión de las pruebas por una persona y la decisión de publicación quedan pendientes.
+**Versión interna del 19 de diciembre de 2026.** El [manuscrito](nine-cube.tex) demuestra restricciones para cualquier mejora de 1532. Se necesitan al menos 32 cuadrados pares, seis direcciones implicadas en ellos y 448 vértices de grado seis. En cada dirección mínima, alguna cara de 682 necesita al menos 22 cuadrados pares o una de 681 necesita al menos 17. Además, toda familia de cuadrados a distancia mutua tres o mayor deja algún cuadrado par sin tocar. También clasifica los grados de los óptimos impares y el paso de 1532 a 1531. La existencia de 1533 en general sigue abierta. No se ha enviado el trabajo. La autoría, la revisión de las pruebas por una persona y la decisión de publicación quedan pendientes.
 
 ## Reproducción
 
@@ -13,6 +13,11 @@ python3 -B paper/levels.py
 python3 -B paper/pairs.py
 python3 -B paper/extensions.py
 python3 -B paper/central.py
+python3 -B paper/four.py
+directorio=$(mktemp -d)
+c++ -O3 -std=c++20 -Wall -Wextra -pedantic paper/square.cpp -o "$directorio/square"
+"$directorio/square"
+python3 -B paper/square.py
 python3 -B experiments/contraste_caras.py
 python3 -B experiments/contraste_169.py
 python3 -B experiments/contraste_treinta_y_dos.py
@@ -31,6 +36,8 @@ fi
 - [levels.py](levels.py) comprueba las cuentas del lema módulo tres y las 84 inversiones que dan 1531 a partir de seis ejemplos. [pairs.py](pairs.py) reconstruye las seis listas, comprueba los ciclos de seis y certifica qué extensiones se pueden hacer conservando dos direcciones. El máximo observado es de 173 rondas.
 - [Extensiones](extensions.py) reconstruye los seis ejemplos desde cada una de sus diez caras de 682 y verifica la unicidad de puentes en sus 54 cortes. [El caso central](central.py) descarta trece torneos de la prueba de unicidad para todos los óptimos impares.
 - [Caras](../experiments/contraste_caras.py) genera cuatro caras de 682 con doce o catorce cuadrados pares. [La tabla de los caminos](../experiments/contraste_169.py) y [Puentes.lean](../lean/Hipercubo/Puentes.lean) comprueban por separado las desigualdades locales que acotan los pesos dos. Lean usa cinco de los ocho bits, con la reducción explicada en el texto.
+- [Cuatro cambios](four.py) verifica las 28 clases locales hasta veinte cuadrados pares en las caras de 682. Incluye una cara con 18 cuadrados de lados adyacentes y dos de lados opuestos.
+- [Cuadrados separados](square.cpp) calcula las dos tablas de la prueba de las capas. Tras las restricciones iniciales se consideran 24 321 referencias locales. [Comprobación de las identidades](square.py) en las 55 296 posiciones de doce grafos.
 - [Correcciones](../experiments/contraste_treinta_y_dos.py), [grados](../experiments/contraste_grados.py) y [cuatro direcciones](../experiments/contraste_direcciones.py) contrastan las tablas y cuentas auxiliares de tres argumentos matemáticos.
 - [Cinco direcciones](../experiments/contraste_cinco.py) compila el [enumerador](../experiments/patrones_cinco.cpp) y comprueba los 4759 certificados con enteros. El mínimo del paquete es 735 952, estrictamente mayor que 600 000. Para rehacer la búsqueda de coeficientes ejecutar `python3 -B experiments/contraste_cinco.py`. La búsqueda usa coma flotante para proponer enteros y puede variar según la plataforma. Basta que todos los certificados sean aceptados. La prueba requiere también la cobertura de la enumeración.
 - [Giro.lean](../lean/Hipercubo/Giro.lean) comprueba el cierre aritmético del giro bajo sus desigualdades combinatorias. [Grados.lean](../lean/Hipercubo/Grados.lean) comprueba las tablas reducidas y la conclusión aritmética de la cota de grados. El proyecto incluye, por separado, la comprobación de la primera lista de Bil812. Las pruebas combinatorias completas están en el manuscrito. El argumento del corte mínimo, las secciones de cinco direcciones y del giro y el primer apéndice usan la cota externa de 682 de Zhou y colaboradores.
@@ -39,7 +46,7 @@ fi
 El paquete para revisión se genera tras ejecutar los controles, desde el mismo directorio en Bash o Zsh. Se excluyen intencionadamente la carta y los resultados de exploración.
 
 ```sh
-zip -q -X -FS paper/nine-cube.zip paper/{nine-cube.tex,facets.tex,uniqueness.tex,nine-cube.pdf,check.py,levels.py,pairs.py,central.py,extensions.py,README.md,cinco.txt} \
+zip -q -X -FS paper/nine-cube.zip paper/{nine-cube.tex,facets.tex,separated.tex,uniqueness.tex,nine-cube.pdf,check.py,levels.py,pairs.py,central.py,extensions.py,four.py,square.cpp,square.py,README.md,cinco.txt} \
   experiments/bil812/{LICENSE,edges_q9_1532.txt,q9b_spin_6.txt} experiments/testigo_dieciseis.txt \
   experiments/{mitades,desplazamientos,contraste_cuadrados_impares,contraste_caras,contraste_169}.py \
   experiments/contraste_{treinta_y_dos,grados,direcciones,cinco}.py experiments/{patrones,coeficientes}_cinco.cpp \

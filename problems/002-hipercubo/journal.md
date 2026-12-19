@@ -701,3 +701,9 @@ En la [versión ampliada para revisión](paper/README.md), la sección 6 demuest
 **Siguiente comprobación.** Estudiar el caso de seis direcciones y buscar una forma de limitar la masa exterior con independencia del número de caras impares. Quedan fuera del argumento los grafos donde ambas caras de muchas direcciones tengan cuadrados pares.
 
 **Extensión del mismo día, nivel 1.** Se ha descartado incluso que todos los cuadrados pares toquen [una familia de cuadrados a distancia mutua al menos tres](proofs/siete-caras.md#6-varios-cuadrados-separados). El cálculo de la tabla local se comparte con el caso de uno solo. El argumento controla el posible solapamiento entre las capas de distintos cuadrados.
+
+## 19 de diciembre de 2026 · Reproducción de las dos nuevas restricciones
+
+El [manuscrito](paper/README.md) incorpora las restricciones de los cortes de 169 y 170 puentes en la sección 6 y la de los cuadrados separados en la sección 7. Desde una extracción limpia pasaron los programas del archivo, la comprobación de los 4759 certificados, las quince tareas de Lean y la compilación del PDF de 32 páginas. Sigue en nivel 1. No se ha realizado ningún envío.
+
+**Siguiente comprobación.** Buscar una restricción que se aplique a configuraciones con muchos cuadrados pares, incluidas las que no están confinadas cerca de una cara.

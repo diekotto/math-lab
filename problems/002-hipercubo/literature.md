@@ -49,3 +49,7 @@ El 19 de diciembre de 2026 se buscaron «fully frustrated hypercube», «1531»,
 ## Restricciones generales sobre los cuadrados pares
 
 El 19 de diciembre de 2026 se volvió a buscar «hypercube», «nine-cube», «C4-free», «square-free», «even squares», «32», «448 vertices», «opposite facets», «1532», «1533» y «1534» en distintas combinaciones. Se encontró de nuevo la [construcción de Bil812](https://github.com/Bil812/erdos86-q9-c4). No se identificó un precedente exacto de las tres partes del teorema 1 del [manuscrito](paper/nine-cube.tex). La segunda adapta el reparto de [Zhou y colaboradores](https://arxiv.org/abs/2611.27284v3) en ocho dimensiones. La tercera usa explícitamente su cota general de 682. Los resultados de la búsqueda son insuficientes para atribuir prioridad.
+
+## Cambios locales y umbrales de 22 y 17
+
+Nueva consulta del 19 de diciembre de 2026 con «C4-free», «1533», «682», «9-cube», «1534», «odd-square», «extremal», «parity» y «hypercube». Se localizaron de nuevo [Zhou y colaboradores](https://arxiv.org/abs/2611.27284v3) y [Bil812](https://github.com/Bil812/erdos86-q9-c4). No se identificó en esas fuentes una clasificación hasta veinte cuadrados pares en ocho dimensiones ni la restricción de [cuadrados separados](proofs/siete-caras.md). La búsqueda no demuestra novedad.

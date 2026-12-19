@@ -116,5 +116,63 @@ In a star with $q$ leaves, $(q-2)/2$ leaves are negative since the leaves sum to
 
 In all cases some pair of signs does not occur towards the neighbours in $I$. Switch at $c$ in the references as necessary to take that absent pair to $(+1,+1)$. Both sizes remain $682$. All exchanges met $c$, so the two odd facets are now compatible, contradicting Theorem~\ref{th:pair}. This proves Theorem~\ref{th:169}, with equality supplied by the central cut of the first example in~\cite{bil}.
 
+\subsection{The next possible facet}
+\begin{lemma}\label{lem:20}
+A square-free graph $X$ on $Q_8$ with $682$ edges and between fifteen and twenty even squares has exactly twenty. Up to cube symmetries it has the form
+\[
+ X=H-\{02,45\}+\{01,46\},
+\]
+where the numbers denote vertices of a three-dimensional face in binary. The odd reference $H$ has $682$ edges and degrees four at $1,6$, five at $0,4$, and six at $2,5$. Thus all degrees of $X$ are five or six.
+\end{lemma}
+\begin{proof}
+A correction with at most five edges exists by the argument of Lemma~\ref{lem:fill}. In its notation $c\le5$. For $a=0$ use the first option. Otherwise $6\le a\le b$. If $a\le9$ and $c\le3$ we need at most $2+c$. In all remaining cases $b\le10$. In dimension seven, ten even squares need at most two changes, since the next split has at most two crossing even squares and either an odd facet or two facets with five even squares each. Hence in dimension eight at most two changes per facet and one bridge suffice, since $2+2+5<12$.
+
+Both graph sizes are even and two changes account for at most fourteen even squares. Thus there are four changes $F$. Pair them within squares as in Section~\ref{sec:32}. The graph on $F$ has at least $(28-20)/2=4$ edges and is connected. Along a spanning tree each new edge of $F$ adds at most one direction to the smallest containing face. Thus $F$ fits in $Q_4$.
+
+Here is the finite test in \texttt{paper/four.py}. Of the $\binom{32}4$ sets of four edges in $Q_4$, exactly $520$ pass the square count. Each changed edge also contributes four even squares outside $Q_4$. Marking zero, one or two removals gives $5720$ patterns, falling into $28$ classes under translations and coordinate permutations. Write $P=X\setminus H$, $R=H\setminus X$, $m=|P|-|R|$, and let $U$ be the endpoints of $P$. Enumerate all odd signings in the smallest face containing the changes, using vertex signs with a fixed origin sign. Require the changes to have the indicated senses and no complete square to result in this face. For ambient degrees $d$ in $H$ on $U$ apply these tests.
+\begin{enumerate}
+\item Switching gives $d_x\ge4-m/2$. On each parity class the sum of $(5-d_x)(6-d_x)/2$ on $U$ is at most $1+3m/2$ by Section~\ref{sec:small}.
+\item For $xy\in P$ let $B_{xy}$ count squares through $xy$ meeting $R$. By $L_{xy}\le B_{xy}$ the number of common transverse omissions is at most $7+B_{xy}-d_x-d_y$. In particular $d_x\le5$. These nonnegative bounds sum to at least $\sum_{x\in U}\binom{d_P(x)}2$. Outside the smallest face, the chosen directions of $x$ and $y$ are disjoint, since no removal is available there. Check this by bounding the sum of their external degrees by the number of external directions.
+\item For all $S\subseteq U$, test $\sum_{x\in S}(8-2d_x)+2\sum_{xy\subseteq S}M_H(x,y)\le m$ by switching.
+\item If $8-2d_x=m$, switching at $x$ gives an odd maximizer $K$. At least $d_x-|R|=2$ chosen directions $j$ at $x$ have no removal in any square with an addition at $x$ and $xx_j$. Indeed, a removed edge in such a square determines $j$ since the other direction is absent at $x$. For each added direction $i$ both far sides were absent by oddness and square-freeness after the change. Thus in $K$ each such $x_j$ misses the edge back to $x$ and all added directions. Three additions at $x$ would give two vertices of degree at most four on the same parity class. Two additions are also impossible if $x$ has a degree-three neighbour on a missing edge of $H$. This neighbour already becomes the unique exception of its class in $K$. Thus both $x_j$ have degree five and have exhausted their three omissions, giving an even square at $x$ in $K$.
+\end{enumerate}
+
+The test leaves $128$ local assignments for a star and one for the three-cube in the statement. In the star the centre $x$ has degree four and the two additions $xy,xz$ end at degrees four and five respectively. The common omission counts for these additions are one and zero. The first is used by the pair of additions itself. Hence in the other two missing directions $j$ at $x$ both $y$ and $z$ choose $j$. By oddness $x_j$ misses its links to $x,y_j,z_j$. Since $y$ is the only degree-four vertex on its side, both $x_j$ have degree five and all remaining links present. This gives an even square in $H$.
+
+In the surviving cube, both additions need both removals. In particular $26$ and $15$ are chosen. The two degree-four vertices are at distance three, so by~\eqref{eq:h8} each of their chosen neighbours has degree six. This gives the stated degrees. The program also supplies an example and checks all $1792$ squares, finding eighteen with two adjacent edges and two with opposite edges.
+\end{proof}
+
+\subsection{Joining the new facet}
+\begin{theorem}\label{th:20}
+The conclusion of Theorem~\ref{th:169} holds with twenty in place of fourteen.
+\end{theorem}
+\begin{proof}
+Suppose $169$ bridges are possible. Revert any facet of the new type to $H$ if neither removal lies within $I$. If none of this type remains, Theorem~\ref{th:169} applies. Consider a remaining facet $X$ and its reference. Match removal $02$ with addition $01$ and removal $45$ with addition $46$. An internal removal lowers $g(X)$ from $f$ by two and an internal addition increases it by two. Thus a pair can give a saving only when the corresponding degree-four vertex is outside $I$.
+
+Let $l$ count the degree-four vertices outside $I$. These are exactly the double weights of $u$. If $g(X)\le8$, then $f\le8+2l$ and $a\le11+4l$, so there are at most eleven unit weights.
+
+If $l=2$, the two centres alone cost sixteen. As in~\eqref{eq:pathcost}, let $C$ be the units contributing favourably next to a centre, and $R$ the remaining $s$ units. The centres are at distance three. Edges between the two neighbour sets form a six-cycle on the shortest paths, with alternating contributions for favourable units by the odd square rule. Any induced subset of the six-cycle contributes at least $-1$, since any two negative edges bring the intervening positive edge. Each remaining unit costs at least one including interactions with $C$. Its neighbours in $C$ come from at most one centre by parity. Thus $f\ge15+s-W_R$. For $s\le10$ the bipartite bounds give $W_R\le s+2$. For $s=11$ the set $C$ is empty and $f\ge16+22-14$. Both contradict $f\le12$.
+
+For $l=1$ suppose the centre is $1$. The other degree-four vertex $6$ lies in $R$ and costs at least two before interactions within $R$, by distance three. Also at most thirteen can be gained among the eleven units by Lemma~\ref{lem:weights} and its girth argument. Thus
+\[
+ f\ge8+s-W_R+1,\qquad f\ge8+2s-13.
+\]
+It follows that $s\le7$, so $W_R\le s-1$ and $f\ge10$. We need the saving on the first pair. Thus $0,2\in I$, with $u_0=0$ and $u_2=-1$. Vertex $2$ also costs at least two before interactions within $R$. Of the intermediates between $1$ and $2$, only $3$ could be in $C$, and would have weight $-1$ since $13$ is chosen. The edge $23$ is also chosen, giving positive interaction. Hence $f\ge11$, a contradiction.
+
+For $l=0$ we have $g(X)\ge f$. Both degree-four vertices have weight one and at least one of $2,5$ has weight $-1$. Since the sum is three, there are at least five units. Only five or seven are possible for $f\le8$, by Lemma~\ref{lem:weights}. Thus every new facet costs at least six, including those with cost above eight. By~\eqref{eq:real} both facets now cost at most eight, and the one opposite $X$ costs at most six.
+
+If the opposite facet has twelve even squares and a saving, its cost is six and $f=8$ there. It has one double weight, with at most seven units. Equality in~\eqref{eq:pathcost} requires all these units to be neighbours of the centre, since $W_R\le s-1$ for $1\le s\le7$. In $X$ the cost six requires five units meeting both parity classes. The sets of odd entries then differ in one to four positions on the parity class of the double weight, impossible.
+
+Thus the opposite reference has three or five unit weights, with no saving. Five and three are incompatible modulo two. Seven and three require two stars with a common centre by the count in Section~\ref{sec:pair}, impossible since $1$ and $6$ are at distance three. With five each both costs are six, and the supports induce trees with all contributions negative. Take $02$ inside $I$ by symmetry. Then $2$ carries the unique negative weight in the reference of $X$, and $u_0=0$. The path from $1$ to $6$ in the tree has length three. It must start through $3$ or $5$. Both edges are chosen in $H$, requiring a second negative weight.
+\end{proof}
+
 \subsection{A minimum direction}
-For a square-free graph with $m\ge1533$ edges the smallest direction count is between $m-1364$ and $\lfloor m/9\rfloor=170$ by~\cite[Theorem 1.2]{zhou}. For two facets of size $682$ we can keep only $169$ bridges. The remaining case has $170$ bridges and facet sizes $682,681$. If the smaller facet has at most fourteen even squares, the correction in Lemma~\ref{lem:fill}'s table changes exactly one edge by parity. If this gives $682$, drop a bridge at an endpoint of the changed edge if necessary. If it gives $680$, the deleted edge met a vertex of degree three in the odd reference, by the argument of Lemma~\ref{lem:14}. Switch at that vertex in the reference and drop its bridge if present. In either case we have an odd facet of size $682$ and at least $169$ bridges. By Theorem~\ref{th:169} the opposite facet must have more than fourteen even squares. This proves part 4 of Theorem~\ref{th:general}.
+For a square-free graph with $m\ge1533$ edges, a direction with at most $170$ edges has at least $m-1364$ edges by~\cite[Theorem 1.2]{zhou}. For two facets of size $682$ keep just $169$ bridges and apply Theorem~\ref{th:20}. The remaining case has $170$ bridges and facet sizes $682,681$.
+
+Suppose the smaller facet has at most fifteen even squares. With fewer than fifteen, the correction in Lemma~\ref{lem:fill} changes exactly one edge by parity. If this gives $682$, drop a bridge at an endpoint of the changed edge if necessary. If it gives $680$, the deleted edge met a vertex of degree three in the odd reference, by the argument of Lemma~\ref{lem:14}. Switch at that vertex in the reference and drop its bridge if present.
+
+With fifteen even squares there are three changes, paired in three distinct squares. They share an endpoint $x$ by Section~\ref{sec:32}. The odd reference has $682$, $680$ or $678$ edges. In the first case just revert. In the last two cases a degree of three or two respectively at $x$ lets us switch there to reach $682$. Smaller degrees are impossible. All these replacements require dropping at most the bridge at $x$.
+
+At $678$ edges and $d_x\ge3$, three additions with no removal need neighbouring degrees summing to at most $3(7-d_x)-3\le9$ by their three pairs. Switching those neighbours gains at least six. At $680$ and $d_x\ge4$, two additions $xy,xz$ with one removal require $7\le d_y+d_z\le2(8-d_x)-1$, since two degree-three vertices cannot lie on the same side. Thus the degrees are $4,3,4$ in order, interchanging $y,z$ if needed. The common omission counts are one and zero. As in the star case of Lemma~\ref{lem:20}, in the two other missing directions $j$ at $x$, vertex $x_j$ misses the links to $x,y_j,z_j$. Switching at $y$ gives $682$ while keeping these omissions. Now $z$ is the unique degree-four exception on its side and the two $x_j$ have exhausted their omissions, giving an even square in an odd reference.
+
+Thus in all possible cases we recover an odd facet of size $682$ and at least $169$ bridges. The opposite facet must have more than twenty even squares by Theorem~\ref{th:20}. In dimension eight the parity of the number of even squares equals the parity of the number of edges. This proves part 4 of Theorem~\ref{th:general}.
