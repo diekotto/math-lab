@@ -777,3 +777,9 @@ El [manuscrito](paper/README.md) incorpora las restricciones de los cortes de 16
 **Nivel 1.** En la partición de dos direcciones frente a siete, [también quedan excluidas 1533](proofs/diagonales.md#6-la-bola-de-ocho-puntos) si todos los cuadrados pares tienen dos lados contiguos y cruzan los dos grupos. Las sumas por mitad dejan una congruencia módulo seis. Al repartir la norma sobrante, los cinco incrementos deben cubrir las siete direcciones. [Dos enumeraciones con órdenes distintos](review/2026-12-19-diagonales.md#la-bola-y-el-caso-de-1533) descartan los perfiles, en torno a uno y cuatro segundos respectivamente.
 
 **Siguiente comprobación.** Examinar qué restricciones de las sumas por mitad sobreviven sin la partición. La respuesta para un grafo general de 1533 sigue abierta.
+
+## 19 de diciembre de 2026 · Seis direcciones horizontales
+
+**Nivel 1.** Si todos los cuadrados pares tienen dos lados contiguos elegidos, con 1534 [no bastan tres direcciones para tocarlos todos](proofs/seis-horizontales.md). La suma por columna funciona aunque haya cuadrados pares dentro de ella. Entre 50 313 distribuciones de norma queda una sola forma para las seis columnas marcadas. Las condiciones de grado y de signos en su entorno son contradictorias. [Certificado local y revisión](review/2026-12-19-seis-horizontales.md).
+
+**Siguiente comprobación.** En 1533 con dos direcciones que tocan todos los cuadrados pares de lados contiguos, permitir también cuadrados pares entre esas dos direcciones. La proyección de la columna completa sobrevive, pero se pierde la condición separada de cada diagonal.
