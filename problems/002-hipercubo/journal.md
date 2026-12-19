@@ -605,3 +605,11 @@ Con Python 3.15.3, `python3 -B experiments/contraste_rigidez.py` identifica los 
 **Nivel 1.** [Revisión interna](review/2026-12-19-grados.md), [156 156 etiquetas con fracciones](experiments/contraste_grados.py) en menos de un segundo y [tablas reducidas en Lean](lean/Hipercubo/Grados.lean). La prueba de reparto es manual. La búsqueda bibliográfica y el manuscrito para este resultado siguen pendientes de revisión.
 
 **Siguiente comprobación.** Deducir qué restricciones imponen esos grados en las direcciones y en los cuadrados con dos lados adyacentes. La identidad de la suma de cuadrados no los cuenta.
+
+## 19 de diciembre de 2026 · Direcciones de los cuadrados pares
+
+¿Pueden concentrarse los cuadrados pares en pocas direcciones? [Hacen falta al menos cinco](proofs/direcciones.md). Si usasen cuatro, el patrón se repetiría en 32 bloques. Dos cuentas elementales en cuatro y cinco dimensiones darían a la vez como máximo 14 cuadrados vacíos y como mínimo 16. Para garantizar las 169 aristas de cada dirección se usa la cota general de Zhou y colaboradores.
+
+**Nivel 1.** [Revisión interna](review/2026-12-19-direcciones.md). El [contraste](experiments/contraste_direcciones.py) en Python confirma las cotas 22 y 26 en 20 608 bloques y verifica la cuenta de bolas con hasta siete centros. La novedad queda pendiente.
+
+**Siguiente comprobación.** Al pasar a cinco direcciones cada pareja puede tener dos cuadrados pares por bloque. Un ensayo local de patrones en cinco bits confirmó que los recuentos por dirección dejan varias alternativas. No se usa ese ensayo como certificado de cobertura.

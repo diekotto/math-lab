@@ -32,6 +32,7 @@ El barrido por tamaño queda en pausa. Usar pruebas locales cortas con límites 
 - [x] 2026-12-18 · [Caracterizar los grados de todo óptimo impar y excluir quitar cuatro aristas o menos para ganar una](../proofs/rigidez-1532.md), permitiendo añadir aristas en cualquier dirección.
 - [x] 2026-12-19 · [Excluir la simetría que gira una terna de bits](../proofs/giro-tres-coordenadas.md), sin imponer paridad en los cuadrados. [Ejemplos de la búsqueda directa](../experiments/testigos_directos.py).
 - [x] 2026-12-19 · [Acotar la desviación de los grados](../proofs/grados.md) en un grafo arbitrario, sin la hipótesis del giro. Al menos 448 vértices tendrían grado seis.
+- [x] 2026-12-19 · [Excluir hasta cuatro direcciones implicadas en cuadrados pares](../proofs/direcciones.md). La prueba permite cualquier número de cuadrados de cada tipo.
 - [ ] Buscar parejas con al menos una cara que contenga cuadrados pares. Hay [ejemplos de 682](../review/2026-12-18-dos-mitades-impares.md#por-qué-queda-trabajo-en-la-ruta-a).
 - [x] 2026-12-18 · [Contrastar los trece certificados de veinte](../journal.md#18-de-diciembre-de-2026--veinte-vértices). Máximo de 156 puentes.
 - [ ] Barrido en pausa al iniciar 21. Validar el [ejecutor por bloques](../experiments/ruta_a.md), su reanudación y la cobertura de 17 a 20 antes de usar esos recuentos en una exclusión.
