@@ -962,3 +962,43 @@ El control sobre el grafo inicial da 160 pares y los 320 enlaces existentes alca
 **Alcance.** Se ha comprobado el intercambio de una baja y dos altas desde esos exteriores con el interior común. Los ensayos exploratorios cambiando las capas de ambos lados y la orientación de sus enlaces tampoco mejoraron 1532. No se atribuye cobertura a estos últimos.
 
 **Siguiente comprobación.** Construir el exterior junto con los enlaces, dejando que varíen sus dos recuentos. Con el interior de 608 hacen falta **925 entre ambos**. Usar las parejas incompatibles para guiar la elección de las aristas exteriores antes de fijarlas. Una construcción directa de 1533 sigue siendo suficiente.
+
+## 19 de diciembre de 2026 · Elegir a la vez el exterior y los enlaces
+
+**Objetivo.** Con las [608 aristas interiores](#la-parte-compartida) se necesitan 925 entre exterior y enlaces. El [buscador](experiments/ensamblar_925.py) deja libres los 480 enlaces sin exigir un reparto concreto. El máximo conjunto es **924** en cada una de las 240 zonas descritas aquí. El resultado depende de qué aristas exteriores se conservan.
+
+### Qué se permite cambiar
+
+Numeramos las 240 posiciones del ciclo desde cero. En cada posición, además de los enlaces, permitimos cambiar cualquier combinación de las aristas exteriores de estos tres grupos, incluidas las ausentes.
+
+1. Las incidentes en un vértice de grado distinto de seis en el grafo de partida o en cualquiera de sus vecinos en el cubo exterior.
+2. Las que difieren respecto de cualquiera de las tres posiciones anteriores o posteriores, contando cíclicamente.
+3. Las que cambian en alguno de los [intercambios de una baja y dos altas](#construcciones-con-605-en-el-exterior) de esa posición.
+
+La unión contiene entre 362 y 493 aristas exteriores. Las restantes se mantienen tal como estaban. No se impone el mínimo de 169 por eje. Tampoco se utiliza la cota externa de 682.
+
+### Dos simetrías
+
+La permutación de ejes con imágenes $(0,1,2,3,5,6,8,4,7)$ seguida de XOR con 63 lleva la posición $i$ a $i+24$. La de imágenes $(1,0,2,3,4,7,8,5,6)$ seguida de XOR con 4 la lleva a $8-i$. El programa comprueba las dos identidades en las 240 listas y comprueba que las simetrías preservan la partición. Conservan los grados, las vecindades y los intercambios. También conservan, en orden directo o inverso, las tres posiciones a cada lado. Basta tomar el menor entre los residuos de $i$ y $8-i$ módulo 24. Quedan 13 casos.
+
+### Por qué las podas son exactas
+
+Sean $F$ las aristas elegidas que quedan fijas, $L$ las libres y $K=|F|+|L|-1533$. Buscamos a lo sumo $K$ bajas en $L$. Para cada cuadrado contenido en $F\cup L$ formamos una fila $q$ con sus lados libres. Una elección es válida si quita por lo menos un elemento de cada fila.
+
+Para cada fila el optimizador propone un peso entero no negativo $p_q$ tras redondear. Sea $D=10^6$ y $c_e=D-\sum_{q\ni e}p_q$. Para cualquier conjunto $R$ de bajas,
+
+$$D|R|=\sum_q p_q+\sum_{e\in R}c_e+\sum_q p_q(|R\cap q|-1).$$
+
+En una solución, la última suma es no negativa. Tomamos como margen
+
+$$M=DK-\sum_q p_q-\sum_{e\in L}\min(0,c_e).$$
+
+Si es negativo no cabe una solución. Si $c_e>M$ hay que conservar la arista y si $c_e<-M$ hay que quitarla. Cuando $p_q>M$ hay que quitar **exactamente** un elemento de la fila. Cualquier incumplimiento gastaría más que el margen. El argumento vale para cualquier elección de pesos no negativos, con independencia de la precisión del optimizador.
+
+Se propagan las elecciones forzadas. Una fila aún sin baja obliga a quitar su última opción, y una fila exacta con una baja obliga a conservar las demás. Si sigue habiendo elecciones, se prueban ambas posibilidades de una arista. La búsqueda falla de forma explícita si supera 2000 nodos en una posición. Ningún caso alcanzó el límite.
+
+**Reproducción y alcance, nivel 1.** Ejecutar `python -B experiments/ensamblar_925.py` desde la carpeta del problema con Python 3.13.18 y SciPy 1.18.1. Tardó dos segundos. Para los 13 representantes, al fijar los dos lados y dejar libres los 480 enlaces, se recuperaron los 320 originales y se verificaron los cuadrados y los vecinos comunes. Al liberar también las aristas exteriores indicadas, ningún caso alcanzó 925. El control de 924 acredita que se alcanza la cota local.
+
+En un contraste separado se verificaron las imágenes de las 240 zonas bajo ambas simetrías. En $Q_3$ se comparó la búsqueda con los 4096 subconjuntos de aristas. Se usaron 64 elecciones de aristas fijas y libres, con los umbrales del óptimo y del óptimo más uno, y pesos del optimizador, nulos o aleatorios con semilla 1533. Coincidieron los 384 controles.
+
+**Qué queda.** Toda mejora que conserve las 608 aristas interiores tiene que cambiar, respecto de cada posición, alguna arista exterior fuera de su zona. Esto explica por qué recolocar solo los enlaces o reparar el entorno de los grados excepcionales no basta en este banco. La pregunta general sigue abierta. La siguiente construcción debe permitir cambios alejados de esos vértices sin volver al barrido por tamaño.

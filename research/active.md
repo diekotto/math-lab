@@ -4,7 +4,7 @@
 
 **¿Caben 1533 aristas sin cuadrados en el hipercubo de dimensión nueve?** La [definición y el verificador en Lean](../problems/002-hipercubo/review/2026-12-19-solucion.md) ya están conectados. Comprobadas 1532. En el [testigo con 320 cuadrados pares](../problems/002-hipercubo/proofs/testigo-320.md) hay dos caras de 682 y 168 puentes en el corte 2. Falta una arista.
 
-**[Ruta A · Construir 1533](../problems/002-hipercubo/rutas/construir-1533.md)** · El [barrido por cortes](../problems/002-hipercubo/proofs/dos-mitades-impares.md) queda cerrado para esta búsqueda. [Siguiente jugada](../problems/002-hipercubo/roadmap.md#2-construir-1533-aristas) · En la [partición por niveles](../problems/002-hipercubo/journal.md#la-parte-compartida) hemos conseguido 608 + 320 + 604. Con 608 fijas hay que construir las otras 925 eligiendo a la vez el exterior y los enlaces. Los [780 intercambios ensayados](../problems/002-hipercubo/journal.md#construcciones-con-605-en-el-exterior) no lo consiguen.
+**[Ruta A · Construir 1533](../problems/002-hipercubo/rutas/construir-1533.md)** · El [barrido por cortes](../problems/002-hipercubo/proofs/dos-mitades-impares.md) queda cerrado para esta búsqueda. [Siguiente jugada](../problems/002-hipercubo/roadmap.md#2-construir-1533-aristas) · En la [partición por niveles](../problems/002-hipercubo/journal.md#la-parte-compartida) hemos conseguido 608 + 320 + 604. El [máximo local de 924](../problems/002-hipercubo/journal.md#19-de-diciembre-de-2026--elegir-a-la-vez-el-exterior-y-los-enlaces) cubre 240 zonas. Con 608 aristas fijas necesitamos 925 más. Probar cambios alejados de los grados excepcionales y volver a elegir los enlaces.
 
 ## En pausa · 001 · Calentamiento con octógonos
 
