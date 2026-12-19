@@ -2,7 +2,7 @@
 
 # A · Construir 1533
 
-## Objetivo y marcador · 19 de diciembre de 2026
+## En pausa · 19 de diciembre de 2026
 
 **[1532 con 320 cuadrados pares](../proofs/testigo-320.md). Falta una arista.** La ruta se gana entregando una lista que supere los controles de abajo. Cada intento se mide por el número de aristas del grafo que podemos reconstruir.
 

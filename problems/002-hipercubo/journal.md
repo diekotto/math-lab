@@ -1054,3 +1054,9 @@ En la posición 3 se probó a cambiar también la orientación de las conexiones
 **Bloqueo.** Al liberar además las 320 aristas horizontales del nivel 3, quedan fijas las 608 del interior y, en las posiciones 0 y 3, las 22 de la última capa. Harían falta **903 de las 1360** aristas restantes. La relajación lineal deja un margen de unas 70 aristas por encima del objetivo. Dos sondeos de 1,5 segundos agotaron su límite sin decidir. Tampoco produjo un testigo la mezcla exploratoria de direcciones completas de los grafos de 1531 y 1532, incluidas algunas traslaciones. No se atribuye cobertura a estos ensayos.
 
 **Siguiente construcción.** Obtener elecciones compatibles para los niveles 3 y 4 aprovechando que las dos capas que comparten un cuadrado entre los niveles 2 y 4 no pueden completar a la vez los dos caminos de longitud dos. El buscador ya comprueba esos cuadrados. Falta aprovecharlos para elegir juntas las capas sin recorrer todas sus combinaciones. Prolongar el barrido de cortes no ayuda. La meta sigue siendo una sola lista de 1533 que pase el [verificador de la ruta A](review/2026-12-19-solucion.md).
+
+## 19 de diciembre de 2026 · Pausa de la ruta A
+
+Pausa por decisión del jugador. La pregunta sigue abierta. El [mejor testigo comprobado](proofs/testigo-320.md) tiene 1532 aristas. El [último ensayo](#cambiar-los-enlaces-y-el-nivel-4) mantuvo ese máximo en las 240 posiciones con las capas del nivel 3 fijas.
+
+**Al retomar la [ruta A](rutas/construir-1533.md)**, elegir conjuntamente los niveles 3 y 4. En la posición 3 quedan 630 aristas fijas y buscamos 903 de las 1360 restantes sin completar cuadrados. El [barrido por cortes](proofs/dos-mitades-impares.md) queda cerrado para este objetivo.

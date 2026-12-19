@@ -2,7 +2,7 @@
 
 # Romper todos los cuadrados · Hoja de ruta
 
-**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--dónde-cambiar-el-grafo) · [Enunciado](README.md) · [Antecedentes](literature.md)
+**Ruta A en pausa · 19 de diciembre de 2026.** [Punto de reanudación](journal.md#19-de-diciembre-de-2026--pausa-de-la-ruta-a) · [Enunciado](README.md) · [Antecedentes](literature.md)
 
 ## 1. Elegir una ruta
 
@@ -10,7 +10,7 @@ El máximo está entre 1532 y 1534 según las [cotas de partida](literature.md#p
 
 | Ruta | Qué resolvería | Estado |
 |---|---|---|
-| [A · Construir 1533](rutas/construir-1533.md) | Sí caben. Junto con B fijaría el máximo en 1533. | En curso |
+| [A · Construir 1533](rutas/construir-1533.md) | Sí caben. Junto con B fijaría el máximo en 1533. | En pausa |
 | [B · Descartar 1534](rutas/descartar-1534.md) | La cota superior baja a 1533. | Resultados parciales |
 | [C · Descartar 1533](rutas/descartar-1533.md) | El máximo es 1532. También resuelve B. | Resultados parciales |
 | [D · Construir 1534](rutas/construir-1534.md) | Se alcanza la cota superior. También resuelve A. | Pendiente |

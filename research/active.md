@@ -1,4 +1,6 @@
-# Partida activa · 002 · Romper todos los cuadrados
+# Sin partida activa
+
+## En pausa · 002 · Romper todos los cuadrados
 
 19 de diciembre de 2026 · [Objetivo G](../problems/002-hipercubo/README.md) · [Hoja de ruta](../problems/002-hipercubo/roadmap.md) · [Diario](../problems/002-hipercubo/journal.md) · [Otros candidatos](candidates.md) · [Fuentes y formas de verificación](sources.md)
 
