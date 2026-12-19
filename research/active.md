@@ -4,7 +4,7 @@
 
 **¿Caben 1533 aristas sin cuadrados en el hipercubo de dimensión nueve?** La [definición y el verificador en Lean](../problems/002-hipercubo/review/2026-12-19-solucion.md) ya están conectados. Comprobadas 1532. En el [testigo con 320 cuadrados pares](../problems/002-hipercubo/proofs/testigo-320.md) hay dos caras de 682 y 168 puentes en el corte 2. Falta una arista.
 
-**[Ruta A · Construir 1533](../problems/002-hipercubo/rutas/construir-1533.md)** · El [barrido por cortes](../problems/002-hipercubo/proofs/dos-mitades-impares.md) queda cerrado para esta búsqueda. [Siguiente jugada](../problems/002-hipercubo/roadmap.md#2-construir-1533-aristas) · En la [partición por niveles](../problems/002-hipercubo/journal.md#la-parte-compartida) hemos conseguido 608 + 320 + 604. El [máximo local de 924](../problems/002-hipercubo/journal.md#19-de-diciembre-de-2026--elegir-a-la-vez-el-exterior-y-los-enlaces) cubre 240 zonas. Con 608 aristas fijas necesitamos 925 más. Probar cambios alejados de los grados excepcionales y volver a elegir los enlaces.
+**[Ruta A · Construir 1533](../problems/002-hipercubo/rutas/construir-1533.md)** · El [barrido por cortes](../problems/002-hipercubo/proofs/dos-mitades-impares.md) queda cerrado para esta búsqueda. [Siguiente jugada](../problems/002-hipercubo/roadmap.md#2-construir-1533-aristas) · En las 240 posiciones del ciclo, [fijar 400 decisiones](../problems/002-hipercubo/journal.md#cuatrocientas-decisiones) impide pasar de 1532 incluso cambiando las 1904 restantes. Para conservar los 80 enlaces centrales necesitamos otro patrón entre los niveles 3 y 4. Construirlo junto con las capas del nivel 4 y los enlaces al 5.
 
 ## En pausa · 001 · Calentamiento con octógonos
 

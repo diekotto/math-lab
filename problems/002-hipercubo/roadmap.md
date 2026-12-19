@@ -2,7 +2,7 @@
 
 # Romper todos los cuadrados · Hoja de ruta
 
-**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--elegir-a-la-vez-el-exterior-y-los-enlaces) · [Enunciado](README.md) · [Antecedentes](literature.md)
+**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--dónde-cambiar-el-grafo) · [Enunciado](README.md) · [Antecedentes](literature.md)
 
 ## 1. Elegir una ruta
 
@@ -37,7 +37,8 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 - [x] 2026-12-19 · [Variar los puentes de la cara de 206 y reconstruir 1532](journal.md#19-de-diciembre-de-2026--la-cara-de-206-y-el-falso-1533). El valor 1533 de la relajación viola la condición de estrella en 17 caras de dimensión tres.
 - [x] 2026-12-19 · [Verificar 1080 grafos de 1531 con los nueve mínimos](journal.md#estrellas-compatibles) y [780 intercambios en la partición por niveles](journal.md#construcciones-con-605-en-el-exterior). El mejor grafo comprobado sigue teniendo 1532.
 - [x] 2026-12-19 · [Elegir conjuntamente el exterior y los enlaces](journal.md#19-de-diciembre-de-2026--elegir-a-la-vez-el-exterior-y-los-enlaces). Máximo de 924 en las 240 zonas locales. La prueba usa enteros y dos simetrías verificadas.
-- [ ] **Siguiente jugada** · [Probar cambios alejados de los grados excepcionales](rutas/construir-1533.md#plan-de-construcción). Combinar aristas de dos exteriores distantes del ciclo liberando todos los enlaces. Para ganar hay que sumar 925 aristas entre el exterior y los enlaces.
+- [x] 2026-12-19 · [Combinar 13 ternas de exteriores distantes](journal.md#combinar-exteriores-distantes) y [localizar las 400 decisiones](journal.md#cuatrocientas-decisiones) que mantienen el máximo en 1532 para las 240 posiciones del ciclo.
+- [ ] **Siguiente jugada** · [Construir otro patrón entre los niveles 3 y 4](rutas/construir-1533.md#plan-de-construcción) eligiendo a la vez las capas de nivel 4 y sus conexiones al 5. Comprobar los cuadrados entre capas al ensamblar el grafo.
 - [ ] [Comprobar y preparar la entrega de las 1533 aristas](rutas/construir-1533.md#cuándo-hemos-terminado).
 
 Los resultados sobre [descartar 1534](rutas/descartar-1534.md) y [descartar 1533](rutas/descartar-1533.md#resultados-parciales) tienen sus propias hojas de ruta. La [extensión de las dos direcciones](rutas/side-quest-dos-direcciones.md) queda en pausa.

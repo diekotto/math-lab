@@ -1002,3 +1002,49 @@ Se propagan las elecciones forzadas. Una fila aún sin baja obliga a quitar su �
 En un contraste separado se verificaron las imágenes de las 240 zonas bajo ambas simetrías. En $Q_3$ se comparó la búsqueda con los 4096 subconjuntos de aristas. Se usaron 64 elecciones de aristas fijas y libres, con los umbrales del óptimo y del óptimo más uno, y pesos del optimizador, nulos o aleatorios con semilla 1533. Coincidieron los 384 controles.
 
 **Qué queda.** Toda mejora que conserve las 608 aristas interiores tiene que cambiar, respecto de cada posición, alguna arista exterior fuera de su zona. Esto explica por qué recolocar solo los enlaces o reparar el entorno de los grados excepcionales no basta en este banco. La pregunta general sigue abierta. La siguiente construcción debe permitir cambios alejados de esos vértices sin volver al barrido por tamaño.
+
+## 19 de diciembre de 2026 · Dónde cambiar el grafo
+
+**Pregunta.** ¿Se puede llegar a 1533 reconstruyendo el grafo lejos de los vértices de grado excepcional? El mejor ejemplo sigue en 1532. Hemos localizado dos conjuntos de aristas que importa cambiar y probado una combinación de exteriores distantes.
+
+### Cuatrocientas decisiones
+
+Usamos la [partición por niveles](#la-parte-compartida). Escribimos cada vértice como $x+16(y\mathbin{\mathrm{xor}}1)$ con $x$ de cuatro bits e $y$ de cinco. El nivel es el peso de $y$. Una capa horizontal, con $y$ fijo, es una copia de $Q_4$.
+
+**Resultado local, nivel 1.** Tomemos cualquiera de las 240 posiciones del ciclo. El máximo sigue siendo **1532** si se cumplen estas dos condiciones a la vez.
+
+- Se conservan los 80 enlaces entre los niveles 0 y 1.
+- Entre los niveles 3 y 4 se mantiene el patrón de la posición elegida. Son 320 decisiones de presencia o ausencia, con 236 o 240 aristas presentes.
+
+Las **1904 decisiones restantes** pueden cambiar simultáneamente. En particular se permiten cambios en el interior que antes manteníamos fijo. Para mejorar hay que omitir algún enlace del primer grupo o usar un patrón del segundo grupo distinto de **todos** los del ciclo. Esto no impone un patrón concreto a una solución general.
+
+**Prueba.** Las seis capas horizontales de niveles 0 y 1 contienen 192 aristas posibles y aportan como máximo 128. Cada capa de $Q_4$ aporta como máximo 24 por recuento de cuadrados. Si la central aporta $h$, ninguna vecina puede repetir una de esas $h$ aristas, pues estarían presentes los dos enlaces correspondientes al centro. Por tanto el total es a lo sumo
+
+$$h+5\min(24,32-h)\le128.$$
+
+El máximo de la expresión se alcanza en $h=8$. Retiramos del problema las 192 aristas de esas seis capas, permitiendo incluso que se ignoren las restricciones que imponían sobre el resto. Para llegar a 1533 habría que conseguir al menos **1405** con las 400 decisiones fijadas y $1904-192=1712$ aristas libres.
+
+La función `reconstruir` del [buscador](experiments/ensamblar_925.py) verifica que esto es imposible con los [pesos enteros](#por-qué-las-podas-son-exactas). Las dos simetrías conservan el nivel de cada vértice. Vuelven a bastar los 13 representantes. En un contraste se regeneraron los cuadrados a partir de los pares de bits y se volvieron a sumar los pesos. En los 13 casos el límite superior antes de redondear hacia abajo estaba entre $1404+67/10^6$ y $1404+91/10^6$. Las listas de partida alcanzan 1404 más las 128 de las seis capas.
+
+### Combinar exteriores distantes
+
+En otro ensayo mantuvimos las 608 aristas interiores y dejamos libres los 480 enlaces. Para cada uno de los 13 índices de partida $i$ elegimos el exterior $j$ con mayor diferencia simétrica respecto de $i$ y el $k$ que maximiza la suma de las diferencias respecto de $i,j$. En los empates elegimos siempre el primer índice del ciclo. Dadas las tres listas exteriores $A,B,C$, se conserva su intersección y se elige libremente cualquier otra arista de su unión. El dominio incluye la mezcla de la primera pareja.
+
+**Resultado local, nivel 1.** Las 13 ternas dan un máximo de 1532. La elección de desempate no se transporta por simetría. No hemos cubierto todas las parejas ni todas las ternas.
+
+El [programa](experiments/mezclar_exteriores.py) vuelve a pedir pesos después de cada bifurcación. En la [identidad de las bajas](#por-qué-las-podas-son-exactas), cada arista ya decidida contribuye con su coste si se quita y con cero si se conserva. Para las demás se usa el mínimo entre cero y su coste. Las dos ramas se prueban siempre que esa cota entera no baste y quede una elección fraccionaria. Una fila sin baja posible también permite descartar la rama. Una propuesta entera se comprueba directamente. El programa interrumpe con error si una terna supera 256 nodos. Ninguna llegó al límite. Se contrastaron además los dos umbrales del óptimo y del óptimo más uno en 64 problemas de $Q_3$ por fuerza bruta.
+
+**Reproducción.** Desde la carpeta del problema con Python 3.13.18, SciPy 1.18.1 y, para las ternas, highspy 1.16.1. Las dos comprobaciones tardaron unos 5 y 14 segundos respectivamente.
+
+~~~sh
+python -B experiments/ensamblar_925.py
+python -B experiments/mezclar_exteriores.py
+~~~
+
+### Intento con un patrón distinto
+
+Se dejaron libres las 1120 aristas que tocan el nivel 3. Cada una pertenece a una de las diez capas de ese nivel o sale de ella. Quedan 480 cuadrados que relacionan dos capas distintas mediante caminos de dos pasos entre los niveles 2 y 4. Optimizar por separado las capas puede completar esos cuadrados al unirlas.
+
+En la posición 3 se probó a cambiar también la orientación de las conexiones entre 1 y 2. Para cada pareja de bits $i<j$ de los cinco de $y$, se elige en cada $x$ cuál de los dos conjuntos unitarios se conecta con la pareja. Para $x$ de peso par se elige $i$ si vale uno el bit correspondiente de la máscara en orden lexicográfico, empezando por el menos significativo. Para peso impar se invierte la elección. La máscara inicial es 313. Con 298 y 697 la relajación lineal con los límites por capa y el mínimo de 169 por eje superó 1533 con decisiones fraccionarias. Las propuestas enteras obtenidas por capas completaban cuadrados. Es un ensayo exploratorio inconcluso y no se toma su resultado como cota.
+
+**Siguiente construcción.** Elegir a la vez las conexiones entre los niveles 3 y 4 y las de 4 a 5, permitiendo cambiar las capas de nivel 4. Comprobar los 480 cuadrados entre capas antes de puntuar el grafo completo. El objetivo sigue siendo una sola lista de 1533 que pase el [verificador de la ruta A](review/2026-12-19-solucion.md).

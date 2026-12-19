@@ -5,12 +5,34 @@ from collections import Counter
 from scipy.optimize import linprog
 from scipy.sparse import csr_matrix
 
-from capas_605 import ENLACES, FUERA, ampliar, interior
+from capas_605 import CUBO, ENLACES, FUERA, ampliar
 from contraste_cuadrados_impares import cuadrados
 from cruzar_682 import aristas, pasos
 from intercambios_681 import verificar_vecinos
 from mitades import comprobar
 from puentes_169 import inicio
+
+
+def nivel(x):
+    return ((x >> 4) ^ 1).bit_count()
+
+
+CENTRO = {e for e in CUBO if {nivel(v) for v in e} == {0, 1}}
+FRANJA = {e for e in CUBO if {nivel(v) for v in e} == {3, 4}}
+CAPAS = {e for e in CUBO if max(map(nivel, e)) <= 1} - CENTRO
+
+
+def reconstruir(g):
+    if (len(CENTRO), len(FRANJA), len(CAPAS)) != (80, 320, 192):
+        raise ValueError("Partición incorrecta")
+    if not CENTRO <= g or len(g & CAPAS) != 128:
+        raise ValueError("No se alcanza la cota de las seis capas")
+    # Con los 80 enlaces, las seis capas horizontales suman a lo sumo 128.
+    fijas = CENTRO | (g & FRANJA)
+    libres = CUBO - CENTRO - FRANJA - CAPAS
+    h = buscar(fijas, libres, 1533 - 128)
+    if h is not None:
+        raise ValueError(f"Queda por completar un candidato con {len(h)} aristas fuera de las seis capas")
 
 
 def zona(ciclo, i):
@@ -102,8 +124,8 @@ def representantes(ciclo):
     ]
     for ejes, t, paso, signo in simetrias:
         p = [t ^ sum(((x >> i) & 1) << j for i, j in enumerate(ejes)) for x in range(512)]
-        if any(interior(x) != interior(p[x]) for x in range(512)):
-            raise ValueError("La simetría no conserva las regiones")
+        if any(nivel(x) != nivel(p[x]) for x in range(512)):
+            raise ValueError("La simetría no conserva los niveles")
         for i, g in enumerate(ciclo):
             h = {tuple(sorted((p[x], p[y]))) for x, y in g}
             if h != ciclo[(paso + signo * i) % len(ciclo)]:
@@ -133,4 +155,5 @@ if __name__ == "__main__":
             for x, y in sorted(h):
                 print(x, y)
             break
-        print("Posición", i, "aristas libres", len(libres), "máximo 1532", flush=True)
+        reconstruir(g)
+        print("Posición", i, "zona local", len(libres), "y reconstrucción por niveles, máximo 1532", flush=True)
