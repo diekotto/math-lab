@@ -667,3 +667,9 @@ Se extrajo el ZIP en una carpeta limpia. Pasaron los controles del [paquete](pap
 **Nivel 1.** Una [cara impar de 682](proofs/extensiones.md) se prolonga a un óptimo impar de 1532 exactamente cuando sus dos grados excepcionales están en posiciones vecinas. En la muestra de 17 a 20 hay 34 de estas caras y diez cuyo máximo impar es 1530. En todo óptimo impar de 1532 los puentes son únicos dadas las dos caras, incluso admitiendo cuadrados transversales pares. La [revisión](review/2026-12-19-extensiones.md) describe la prueba asistida para el caso de trece torneos y el contraste por emparejamiento. En dimensión ocho hay un intercambio posible y reaparece el ejemplo de 682 con doce cuadrados pares.
 
 **Siguiente comprobación.** En una cara extrema con cuadrados pares, acotar los grados y los cambios de puente cuando las dos subcaras de un corte son impares. Quedan abiertas las parejas generales de la ruta A.
+
+## 19 de diciembre de 2026 · Doce y catorce cuadrados pares en una cara de 682
+
+**Nivel 1.** Con [hasta catorce cuadrados pares](proofs/caras.md) solo caben cero, doce o catorce. El último caso procede de añadir dos aristas a un grafo impar de 680. El [control](review/2026-12-19-caras.md) incluye ejemplos con y sin una dirección común a todos los cuadrados pares. Al conservar la cara opuesta de su referencia de 1532, los cuatro casos dan entre 1530 y 1531. Por separado, si una dirección toca todos los cuadrados pares de una cara de 682, hay a lo sumo dos grados excepcionales aunque el número de cuadrados pares sea grande.
+
+**Siguiente comprobación.** En un corte de 169 puentes, permitir cambios simultáneos de las dos caras y estudiar cuánto obliga la cercanía a dos referencias impares. Quedan fuera de la clasificación las caras con más de catorce cuadrados pares.
