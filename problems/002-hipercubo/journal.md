@@ -687,3 +687,9 @@ La [revisión](review/2026-12-19-169.md) contrasta las tablas de pesos con dos n
 En la [versión ampliada para revisión](paper/README.md), la sección 6 demuestra la reducción a más de catorce cuadrados pares en una de las caras del corte mínimo. El segundo apéndice trata las extensiones y la unicidad de los puentes. Se volvieron a extraer los materiales en un directorio vacío y pasaron los controles del paquete, los quince trabajos de Lean y la compilación del PDF de 27 páginas. Se mantiene el nivel 1. Novedad y revisión humana pendientes.
 
 **Siguiente comprobación.** En dimensión ocho, separar los cambios que siguen dentro de las caras ya descartadas de aquellos que permiten más de catorce cuadrados pares.
+
+## 19 de diciembre de 2026 · Una cara con veinte cuadrados pares
+
+**Nivel 1.** Construida una cara de 682 que solo tiene grados cinco y seis. Los veinte cuadrados pares son dieciocho con lados adyacentes y dos con lados opuestos. [Clasificación y prueba](proofs/veinte.md) para todas las caras de 682 con hasta veinte. Siguen sin bastar dos de ellas para 169 puentes. En la otra distribución de un corte mínimo se ha excluido también el caso de quince en la cara de 681. La [revisión](review/2026-12-19-veinte.md) distingue la exploración con SAT, la comprobación exhaustiva local y la prueba de compatibilidad.
+
+**Siguiente comprobación.** Buscar una restricción que se aplique a cambios de tamaño arbitrario aprovechando la posición de las caras en varios cortes a la vez. Sigue abierta la existencia de 1533.
