@@ -6,6 +6,7 @@
 
 - [x] 2026-12-18 · [Contar los déficits](../proofs/mitades.md#qué-mitades-merece-la-pena-buscar). Bajo la cota de 682 por mitad, 1534 aristas exigirían al menos cinco cortes con dos mitades de 682 y 170 puentes.
 - [x] 2026-12-19 · [Excluir dos direcciones inactivas](../proofs/proyecciones.md) si $Z-O\le1$. Si $Z\le O$ la única inactiva posible tiene exactamente 172 aristas.
+- [x] 2026-12-19 · [Excluir la partición de dos direcciones frente a siete](../proofs/diagonales.md) si todo cuadrado par tiene dos lados contiguos y usa una dirección de cada grupo.
 - [ ] Consultar los [certificados de Zhou y colaboradores](https://github.com/zhelizhou/hypercube-c4). ¿Enumeran o clasifican los subgrafos de 682 aristas en dimensión ocho? Con una lista completa salvo simetría, la exclusión sería un cálculo finito con 10 321 920 posiciones relativas como máximo por pareja de clases. Sin ella no sabemos todavía cómo cubrir todas las parejas.
 - [ ] Probar primero el caso límite. ¿Pueden dos mitades sin cuadrados de 682 aristas tener una intersección cuyas aristas se cubran con solo 86 vértices? Si aparece una cubierta así, los otros 170 vértices dan los puentes de [D](construir-1534.md).
 - [ ] Para excluirlo, demostrar que **toda** pareja de ese tamaño, en cualquier posición relativa, comparte al menos 87 aristas sin extremos comunes. Obligan a omitir 87 de los 256 puentes. Quedan como máximo 169.

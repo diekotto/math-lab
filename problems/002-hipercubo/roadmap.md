@@ -2,7 +2,7 @@
 
 # Romper todos los cuadrados · Hoja de ruta
 
-**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--tres-retiradas) · [Enunciado](README.md) · [Antecedentes](literature.md)
+**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--dos-direcciones-frente-a-siete) · [Enunciado](README.md) · [Antecedentes](literature.md)
 
 ## 1. Elegir una ruta
 
@@ -58,7 +58,8 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 - [x] 2026-12-19 · [Clasificar las referencias impares de 1530 y contar sus extensiones desde caras de 682 con excepciones separadas](proofs/rigidez-1530.md).
 - [x] 2026-12-19 · [Subir a 40 cuadrados pares](proofs/cuarenta.md) y a [ocho cambios desde cualquier grafo impar](proofs/ocho-cambios.md).
 - [x] 2026-12-19 · [Excluir tres retiradas desde los niveles impares 1531 y 1530](proofs/tres-retiradas.md).
-- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Buscar una restricción sobre las caras de 682 que permita abordar los cuadrados pares sin acotar de antemano el número de modificaciones.
+- [x] 2026-12-19 · [Excluir 1534 si los cuadrados pares tienen dos lados contiguos y cruzan una partición de dos direcciones frente a siete](proofs/diagonales.md).
+- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Para 1533 en la misma familia, resolver el [caso de la bola de ocho puntos](proofs/diagonales.md#5-qué-cambia-con-1533).
 
 Al explorar una idea lateral, anotar en el [diario](journal.md) qué paso de la ruta podría resolver y qué observación permitiría decidir si merece la pena seguir. Antes de ampliar el cálculo, estimar recursos con una muestra y proponer un límite de parada.
 

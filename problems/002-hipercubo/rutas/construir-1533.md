@@ -51,6 +51,7 @@ El barrido por tamaño queda en pausa. Usar pruebas locales cortas con límites 
 - [x] 2026-12-19 · [Clasificar las referencias impares de 1530](../proofs/rigidez-1530.md). Hay cuatro extensiones máximas a distancia tres y una sola a cinco o siete desde una cara impar de 682 con excepciones separadas.
 - [x] 2026-12-19 · [Exigir al menos ocho cambios](../proofs/ocho-cambios.md) sobre toda referencia impar y [cuarenta cuadrados pares](../proofs/cuarenta.md) en el cubo completo.
 - [x] 2026-12-19 · [Excluir hasta tres retiradas](../proofs/tres-retiradas.md) desde cualquier grafo impar de 1530 o 1531. [Control sobre 929 referencias](../review/2026-12-19-tres-retiradas.md).
+- [x] 2026-12-19 · [Reducir a una bola de ocho puntos](../proofs/diagonales.md#5-qué-cambia-con-1533) la proyección en una diagonal cuando los cuadrados pares solo cruzan una partición de dos y siete direcciones y tienen dos lados contiguos. No caben 1534 en esa familia.
 - [ ] Estudiar la distribución de los cuadrados pares en las demás caras. En cada corte mínimo hace falta una cara de 682 con al menos 22 cuadrados pares o una de 681 con al menos 17.
 - [x] 2026-12-18 · [Contrastar los trece certificados de veinte](../journal.md#18-de-diciembre-de-2026--veinte-vértices). Máximo de 156 puentes.
 - [ ] Barrido en pausa al iniciar 21. Validar el [ejecutor por bloques](../experiments/ruta_a.md), su reanudación y la cobertura de 17 a 20 antes de usar esos recuentos en una exclusión.

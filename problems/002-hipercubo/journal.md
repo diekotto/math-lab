@@ -765,3 +765,9 @@ El [manuscrito](paper/README.md) incorpora las restricciones de los cortes de 16
 **Nivel 1.** Una mejora a 1533 desde un grafo impar de 1530 o de 1531 [requiere al menos cuatro retiradas](proofs/tres-retiradas.md). La prueba usa las coincidencias que pueden tener las listas de cuadrados que cerraría cada adición. A partir de 1530 hacen falta también siete adiciones y desde 1531 seis. [Control directo en 929 referencias](review/2026-12-19-tres-retiradas.md), independiente del argumento sobre las coincidencias.
 
 **Siguiente comprobación.** Las exclusiones locales siguen dejando fuera a los candidatos alejados de toda referencia impar. Volver a las condiciones de las caras extremas sin limitar por adelantado el tamaño del cambio.
+
+## 19 de diciembre de 2026 · Dos direcciones frente a siete
+
+**Nivel 1.** Si todos los cuadrados pares tienen dos lados contiguos y usan una de dos direcciones verticales y una de las otras siete horizontales, [no caben 1534](proofs/diagonales.md). Se proyectan los grados impares por las dos diagonales de cada columna y se suman los desequilibrios de los cuadrados pares en ella. Con 1534 se necesitarían dos grupos de tres parejas incompatibles con la suma de grados en las aristas verticales. [Revisión y contrastes](review/2026-12-19-diagonales.md).
+
+**Para 1533** queda una bola de radio uno en una proyección diagonal y la otra vacía. La identidad de las filas horizontales obliga a tener desviaciones en cada diagonal y en cada paridad horizontal. Estudiar la distribución de las diez unidades de norma además de las ocho exigidas por la bola. Las demás distribuciones de cuadrados pares siguen abiertas.
