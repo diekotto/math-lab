@@ -137,6 +137,7 @@ if __name__ == "__main__":
     ciclo = [aristas(m) for m, _ in pasos(inicio())]
     if len(ciclo) != 240:
         raise ValueError("Longitud de ciclo inesperada")
+    nivel4 = ENLACES | {e for e in CUBO if any(nivel(x) == 4 for x in e)}
     for i in representantes(ciclo):
         g = ciclo[i]
         control = buscar(g - ENLACES, ENLACES, 1532)
@@ -144,16 +145,18 @@ if __name__ == "__main__":
             raise ValueError(f"No se recuperan los 320 enlaces de la posición {i}")
         comprobar(control)
         verificar_vecinos(control)
-        libres = ENLACES | zona(ciclo, i)
-        fijas = g - libres
-        h = buscar(fijas, libres)
-        if h is not None:
-            if len(h) < 1533 or not fijas <= h <= fijas | libres:
-                raise ValueError("Candidato incompatible con el objetivo")
-            comprobar(h, len(h))
-            verificar_vecinos(h)
-            for x, y in sorted(h):
-                print(x, y)
-            break
+        local = ENLACES | zona(ciclo, i)
+        for libres in (local, nivel4):
+            fijas = g - libres
+            h = buscar(fijas, libres)
+            if h is not None:
+                if len(h) < 1533 or not fijas <= h <= fijas | libres:
+                    raise ValueError("Candidato incompatible con el objetivo")
+                comprobar(h, len(h))
+                verificar_vecinos(h)
+                for x, y in sorted(h):
+                    print(x, y)
+                raise SystemExit
         reconstruir(g)
-        print("Posición", i, "zona local", len(libres), "y reconstrucción por niveles, máximo 1532", flush=True)
+        print("Posición", i, "zona local", len(local), "nivel 4 y enlaces", len(nivel4),
+              "y reconstrucción por niveles, máximo 1532", flush=True)

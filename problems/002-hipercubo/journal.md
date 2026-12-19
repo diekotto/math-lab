@@ -1034,7 +1034,7 @@ En otro ensayo mantuvimos las 608 aristas interiores y dejamos libres los 480 en
 
 El [programa](experiments/mezclar_exteriores.py) vuelve a pedir pesos después de cada bifurcación. En la [identidad de las bajas](#por-qué-las-podas-son-exactas), cada arista ya decidida contribuye con su coste si se quita y con cero si se conserva. Para las demás se usa el mínimo entre cero y su coste. Las dos ramas se prueban siempre que esa cota entera no baste y quede una elección fraccionaria. Una fila sin baja posible también permite descartar la rama. Una propuesta entera se comprueba directamente. El programa interrumpe con error si una terna supera 256 nodos. Ninguna llegó al límite. Se contrastaron además los dos umbrales del óptimo y del óptimo más uno en 64 problemas de $Q_3$ por fuerza bruta.
 
-**Reproducción.** Desde la carpeta del problema con Python 3.13.18, SciPy 1.18.1 y, para las ternas, highspy 1.16.1. Las dos comprobaciones tardaron unos 5 y 14 segundos respectivamente.
+**Reproducción.** Desde la carpeta del problema con Python 3.13.18, SciPy 1.18.1 y, para las ternas, highspy 1.16.1. Las dos comprobaciones tardaron unos 6 y 14 segundos respectivamente.
 
 ~~~sh
 python -B experiments/ensamblar_925.py
@@ -1047,4 +1047,10 @@ Se dejaron libres las 1120 aristas que tocan el nivel 3. Cada una pertenece a un
 
 En la posición 3 se probó a cambiar también la orientación de las conexiones entre 1 y 2. Para cada pareja de bits $i<j$ de los cinco de $y$, se elige en cada $x$ cuál de los dos conjuntos unitarios se conecta con la pareja. Para $x$ de peso par se elige $i$ si vale uno el bit correspondiente de la máscara en orden lexicográfico, empezando por el menos significativo. Para peso impar se invierte la elección. La máscara inicial es 313. Con 298 y 697 la relajación lineal con los límites por capa y el mínimo de 169 por eje superó 1533 con decisiones fraccionarias. Las propuestas enteras obtenidas por capas completaban cuadrados. Es un ensayo exploratorio inconcluso y no se toma su resultado como cota.
 
-**Siguiente construcción.** Elegir a la vez las conexiones entre los niveles 3 y 4 y las de 4 a 5, permitiendo cambiar las capas de nivel 4. Comprobar los 480 cuadrados entre capas antes de puntuar el grafo completo. El objetivo sigue siendo una sola lista de 1533 que pase el [verificador de la ruta A](review/2026-12-19-solucion.md).
+### Cambiar los enlaces y el nivel 4
+
+**Nivel 1.** Dejamos libres las 480 aristas entre los niveles 2 y 3 y todas las que tocan el nivel 4. Hay 320 entre el 3 y el 4, 160 dentro del 4 y 80 del 4 al 5. Las 1040 decisiones se toman conjuntamente. El resto del grafo se conserva. El máximo vuelve a ser **1532** en cada posición. El [mismo programa](experiments/ensamblar_925.py) verifica los 13 representantes con las dos simetrías anteriores. Esta vez las 320 decisiones entre 3 y 4 son libres, pero se mantienen fijas las aristas horizontales del nivel 3. Los dos resultados tienen hipótesis distintas.
+
+**Bloqueo.** Al liberar además las 320 aristas horizontales del nivel 3, quedan fijas las 608 del interior y, en las posiciones 0 y 3, las 22 de la última capa. Harían falta **903 de las 1360** aristas restantes. La relajación lineal deja un margen de unas 70 aristas por encima del objetivo. Dos sondeos de 1,5 segundos agotaron su límite sin decidir. Tampoco produjo un testigo la mezcla exploratoria de direcciones completas de los grafos de 1531 y 1532, incluidas algunas traslaciones. No se atribuye cobertura a estos ensayos.
+
+**Siguiente construcción.** Obtener elecciones compatibles para los niveles 3 y 4 aprovechando que las dos capas que comparten un cuadrado entre los niveles 2 y 4 no pueden completar a la vez los dos caminos de longitud dos. El buscador ya comprueba esos cuadrados. Falta aprovecharlos para elegir juntas las capas sin recorrer todas sus combinaciones. Prolongar el barrido de cortes no ayuda. La meta sigue siendo una sola lista de 1533 que pase el [verificador de la ruta A](review/2026-12-19-solucion.md).

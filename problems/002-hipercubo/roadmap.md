@@ -38,7 +38,8 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 - [x] 2026-12-19 · [Verificar 1080 grafos de 1531 con los nueve mínimos](journal.md#estrellas-compatibles) y [780 intercambios en la partición por niveles](journal.md#construcciones-con-605-en-el-exterior). El mejor grafo comprobado sigue teniendo 1532.
 - [x] 2026-12-19 · [Elegir conjuntamente el exterior y los enlaces](journal.md#19-de-diciembre-de-2026--elegir-a-la-vez-el-exterior-y-los-enlaces). Máximo de 924 en las 240 zonas locales. La prueba usa enteros y dos simetrías verificadas.
 - [x] 2026-12-19 · [Combinar 13 ternas de exteriores distantes](journal.md#combinar-exteriores-distantes) y [localizar las 400 decisiones](journal.md#cuatrocientas-decisiones) que mantienen el máximo en 1532 para las 240 posiciones del ciclo.
-- [ ] **Siguiente jugada** · [Construir otro patrón entre los niveles 3 y 4](rutas/construir-1533.md#plan-de-construcción) eligiendo a la vez las capas de nivel 4 y sus conexiones al 5. Comprobar los cuadrados entre capas al ensamblar el grafo.
+- [x] 2026-12-19 · [Reconstruir el nivel 4 junto con los enlaces](journal.md#cambiar-los-enlaces-y-el-nivel-4). El máximo se mantiene en 1532 con las capas del nivel 3 fijas.
+- [ ] **Siguiente jugada** · [Elegir conjuntamente las capas de los niveles 3 y 4](rutas/construir-1533.md#plan-de-construcción). Comprobar la compatibilidad de los caminos entre capas durante la construcción. En la posición 3 se necesitan 903 aristas de las 1360 que tocan esos niveles.
 - [ ] [Comprobar y preparar la entrega de las 1533 aristas](rutas/construir-1533.md#cuándo-hemos-terminado).
 
 Los resultados sobre [descartar 1534](rutas/descartar-1534.md) y [descartar 1533](rutas/descartar-1533.md#resultados-parciales) tienen sus propias hojas de ruta. La [extensión de las dos direcciones](rutas/side-quest-dos-direcciones.md) queda en pausa.
