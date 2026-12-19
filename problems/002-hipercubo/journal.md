@@ -886,3 +886,30 @@ Cada fila tiene cuatro enteros hexadecimales, con un guion en el último campo s
 **Alcance de las búsquedas.** Los ensayos de unión por una subcara común de siete dimensiones, de cambio de enlaces y de cruces con las nuevas caras volvieron a dar como máximo 1532. En una muestra de caras de 681 obtenidas por dos bajas y un alta, restringida a ejes de al menos 170 aristas y a lo sumo 18 discrepancias de grado, se alcanzaron 167 puentes. Son exploraciones sin certificado de cobertura. No se ha cruzado exhaustivamente la colección de 1052 y tampoco se ha clasificado el conjunto de caras de 682.
 
 **Siguiente comprobación.** En las extensiones guardadas se eligen todos los puentes por grado. Variar esa elección al construir la cara opuesta, empezando por la cara de 206 cuadrados pares de la primera fila. Medir el total del grafo y conservar una lista si supera 1532.
+
+## 19 de diciembre de 2026 · La cara de 206 y el falso 1533
+
+**Pregunta.** ¿Qué se gana al variar los puentes de la primera de las [82 caras](#19-de-diciembre-de-2026--construir-caras-desde-siete-dimensiones)? Partimos de las posiciones de grado a lo sumo cinco. Quitamos 0, 1, 2 y 4 y añadimos 32, 64 y 128. Con esos 169 puentes construimos una cara opuesta de 679. Al cambiar las aristas de cinco vértices pares (0, 12, 264, 394 y 396) recuperamos 1532.
+
+| Grafo | Corte por el bit 8 | Mínimo entre los nueve ejes | Cuadrados de dos lados |
+|---|---:|---:|---:|
+| Inicial | 682 + 679 + 169 = 1530 | 168 | 354 |
+| Tras cinco cambios de estrella | 682 + 680 + 170 = 1532 | 168 | 320 |
+
+El segundo grafo ya estaba en el [banco de partida](experiments/cruzar_682.py), tras permutar y trasladar los vértices. El [verificador](experiments/estrellas_206.py) lo reconstruye y deshace las siete altas y cinco bajas para obtener el primero. Comprueba los 4608 cuadrados, los vecinos comunes, la cara de origen y el máximo de puentes para cada pareja fija.
+
+**Por qué apareció 1533.** Cada arista pertenece a un único extremo de paridad par. En cada uno de esos vértices $x$ elegimos una estrella, el conjunto $D_x$ de direcciones que usamos. Un cuadrado se completa si sus dos extremos pares eligen ambos las dos direcciones del cuadrado. Permitimos cambiar las estrellas de los 78 vértices pares a distancia cero o dos de alguno de los centros 0, 264 y 270. El resto de las estrellas pares fija 1068 aristas.
+
+La relajación lineal reparte la elección de cada vértice entre varias estrellas. Las filas F del [certificado](experiments/estrellas_206.txt) dan el vértice y dos máscaras de nueve bits, cada una con peso $1/2$. En 58 vértices son distintas. Su suma de grados esperados es 1533 contando las aristas fijas. Para cada cuadrado la suma de las probabilidades de elegir sus dos direcciones en los extremos pares es a lo sumo uno. Pero **17 caras de dimensión tres** dan una suma mayor que uno para la elección de sus tres direcciones. Dos estrellas completas de una misma paridad en esa cara cerrarían un cuadrado, por la [cuenta de estrellas](proofs/grados-altos.md#1-estrellas-cerca-de-un-vértice). Es imposible realizar esa mezcla.
+
+**Máximo exacto con esas estrellas fijas, nivel 1.** Las filas P indican los dos extremos pares de un cuadrado y un peso entero positivo. Las C indican el vértice mínimo de una cara de dimensión tres, la máscara de sus direcciones y el peso. Cada figura cobra su peso a cada estrella libre que elija todas sus direcciones dentro de la figura. En un grafo válido puede cobrarlo una sola vez como máximo.
+
+En cada vértice libre $x$ enumeramos las 512 máscaras y descartamos las que cerrarían un cuadrado con una estrella fija. Quedan 13 604 opciones entre todos los vértices. Sea $B_x$ el máximo de $48|D_x|$ menos los pesos cobrados a esa estrella. Al sumar y devolver como máximo una vez cada peso resulta
+
+$$48|E|\le 48\cdot1068+\sum_x B_x+\sum p=48\cdot1068+18482+3790=48\cdot1532.$$
+
+La segunda fila de la tabla alcanza la cota. Para mejorar hay que cambiar al menos una de las otras 178 estrellas pares de este grafo. Esta prueba local no se aplica a una construcción arbitraria.
+
+**Reproducción.** Ejecutar `python3 -B experiments/estrellas_206.py` desde la carpeta del problema. Solo requiere la biblioteca estándar de Python. Se comprobó con 3.15.3 y se rechazaron ocho alteraciones de los datos, incluida la supresión de los nueve pesos de caras tridimensionales. Los puntos y pesos se obtuvieron por programación lineal con HiGHS. La comprobación de la cota usa enteros.
+
+**Siguiente comprobación.** En todo grafo de 1533 cada eje tiene al menos 169 aristas por la [cota en ocho dimensiones](proofs/mitades.md#qué-mitades-merece-la-pena-buscar). Las 57 extensiones anteriores tienen un eje con 168. Los cuatro [grafos de 1531](experiments/puentes_169.py) ya tienen al menos 169 en cada uno. Reconstruir en torno a estos últimos imponiendo los nueve mínimos durante la búsqueda.

@@ -50,6 +50,7 @@ Usar ensayos locales breves. Si una idea exige horas de cómputo, detenerla y ca
 - [x] 2026-12-19 · [Formalizar la condición de victoria](../review/2026-12-19-solucion.md) y comprobar tres listas de 1532 en Lean. Las tres quedan por debajo del umbral.
 - [x] 2026-12-19 · [Cruzar 525 caras de 682 con permutaciones y traslaciones](../journal.md#19-de-diciembre-de-2026--cruce-de-525-caras-de-682). Las 57 mejores colocaciones retenidas dan 168 puentes. Queda abierta la construcción con otras caras.
 - [x] 2026-12-19 · [Construir y distinguir 1052 caras de 682](../journal.md#19-de-diciembre-de-2026--construir-caras-desde-siete-dimensiones). Las 57 extensiones guardadas del nuevo ensayo tienen 1532 aristas. Quedan posiciones y caras sin estudiar.
+- [x] 2026-12-19 · [Variar los puentes de la cara de 206](../journal.md#19-de-diciembre-de-2026--la-cara-de-206-y-el-falso-1533). De 682 + 679 + 169 a 682 + 680 + 170. Máximo de 1532 si solo varían las 78 estrellas del ensayo.
 - [ ] Construir una pareja de la tabla y recuperar sus puentes para alcanzar al menos 1533.
 
 El argumento de [dos caras impares](../proofs/dos-mitades-impares.md) cubre el antiguo barrido para cualquier tamaño de cambio, incluidas las permutaciones de bits y las traslaciones. Revisar la cobertura de 17 a 20 solo sería necesario si se quisieran publicar esos recuentos por separado.
