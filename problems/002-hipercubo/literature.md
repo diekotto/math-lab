@@ -65,3 +65,7 @@ El 19 de diciembre de 2026 se volvió a buscar «Q9», «1533», «1534», «C4-
 ## Tercer nivel y número de cuadrados pares
 
 Consulta del 19 de diciembre de 2026 con «1530», «1531», «1532», «fully frustrated», «9-cube», «1533», «C4-free» y «even squares». El teorema 1.4 de [Wang](https://arxiv.org/abs/2611.14906v1) trata el máximo en los grafos impares. No se localizó una clasificación previa del nivel 1530 ni el límite de cuarenta cuadrados pares para las mejoras. Esta consulta no basta para atribuir prioridad.
+
+## 1532 con cuadrados pares
+
+El 19 de diciembre de 2026 se buscaron «Q9», «1532», «320», «even squares», «C4-free», «non-odd» y «hypercube», y «Q8», «682» y «192» para la cara. La lista de [Bil812](https://github.com/Bil812/erdos86-q9-c4) conservada aquí tiene solo cuadrados impares. [Wang, teorema 1.4](https://arxiv.org/abs/2611.14906v1) trata esa familia. El [nuevo ejemplo del laboratorio](proofs/testigo-320.md) alcanza el mismo tamaño con 320 cuadrados pares. La búsqueda no permite afirmar que sea el primer ejemplo de 1532 fuera de la familia impar.

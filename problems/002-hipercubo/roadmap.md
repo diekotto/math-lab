@@ -2,7 +2,7 @@
 
 # Romper todos los cuadrados · Hoja de ruta
 
-**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--parejas-con-una-cara-de-681) · [Enunciado](README.md) · [Antecedentes](literature.md)
+**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--1532-con-320-cuadrados-pares) · [Enunciado](README.md) · [Antecedentes](literature.md)
 
 ## 1. Elegir una ruta
 
@@ -26,7 +26,8 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 - [x] 2026-12-18 · [Verificar los cortes y los cambios de ocho a veinte vértices ensayados](rutas/construir-1533.md#intentos-y-resultados). Los ejemplos que empatan en 1532 no ganan puentes. [Dos caras impares](proofs/dos-mitades-impares.md) cierran esa familia para todo tamaño de cambio, independientemente de la cobertura del barrido.
 - [x] 2026-12-19 · [Comprobar seis testigos de 1532](proofs/dos-direcciones.md) y [construir una cara de 682 con veinte cuadrados pares](proofs/veinte.md).
 - [x] 2026-12-19 · [Probar 616 parejas con una cara de 681 que ya no admite otra arista](journal.md#19-de-diciembre-de-2026--parejas-con-una-cara-de-681). Máximo de 167 puentes, faltan tres.
-- [ ] **Siguiente jugada** · [Variar las dos caras y los puentes juntos](rutas/construir-1533.md#plan-de-construcción). Buscar directamente 1533 aristas, permitiendo [al menos 40 cuadrados pares](proofs/cuarenta.md) repartidos por el cubo.
+- [x] 2026-12-19 · [Construir y comprobar 1532 con 320 cuadrados pares](proofs/testigo-320.md). En el corte 2 se alcanzan 682 + 682 + 168.
+- [ ] **Siguiente jugada** · [Variar el cambio por capas](rutas/construir-1533.md#plan-de-construcción) para ganar una arista. Comprobar el total y el [desequilibrio necesario](proofs/compensacion.md).
 - [ ] [Comprobar y preparar la entrega de las 1533 aristas](rutas/construir-1533.md#cuándo-hemos-terminado).
 
 Los resultados sobre [descartar 1534](rutas/descartar-1534.md) y [descartar 1533](rutas/descartar-1533.md#resultados-parciales) tienen sus propias hojas de ruta. La [extensión de las dos direcciones](rutas/side-quest-dos-direcciones.md) queda en pausa.

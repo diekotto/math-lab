@@ -4,7 +4,7 @@
 
 **¿Caben 1533 aristas sin cuadrados en el hipercubo de dimensión nueve?** Comprobadas 1532. En los nueve cortes del ejemplo, cambiar solo los puentes no basta. En el corte 0 las dos mitades tienen 682 aristas y admiten 168 puentes. Falta uno.
 
-**[Ruta A · Construir 1533](../problems/002-hipercubo/rutas/construir-1533.md)** · El [barrido por cortes](../problems/002-hipercubo/proofs/dos-mitades-impares.md) queda cerrado para esta búsqueda. [Siguiente jugada](../problems/002-hipercubo/roadmap.md#2-recolocar-una-mitad) · Las [616 parejas ensayadas](../problems/002-hipercubo/journal.md#19-de-diciembre-de-2026--parejas-con-una-cara-de-681) de 682 y 681 dan hasta 167 puentes de los 170 necesarios. Variar juntas las dos caras y los puentes. También sirven dos caras de 682 con 169 puentes.
+**[Ruta A · Construir 1533](../problems/002-hipercubo/rutas/construir-1533.md)** · El [barrido por cortes](../problems/002-hipercubo/proofs/dos-mitades-impares.md) queda cerrado para esta búsqueda. [Siguiente jugada](../problems/002-hipercubo/roadmap.md#2-recolocar-una-mitad) · El [testigo de 1532 con 320 cuadrados pares](../problems/002-hipercubo/proofs/testigo-320.md) tiene 682 + 682 + 168 en el corte 2. Variar las capas y recuperar los puentes. Para ganar sirven 682 + 682 + 169 o 682 + 681 + 170.
 
 ## En pausa · 001 · Calentamiento con octógonos
 
