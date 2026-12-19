@@ -81,13 +81,21 @@ int main(int argc, char **argv) {
     int limite=stoi(argv[1]);
     w=argv[2];
     if (argc==4) k=stoi(argv[3]);
-    assert(w.size()==N && k>=7 && k<=8 && limite>=0 && limite<=N);
+    assert((w.size()==N || w.size()==N-1) && k>=7 && k<=8 && limite>=0 && limite<=N);
     for (char c:w) assert(c>='0' && c<'0'+k);
     for (int d=1; 3*d<N; ++d) for (int a=0; a+3*d<N; ++a) {
         Fila fila{a,a+d,a+2*d,a+3*d};
         filas.push_back(fila);
         for (int j : fila) toca[j].push_back(fila);
     }
-    if (!reparar(limite,0,nullptr,0))
-        cout << "Sin solución a distancia <= " << limite << ", " << nodos << " nodos" << endl;
+    if (w.size()==N) {
+        if (reparar(limite,0,nullptr,0)) return 0;
+    } else {
+        const string base=w;
+        for (int i=0;i<N;++i) for (char c='0';c<'0'+k;++c) {
+            w=base.substr(0,i)+c+base.substr(i);
+            if (reparar(limite,bit(i),nullptr,0)) return 0;
+        }
+    }
+    cout << "Sin solución a distancia <= " << limite << ", " << nodos << " nodos" << endl;
 }

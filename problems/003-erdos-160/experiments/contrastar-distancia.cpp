@@ -65,14 +65,9 @@ bool recorrer(Puntos libres, const vector<Puntos> &fallos, int quedan, int cambi
     return false;
 }
 
-int main(int argc, char **argv) {
-    assert(argc==3 || argc==4);
-    int limite=stoi(argv[1]);
-    w=argv[2];
-    if (argc==4) k=stoi(argv[3]);
-    assert(w.size()==79 && (k==7 || k==8) && limite>=0 && limite<=79);
-    for (char c:w) assert(c>='0' && c<'0'+k);
+bool probar(int limite, Puntos libres) {
     vector<Puntos> base;
+    for (auto &v:toca) v.clear();
     for (int b=78;b>=3;--b) for (int a=b-3;a>=0;a-=3) {
         array<int,4> fila{a,(2*a+b)/3,(a+2*b)/3,b};
         for (int i:fila) for (int l:fila) if (i!=l) {
@@ -87,6 +82,27 @@ int main(int argc, char **argv) {
             });
         }
     }
-    if (!recorrer(Puntos().set(),base,limite))
-        cout << "Sin solución a distancia <= " << limite << ", " << visitas << " nodos" << endl;
+    return recorrer(libres,base,limite);
+}
+
+int main(int argc, char **argv) {
+    assert(argc==3 || argc==4);
+    int limite=stoi(argv[1]);
+    w=argv[2];
+    if (argc==4) k=stoi(argv[3]);
+    assert((w.size()==79 || w.size()==78) && (k==7 || k==8) && limite>=0 && limite<=79);
+    for (char c:w) assert(c>='0' && c<'0'+k);
+    if (w.size()==79) {
+        if (probar(limite,Puntos().set())) return 0;
+    } else {
+        for (int pos=78;pos>=0;--pos) {
+            w.insert(pos,1,'0');
+            for (int c=k-1;c>=0;--c) {
+                w[pos]='0'+c;
+                if (probar(limite,Puntos().set().reset(pos))) return 0;
+            }
+            w.erase(pos,1);
+        }
+    }
+    cout << "Sin solución a distancia <= " << limite << ", " << visitas << " nodos" << endl;
 }

@@ -68,3 +68,18 @@ El recorrido de [C++](../experiments/componente.cpp) mantiene las capas anterior
 Dentro de una misma ejecución y con el mismo límite de fallos, al agotar una componente sin solución se guardan las listas de hasta dos fallos alcanzadas. Se renombra cada color por orden de aparición y se elige el menor de los dos sentidos de lectura. La coincidencia se decide comparando cadenas completas. Estas transformaciones preservan los fallos y la adyacencia, de modo que desde una lista equivalente tampoco se llega a cero. Nunca se reutiliza una búsqueda interrumpida ni una distancia al origen. Al reiniciar el programa, la memoria empieza vacía.
 
 Con los [113 inicios](../experiments/finalistas.txt) de uno o dos fallos, se agotaron 89 recorridos y se reutilizaron 24. Suman 17 148 430 visitas. Con el tope de cinco fallos ninguno llegó a cero. En los primeros 94 inicios de dos fallos y con tope cuatro, el contraste con y sin memoria pasó de 893 040 visitas a 639 286 y de 2,06 a 1,48 segundos de CPU. Los histogramas de las 78 búsquedas no omitidas coincidieron. Esto mide la repetición al explorar componentes, sin atribuir esa mejora al buscador aleatorio.
+
+## Insertar en las cuatro variantes de 78
+
+**Resultado asistido por ordenador.** Si se quita una posición cualquiera de una eventual solución de 79, la lista resultante difiere en al menos **13** cifras de cada una de las cuatro [variantes de 78 de progression-replay](../literature.md#qué-aprendemos-de-la-construcción-de-78), incluso permitiendo una inversión y un cambio de nombres.
+
+En efecto, si la distancia fuese como mucho 12, se podría elegir el hueco eliminado, reponer en él su color definitivo y aplicar a las otras posiciones la prueba de distancia con radio 12. Hay 79 huecos y siete elecciones de color. En ambos programas se fija la posición insertada antes de la primera rama y se dejan libres las otras 78. Los cuatro ensayos de 553 casos se agotan sin solución. Invertir o renombrar conserva el enunciado al aplicar la operación inversa a la supuesta solución.
+
+| Colores en 4 y 78 | Nodos del primero | Nodos del segundo |
+|---|---:|---:|
+| 0 y 0 | 22 675 975 | 18 359 353 |
+| 0 y 6 | 25 219 723 | 16 791 139 |
+| 3 y 0 | 26 094 949 | 17 751 535 |
+| 3 y 6 | 28 869 337 | 17 272 435 |
+
+El segundo programa recorre los huecos en sentido inverso. Ambos recuperan la construcción de ocho colores en el ensayo positivo. El valor 13 es una cota inferior. El [tanteo anterior](../journal.md#controles-previos) cubría una variante y radio seis.

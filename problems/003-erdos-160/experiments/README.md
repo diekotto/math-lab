@@ -99,3 +99,21 @@ Las 17 tandas que aportan las 4389 listas se registran aquí para auditoría. No
 Para el control ciego de longitud 78 se compiló con `-DCONTROL_78` y se usó `78001 480 700000 1 1733`. Para reproducir la trayectoria conocida, añadir `-DREPLICA` y usar `3343669557280315994 1 700000 1 257`. Contrastar ambas salidas con `node experiments/contraste.mjs 78`. La comparación con la [fuente](../literature.md#qué-aprendemos-de-la-construcción-de-78) es por patrón de igualdades. No todas las tandas son independientes. Los pasos de una trayectoria con espejo pueden mover dos cifras.
 
 Quedan fuera de esas 17 tandas las pruebas breves con semillas 160 y 161, las ocho repeticiones de contraste y los ensayos de 78. Los resultados del buscador son experimentales. El archivo de finalistas permite contrastar los cálculos exactos sin gastar de nuevo el tiempo de descubrimiento.
+
+## Inserciones
+
+En los dos programas de distancia, una entrada de 78 cifras prueba las 79 posiciones de inserción y todos los colores. La cifra nueva se fija y el radio solo cuenta cambios en las 78 antiguas. Para la [cota de 13](../proofs/un-fallo.md#insertar-en-las-cuatro-variantes-de-78), con los binarios del primer bloque, usar estas órdenes en Bash.
+
+```bash
+P=$(python3 -c 'import json; print(json.load(open("experiments/casos.json"))["publicada"])')
+for programa in distancia contrastar-distancia; do
+  "$dir/$programa" 0 "$P" 8
+  for c in 0 3; do
+    for z in 0 6; do
+      "$dir/$programa" 12 "${P:0:3}$c${P:4:73}$z"
+    done
+  done
+done
+```
+
+Por separado, las 480 salidas del control ciego de longitud 78 tampoco admitieron inserción con seis retoques. Se comprobó con el primer programa. Para reproducir las entradas se usaron `-DCONTROL_78 -DSIN_DESPLAZAR`, los parámetros del control ciego y la tercera columna de cada salida en orden. El SHA-256 de las listas, una por línea con salto final LF, es `e3620f7c20e0595da7f7202639fadf3c36a9168157a294b2372f3f07487597f1`. No hace falta ese control para verificar la cota sobre las cuatro variantes.
