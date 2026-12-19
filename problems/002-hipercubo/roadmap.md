@@ -2,7 +2,7 @@
 
 # Romper todos los cuadrados · Hoja de ruta
 
-**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--proyecciones-binarias) · [Enunciado](README.md) · [Antecedentes](literature.md)
+**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--siete-direcciones-con-1533) · [Enunciado](README.md) · [Antecedentes](literature.md)
 
 ## 1. Elegir una ruta
 
@@ -53,7 +53,8 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 - [x] 2026-12-19 · [Acotar el desequilibrio en cada clase de paridad](proofs/compensacion.md) y construir un ejemplo de 1528 con 320 cuadrados pares que se compensan.
 - [x] 2026-12-19 · [Excluir el grado nueve con 1534 y acotar el entorno de cualquier grado siete](proofs/grados-altos.md). Con 1534 y sin cuadrados vacíos ni de lados opuestos quedan solo dos perfiles de grados.
 - [x] 2026-12-19 · [Forzar ocho direcciones activas con 1534 si $Z-O\le1$](proofs/proyecciones.md).
-- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Estudiar las proyecciones binarias de los grados con 1533 aristas, cuando el número de puentes de una dirección inactiva es impar.
+- [x] 2026-12-19 · [Forzar siete direcciones activas con 1533 si $Z\le O$](proofs/siete-direcciones.md).
+- [ ] **Siguiente jugada** · [Ruta A](rutas/construir-1533.md). Estudiar qué queda de las restricciones por columnas con dos direcciones inactivas o con más cuadrados vacíos.
 
 Al explorar una idea lateral, anotar en el [diario](journal.md) qué paso de la ruta podría resolver y qué observación permitiría decidir si merece la pena seguir. Antes de ampliar el cálculo, estimar recursos con una muestra y proponer un límite de parada.
 

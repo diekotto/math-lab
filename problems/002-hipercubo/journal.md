@@ -731,3 +731,9 @@ El [manuscrito](paper/README.md) incorpora las restricciones de los cortes de 16
 **Nivel 1.** Con 1534 aristas y $Z-O\le1$ los cuadrados pares usan al menos ocho direcciones. Si $Z\le O$, una dirección en la que todos los cuadrados sean impares tiene 172 aristas y empareja en el cubo los vértices de grado impar. El [argumento](proofs/proyecciones.md) aplica la adyacencia binaria a los puentes. Se obtiene una palabra en el núcleo de la misma adyacencia. Las palabras de peso doce sitúan todos los defectos en los vecinos de dos centros, incompatible con la distribución por caras cuando la norma es doce.
 
 **Contraste.** [Revisión independiente de los recuentos](review/2026-12-19-proyecciones.md) sobre 1 792 858 soportes normalizados, diez perfiles y las identidades en 108 cortes. La demostración no requiere cómputo. Queda estudiar las proyecciones con 1533, donde los recuentos de direcciones inactivas son impares.
+
+## 19 de diciembre de 2026 · Siete direcciones con 1533
+
+**Nivel 1.** Si los cuadrados vacíos no exceden a los de dos lados opuestos, con 1533 aristas los cuadrados pares usan al menos siete direcciones. El [argumento](proofs/siete-direcciones.md) combina la proyección binaria con una identidad matricial para los signos en columnas de ocho vértices. La identidad proviene de la simetría de un producto con la traspuesta. Las direcciones restantes pueden tener cuadrados de cualquier tipo.
+
+**Comprobaciones.** [Verificador entero](paper/wedge.py) y [segundo cálculo](review/2026-12-19-siete-direcciones.md) por matrices. Sobreviven once parejas de correcciones. Diez contradicen la cota de 682 en caras de ocho bits y la restante contradice un grado siete. Pendiente tratar los casos con más cuadrados vacíos y el caso de menos direcciones inactivas.
