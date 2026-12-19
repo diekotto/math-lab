@@ -1060,3 +1060,25 @@ En la posición 3 se probó a cambiar también la orientación de las conexiones
 Pausa por decisión del jugador. La pregunta sigue abierta. El [mejor testigo comprobado](proofs/testigo-320.md) tiene 1532 aristas. El [último ensayo](#cambiar-los-enlaces-y-el-nivel-4) mantuvo ese máximo en las 240 posiciones con las capas del nivel 3 fijas.
 
 **Al retomar la [ruta A](rutas/construir-1533.md)**, elegir conjuntamente los niveles 3 y 4. En la posición 3 quedan 630 aristas fijas y buscamos 903 de las 1360 restantes sin completar cuadrados. El [barrido por cortes](proofs/dos-mitades-impares.md) queda cerrado para este objetivo.
+
+## 19 de diciembre de 2026 · Recocido con giros por bloques
+
+**Pregunta.** ¿Aparece 1533 en una búsqueda que no parta del ciclo de 240 posiciones? Revisión de la ruta A sin reanudar la partida. Es evidencia experimental sin cobertura. No acredita ningún nivel.
+
+**Dos ensayos descartados.** Una codificación SAT directa de la [jugada pendiente](#cambiar-los-enlaces-y-el-nivel-4), con una cláusula por cuadrado y un totalizador, no recuperó el control de 1532 en 200 000 conflictos. Un recocido que añade una arista y retira un lado de cada cuadrado que completaría se queda entre 1502 y 1511 desde el grafo vacío. Desde los testigos casi todos sus movimientos se rechazan, porque una arista ausente suele completar varios cuadrados. No se conservan esos programas.
+
+**Giros por bloques.** El [recocido](experiments/recocido_bloques.cpp) invierte en un vértice las aristas de un bloque de direcciones y rechaza el giro si completa un cuadrado. Con el bloque de nueve recorre la familia impar. Con bloques 4 y 5 puede hacer pares los cuadrados mixtos, como en el [testigo de 320](proofs/testigo-320.md). Se pueden combinar particiones.
+
+- Desde el grafo impar de referencia, con $3\cdot10^9$ giros por semilla, cinco de diez semillas llegan a 1532 en un minuto. Usaban las particiones 9+4,5 en dos casos, 9+5,4, 9+2,7 y 9+1,8. Los cinco grafos tienen todos los cuadrados impares, 3824 con tres lados y 784 con uno. Las otras cinco se quedan por debajo.
+- Desde el testigo de 320, el de dieciséis y el segundo archivo de Bil812, ocho ejecuciones de $3{,}2\cdot10^9$ giros con particiones 9+4,5, 4,5, 9+3,6, 9+2,7 y 9+4,5 con aristas sueltas no superan 1532.
+
+**Reproducción.** Apple Clang 21.0.0, un núcleo por ejecución, entre 60 y 100 segundos cada una.
+
+~~~sh
+cd experiments
+c++ -std=c++20 -O3 recocido_bloques.cpp -o resultados_ruta_a/recocido/bloques
+resultados_ruta_a/recocido/bloques 22 3000000000 1.0 0.2 1 1532 9+4,5 > lista.txt
+resultados_ruta_a/recocido/bloques 41 400000000 0.45 0.2 8 1533 9+4,5 testigo_320.txt
+~~~
+
+**Lectura.** La búsqueda sin ancla vuelve a la familia impar aunque disponga de movimientos mixtos. En dimensión ocho el máximo general y el impar coinciden en 682 según las [fuentes](literature.md#pregunta-y-cotas). No excluye 1533. La partida sigue en pausa con la misma siguiente jugada, pendiente de decidir si conviene cambiar de ruta.
