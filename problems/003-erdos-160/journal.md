@@ -61,3 +61,9 @@ El [verificador independiente](experiments/verificar.mjs) rechaza esta lista. En
 ## 19 de diciembre de 2026 · Inserciones con doce retoques
 
 **Nivel 1.** Dos cálculos coinciden en que [cualquier inserción en la familia publicada de 78 exige al menos 13 cambios de las posiciones antiguas](proofs/un-fallo.md#insertar-en-las-cuatro-variantes-de-78). El control con ocho colores recupera la extensión conocida. Un cálculo adicional descarta hasta seis cambios en las 480 salidas a ciegas de 78. [Reproducción](experiments/README.md#inserciones). Ninguna de estas pruebas permite concluir que la longitud 79 sea imposible.
+
+## 19 de diciembre de 2026 · La columna de los extremos
+
+**Pregunta.** ¿Qué patrones en 1, 14, 27, 40, 53, 66 y 79 merecen explorarse? La [reducción a 684 filas exteriores, 312 cruces y cinco internas](proofs/columna.md) da 147 clases posibles tras renombrar e invertir. **Nivel 1.** Dos recuentos concuerdan. Las 113 finalistas ocupan 63 clases y una tiene la columna inválida. El control de ocho colores sí se completa.
+
+Ninguno de los 113 exteriores admite solución al cambiar solo la columna. Los 12 que satisfacen todas las filas exteriores reúnen 19 huecos bloqueados. Se guardó la [regla para producir certificados mínimos](experiments/columna.mjs). El ensayo dirigido sobre las 84 clases ausentes consumió 17,42 s de CPU y dejó como mínimo tres fallos. Ensayar una clase no la descarta. El buscador sigue reproduciendo las listas A y B con las semillas originales.

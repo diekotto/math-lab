@@ -24,6 +24,7 @@ U tabla[K][K][K], cambio[K][K][K][K];
 U semilla;
 int longitud=0, pares=0;
 int plazo=5, intervalo=10;
+string columna;
 #ifdef REPLICA
 constexpr bool replica=true;
 #else
@@ -143,6 +144,13 @@ struct Busqueda {
     }
 
     void extremos() {
+        if (!columna.empty()) {
+            if (fallos>=mejor) return;
+            mejor=fallos;
+            lista.clear();
+            for (int c:w) lista += char('0'+c);
+            return;
+        }
         constexpr bool juntos = (N-1)%3==0;
         int a=w[0], b=w[N-1], u=w[saltos], v=w[2*saltos];
 #ifndef SIN_DESPLAZAR
@@ -179,6 +187,7 @@ struct Busqueda {
     template<bool simetria>
     void buscar(int pasos, bool global, int periodo) {
         for (int &c : w) c = azar(K);
+        for (size_t j=0; j<columna.size(); ++j) w[13*j]=columna[j]-'0';
         for (int i=0; i<longitud; ++i) {
             if (i==espejo(i)) w[i]=0;
             if (i>espejo(i)) w[i]=permuta(w[espejo(i)]);
@@ -190,6 +199,7 @@ struct Busqueda {
             if (t%8192 == 0) recalcular(false);
             int opciones[N*K], n=0, minimo=1000;
             for (int i=0; i<N; ++i) {
+                if (!columna.empty() && i%13==0) continue;
                 int j=simetria ? espejo(i) : i;
                 if (simetria && i<longitud && i>=j) continue;
                 U p = puntos[i] + extra[i];
@@ -224,7 +234,12 @@ struct Busqueda {
 };
 
 int main(int argc, char **argv) {
-    assert(argc == 4 || argc == 6 || argc == 8 || argc == 10);
+    assert(argc == 4 || argc == 6 || argc == 7 || argc == 8 || argc == 10);
+    if (argc==7) {
+        columna=argv[6];
+        assert(N==79 && stoi(argv[4])!=0 && columna.size()==7);
+        assert(columna.find_first_not_of("0123456")==string::npos);
+    }
     if (argc >= 8) {
         longitud=stoi(argv[6]);
         pares=stoi(argv[7]);
