@@ -1,5 +1,6 @@
 """Comprueba la exclusión de cinco direcciones de proofs/cinco.md."""
 
+from argparse import ArgumentParser
 from itertools import combinations
 from pathlib import Path
 import subprocess
@@ -80,16 +81,21 @@ def verificar(patrones, certificados):
         if minimo is None or valor < minimo:
             minimo = valor
         total += 1
-    if total != 4758:
-        raise ValueError(f"Se recibieron {total} clases, se esperaban 4758")
+    if total != 4759:
+        raise ValueError(f"Se recibieron {total} clases, se esperaban 4759")
     print(f"{total} certificados · mínimo {minimo}/{ESCALA} > 6")
 
 
 def main():
+    opciones = ArgumentParser(description=__doc__)
+    modo = opciones.add_mutually_exclusive_group()
+    modo.add_argument("--leer", type=Path, help="verificar los enteros guardados sin optimizar")
+    modo.add_argument("--guardar", type=Path, help="conservar los enteros tras verificarlos")
+    args = opciones.parse_args()
     origen = Path(__file__).resolve().parent
     with TemporaryDirectory(dir=origen) as directorio:
         tmp = Path(directorio)
-        for nombre in ("patrones", "coeficientes"):
+        for nombre in (["patrones"] if args.leer else ["patrones", "coeficientes"]):
             subprocess.run(["c++", "-std=c++20", "-O3", origen / f"{nombre}_cinco.cpp",
                             "-o", tmp / nombre], check=True)
         with (tmp / "lista").open("w+") as lista:
@@ -97,11 +103,17 @@ def main():
             lista.seek(0)
             patrones = lista.readlines()
             lista.seek(0)
-            with subprocess.Popen([tmp / "coeficientes"], stdin=lista, stdout=subprocess.PIPE,
-                                  text=True) as proceso:
-                verificar(patrones, proceso.stdout)
-            if proceso.returncode:
-                raise RuntimeError(f"El generador de coeficientes terminó con {proceso.returncode}")
+            if args.leer:
+                with args.leer.open() as filas:
+                    verificar(patrones, filas)
+                return
+            with (tmp / "enteros").open("w+") as filas:
+                subprocess.run([tmp / "coeficientes"], stdin=lista, stdout=filas, check=True)
+                filas.seek(0)
+                verificar(patrones, filas)
+                if args.guardar:
+                    filas.seek(0)
+                    args.guardar.write_text(filas.read())
 
 
 if __name__ == "__main__":

@@ -2,27 +2,29 @@
 
 **Teorema.** En un subgrafo de $Q_9$ sin cuadrados completos con al menos 1533 aristas, los cuadrados pares usan al menos seis direcciones. Un cuadrado par tiene cero o dos lados elegidos, con cualquier disposición.
 
-Es una prueba asistida por ordenador. Usa la [cota general de Zhou y colaboradores para $Q_8$](../literature.md#pregunta-y-cotas), la [exclusión de dos caras impares](dos-mitades-impares.md) y el [caso de hasta cuatro direcciones](direcciones.md). La cuenta local que sigue funciona sin la cota de grados ni la clasificación de las salidas de una cara.
+Es una prueba asistida por ordenador. Usa la [cota general de Zhou y colaboradores para $Q_8$](../literature.md#pregunta-y-cotas) y la [exclusión de dos caras impares](dos-mitades-impares.md). Para [hasta cuatro direcciones](direcciones.md) hay también una demostración directa. La cuenta local que sigue funciona sin la cota de grados ni la clasificación de las salidas de una cara.
 
 ## 1. Qué hay que enumerar
 
-Supongamos que $m\ge1533$ y hay exactamente cinco direcciones implicadas. Escribamos $Q_9=Q_5\times Q_4$, con esas cinco direcciones en horizontal. Toda arista de un cubo de dimensión tres pertenece a dos de sus seis cuadrados, luego el número de cuadrados pares allí es par. En particular trasladar un cuadrado horizontal en vertical conserva su paridad. Basta determinar el patrón de cuadrados pares en un bloque horizontal de 32 vértices. Se repite en los 16 bloques.
+Supongamos que $m\ge1533$ y hay como máximo cinco direcciones implicadas. Escribamos $Q_9=Q_5\times Q_4$, con todas las direcciones implicadas en horizontal. Toda arista de un cubo de dimensión tres pertenece a dos de sus seis cuadrados, luego el número de cuadrados pares allí es par. En particular trasladar un cuadrado horizontal en vertical conserva su paridad. Basta determinar el patrón de cuadrados pares en un bloque horizontal de 32 vértices. Se repite en los 16 bloques.
 
 Cada dirección contiene al menos $1533-2\cdot682=169$ aristas. Los 128 cuadrados de una pareja de direcciones contienen todas las aristas de esas dos direcciones y ningún lado aparece dos veces. A lo sumo $384-338=46$ de los cuadrados son pares. Por tanto **hay como máximo dos posiciones por pareja** en un bloque.
 
-El [enumerador](../experiments/patrones_cinco.cpp) toma para cada pareja el subconjunto vacío, un elemento o dos de sus ocho posiciones. Son 37 opciones. Al completar las tres parejas de una terna, comprueba los cuatro cubos correspondientes. Para cada pareja se suman módulo dos sus dos posiciones en cada cubo, dando cuatro bits. La suma módulo dos de los tres vectores tiene que ser cero. Antes de completar la terna no se exige nada sobre ella. Al final se descartan los patrones que usan menos de cinco direcciones y aquellos en los que una dirección toca todos los cuadrados pares. En este último caso las dos caras perpendiculares son impares.
+El [enumerador](../experiments/patrones_cinco.cpp) toma para cada pareja el subconjunto vacío, un elemento o dos de sus ocho posiciones. Son 37 opciones. Al completar las tres parejas de una terna, comprueba los cuatro cubos correspondientes. Para cada pareja se suman módulo dos sus dos posiciones en cada cubo, dando cuatro bits. La suma módulo dos de los tres vectores tiene que ser cero. Antes de completar la terna no se exige nada sobre ella. Al final se descartan los patrones en los que una dirección toca todos los cuadrados pares, incluido el patrón vacío. En ese caso las dos caras perpendiculares son impares.
 
 | Pares en el bloque | Patrones | Clases |
 |---:|---:|---:|
 | 6 | 320 | 1 |
-| 8 | 5120 | 5 |
+| 8 | 5360 | 6 |
 | 10 | 34 560 | 24 |
 | 12 | 213 920 | 106 |
 | 14 | 697 600 | 248 |
 | 16 | 1 755 520 | 562 |
 | 18 | 4 894 720 | 1362 |
 | 20 | 8 931 328 | 2450 |
-| **Total** | **16 533 088** | **4758** |
+| **Total** | **16 533 328** | **4759** |
+
+Sobre la versión que requería cinco direcciones activas se han incorporado 240 patrones en una sola clase de ocho cuadrados por bloque. Es el caso de cuatro direcciones con dos parejas de bits, repetido en las dos posiciones del quinto bit.
 
 La segunda columna cuenta antes de tomar simetrías. Para la tercera se usan las $32\cdot5!$ traslaciones y permutaciones de bits. Cada clase admite un cuadrado par por el origen en las direcciones 0 y 1. Si existe otro paralelo, las otras tres coordenadas se ordenan para que la posición sea 001, 011 o 111 según la distancia. Con posiciones numeradas de cero a siete, las máscaras de la primera pareja son por tanto 1, 3, 9 o 129. Para cada representante se marcan todas las imágenes así normalizadas. La clave concatena diez índices de seis bits sin pérdida. Se verifica por separado que al sumar los tamaños de las órbitas, 3840 dividido por el número de simetrías que fijan el representante, se recupera cada fila de la segunda columna.
 
@@ -77,6 +79,6 @@ python3 -B experiments/contraste_cinco.py
 
 El [buscador de coeficientes](../experiments/coeficientes_cinco.cpp) suaviza los mínimos para buscar valores con L-BFGS y los redondea. No hace falta probar optimalidad ni estimar el error de redondeo. El [verificador](../experiments/contraste_cinco.py) recibe los enteros, reconstruye la geometría y calcula el lado izquierdo de (3) con enteros de precisión arbitraria. Para la dependencia en $w$ usa $\min_{-2\le w\le2}(\beta(w^2-1)+tw)=\min(-\beta,-|t|,3\beta-2|t|)$. Lee los patrones directamente del enumerador, exige un certificado por patrón y comprueba la salida de ambos programas.
 
-En las 4758 clases el lado izquierdo de (3) **supera 600 000**. Esto da la contradicción. Los coeficientes concretos pueden variar con el compilador. Un fallo de la búsqueda deja la reproducción incompleta. Véanse la [revisión y las pruebas negativas](../review/2026-12-19-cinco.md).
+En las 4759 clases el lado izquierdo de (3) **supera 600 000**. Esto da la contradicción. Los coeficientes concretos pueden variar con el compilador. En el [paquete de revisión](../paper/README.md) se incluyen los enteros verificados. Con `--leer paper/cinco.txt` se pueden comprobar de nuevo sin ejecutar el optimizador. Véanse la [revisión y las pruebas negativas](../review/2026-12-19-cinco.md).
 
 Siguen pendientes los patrones con seis, siete, ocho o nueve direcciones. La desigualdad (2) solo se aplica tal cual a aristas cuyos cuadrados con las cuatro direcciones verticales son todos impares.

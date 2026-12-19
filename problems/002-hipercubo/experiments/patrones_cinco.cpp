@@ -94,9 +94,9 @@ void registrar(int n) {
     cout << '\n';
 }
 
-void buscar(int i, int usados, int comunes, int n) {
+void buscar(int i, int comunes, int n) {
     if (i == 10) {
-        if (usados == 31 && !comunes) registrar(n);
+        if (!comunes) registrar(n);
         return;
     }
     int d = par[i], a = d & -d, b = d ^ a;
@@ -110,19 +110,19 @@ void buscar(int i, int usados, int comunes, int n) {
     for (; quedan; quedan &= quedan-1) {
         int m = opciones[countr_zero(quedan)];
         actual[i] = m;
-        buscar(i+1, m ? usados | d : usados, m ? comunes & d : comunes,
+        buscar(i+1, m ? comunes & d : comunes,
                n + popcount(unsigned(m)));
     }
 }
 
 int main() {
     preparar();
-    buscar(0,0,31,0);
+    buscar(0,31,0);
     int total = 0, orbitas = 0;
     for (int n = 0; n <= 20; ++n) if (cuenta[n]) {
         cerr << n << " cuadrados · " << cuenta[n] << " patrones, " << clases[n] << (clases[n] == 1 ? " clase\n" : " clases\n");
         total += cuenta[n];
         orbitas += clases[n];
     }
-    return cuenta == por_orbitas && total == 16533088 && orbitas == 4758 && cout ? 0 : 1;
+    return cuenta == por_orbitas && total == 16533328 && orbitas == 4759 && cout ? 0 : 1;
 }

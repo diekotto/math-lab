@@ -2,7 +2,7 @@
 
 # Romper todos los cuadrados · Hoja de ruta
 
-**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--al-menos-32-cuadrados-pares) · [Enunciado](README.md) · [Antecedentes](literature.md)
+**Ruta A en curso · 19 de diciembre de 2026.** [Último resultado](journal.md#19-de-diciembre-de-2026--manuscrito-de-cuadrados-pares) · [Enunciado](README.md) · [Antecedentes](literature.md)
 
 ## 1. Elegir una ruta
 
@@ -41,7 +41,7 @@ A y C son incompatibles, igual que B y D. Si aparece una construcción que contr
 - [x] 2026-12-19 · [Limitar las desviaciones de grado](proofs/grados.md) sin simetría ni paridad. Con 1533 aristas al menos 448 vértices tendrían grado seis.
 - [x] 2026-12-19 · [Excluir los cuadrados pares confinados a cuatro direcciones](proofs/direcciones.md) combinando recuentos por dirección y paridades de grados.
 - [x] 2026-12-19 · [Excluir una alteración en las salidas de una cara cualquiera](proofs/salidas.md) desde cualquier grafo de cuadrados impares.
-- [x] 2026-12-19 · [Excluir los patrones de cinco direcciones](proofs/cinco.md). Las dos identidades de las columnas permiten comprobar las 4758 clases con aritmética entera.
+- [x] 2026-12-19 · [Excluir los patrones de hasta cinco direcciones](proofs/cinco.md). Las dos identidades de las columnas permiten comprobar las 4759 clases con aritmética entera.
 - [x] 2026-12-19 · [Excluir las mejoras que conservan las aristas de dos direcciones](proofs/dos-direcciones.md) en seis ejemplos no isomorfos de 1532 y determinar los empates.
 - [x] 2026-12-19 · [Clasificar todos los grafos de 1531 con cuadrados impares](proofs/rigidez-1531.md) por su único óptimo vecino.
 - [x] 2026-12-19 · [Probar que hacen falta al menos 32 cuadrados pares](proofs/treinta-y-dos.md) y al menos seis cambios desde cualquier grafo impar.
@@ -53,7 +53,7 @@ Al explorar una idea lateral, anotar en el [diario](journal.md) qué paso de la 
 
 Aplicar estos pasos a cada resultado por separado. Registrar en el diario el nivel acreditado, la fecha y la evidencia.
 
-- [x] 2026-12-19 · Nivel 1 para las [tres restricciones](paper/README.md). [Reproducción desde el paquete](journal.md#19-de-diciembre-de-2026--manuscrito-de-las-tres-restricciones). Sigue pendiente la respuesta general.
+- [x] 2026-12-19 · Nivel 1 para las [restricciones generales y las familias especiales](paper/README.md). [Reproducción del manuscrito y los certificados](journal.md#19-de-diciembre-de-2026--manuscrito-de-cuadrados-pares). Sigue pendiente la respuesta general.
 - [ ] **1 · Comprobada.** Contrastar la conclusión con el enunciado, intentar refutarla y reproducir la evidencia desde una copia limpia. Documentar hipótesis y límites.
 - [ ] **2 · Publicada.** Comparar la aportación con los antecedentes más recientes. Explicar qué cambia, acreditar las fuentes y preparar prueba, datos, código y declaración de uso de IA. Elegir registro o revista y comprobar sus normas. Con autorización expresa, enviar y verificar que la versión pública sea reproducible, fechada y citable.
 - [ ] **3 · Incorporada.** Documentar uso por otros investigadores, integración en una referencia o aceptación tras revisión por pares. Si hay dictámenes, responder y repetir las verificaciones afectadas.

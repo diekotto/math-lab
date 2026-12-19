@@ -34,7 +34,7 @@ El barrido por tamaño queda en pausa. Usar pruebas locales cortas con límites 
 - [x] 2026-12-19 · [Acotar la desviación de los grados](../proofs/grados.md) en un grafo arbitrario, sin la hipótesis del giro. Al menos 448 vértices tendrían grado seis.
 - [x] 2026-12-19 · [Excluir hasta cuatro direcciones implicadas en cuadrados pares](../proofs/direcciones.md). La prueba permite cualquier número de cuadrados de cada tipo.
 - [x] 2026-12-19 · [Excluir los cambios de salidas de una cara](../proofs/salidas.md). Dentro del bloque de direcciones que intervienen hacen falta dos cuadrados pares paralelos.
-- [x] 2026-12-19 · [Excluir cinco direcciones](../proofs/cinco.md) con 4758 certificados enteros de desigualdades locales. Quedan de seis a nueve direcciones.
+- [x] 2026-12-19 · [Excluir hasta cinco direcciones](../proofs/cinco.md) con 4759 certificados enteros de desigualdades locales. Quedan de seis a nueve direcciones.
 - [x] 2026-12-19 · [Conservar las aristas elegidas en dos direcciones](../proofs/dos-direcciones.md) de cualquiera de seis testigos descarta 1533. Se caracterizan los empates y se obtienen otros dos ejemplos de 1532 entre esos seis.
 - [x] 2026-12-19 · [Reducir todas las referencias impares de 1531 a las de 1532](../proofs/rigidez-1531.md) mediante una inversión de vértice.
 - [x] 2026-12-19 · [Excluir hasta treinta cuadrados pares](../proofs/treinta-y-dos.md) en cualquier posición. También se excluye añadir sin retirar desde una referencia impar de grado mínimo tres o mayor.

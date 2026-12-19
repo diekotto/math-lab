@@ -653,3 +653,11 @@ Con Python 3.15.3, `python3 -B experiments/contraste_rigidez.py` identifica los 
 **Nivel 1.** Prueba matemática sin la cota externa de 682. La [revisión](review/2026-12-19-treinta-y-dos.md) incluye el contraste de la tabla con `python3 -B experiments/contraste_treinta_y_dos.py`. La prueba excluye también añadir cualquier número de aristas sin retirar ninguna a un grafo impar de grado mínimo al menos tres. Novedad pendiente.
 
 **Siguiente comprobación.** En las caras de 682 estudiar qué ocurre cuando todos sus cuadrados pares tienen una dirección común y cómo afecta a los puentes.
+
+## 19 de diciembre de 2026 · Manuscrito de cuadrados pares
+
+**Nivel 1.** El [manuscrito revisado](paper/README.md) reúne las restricciones generales, las pruebas de las familias especiales y las seis construcciones. El apéndice trata cuatro direcciones sin enumeración de patrones. Para la prueba conjunta de hasta cinco direcciones se añadió al enumerador la única clase con cuatro, de modo que la lista completa pasa de 4758 a 4759 clases. Se conservaron en el paquete los coeficientes enteros para comprobarlos sin volver a optimizar.
+
+Se extrajo el ZIP en una carpeta limpia. Pasaron los controles del [paquete](paper/README.md#reproducción), incluida la lectura independiente de los enteros, los 13 trabajos del proyecto Lean y la compilación del PDF de 20 páginas. No se verificaron en Lean las reducciones combinatorias generales. Queda la revisión humana, la novedad y cualquier decisión de publicación. La pregunta de 1533 permanece abierta.
+
+**Siguiente comprobación.** En una cara de 682 con los cuadrados pares en un corte común, comparar las dos extensiones impares y medir las desviaciones de grado que puede admitir el candidato.

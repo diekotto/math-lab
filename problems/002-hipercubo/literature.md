@@ -45,3 +45,7 @@ Consultas en web, arXiv y GitHub con variantes de `2611.27284 Zhou Q9 1533 1534`
 ## Óptimos y grafos impares de 1531
 
 El 19 de diciembre de 2026 se buscaron «fully frustrated hypercube», «1531», «773», «second largest», «ground states», «signed adjacency matrix», «mod 3» y «small support» en combinaciones con «9» y «frustration index». El [teorema 1.4 y la sección 5 de Wang](https://arxiv.org/abs/2611.14906v1) cubren la cota para cuadrados impares y estudian los vectores enteros mínimos en el espacio propio negativo. El [lema módulo tres](proofs/rigidez-1531.md) trata soportes de hasta quince puntos en una clase de paridad y permite estudiar las normas totales 24 y 30. No se localizó la clasificación de 1531 en esa consulta. Esto no establece prioridad.
+
+## Restricciones generales sobre los cuadrados pares
+
+El 19 de diciembre de 2026 se volvió a buscar «hypercube», «nine-cube», «C4-free», «square-free», «even squares», «32», «448 vertices», «opposite facets», «1532», «1533» y «1534» en distintas combinaciones. Se encontró de nuevo la [construcción de Bil812](https://github.com/Bil812/erdos86-q9-c4). No se identificó un precedente exacto de las tres partes del teorema 1 del [manuscrito](paper/nine-cube.tex). La segunda adapta el reparto de [Zhou y colaboradores](https://arxiv.org/abs/2611.27284v3) en ocho dimensiones. La tercera usa explícitamente su cota general de 682. Los resultados de la búsqueda son insuficientes para atribuir prioridad.
