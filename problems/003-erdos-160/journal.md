@@ -609,3 +609,7 @@ Con las [mismas semillas en cada variante](experiments/README.md#escoger-primero
 En 79 no apareció una solución. El 11 % recuperó A invertida. El 2 % dio A con un cambio en el punto 72, tras renombrar. En las dos quedan 683 progresiones con tres colores y 317 con cuatro. La variante de A tiene el mismo fallo que A. La reducción de la media en 79 cuesta tiempo y no vemos evidencia de un mejor porcentaje de acierto en el control de 53.
 
 La versión guardada reproduce las dos semillas de un fallo y coincidió con el prototipo en 79 arranques de 4760 pasos por longitud y porcentaje para 2 y 11. Con 100 % se cotejaron 18 arranques de 2570 pasos por longitud bajo sanitizador y recalculando los costes. [La regresión sin la opción](experiments/cobertura.py) pasó en 16,60 s. Siguiente comprobación de las clases que pertenecen a los caminos de pocos fallos ya examinados.
+
+## 20 de diciembre de 2026 · Revisión de una vía editorial
+
+Para los resultados de grafos [se propone estudiar Theory of Computing Systems](review/2026-12-20-editorial-grafos.md). Quedan por resolver la revisión del argumento escrito, las aportaciones frente a los antecedentes y las condiciones de autoría, responsabilidad y declaración del uso sustantivo de IA. Se prepararon borradores de declaraciones que quedan sin suscribir. No se ha iniciado ninguna entrega. Se mantiene el nivel 1.
