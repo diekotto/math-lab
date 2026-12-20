@@ -215,8 +215,16 @@ struct Busqueda {
         fallos = suma;
     }
 
+#if defined(ANTICIPAR) && !defined(ALTERNATIVAS)
+#error "ANTICIPAR necesita el desempate ALTERNATIVAS"
+#endif
 #ifdef ALTERNATIVAS
-    int opcionesTras(int i,int x) const {
+    int opcionesTras(int i,int x,int t) const {
+#ifdef ANTICIPAR
+        constexpr bool anticipar=true;
+#else
+        constexpr bool anticipar=false;
+#endif
         static_assert(ALTERNATIVAS==1 || ALTERNATIVAS==2);
         U p[N];
         copy_n(puntos,N,p);
@@ -228,33 +236,50 @@ struct Busqueda {
         }
         // Contar otros colores con menos de ALTERNATIVAS fallos locales.
         constexpr U unos=((U(1)<<(bits*K))-1)/mascara, altos=unos<<(bits-1);
-        int n=0;
+        int n=0, ganancia=0;
+        int primer=coste(p[i],x)-coste(p[i],w[i]);
+        if(anticipar && fallos+primer==0) return 1024*total;
         for(int j=0;j<N;++j) {
+            if(anticipar && j==i) continue;
             U libres=~((p[j]|altos)-unos*ALTERNATIVAS)&altos;
             n+=popcount(libres & ~(unidad(j==i ? x : w[j])<<(bits-1)));
-        }
-#ifdef AUDITAR
-        int directo=0;
-        for(int j=0;j<N;++j) {
-            auto leer=[&](int v){return v==i ? x : w[v];};
-            for(int y=0;y<K;++y) if(y!=leer(j)) {
-                int q=0;
-                for(auto [a,b,c,h]:incide[j])
-                    q+=popcount(unsigned(bit(y)|bit(leer(a))|bit(leer(b))|bit(leer(c))))<3;
-                directo+=q<ALTERNATIVAS;
+            if(!anticipar) continue;
+            // Solo interesan las mejoras estrictas respecto al mejor segundo cambio.
+            int local=coste(p[j],w[j]);
+            if(local<=ganancia) continue;
+            U mejores=~((p[j]|altos)-unos*(local-ganancia))&altos;
+            while(mejores) {
+                int y=countr_zero(mejores)/bits;
+                mejores&=mejores-1;
+                if(tabu[j][y]<=t+1) ganancia=max(ganancia,local-coste(p[j],y));
             }
         }
-        assert(directo==n);
+#ifdef AUDITAR
+        int directo=0, exacto=0;
+        for(int j=0;j<N;++j) {
+            if(anticipar && j==i) continue;
+            auto leer=[&](int v){return v==i ? x : w[v];};
+            int q[K]{};
+            for(int y=0;y<K;++y)
+                for(auto [a,b,c,h]:incide[j])
+                    q[y]+=popcount(unsigned(bit(y)|bit(leer(a))|bit(leer(b))|bit(leer(c))))<3;
+            for(int y=0;y<K;++y) if(y!=leer(j)) {
+                directo+=q[y]<ALTERNATIVAS;
+                if(anticipar && tabu[j][y]<=t+1) exacto=max(exacto,q[w[j]]-q[y]);
+            }
+        }
+        assert(directo==n && exacto==ganancia);
 #endif
-        return n;
+        static_assert(N*K<1024);
+        return anticipar ? (ganancia-primer)*1024+n : n;
     }
 
-    int elegir(const int *ops,int n) const {
+    int elegir(const int *ops,int n,int t) const {
         if(n==1) return ops[0];
-        int mejorO=-1, nMejor=0, m=0;
+        int mejorO=-1024*total, nMejor=0, m=0;
         for(int u=0;u<n;++u) {
             int v=ops[u];
-            int puntosO=opcionesTras(v/K,v%K);
+            int puntosO=opcionesTras(v/K,v%K,t);
             if(puntosO<mejorO) continue;
             if(puntosO>mejorO) { mejorO=puntosO; nMejor=0; }
             if(!azar(++nMejor)) m=v;
@@ -608,7 +633,7 @@ struct Busqueda {
             }
             assert(n);
 #ifdef ALTERNATIVAS
-            int m=elegir(opciones,n), i=m/K;
+            int m=elegir(opciones,n,t), i=m/K;
 #else
             int m = opciones[azar(n)], i = m/K;
 #endif

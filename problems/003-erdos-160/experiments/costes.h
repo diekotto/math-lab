@@ -11,7 +11,11 @@
 using namespace std;
 using U=uint64_t;
 using Fila=array<int,4>;
+#ifdef INTERIOR77
+constexpr int N=77;
+#else
 constexpr int N=79;
+#endif
 array<U,4> costes[4096];
 
 int indice(Fila f) { return f[0]*512+f[1]*64+f[2]*8+f[3]; }

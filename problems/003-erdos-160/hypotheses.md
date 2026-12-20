@@ -451,3 +451,13 @@ En la muestra de 128 bloques con comienzo en 13 se proyectan unos 4330 y 5660 se
 ## Otros interiores de 77
 
 **H82.** La búsqueda de control de H78 produjo una clase de longitud 77 ajena a las 17 de H21. Comprobar el resultado, tratar de agotar su componente al redistribuir dos grupos de colores y ampliar por cualquier extremo. Si fallan las ampliaciones, probar si sus clases de color o sus bloques de 21 pueden estar en alguna solución de 79. Comparar por otra vía partiendo de todos los intentos con tres fallos o menos y usando cambios de una posición y desplazamientos.
+
+**H78 y H82, nivel 1 para la componente.** El [ensayo](review/2026-12-20-alternativas.md#anticipar-un-segundo-cambio) no apoya el coste adicional por acierto de anticipar dos cambios. El control de 77 condujo a [dos listas más](proofs/interiores77.md#sexta-componente). Agotadas sus marcas y plantillas, ninguna lleva a una solución de 79 por estas vías.
+
+## Desempatar según las frecuencias
+
+**H83.** En la sexta componente de 77 los tamaños son 10, 11, 11, 11, 11, 11 y 12. ¿Conviene preferir en los empates los cambios que equilibran los tamaños? La suma de los cuadrados varía en el doble de la frecuencia del color de destino menos la del inicial más uno. Ensayar también la dirección contraria y los dos colores por separado. Contrastar las mejores variantes con semillas reservadas. Conservar los buenos interiores de 77 y las clases de 79 con cuatro fallos o menos para comprobar si se llega a cero o aparecen fallos aislados distintos.
+
+## Las parejas más resistentes de 80
+
+**H84.** Desde los intentos dirigidos a 80 y dos huecos, ¿se pueden completar más parejas cambiando cifras con un límite de tres fallos intermedios? Fijar exactamente las dos posiciones omitidas. En una segunda prueba eliminar un punto, comprimir los índices y completar las posiciones restantes en 79. La compresión requiere volver a comprobar todas las filas. Probar también desplazamientos del tramo entre los huecos. Guardar todo acierto para comprobarlo por separado.

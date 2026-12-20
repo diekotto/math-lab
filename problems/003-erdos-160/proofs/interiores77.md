@@ -1,4 +1,6 @@
-# Diecisiete particiones de 77 y dos formas de bloquear una extensión
+# Diecinueve clases de 77 y dos formas de bloquear una extensión
+
+El primer cálculo incluye 17 clases. La [sexta componente](#sexta-componente) añade otras dos y se comprueba por separado.
 
 **Resultado asistido por ordenador.** Las [17 listas](../experiments/interiores77.txt) válidas de 77 posiciones se distribuyen en cinco familias al permitir redistribuciones de colores en dos grupos de tamaños 2 y 5 o de tamaños 3 y 4. Desde las 17, ninguna sucesión de estos movimientos seguida de dos ampliaciones por los extremos da una solución de 79. Se desconocen las demás componentes que pueda haber en 77.
 
@@ -52,3 +54,18 @@ Para los bloques se examinan los 57 comienzos posibles en cada lista. Quedan 289
 Para cada marca, los dominios iniciales son grupos disjuntos o valores fijos. Las eliminaciones afectan solo a nombres ya fijados. Los nombres sin usar de un mismo grupo son intercambiables y basta tomar el primero de ellos en el dominio elegido. Con posiciones libres en 79 el grupo inicial es la paleta completa. El orden de exploración y el desempate por grado no eliminan ninguna rama.
 
 [Paletas](../experiments/paletas.cpp) hace además el cierre con dos clases fijas desde 16 listas, sin la línea 8, y recupera las 17. Las [instrucciones](../experiments/README.md#diecisiete-particiones-en-77) detallan la reproducción y los controles. Los cálculos de esta página son externos a Lean.
+
+## Sexta componente
+
+Las dos listas siguientes elevan el total comprobado a **19 clases de longitud 77 en seis componentes**. El resultado de cierre, la prohibición de dos clases de color en una ventana de 77 y la de bloques de 21 se extienden a las diecinueve. No se presupone que sean todas.
+
+```text
+01203244152542036063412136455644155030233610661421015562520304421360554143236
+01203244562642031013452531466144566030233150115425056612620304425310664543231
+```
+
+La segunda procede de una búsqueda sin posiciones prefijadas. Al cambiar únicamente la posición 2 de 1 a 5 y volver a numerar los colores según su primera aparición resulta la primera. Antes de renombrar, los cinco colores distintos de 1 y 5 conservan sus posiciones. Así, tanto con dos clases fijas como con grupos de 2 y 5 o de 3 y 4 hay un paso entre ellas.
+
+Para los grupos de 2 y 5 resultan 31 marcas, 20 con una clase y 11 con las dos. Para 3 y 4 hay 55 marcas, 40 y 15 respectivamente. [Los dos completadores](../review/2026-12-20-interiores77.md#sexta-componente) dan exactamente los pares de marca y resultado que producen las dos listas. Esto prueba el cierre y, como ninguna coincide con las 17 anteriores, la separación. Fijar por separado dos colores da un caso particular del reparto de 2 y 5. Ninguna de las dos admite prolongación a 78 por los extremos.
+
+Al intentar conservar dos clases en 79 hay 32 patrones y 96 colocaciones. Para los tramos de 21 hay 59 patrones y 3481 colocaciones. Ninguna de estas 3577 plantillas tiene ampliación válida en 79. Las comprobaciones son externas a Lean.

@@ -104,11 +104,11 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Comparar tres desempates y comprobar la lista K](review/2026-12-20-alternativas.md). [Veintidós progresiones necesarias](lean/Erdos160/Obstruccion.lean).
 - [x] 2026-12-20 · [Verificar las 2486 condiciones en limpio con máscaras](review/2026-12-20-2486.md#reproducción-del-paquete). Pasaron los dos núcleos en 775,94 s.
 - [ ] [Comprobar las cargas con los nuevos ejemplos](hypotheses.md#volver-a-calcular-los-pesos).
-- [ ] **Siguiente jugada** · [Contrastar la anticipación de un segundo cambio](hypotheses.md#anticipar-la-jugada-siguiente). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-21 · [Contrastar la anticipación de un segundo cambio](review/2026-12-20-alternativas.md#anticipar-un-segundo-cambio). El desempate aleatorio alcanza más finales con tres fallos o menos por segundo en 79.
 - [x] 2026-12-21 · [Deducir la clasificación de 65 sin la hipótesis de las listas de seis colores](review/2026-12-20-solitarias.md#retirar-la-segunda-hipótesis).
 - [x] 2026-12-21 · [Distinguir las ocho lecturas de 65 con tres consultas adaptativas o cuatro fijas](proofs/solitarias.md#tres-preguntas-adaptativas-o-cuatro-fijas). [Verificación en Lean](lean/Erdos160/Comparaciones.lean).
-- [ ] [Comprobar el cierre y las ampliaciones del interior nuevo](hypotheses.md#otros-interiores-de-77).
-- [ ] [Revisar las omisiones en 79 y 80 con los nuevos testigos](hypotheses.md#volver-a-las-omisiones-con-las-listas-nuevas).
+- [x] 2026-12-21 · [Comprobar el cierre de la sexta componente en 77](proofs/interiores77.md#sexta-componente). [3577 plantillas agotadas por dos métodos](review/2026-12-20-interiores77.md#sexta-componente).
+- [ ] **Siguiente jugada** · [Revisar las omisiones en 79 y 80 con los nuevos testigos](hypotheses.md#volver-a-las-omisiones-con-las-listas-nuevas). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 - [x] 2026-12-21 · [Obligar a tres apariciones de cada color en 71](proofs/dos-marcas.md#de-73-a-71). [Dos comprobaciones y deducción en Lean](review/2026-12-20-dos-marcas.md#las-ocho-plantillas-para-71).
 - [x] 2026-12-20 · [Clasificar las 21 parejas en todos los intervalos hasta 79](proofs/complementos.md). [Dieciocho marcas](proofs/dieciocho.md) de 69 a 75 con [prueba completa en Lean](lean/Erdos160/Dieciocho.lean).
 - [x] 2026-12-20 · [Representar grafos en subconjuntos sin colores prescritos](proofs/complejidad.md). [Controles con 63 grafos](review/2026-12-20-complejidad.md#contrastes-pequeños).

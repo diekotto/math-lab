@@ -59,3 +59,34 @@ La primera cifra pertenece al fallo de paso 15. Los otros dos tienen paso 16 y 1
 Admitiendo cualquier número de fallos intermedios, las dos [búsquedas de correcciones](../proofs/un-fallo.md#cuántas-cifras-habría-que-cambiar-a-la-vez) descartan hasta 17 posiciones. Se visitaron 282 038 665 nodos en 60,66 s y 187 270 237 en 29,42 s, respectivamente. Ambos tiempos incluyen la compilación. El resultado vale también al invertir o cambiar los nombres de una solución.
 
 Lean 4.37.1 verificó [`veintidosNecesarias` y `obstruccion`](../lean/Erdos160/Obstruccion.lean) en 6,86 s, con sus dependencias ya compiladas. Solo se usaron `propext`, `Classical.choice` y `Quot.sound`. La prueba de las 22 filas se refiere a cualquier selección de progresiones que impida siete colores. La existencia de una selección así sigue abierta. Los dos recorridos de correcciones se comprobaron fuera de Lean.
+
+## Anticipar un segundo cambio
+
+21 de diciembre de 2026. Si varios cambios empatan, el [buscador](../experiments/buscar.cpp) puede calcular cuántos fallos sin recargos quedarían tras el primer cambio y la mayor mejora adicional posible en una posición distinta en el instante siguiente. Solo considera mejoras permitidas por el plazo de espera. Se toma cero si no hay ninguna. Si persiste el empate, se cuentan las alternativas de las demás posiciones con menos de dos fallos locales. La segunda sustitución es hipotética. No se fuerza en el paso siguiente.
+
+**Selección y controles.** En 870 inicios de 3200 pasos para 53 y 990 de 9600 para 79, con semillas 781354 y 781380, se probaron variantes que contaban las mejores continuaciones, exigían un segundo cambio, ignoraban la mejora del primero o contaban alternativas solo en las posiciones conflictivas. Se retuvo la combinación que obtenía 23 aciertos en 53 y 16 finales con tres fallos o menos en 79, usando los dos cambios y la cuenta de alternativas. El piloto solo orientó la selección. Los resultados del programa definitivo coincidieron byte por byte con esa variante del piloto. Se cotejaron dos trayectorias de 202 cambios en 53 y 79 con recuento directo, AddressSanitizer y UndefinedBehaviorSanitizer.
+
+**Validación.** En cada tamaño se usó la misma sucesión de semillas en los tres métodos, distinta de la de selección. Se recalculó el número de fallos de cada salida en Python. En los tiempos de reloj del proceso de búsqueda no se incluye compilar ni volver a contar los fallos. [Comandos](../experiments/README.md#anticipación-y-sexta-componente-de-77).
+
+| Longitud | Desempate | Media | 0 | 1 | 2 | 3 | 4 | s |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 53 | Aleatorio | 2,45145 | 80 | 485 | 2548 | 2734 | 349 | 9,01 |
+| 53 | Alternativas | 2,28210 | 130 | 572 | 3089 | 2238 | 170 | 14,08 |
+| 53 | Anticipación | 2,11210 | 142 | 839 | 3457 | 1706 | 56 | 17,47 |
+| 77 | Aleatorio | 4,31367 | 1 | 6 | 182 | 1251 | 3681 | 49,47 |
+| 77 | Alternativas | 4,08378 | 0 | 13 | 265 | 1716 | 4164 | 102,97 |
+| 77 | Anticipación | 4,00600 | 0 | 13 | 257 | 1852 | 4543 | 104,86 |
+| 79 | Aleatorio | 5,37228 | 0 | 0 | 16 | 305 | 2016 | 126,49 |
+| 79 | Alternativas | 5,11639 | 0 | 2 | 36 | 453 | 2930 | 274,43 |
+| 79 | Anticipación | 5,05025 | 0 | 0 | 29 | 447 | 2982 | 345,13 |
+
+Las columnas 0 a 4 cuentan inicios que terminan con el número indicado de fallos. Para 53 se alcanzaron 35, 47 y 45 clases válidas, 66 en la unión. Para 77 solo hubo un acierto. La semilla `14926312300427425265` del método aleatorio conduce a la [sexta componente](../proofs/interiores77.md#sexta-componente). Para 79 la anticipación mejora el número de fallos frente al aleatorio en 6970 salidas, empata en 5106 y empeora en 3724. El método de alternativas alcanza tres fallos o menos 491 veces frente a 476 con anticipación y 321 sin ninguna de las dos. Por segundo la referencia da más salidas de esa calidad en esta medición. La ejecución que incluye todos los métodos y controles para 79 tardó 768,47 s.
+
+**Reutilización de las listas.** Se cerraron los [cambios unitarios y desplazamientos](../proofs/capas.md) desde las salidas normalizadas con como máximo tres fallos en 77 y cuatro en 79. Se permite continuar desde un acierto en 77. Los recorridos se repitieron comparando los resultados byte por byte tras introducir la opción de 77 en el programa común.
+
+| Longitud | Inicio | 0 | 1 | 2 | 3 | 4 | Total | Máximo en memoria |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 77 | 5553 | 2 | 1183 | 84 775 | 2 717 214 | | 2 803 174 | 586 808 |
+| 79 | 9201 | 0 | 15 | 2461 | 118 136 | 3 005 482 | 3 126 094 | 886 884 |
+
+En 77 aparecen exactamente los dos ejemplos de la sexta componente. Las quince clases de 79 con un solo fallo están entre las 61 anteriores. La segunda ejecución de cada cierre duró 20,87 y 22,88 s. También se reprodujeron las tres semillas de [I, J y K](../experiments/saltos.py).

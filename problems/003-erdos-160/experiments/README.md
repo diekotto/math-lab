@@ -1159,3 +1159,61 @@ LEAN_NUM_THREADS=1 gtimeout -k 2 450 lake build Erdos160.DosMarcas
 ```
 
 [El controlador](dos-marcas.py) usa siete procesos para el primer recorrido y ocho para el segundo. Cada plantilla tiene 96 partes. La línea de progreso de la parte 96 da el total de nodos y de listas, seguida de otra línea con la cuenta de clases por longitud. Las plantillas nuevas se agotan de entrada, sin ampliación. [Recuentos y alcance formal](../review/2026-12-20-dos-marcas.md#las-ocho-plantillas-para-71).
+
+## Anticipación y sexta componente de 77
+
+Desde esta carpeta con Python 3.13 y C++20. La [comprobación de las dos listas](otros77.py) no requiere repetir el ensayo aleatorio. El primer programa contrasta los repartos con dos completadores. Las dos ejecuciones finales deben dar cero soluciones en 3577 plantillas.
+
+```bash
+set -euo pipefail
+tmp=$(mktemp -d)
+gtimeout -k 2 170 python3 otros77.py
+python3 otros77.py "$tmp"
+cat "$tmp/pares" "$tmp/bloques" > "$tmp/prueba"
+c++ -std=c++20 -O3 -Wall -Wextra -DGRADO desigualdades.cpp -o "$tmp/desigualdades"
+c++ -std=c++20 -O3 -Wall -Wextra independiente.cpp -o "$tmp/independiente"
+gtimeout -k 2 480 "$tmp/desigualdades" 79 7 < "$tmp/prueba"
+gtimeout -k 2 815 "$tmp/independiente" "$tmp/prueba"
+```
+
+Para reproducir el [ensayo](../review/2026-12-20-alternativas.md#anticipar-un-segundo-cambio) se compila [buscar.cpp](buscar.cpp) tres veces por longitud. Las opciones de compilación comunes son `-std=c++20 -O3 -Wall -Wextra -DIMPULSO -DFOCO=5 -DCOBERTURA=N` sustituyendo N por la longitud. En el primer método no se añade nada. En el segundo se añade `-DALTERNATIVAS=2` y en el tercero `-DALTERNATIVAS=2 -DANTICIPAR`. Estas son las tres órdenes, una por tamaño, con cada binario en `$exe` y guardando cada salida en un archivo distinto.
+
+```bash
+gtimeout -k 2 90 "$exe" 782414 6200 3200 0 17 0 0 2 5
+gtimeout -k 2 360 "$exe" 782438 9000 12900 0 17 0 0 2 5
+gtimeout -k 2 780 "$exe" 782440 15800 18200 0 17 0 0 2 5
+```
+
+Para la única lista válida hallada directamente en 77 basta ejecutar la siguiente prueba.
+
+```bash
+c++ -std=c++20 -O3 -Wall -Wextra -DIMPULSO -DFOCO=5 -DCOBERTURA=77 buscar.cpp -o "$tmp/origen"
+"$tmp/origen" 14926312300427425265 1 12900 0 17 0 0 2 5
+```
+
+Para cada longitud 77 y 79 se concatenan sus tres salidas en `$tmp/in77` y `$tmp/in79`, respectivamente. El recorrido conserva la clave completa y olvida las capas antiguas según la [justificación de los desplazamientos](../proofs/capas.md). Ante un acierto se detiene en 79 y sigue en 77.
+
+```bash
+python3 - "$tmp" <<'PY'
+from pathlib import Path
+from sys import argv
+from seis import canon
+from vecinas import errores
+tmp = Path(argv[1])
+for n, tope, cantidad in [(77, 3, 5553), (79, 4, 9201)]:
+    inicio = set()
+    for linea in (tmp/f'in{n}').read_text().splitlines():
+        s, k, w = linea.split()
+        assert len(w) == n and set(w) <= set('0123456') and len(errores(w)) == int(k)
+        if int(k) <= tope:
+            inicio.add(canon(w))
+    assert len(inicio) == cantidad
+    (tmp/f'b{n}').write_text(''.join(v+'\n' for v in sorted(inicio)))
+PY
+c++ -std=c++20 -O3 -Wall -Wextra -DINTERIOR77 desplazar.cpp -o "$tmp/m77"
+c++ -std=c++20 -O3 -Wall -Wextra desplazar.cpp -o "$tmp/m79"
+gtimeout -k 2 105 "$tmp/m77" uno 3 0 < "$tmp/b77"
+gtimeout -k 2 105 "$tmp/m79" uno 4 1 < "$tmp/b79"
+```
+
+El control de cada desempate en 53 y 79 usó `-DAUDITAR -fsanitize=address,undefined` con los parámetros `756605 2 202 0 17 0 0 2 5`. El piloto para el criterio elegido empleó `781354 870 3200` y `781380 990 9600` como los tres primeros argumentos.

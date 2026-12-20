@@ -45,7 +45,8 @@ void preparar(const string &modo) {
         filas.push_back({i,i+d,i+2*d,i+3*d});
         if (modo=="causas" && i>=d) dobles.push_back({i,i+d,i+2*d});
     }
-    assert(filas.size()==1001 && (modo!="causas" || dobles.size()==741));
+    assert(filas.size()==(N==77 ? 950 : 1001));
+    assert(modo!="causas" || (N==79 && dobles.size()==741));
     if (modo!="permuta" && modo!="dos") return;
     for (int i=0; i<N; ++i) for (int j=0; j<i; ++j) {
         Par p{i,j,{}};
@@ -110,7 +111,7 @@ int visitar(string w, int limite, const string &modo, int imprimir) {
     }
     assert(0<=fallos && fallos<=limite);
     if (fallos<=imprimir) cout<<w<<'\n';
-    if (!fallos) { cerr<<"SOLUCION "<<w<<endl; exit(3); }
+    if (N==79 && !fallos) { cerr<<"SOLUCION "<<w<<endl; exit(3); }
     int delta[N][7];
     for (int i=0; i<N; ++i) {
         char viejo=w[i];
