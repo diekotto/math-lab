@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <array>
 #include <bit>
 #include <cassert>
@@ -29,6 +30,9 @@ struct Rellenar {
         assert(4<=n && n<=MAX && 3<=k && k<=7);
         for (int d=1; 3*d<n; ++d) for (int a=0; a+3*d<n; ++a) {
             int t[4]={a,a+d,a+2*d,a+3*d};
+#ifdef OMITIR
+            if (find(t,t+4,OMITIR-1)!=t+4) continue;
+#endif
             for (int i : t) {
                 ++grado[i];
                 for (int j : t) if (i!=j) {
@@ -132,9 +136,17 @@ struct Rellenar {
             else s.dom[i]=w[i]=='A' || w[i]=='C' ? grupo : 127^grupo;
         }
 #else
+        unsigned permitidos=(1u<<k)-1;
+#ifdef MARCA
+        assert(count(w.begin(),w.end(),char('0'+k-1))==1);
+#ifdef OMITIR
+        assert(1<=OMITIR && OMITIR<=n && w[OMITIR-1]==char('0'+k-1));
+#endif
+        permitidos>>=1; // El último color ya tiene su única posición.
+#endif
         for (int i=0; i<n; ++i) {
             assert(w[i]=='.' || (w[i]>='0' && w[i]<'0'+k));
-            s.dom[i]=w[i]=='.' ? (1u<<k)-1 : 1u<<(w[i]-'0');
+            s.dom[i]=w[i]=='.' ? permitidos : 1u<<(w[i]-'0');
         }
 #endif
         resultado.clear();

@@ -5,6 +5,7 @@ public import Erdos160.Par
 public import Erdos160.SinUnPunto
 public import Erdos160.Ochenta
 public import Erdos160.Seis
+public import Erdos160.Marca
 public import Erdos160.Preguntas
 public import Erdos160.Subfamilias
 public import Erdos160.Obstruccion

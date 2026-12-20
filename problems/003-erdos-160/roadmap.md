@@ -72,7 +72,9 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Distinguir las 198 particiones y 99 clases en Lean](lean/Erdos160/Preguntas.lean) y [probar los mínimos de 8 y 22 preguntas](proofs/preguntas.md).
 - [x] 2026-12-20 · [Repetir la clasificación de seis colores y las preguntas desde el ZIP limpio](review/2026-12-20-seis.md#reproducción-del-paquete).
 - [x] 2026-12-20 · [Medir la cobertura en 53 y volver a 79](journal.md#20-de-diciembre-de-2026--aprender-de-las-99-clases). [33 clases adicionales en 76](proofs/paridad76.md#otro-centro-de-76).
-- [ ] **Siguiente jugada** · [Contrastar el uso único de un color mediante un tramo de 53](hypotheses.md#un-único-uso-del-séptimo-color). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-20 · [Excluir un único uso en 70 mediante un tramo de 53](proofs/marca.md). [Tres clases en 65](review/2026-12-20-marca.md).
+- [ ] **Siguiente jugada** · [Decidir si los siete colores son necesarios en las 79 omisiones individuales](hypotheses.md#cuántos-colores-hacen-falta-si-quitamos-un-punto). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [ ] [Buscar el máximo con un color solitario sin fijar su posición](hypotheses.md#longitud-máxima-si-algún-color-se-usa-una-sola-vez).
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.
 

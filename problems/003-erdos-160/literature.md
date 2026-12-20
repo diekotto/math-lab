@@ -144,3 +144,9 @@ La búsqueda sobre [las preguntas de igualdad](proofs/preguntas.md) añadió `eq
 ## Otro centro en 76
 
 20 de diciembre. Se repitió la búsqueda de Erdős 160 con `76`, `178`, `partitions`, `inequivalent colourings`, `step two` y la cadena `0120034035512152366214366045`. No localizamos un recuento comparable en los resultados accesibles. Los [trabajos sobre 77 y 78](#resultados-finitos) garantizan ejemplos en 76 por restricción. Los 33 casos de [este centro](proofs/paridad76.md#otro-centro-de-76) amplían nuestro catálogo de trabajo, sin afirmar prioridad ni clasificación exhaustiva en 76.
+
+## Colores aislados y huecos individuales
+
+20 de diciembre. Se buscó la condición local de una aparición aislada con `Erdős Problem 160`, `singleton colour class`, `53 consecutive`, `36`, `65`, `57,682`, `70 positions` y `twice`. El antecedente de [clases de color en 78](https://isitsolved.com/journal/2612.00614/seven-colour-extension-bounds-and-maximal-colour-classes) estudia el extremo de 17 apariciones y las restricciones sobre clases grandes. La [nota sobre cuatro colores consecutivos](https://isitsolved.com/journal/2612.00644/sharp-seven-colour-cutoffs-of-70-and-67-for-consecutive-four) plantea otro tipo de limitación de paleta. No se halló un resultado equivalente al [límite de 65](proofs/marca.md) en las fuentes accesibles.
+
+También se buscó `six colours`, `single deletion`, `one gap`, `deleting`, `four-term progressions`, `78` y `79`. La [construcción en 78](https://isitsolved.com/journal/2612.01264/seven-colors-suffice-on-78-positions-in-erdos-problem-160) obtiene su cota inferior restringiendo al intervalo de 54. Si el hueco es central en 79, no queda tal intervalo. Los [trabajos sobre omisiones](#quitar-posiciones) garantizan cotas superiores en conjuntos parciales. La búsqueda no establece prioridad.

@@ -541,3 +541,14 @@ Desde la carpeta del problema ejecutar `gtimeout -k 2 50 python3 experiments/cob
 En 53 se hacen 3000 arranques de hasta 2800 cambios por semilla. Se eligen solo posiciones que pertenezcan a alguna fila penalizada, con recálculo de pesos cada 47 cambios y plazo tabú de 2 a 6. Se conservan las listas con hasta dos filas fallidas y se comprueba su puntuación por extremos. Se reducen los centros de 21 cifras por renombrado e inversión y se ejecuta [el completador](desigualdades.cpp) una vez por cada centro. El control coteja las salidas completas con la restricción correspondiente de las [99 clases](../proofs/seis.md). El catálogo no interviene en la búsqueda.
 
 Para reproducir el hallazgo en 76 basta un inicio de 9300 cambios, sin fijar cifras, con semilla 6707463496550579901. Sobre su centro de 28 cifras se comparan las particiones devueltas por los dos [programas de extensión](../proofs/plantillas.md). [Resultados y diferencias entre una muestra y una clasificación](../proofs/paridad76.md#otro-centro-de-76).
+
+## Una marca en 36
+
+Desde la carpeta del problema ejecutar las órdenes con Python 3.9 o posterior, aserciones habilitadas y un compilador C++20. Las dos reproducen el mismo conjunto por métodos diferentes.
+
+```bash
+gtimeout -k 2 900 python3 experiments/marca.py desigualdades marca
+gtimeout -k 2 1450 python3 experiments/marca.py auditar marca
+```
+
+El [controlador](marca.py) usa primero tres colores y un cuarto reservado para la posición 7 de un intervalo de diez. Después usa seis colores y un séptimo reservado para la posición 36 de 53. `MARCA` limita el último color a su único lugar. El primer enumerador lee plantillas y el segundo recibe el número de colores y la posición contada desde 1. Tras verificar la huella y las filas se permiten los siete nombres para las ampliaciones. El control compara el recorrido por capas con el que añade primero los puntos de la izquierda y después los de la derecha. [Prueba](../proofs/marca.md) · [Resultados y tiempos](../review/2026-12-20-marca.md).

@@ -11,6 +11,7 @@ using namespace std;
 #ifdef ENUMERAR
 constexpr int N = ENUMERAR;
 long long nodos;
+int centro=N;
 #elif defined(CONTROL_73)
 constexpr int N = 73;
 #else
@@ -51,7 +52,7 @@ bool completar(const Opciones &libres, unsigned usados) {
         int n=popcount(libres[i]);
 #ifdef ENUMERAR
         // Empezar por el centro evita separar las dos paridades.
-        if (n<minimo || (n==minimo && abs(2*i+1-N)<abs(2*mejor+1-N))) {
+        if (n<minimo || (n==minimo && abs(2*i+1-centro)<abs(2*mejor+1-centro))) {
 #else
         if (n<minimo || (n==minimo && toca[i].size()>toca[mejor].size())) {
 #endif
@@ -82,16 +83,33 @@ bool completar(const Opciones &libres, unsigned usados) {
 }
 
 int main(int argc, char **argv) {
-    int k=argc==2 ? stoi(argv[1]) : 7;
+    int k=argc>=2 ? stoi(argv[1]) : 7;
 #ifdef ENUMERAR
+#ifdef MARCA
+    assert(argc==3 && 3<=k && k<=7);
+    int marca=stoi(argv[2])-1;
+    assert(marca>=0 && marca<N);
+    centro=(N+2*marca)/3; // Desempatar hacia el tramo anterior a la marca.
+#else
     assert(argc==2 && 3<=k && k<=7);
+#endif
     for (int a=0; a<N; ++a) for (int b=a+3; b<N; b+=3) {
         array<int,4> fila{a,(2*a+b)/3,(a+2*b)/3,b};
+#ifdef OMITIR
+        assert(marca+1==OMITIR);
+        if (find(fila.begin(),fila.end(),marca)!=fila.end()) continue;
+#endif
         for (int j : fila) toca[j].push_back(fila);
     }
     Opciones libres;
+#ifdef MARCA
+    unsigned unico=1u<<(k-1);
+    libres.fill(unico-1);
+    if (poner(marca,unico,libres)) completar(libres,unico);
+#else
     libres.fill((1<<k)-1);
     completar(libres,0);
+#endif
     cerr << nodos << " nodos" << endl;
 #else
     assert(k==7 || k==8);
