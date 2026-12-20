@@ -40,11 +40,15 @@ Tomamos la esquina monocromática de la tabla. En los primeros $2B$ índices cab
 
 ## De una igualdad forzada a una desigualdad forzada
 
-Tomemos todas las básicas. Con todas las privadas son imposibles los $k$ colores, por los lemas anteriores. Sin privadas no hay filas. Elegimos una familia mínima por inclusión de privadas que haga imposibles los $k$ colores y retiramos una de ellas, $z$. El conjunto restante $E$ admite $k$ colores.
+Tomemos todas las básicas. Con todas las privadas son imposibles los $k$ colores, por los lemas anteriores. Sin privadas no hay filas. Añadimos las privadas una a una y paramos la primera vez que sean imposibles los $k$ colores. Retiramos la última privada, $z$. El conjunto restante $E$ admite $k$ colores.
 
 En **toda** coloración válida de $E$ con $k$ colores, $z_0,z_1,z_2$ tienen el mismo color. En caso contrario, se podría reponer $z$ usando, si hiciera falta, un tercer color. Solo se añadiría una fila, contradicción. Además $h(E)=k$. Si bastasen $k-1$, dar a $z_0$ un color nuevo mantendría todas las filas válidas y rompería la igualdad.
 
-Para el paso siguiente **permutamos las coordenadas** de todas las palabras de modo que una de las posiciones con tres en $z$ sea la de las unidades. Volvemos a leerlas en **base nueve**. Las sumas se leen sin acarreo en ambas bases y la permutación conserva las dos igualdades de sumas. El sentido de una progresión no afecta a su validez. Los enteros $u<v$ de $z_0,z_1$ satisfacen ahora $v-u\equiv1\pmod3$.
+Para el paso siguiente elegimos un índice $i$ donde $z$ tiene un tres. Codificamos de nuevo todas las palabras como
+
+$$1+w_i+9\sum_{j=0}^{N-1} w_j9^j.$$
+
+La cifra elegida se repite en las unidades antes de sumar uno. Las igualdades de sumas equivalen en ambas bases a las mismas igualdades por coordenadas. El sentido de una progresión no afecta a su validez. Los enteros $u<v$ de $z_0,z_1$ satisfacen ahora $v-u\equiv1\pmod3$.
 
 Multiplicamos ese conjunto por tres y añadimos los puntos
 
@@ -55,6 +59,8 @@ Los puntos antiguos son múltiplos de tres, $x$ tiene resto uno e $y$ resto dos.
 Llamemos $T$ al conjunto obtenido. En toda coloración válida con $k$ colores los extremos de esa fila son iguales, así que $x,y$ son diferentes entre sí y de los extremos. Hay tal coloración porque quedan dos colores para $x,y$. Una permutación de los nombres permite elegir **cualquier par ordenado de colores diferentes** para ellos. Con $k+1$ colores también se pueden hacer iguales. Basta dar a $3u$ un color nuevo y elegir para los dos puntos interiores otro color distinto de los dos extremos. Se obtiene así $h(T)=k$.
 
 Todo este paso depende solo de $k$. Se puede encontrar $T$ por búsqueda finita, incluso sin calcular los números de Ramsey. Se enumeran intervalos crecientes, sus subconjuntos, las parejas de puntos y sus coloraciones hasta satisfacer las propiedades que acabamos de demostrar. Esta forma de construir la constante no pretende ser práctica.
+
+[Lean](../lean/Erdos160/Pieza.lean) comprueba la existencia de $T$ para todo $k\ge3$, incluidas las dos afirmaciones de extensión. El desarrollo parte de [Ramsey finito y la esquina](../lean/Erdos160/Ramsey.lean), [las palabras privadas](../lean/Erdos160/Privadas.lean) y [la igualdad obligada](../lean/Erdos160/Iguales.lean). [Revisión formal](../review/2026-12-20-complejidad.md#la-pieza-en-lean).
 
 ## Una copia por arista
 
