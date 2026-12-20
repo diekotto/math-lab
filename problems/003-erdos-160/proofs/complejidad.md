@@ -93,3 +93,11 @@ Para $k$ fijo, la sustitución de vértices, las copias, la proyección y la esc
 Para ser precisos con la promesa, se puede definir el lenguaje de las entradas bien formadas con testigo válido de $k+1$ colores que además admiten $k$ colores. No hace falta decidir como parte de la entrada que $h(S)\ge k$. La construcción garantiza esa propiedad en todas las instancias producidas.
 
 Para $k=1,2$ y conjuntos no vacíos, la pregunta se reduce a que no haya progresiones de cuatro términos. Con $k=3$ basta usar $T=[1,12]$ con sus extremos como puntos distinguidos. Es un caso pequeño que se puede comprobar sin recurrir a los lemas de Ramsey.
+
+## Correspondencia con Lean
+
+El [resultado final](../lean/Erdos160/Union.lean) usa una lista de aristas orientadas por índice creciente y una copia de tamaño $t$ contenida en $[1,M]$. Llama $r$ al número de aristas de la lista y $L$ a la máxima incidencia permitida. La cota es $1+12 M L r^2 t^3$. Se cuentan las copias con repeticiones de los vértices, lo que sigue dando una cota cuadrática en el número de aristas. Sin repeticiones de aristas hay al menos un punto propio de cada copia, pues cada pieza tiene más de dos posiciones y los puntos distintos de los dos contactos no se identifican con otra copia. Así $r\le m$.
+
+En [la proyección formal](../lean/Erdos160/Proyeccion.lean) basta considerar $p+r-2q$ con los tres puntos elegidos con repetición. Tomar $r=q$ cubre $p-q$. En lugar de enumerar las formas por su última coordenada no nula, se mantienen las igualdades de cada prefijo. Al añadir una coordenada, las formas en que tiene coeficiente cero siguen igual. Las otras prohíben a lo sumo un valor cada una. Se admite también el cero como peso. Se comprueban [las intersecciones entre copias](../lean/Erdos160/Copias.lean) y la equivalencia entre progresiones en ambas orientaciones y la formulación con paso positivo.
+
+[La revisión](../review/2026-12-20-complejidad.md#unión-y-proyección) delimita la prueba formal. Hay también una [construcción elemental si se permite fijar un color](grafos.md).
