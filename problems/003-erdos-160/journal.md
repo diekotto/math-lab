@@ -639,3 +639,9 @@ El ensayo exploratorio de penalizar la condición concreta reprodujo 65 aciertos
 **H62, nivel 1 asistido por ordenador.** En una lista válida de 79, cada color tendría que aparecer al menos tres veces. [Los cuatro recortes](proofs/dos-marcas.md) reducen las 741 parejas de posiciones a 38 distancias. [Dos programas](review/2026-12-20-dos-marcas.md) coinciden en las listas y en los límites al prolongarlas. Tiempos de reloj de 1134,34 s y 1453,71 s. [Lean](lean/Erdos160/DosMarcas.lean) prueba la implicación bajo las coberturas indicadas. No se afirma que exista una lista válida de 79.
 
 En las dos familias con recortes realizables se obtienen [máximos exactos de 66 y 63](proofs/dos-marcas.md#si-permitimos-repetir-el-color-fuera-del-recorte) al volver a permitir cualquier cifra fuera de ellos. [Comandos](experiments/README.md#un-color-con-dos-apariciones). Para H65, averiguar si la conclusión de frecuencia mínima se mantiene en 73, donde hay listas válidas conocidas.
+
+## 20 de diciembre de 2026 · Siete colores para cualquier selección de 514
+
+**H61, H63 y H64, nivel 1.** [La ponderación de 473 grupos](proofs/ternas.md) garantiza cualquier selección de 514 progresiones. Los dos verificadores y el recuento por parejas dan demanda 514 026 430 y carga máxima 1 000 000. [Controles y prueba formal](review/2026-12-20-514.md). El [teorema conjunto](lean/Erdos160/Obstruccion.lean) exige al menos 515 progresiones distintas, incluidas las dieciséis indicadas, y el uso de todas las posiciones en cualquier obstrucción.
+
+Se han revisado la [nota](paper/subsets.tex) y sus [instrucciones](paper/subsets.md). Falta reproducir el archivo limpio, contrastar las comprobaciones en 73 y probar los desempates de H66 en el caso libre de 79.

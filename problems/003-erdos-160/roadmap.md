@@ -94,7 +94,8 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Combinar cambios, permutaciones y desplazamientos](proofs/capas.md). [Controles con el coste de cada condición](review/2026-12-20-capas.md).
 - [x] 2026-12-20 · [Separar las condiciones de cada fila](proofs/causas.md) y [comprobar la garantía de 2468 y las 28 necesarias](review/2026-12-20-causas.md#alcance-formal).
 - [x] 2026-12-20 · [Excluir dos apariciones de un color en 79](proofs/dos-marcas.md). [Dos enumeraciones y prueba condicional en Lean](review/2026-12-20-dos-marcas.md).
-- [ ] **Siguiente jugada** · [Probar si bastan 73 posiciones para forzar tres apariciones](hypotheses.md#tramos-donde-se-alcanzan-los-siete-colores) y verificar la nueva garantía para progresiones completas. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-20 · [Comprobar la garantía de 514 progresiones](review/2026-12-20-514.md#prueba-formal). [Teorema conjunto](lean/Erdos160/Obstruccion.lean).
+- [ ] **Siguiente jugada** · [Probar si bastan 73 posiciones para forzar tres apariciones](hypotheses.md#tramos-donde-se-alcanzan-los-siete-colores) y [contrastar los desempates en 79](hypotheses.md#desempatar-por-la-historia-de-los-cambios). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 - [x] 2026-12-20 · [Clasificar las 21 parejas en todos los intervalos hasta 79](proofs/complementos.md). [Dieciocho marcas](proofs/dieciocho.md) de 69 a 75 con [prueba completa en Lean](lean/Erdos160/Dieciocho.lean).
 - [x] 2026-12-20 · [Representar grafos en subconjuntos sin colores prescritos](proofs/complejidad.md). [Controles con 63 grafos](review/2026-12-20-complejidad.md#contrastes-pequeños).
 - [x] 2026-12-20 · [Comprobar formalmente la pieza para cualquier paleta desde tres](review/2026-12-20-complejidad.md#la-pieza-en-lean).
