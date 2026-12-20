@@ -11,7 +11,7 @@ using namespace std;
 #ifdef ENUMERAR
 constexpr int N = ENUMERAR;
 long long nodos;
-int centro=N;
+array<int,N> orden;
 #elif defined(CONTROL_73)
 constexpr int N = 73;
 #else
@@ -48,18 +48,24 @@ bool completar(const Opciones &libres, unsigned usados) {
     ++nodos;
 #endif
     int mejor=-1, minimo=10;
+#ifdef ENUMERAR
+    for (int i : orden) if (!color[i]) {
+        int n=popcount(libres[i]);
+        if (n<minimo) {
+            mejor=i;
+            minimo=n;
+            if (n==1) break;
+        }
+    }
+#else
     for (int i=N-1; i>=0; --i) if (!color[i]) {
         int n=popcount(libres[i]);
-#ifdef ENUMERAR
-        // Empezar por el centro evita separar las dos paridades.
-        if (n<minimo || (n==minimo && abs(2*i+1-centro)<abs(2*mejor+1-centro))) {
-#else
         if (n<minimo || (n==minimo && toca[i].size()>toca[mejor].size())) {
-#endif
             mejor=i;
             minimo=n;
         }
     }
+#endif
     if (mejor<0) {
 #ifdef ENUMERAR
         for (unsigned x : color) cout << countr_zero(x);
@@ -85,6 +91,7 @@ bool completar(const Opciones &libres, unsigned usados) {
 int main(int argc, char **argv) {
     int k=argc>=2 ? stoi(argv[1]) : 7;
 #ifdef ENUMERAR
+    int centro=N;
 #ifdef MARCA
     assert(argc==3 && 3<=k && k<=7);
     int marca=stoi(argv[2])-1;
@@ -93,6 +100,11 @@ int main(int argc, char **argv) {
 #else
     assert(argc==2 && 3<=k && k<=7);
 #endif
+    // En un empate por distancia se sigue visitando primero el índice mayor.
+    for (int i=0; i<N; ++i) orden[i]=N-1-i;
+    stable_sort(orden.begin(),orden.end(),[centro](int i, int j) {
+        return abs(2*i+1-centro)<abs(2*j+1-centro);
+    });
     for (int a=0; a<N; ++a) for (int b=a+3; b<N; b+=3) {
         array<int,4> fila{a,(2*a+b)/3,(a+2*b)/3,b};
 #ifdef OMITIR

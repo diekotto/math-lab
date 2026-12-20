@@ -563,3 +563,18 @@ gtimeout -k 2 1530 python3 experiments/marca.py auditar hueco
 ```
 
 La opción de compilación `OMITIR=36` elimina las filas que tocan ese punto. El controlador cambia la cifra reservada por un punto antes de verificar las filas. Las ampliaciones solo admiten seis colores y siempre se omiten las filas con el punto. La ejecución vuelve a verificar el caso con marca a partir del mismo catálogo aplicando las 41 restricciones suprimidas y ampliando entonces con siete colores. Se compara cada huella sobre texto ASCII con una lista por línea, orden lexicográfico y salto LF final. [Demostración](../proofs/hueco.md) · [Controles y alcance](../review/2026-12-20-hueco.md).
+
+## Desempate en la enumeración por extremos
+
+En el modo `ENUMERAR` de [auditar.cpp](auditar.cpp), el desempate depende solo de la posición, la longitud y la marca si existe. Se ordenan los índices una vez por distancia, empezando por los índices mayores a igualdad de distancia. Entre dominios de tamaño mínimo se elige el primero de ese orden. Un dominio de tamaño uno ya es mínimo porque `poner` rechaza en el acto cualquier dominio vacío.
+
+Se compararon listas y nodos contra la versión de `7ecc782` con C++20 y `-O3`. Para cada línea se compila con `-DENUMERAR=N`. En las líneas con posición $t$ se añade `-DMARCA` y, al quitar la posición, también `-DOMITIR=t`. Se pasa como argumento el número de colores, seguido de $t$ cuando se indica. La cifra reservada se incluye en el número de colores.
+
+| N | Colores | Posición | Omitir | Listas | Nodos |
+|---:|---:|---:|:---:|---:|---:|
+| 9 | 3 | | | 23 | 71 |
+| 10 | 4 | 7 | | 143 | 259 |
+| 10 | 4 | 7 | Sí | 189 | 317 |
+| 16 | 5 | 14 | Sí | 7629 | 14 300 |
+| 14 | 6 | 10 | | 422 092 | 563 831 |
+| 22 | 4 | | | 6 | 1235 |

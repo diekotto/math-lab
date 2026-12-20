@@ -28,10 +28,11 @@ def enumerar(carpeta, programa, n, k, t, hueco):
         exe = compilar(carpeta, programa, '-DENUMERAR', '-DGRADO', *opciones)
         patron = '.'*(t-1)+str(k)+'.'*(n-t)
         patrones = [patron]
-        if n == 53:
+        if n in (53, 54):
             bloques = {u for w in centros() for u in (w, normal(w[::-1]))}
-            assert len(bloques) == 82101 and t > 25
-            patrones = [patron[:14]+u+patron[25:] for u in sorted(bloques)]
+            i = {30: 10, 36: 14, 42: 17, 48: 20, 54: 21}[t]
+            assert len(bloques) == 82101 and i+11 < t
+            patrones = [patron[:i]+u+patron[i+11:] for u in sorted(bloques)]
         salida = ejecutar(exe, str(n), str(k+1), entrada='\n'.join(patrones)+'\n')
     palabras = salida.splitlines()
     assert all(len(w) == n and w[t-1] == str(k) and w.count(str(k)) == 1
