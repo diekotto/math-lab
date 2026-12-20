@@ -41,7 +41,8 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Colorear cualquier selección de 77 posiciones y 73 de las 79 de tamaño 78](proofs/omisiones.md). El [teorema formal](lean/Erdos160/SinUnPunto.lean) cubre los 73 casos con un punto omitido.
 - [x] 2026-12-20 · [Completar las 79 omisiones y demostrar en Lean el caso de todo subconjunto propio](proofs/omisiones.md). Ninguna de las 553 reposiciones resuelve el caso libre.
 - [x] 2026-12-20 · [Seis filas necesarias](proofs/un-fallo.md), con prueba en Lean y dos cálculos de distancia para la lista C.
-- [ ] **Siguiente jugada** · [Reconstruir los extremos](experiments/README.md#reconstruir-los-extremos) de tramos obtenidos sin omitir puntos. Combinar las listas con pocos fallos para [garantizar cualquier selección de 400 filas](hypotheses.md#subfamilias-de-progresiones). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-20 · [Reconstruir centros de 21 cifras sin omitir puntos](experiments/README.md#centros-sin-omitir-puntos) y [pasar de seis a diez filas necesarias](journal.md#20-de-diciembre-de-2026--desplazar-y-reparar).
+- [ ] **Siguiente jugada** · Combinar las listas con pocos fallos para [garantizar cualquier selección de 400 filas y ensayar el requisito por punto](hypotheses.md#subfamilias-de-progresiones). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.
 

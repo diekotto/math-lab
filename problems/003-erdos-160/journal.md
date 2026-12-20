@@ -103,3 +103,11 @@ Ninguno de los 113 exteriores admite solución al cambiar solo la columna. Los 1
 **Comprobación formal.** [Las omisiones](lean/Erdos160/SinUnPunto.lean) y [las seis filas](lean/Erdos160/Restricciones.lean) se comprobaron en Lean 4.37.1. La exportación de `subconjuntoPropio`, `sinUnPunto`, `seisNecesarias` y `consecutivaExacta` pasó por `leanchecker --from-export` y `con-ron --verified --jobs=1` (1811 declaraciones). Los axiomas impresos pertenecen a `propext`, `Classical.choice` y `Quot.sound`. Sin supuestos sobre la búsqueda.
 
 **Pendiente.** Aplicar la reconstrucción al intervalo completo y [poner a prueba H9](hypotheses.md#subfamilias-de-progresiones). La implicación «si es imposible, lo es por las 79 posiciones juntas» deja abiertas ambas respuestas.
+
+## 20 de diciembre de 2026 · Desplazar y reparar
+
+**Pregunta original.** Los [16 928 centros de longitud 21](experiments/README.md#centros-sin-omitir-puntos) obtenidos de 422 recorridos libres no se completaron. Por separado se probaron tramos de 31 cifras sobre candidatos previos, tanto sin omisiones como con un hueco, buscando evitar bloqueos específicos. Se interrumpió la exploración tras 650 000 tramos orientados. Ningún descarte general se apoya en ese ensayo.
+
+**Nivel 1.** Desplazar los resultados anteriores y reparar los bordes produjo [D y E](proofs/un-fallo.md). Los fallos son $(32,33,34,35)$ y $(46,47,48,49)$. Con las inversiones se pasa de seis a diez filas que deberá incluir cualquier obstrucción. [Lean](lean/Erdos160/Restricciones.lean) comprueba `diezNecesarias`. La distancia a una hipotética solución sigue siendo al menos 18 para cada una de las cinco listas, con dos recuentos independientes fuera de Lean. Los recorridos con cota de cinco fallos en A y B no se usaron en esa deducción.
+
+**Siguiente comprobación.** Usar las nuevas salidas para la [ponderación y las filas por punto](hypotheses.md#subfamilias-de-progresiones), verificando cada lista directamente. Para algunos puntos todas las listas disponibles contienen una misma terna monocroma que bloquea cualquier color al reponer el punto.

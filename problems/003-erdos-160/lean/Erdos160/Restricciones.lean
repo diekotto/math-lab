@@ -69,10 +69,32 @@ theorem seisNecesarias {P : Nat → Nat → Prop} (h : ¬ Admite P) :
   exact ⟨a,b,c,d, necesaria h consecutiva consecutivaExacta.1,
     necesaria h consecutiva.reverse (by decide +kernel)⟩
 
+def desplazada : List Nat :=
+  [3, 3, 0, 2, 2, 5, 4, 3, 5, 4, 4, 3, 1, 0, 1, 6, 0, 0, 3, 2, 0, 2, 6, 6,
+   3, 1, 2, 1, 6, 2, 6, 4, 5, 4, 4, 1, 5, 5, 3, 0, 0, 5, 3, 4, 2, 0, 0, 4,
+   1, 6, 2, 6, 5, 3, 2, 5, 6, 4, 4, 3, 1, 3, 0, 1, 6, 0, 0, 2, 4, 2, 5, 6,
+   0, 3, 4, 1, 2, 5, 2]
+
+def invertida : List Nat :=
+  [4, 2, 1, 6, 1, 0, 6, 4, 4, 0, 5, 6, 3, 5, 0, 3, 0, 4, 5, 4, 3, 2, 2, 6,
+   1, 2, 2, 5, 0, 1, 1, 5, 2, 4, 6, 3, 6, 1, 1, 4, 3, 3, 5, 0, 4, 0, 5, 5,
+   0, 3, 2, 3, 4, 6, 6, 0, 2, 2, 4, 1, 1, 6, 5, 4, 3, 1, 6, 1, 3, 2, 2, 5,
+   0, 6, 5, 5, 1, 0, 3]
+
+theorem diezNecesarias {P : Nat → Nat → Prop} (h : ¬ Admite P) :
+    P 2 25 ∧ P 3 25 ∧ P 53 2 ∧ P 21 2 ∧ P 61 1 ∧ P 16 1 ∧
+    P 32 1 ∧ P 45 1 ∧ P 46 1 ∧ P 31 1 := by
+  obtain ⟨a,b,c,d,e,f⟩ := seisNecesarias h
+  exact ⟨a,b,c,d,e,f, necesaria h desplazada (by decide +kernel),
+    necesaria h desplazada.reverse (by decide +kernel),
+    necesaria h invertida (by decide +kernel),
+    necesaria h invertida.reverse (by decide +kernel)⟩
+
 #print axioms otraExacta
 #print axioms necesaria
 #print axioms cuatroNecesarias
 #print axioms consecutivaExacta
 #print axioms seisNecesarias
+#print axioms diezNecesarias
 
 end Erdos160

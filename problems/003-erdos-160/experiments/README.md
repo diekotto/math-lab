@@ -33,12 +33,12 @@ awk '/histograma/{s+=$1; n++} /Ya cubierta/{m++} END{print n,m,s}' "$dir/compone
 # Recuento alternativo de A y B, unos 40 s en total.
 node --single-threaded experiments/caminos.mjs 5 "$A"
 node --single-threaded experiments/caminos.mjs 5 "$B"
-# Radios completos. La tercera lista se añadió el 20 de diciembre.
-C=$(python3 -c 'import json; print(json.load(open("experiments/casos.json"))["consecutiva"])')
+# Radios completos de A a E. Unos tres minutos de reloj en total.
 for programa in distancia contrastar-distancia; do
-  "$dir/$programa" 17 "$A"
-  "$dir/$programa" 17 "$B"
-  "$dir/$programa" 17 "$C"
+  for clave in casi otra consecutiva desplazada invertida; do
+    lista=$(python3 -c 'import json, sys; print(json.load(open("experiments/casos.json"))[sys.argv[1]])' "$clave")
+    "$dir/$programa" 17 "$lista"
+  done
 done
 ```
 
@@ -203,3 +203,19 @@ gtimeout -k 2 10 "$dir/completar" "$dir/p9"
 En las listas guardadas, los huecos 10, 5 y 9 llevan respectivamente 0, 4 y 0. La búsqueda para 10 obtuvo directamente una lista válida sin ese punto. Para 5 sirvió el centro de un recorrido sin el 9. Para 9 se desplazaron sus primeras 25 cifras del centro una posición a la derecha, hasta 28 a 52.
 
 **Exploración inicial.** Un prototipo alternó los recorridos con el completador, para 79 y para las omisiones aún pendientes con sus inversiones. Se eligió `2026122000+t` para $t=10,5,9$ con 700 000 pasos, modo 1, periodo 4093 y veto 5, 10. Fueron 690, 1200 y 1200 recorridos, en 683 s de reloj en total. De 21 578 408 visitas quedaron 173 702 tramos por tratar. Puede haber duplicados entre ensayos y tras vaciar la memoria del prototipo a los 75 000 tramos. La versión conservada los recuerda durante la ejecución completa. Después se ensayaron desplazamientos del centro de 25 cifras, con todas las posiciones y sin 9 o 71, hasta localizar el ejemplo. Se probaron 543 267 plantillas en 107 s. Ninguno de estos recuentos se usa como prueba de cobertura.
+
+### Centros sin omitir puntos
+
+En 79 sin huecos, cada tramo de 27 cifras da siete tramos de 21 que fijamos en las posiciones 30 a 50. El resto de la lista queda libre.
+
+```bash
+gtimeout -k 2 180 "$dir/tramos" 799120 422 700000 1 4093 0 0 6 8 2>"$dir/centros" |
+  node experiments/contraste.mjs
+awk 'length($1)==27 {
+  s=sprintf("%29s",""); gsub(/ /,".",s)
+  for (i=1;i<=7;i++) print s substr($1,i,21) s
+}' "$dir/centros" | LC_ALL=C sort -u > "$dir/centros21"
+gtimeout -k 2 300 "$dir/completar" "$dir/centros21"
+```
+
+Los 422 mínimos fueron 13 de dos fallos, 138 de tres, 254 de cuatro y 17 de cinco. Se guardaron 2750 tramos de 27. Después de quitar duplicados quedaron 16 928 plantillas sin solución en 147 682 388 nodos. El ensayo consumió 87 s para construir las listas y 108 s para completar sus centros. Es un resultado experimental sobre las plantillas obtenidas.
