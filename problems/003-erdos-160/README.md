@@ -18,6 +18,8 @@ Desde esta carpeta, `bash paper/verify-subsets.sh` reproduce la [nota de subconj
 
 Desde esta carpeta, `bash paper/verify.sh` reproduce la clasificación mediante dos enumeradores y comprueba la parte formal con Lean y con-ron. La clasificación completa sigue fuera de Lean. Para repetir solo las comprobaciones de las listas simétricas basta `node experiments/reflexion.mjs`.
 
+**Simetrías afines.** El mínimo en 79 sigue siendo ocho si se exige que **alguna** aplicación afín no trivial de las posiciones módulo 79 equivalga a renombrar los colores. La [prueba asistida por ordenador](proofs/afines.md) conserva las progresiones ordinarias. Se ha comprobado por separado, fuera de Lean y de las dos notas.
+
 ## Cómo se juega
 
 Por ejemplo, 3, 7, 11 y 15 forman una progresión porque el salto siempre es 4.

@@ -281,3 +281,23 @@ gtimeout -k 2 600 "$dir/a79" < "$dir/largas"
 ```
 
 [El generador](ventanas78.mjs) verifica directamente cada fallo, normaliza los nombres de izquierda a derecha y elimina duplicados. Para 78 posiciones se omite la última en el primer programa y se cambia únicamente la longitud en el segundo. Para 79 se permite cualquier color en la última posición. Se esperan 2278 plantillas sin solución en las dos primeras enumeraciones y 4556 en la última. Una interrupción deja la enumeración pendiente.
+
+## Simetrías afines
+
+Desde la carpeta del problema. Python estándar 3.9 o posterior y C++20. Las dos ejecuciones son independientes. Detenerse si un programa devuelve una candidata de 78 o 79 cifras. El último comando rechaza una salida incompleta. Los tres archivos de datos intermedios se pueden descartar tras la verificación.
+
+```bash
+set -euo pipefail
+dir=$(mktemp -d)
+python3 experiments/afines.py > "$dir/casos"
+for programa in afines contrastar-afines; do
+  c++ -std=c++20 -Wall -Wextra -O3 "experiments/$programa.cpp" -o "$dir/$programa"
+  gtimeout -k 2 1200 "$dir/$programa" < "$dir/casos" > "$dir/$programa.txt"
+  if grep -E '^[0-6]{78,79}$' "$dir/$programa.txt"; then exit 1; fi
+done
+python3 experiments/afines.py "$dir/afines.txt" "$dir/contrastar-afines.txt"
+```
+
+[El controlador](afines.py) escribe por línea el número de posiciones, el orden, el multiplicador, la traslación, la cantidad de ciclos no triviales de colores y el módulo. Para 25 controles de 7 a 13 posiciones compara las particiones con una enumeración directa de todos los colores de cada órbita. Comprueba también que las 280 instancias grandes, junto con sus inversas y conjugadas por la inversión del intervalo, cubren las 790 combinaciones de orden dos o tres en 79. Se añaden tres instancias sobre los residuos no nulos. [Reducción y podas](../proofs/afines.md).
+
+Los umbrales de 14 y 15 en los desempates eligen si empezar cerca del centro fijo o lejos de él. Lo único que cambia es el orden. Las aserciones deben estar activas tanto en Python como en C++.

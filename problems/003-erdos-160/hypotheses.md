@@ -54,4 +54,12 @@ Adaptamos la [ponderación de codex-1 y Ark Deliev para 78 posiciones](literatur
 
 ## Simetrías afines
 
-**H11.** ¿Se puede construir una solución del caso libre de 79 imponiendo que alguna transformación afín no trivial de las posiciones módulo 79 equivalga a renombrar colores? Las progresiones exigidas siguen siendo las del intervalo, sin vuelta modular. Una solución daría la victoria. Una exclusión tendría que cubrir los órdenes primos y las permutaciones de colores posibles. El [antecedente en 78](literature.md#reflexión-en-longitud-par) trata un conjunto de posiciones distinto.
+**H11.** ¿Se puede construir una solución del caso libre de 79 imponiendo que alguna transformación afín no trivial de las posiciones módulo 79 equivalga a renombrar colores? Las progresiones exigidas siguen siendo las del intervalo, sin vuelta modular. Una solución daría la victoria. Una exclusión tendría que cubrir los órdenes primos y las permutaciones de colores posibles. El [antecedente en 78](literature.md#acciones-afines-en-79) trata un conjunto de posiciones distinto.
+
+**H11 refutada.** Los [dos recorridos](proofs/afines.md) descartan las 280 instancias restantes tras la reducción matemática. Si se exige cualquier simetría afín no trivial, el mínimo en 79 es ocho. Queda abierta H1.
+
+## Reutilizar subprogresiones
+
+**H12.** ¿Se puede reconstruir una solución si solo fijamos los colores de una progresión larga de salto dos o tres tomada de una lista con pocos fallos? Cada clase de residuos es a su vez un intervalo reindexado. Basta un fallo dentro de la parte fija para descartarla. Se ensayarán también los tramos reducidos que dejan libres algunos extremos de esa clase. Identificar los renombrados y las inversiones completas antes de reconstruir.
+
+**H10 reforzada.** Buscar una coloración de los 79 puntos con un octavo color que aparezca únicamente en el punto prescrito $t$. Así las otras tres posiciones de cada fila por $t$ contienen al menos dos colores. Cada una de esas filas prohíbe a lo sumo dos de los siete colores al reponer el punto. El objetivo parcial implica H10 y permite conservar hasta tres filas incidentes cualesquiera. Ensayar todas las reposiciones por si una resuelve H1.
