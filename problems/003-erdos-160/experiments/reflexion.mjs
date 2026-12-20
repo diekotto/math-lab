@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import casos from './simetricas.json' with { type: 'json' }
@@ -9,11 +9,20 @@ import { verificar } from './verificar.mjs'
 const colores = '0123456'
 const imagen = ['01234567', '02134567', '02143567', '02143657']
 const extremas = [...casos.dos, ...casos.tres]
+const par = readFileSync(new URL('../lean/Erdos160/Par.lean', import.meta.url), 'utf8')
+function leer(nombre, cantidad) {
+  const cifras = par.split('def ' + nombre + ' : List Nat :=')[1].split(']')[0]
+  const palabras = cifras.match(/\d+/g).map(s => s.padStart(74, '0'))
+  assert.equal(palabras.length, cantidad)
+  return palabras
+}
+const dos74 = leer('dos74', 11)
+const tres74 = leer('tres74', 21)
 
 function comprobar(w, n, p, k = 7) {
   const { fallos } = verificar(w, n, k)
   assert.deepEqual(fallos, [])
-  assert.equal(w[(n - 1) / 2], '0')
+  if (n % 2) assert.equal(w[(n - 1) / 2], '0')
   for (let i = 0; i < n; i++) assert.equal(w.at(-1 - i), imagen[p][w[i]])
 }
 
@@ -38,12 +47,30 @@ for (const w of extremas) {
 }
 console.log('Testigos de 57, 71 y 79 comprobados. Ningún extremo admite prolongar los tres de 71.')
 
-// Control directo de todas las palabras con centro 0 y reflexión dada en longitud 7.
-function pequenas(p) {
+for (const w of dos74) comprobar(w, 74, 2)
+for (const w of tres74) comprobar(w, 74, 3)
+const pares = [...dos74, ...tres74]
+assert.equal(formas(pares).size, 32)
+const minimos = [0, 0, 0, 0, 0]
+for (const w of pares) {
+  assert.equal(new Set(w).size, 7)
+  const derecha = [...colores].map(c => verificar(w + c, 75).fallos.length)
+  const izquierda = [...colores].map(c => verificar(c + w, 75).fallos.length)
+  assert.deepEqual(derecha.sort(), izquierda.sort())
+  minimos[Math.min(...derecha)]++
+}
+assert.deepEqual(minimos, [0, 8, 7, 15, 2])
+comprobar('77' + dos74[0] + '77', 78, 2, 8)
+console.log('32 particiones en 74 comprobadas, 448 extensiones fallidas y testigo de ocho en 78.')
+
+function pequenas(n, p) {
   const validas = []
-  for (const a of colores) for (const b of colores) for (const c of colores) {
-    const w = a + b + c + '0' + imagen[p][c] + imagen[p][b] + imagen[p][a]
-    if (!verificar(w, 7).fallos.length) validas.push(w)
+  const mitad = Math.floor(n / 2)
+  for (let i = 0; i < 7 ** mitad; i++) {
+    const izq = i.toString(7).padStart(mitad, '0')
+    const der = [...izq].reverse().map(c => imagen[p][c]).join('')
+    const w = izq + (n % 2 ? '0' : '') + der
+    if (!verificar(w, n).fallos.length) validas.push(w)
   }
   return validas
 }
@@ -59,12 +86,12 @@ function auditar(dir, nombre) {
     for (const w of listas) comprobar(w, n, p)
     assert.deepEqual(formas(listas), formas(esperadas))
     if (nombre === 'recontar') assert.equal(listas.length, total)
-    else if (n !== 7) assert.equal(listas.length, esperadas.length)
+    else if (n > 10) assert.equal(listas.length, esperadas.length)
     console.log(nombre, resumen)
   }
-  for (let p = 0; p <= 3; p++) {
-    const control = pequenas(p)
-    comparar(7, p, control, control.length)
+  for (const n of [7, 10]) for (let p = 0; p <= 3; p++) {
+    const control = pequenas(n, p)
+    comparar(n, p, control, control.length)
   }
   comparar(57, 1, casos.una, 192)
   comparar(59, 1, [], 0)
@@ -72,6 +99,9 @@ function auditar(dir, nombre) {
   comparar(71, 2, casos.dos, 32)
   comparar(71, 3, casos.tres, 48)
   for (let p = 1; p <= 3; p++) comparar(73, p, [], 0)
+  comparar(74, 1, [], 0)
+  comparar(74, 2, dos74, 11 * 48)
+  comparar(74, 3, tres74, 21 * 48)
 }
 
 if (process.argv.length > 2) {

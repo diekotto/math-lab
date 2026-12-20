@@ -45,7 +45,9 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Doce filas necesarias y garantía para cualquier selección de 451](journal.md#20-de-diciembre-de-2026--subfamilias-de-progresiones). Se comprobaron las dos afirmaciones en Lean.
 - [x] 2026-12-20 · [Certificar por separado cuántas filas son necesarias en cada posición](proofs/incidencias.md). La cota es al menos dos en 73 posiciones y llega a 15 en 28 y 52.
 - [x] 2026-12-20 · [Buscar ventanas de 78 y comprobar cuánto hay que cambiar en 183 listas de un fallo](proofs/plantillas.md#ventanas-de-78-con-un-fallo). Las 118 salidas válidas pertenecen a cuatro variantes conocidas. [H6](hypotheses.md#resultados-y-objetivo-de-reflexión) sigue abierta.
-- [ ] **Siguiente jugada** · Para [H10](hypotheses.md#subfamilias-de-progresiones), reconstruir los extremos evitando la terna común de 4, 8 y 9. Verificar todas las reposiciones si aparece un candidato. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-20 · [Ensayar otros extremos para 4, 8 y 9](journal.md#20-de-diciembre-de-2026--la-terna-común). La pregunta de las seis posiciones sigue abierta.
+- [x] 2026-12-20 · [Clasificar las 32 particiones de 74 bajo reflexión, probar el máximo absoluto con simetría y distinguir las cuatro ventanas de 76](proofs/reflexion.md#longitud-par).
+- [ ] **Siguiente jugada** · Buscar en [H11](hypotheses.md#simetrías-afines) una solución de 79 con simetría afín. Contrastar la reducción en intervalos pequeños y verificar cada caso por dos métodos si no hay solución. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.
 
@@ -54,6 +56,7 @@ Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una famil
 - [x] 2026-12-19 · [Equivalencia en Lean para todo tamaño y toda paleta](lean/Erdos160/Problema.lean) y [comprobación de las cuatro filas](lean/Erdos160/Restricciones.lean).
 - [x] 2026-12-19 · [Nota, revisión y reproducción desde el ZIP limpio](review/2026-12-19.md). La [prueba formal de reflexión](lean/Erdos160/Reflexion.lean) presupone la clasificación finita que se comprobó en C++.
 - [x] 2026-12-20 · [Nota de subconjuntos y reproducción desde una copia limpia](review/2026-12-20.md). Dos núcleos aceptaron las omisiones, las doce filas necesarias y las subfamilias de hasta 451.
+- [x] 2026-12-20 · [Verificación de las dos paridades en limpio](review/2026-12-20-reflexion.md). Las dos comprobaciones de Lean aceptaron la prueba con las premisas de clasificación explícitas. Se reprodujeron ambas enumeraciones.
 - [ ] Revisar con una persona la nota y su interés para un registro. [Palomar](literature.md#entrega) requiere una comparación formal del enunciado, atribución, licencia, responsables humanos y repositorio público. Sin autorización de envío.
 - [ ] Para la aportación sobre reflexión, revisar la clasificación con una persona, resolver autoría, novedad y licencia, y decidir si interesa un depósito reproducible. Cualquier envío requiere autorización expresa.
 

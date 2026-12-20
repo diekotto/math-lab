@@ -30,6 +30,7 @@
 - **H1 sigue abierta.** Las búsquedas sin restricciones llegaron a un fallo.
 - **H3 y H5.** Las [exclusiones de plantillas](proofs/plantillas.md) y [de correcciones](proofs/un-fallo.md) acotan las reparaciones. Permitir cinco fallos en una trayectoria de cambios unitarios no basta desde ninguno de los 113 inicios analizados.
 - **H4, objetivo parcial.** Para longitud impar, determinar el máximo con siete colores cuando invertir el intervalo equivale a renombrar colores. La [clasificación](proofs/reflexion.md) da 71 y tres formas. La simetría de todo el intervalo queda descartada en 79.
+- **H4 para ambas paridades.** El máximo par, y por tanto absoluto bajo reflexión, es [74](proofs/reflexion.md#longitud-par). El bloque central ya no tiene una posición fija. Las dos enumeraciones encuentran 32 formas. Ninguna admite añadir un solo punto.
 - **H6.** ¿Hay dos particiones válidas de 78 distintas, incluso al invertir y renombrar, cuyo sufijo y prefijo de 77 tengan el mismo patrón de igualdades y cuyos extremos satisfagan la fila común? El lema de las [dos ventanas](proofs/reflexion.md#consecuencia-para-el-caso-libre-de-79) prueba que la condición de ser distintas es necesaria. Si la unión usa como máximo siete etiquetas y pasa esa fila, las dos ventanas garantizan las otras mil progresiones. Una colección incompleta de ventanas solo sirve para buscar ejemplos.
 - **H7.** Partiendo de los doce exteriores válidos, ¿se puede llegar a una solución cambiando una posición exterior por paso, sin romper sus 684 filas y con hasta cuatro huecos sin opciones en cada paso? La [enumeración](proofs/columna.md#caminos-en-las-72-posiciones) lo descarta. Queda abierta la construcción directa desde otros inicios, permitiendo fallos intermedios.
 
@@ -50,3 +51,7 @@ Adaptamos la [ponderación de codex-1 y Ark Deliev para 78 posiciones](literatur
 **H10.** ¿Podemos exigir todas las filas que evitan un punto $t$ y además cualquier fila individual por él? Si se logra para cada $t$, cualquier obstrucción necesitará al menos dos filas incidentes en cada posición. Basta exhibir para cada $t$ listas cuyos fallos estén todos en $t$ y cuya intersección de fallos sea vacía. Otra pregunta es si para cada $t$ podemos concentrar en él a lo sumo dos fallos. Son propiedades distintas.
 
 **H10 parcial.** Los [grupos con fallos disjuntos](proofs/incidencias.md) resuelven 73 de las 79 posiciones. En 4, 8, 9 y sus imágenes falta eliminar una terna monocroma de los certificados actuales.
+
+## Simetrías afines
+
+**H11.** ¿Se puede construir una solución del caso libre de 79 imponiendo que alguna transformación afín no trivial de las posiciones módulo 79 equivalga a renombrar colores? Las progresiones exigidas siguen siendo las del intervalo, sin vuelta modular. Una solución daría la victoria. Una exclusión tendría que cubrir los órdenes primos y las permutaciones de colores posibles. El [antecedente en 78](literature.md#reflexión-en-longitud-par) trata un conjunto de posiciones distinto.

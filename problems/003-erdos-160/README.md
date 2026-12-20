@@ -14,7 +14,7 @@
 
 Desde esta carpeta, `bash paper/verify-subsets.sh` reproduce la [nota de subconjuntos](paper/subsets.tex) y sus [comprobaciones](paper/subsets.md) sin búsqueda. En una copia limpia, los dos núcleos aceptaron la prueba exportada. La revisión externa sigue pendiente.
 
-**Resultado parcial exacto.** Si leer la lista al revés equivale a renombrar los colores, la mayor longitud impar con siete colores es **71**. Hay tres formas de conseguirla. En 79 con esa condición hacen falta **ocho**. [Prueba en español](proofs/reflexion.md) · [Nota en inglés](paper/reflection.tex) · [Cómo reproducirla](paper/README.md).
+**Resultado parcial exacto.** Si leer la lista al revés equivale a renombrar los colores, la mayor longitud con siete colores es **74**, con 32 formas. Para longitudes impares el máximo es **71**, con tres formas. Las 35 quedan bloqueadas por ambos extremos. En 78 y 79 con esa condición hacen falta **ocho**. [Prueba en español](proofs/reflexion.md) · [Nota en inglés](paper/reflection.tex) · [Cómo reproducirla](paper/README.md).
 
 Desde esta carpeta, `bash paper/verify.sh` reproduce la clasificación mediante dos enumeradores y comprueba la parte formal con Lean y con-ron. La clasificación completa sigue fuera de Lean. Para repetir solo las comprobaciones de las listas simétricas basta `node experiments/reflexion.mjs`.
 

@@ -1,6 +1,6 @@
 # Cuánto cuesta exigir simetría por reflexión
 
-**Resultado parcial comprobado por ordenador, 19 de diciembre de 2026.** El máximo **impar** con siete colores y simetría por reflexión es **71**. Hay exactamente tres particiones en esa longitud. Ninguna admite siquiera una posición más, aunque se permita romper la simetría al añadirla. En 73, 75, 77 y 79 el mínimo bajo esa condición es **ocho**.
+**Resultado parcial comprobado por ordenador, 20 de diciembre de 2026.** Con siete colores y simetría por reflexión el máximo es **74**. El máximo impar es **71**. Hay exactamente 32 particiones en 74 y tres en 71. Ninguna de las 35 admite siquiera una posición más, aunque se permita romper la simetría al añadirla. En 73 y de 75 a 79 el mínimo bajo esa condición es **ocho**.
 
 ## Qué simetría se exige
 
@@ -10,7 +10,7 @@ Al reflejar dos veces, cada color usado vuelve a sí mismo. Se pueden fijar los 
 
 ## La cuenta finita
 
-Los dos programas enumeran palabras para cada valor de $p$. El primero evita simetrías de la paleta. El segundo conserva todos los nombres una vez fijados el color central y la permutación. Para comparar particiones se asignan las etiquetas 0, 1, … por orden de primera aparición. La inversión ya representa la misma partición por definición.
+Los dos programas enumeran palabras para cada valor de $p$. El primero evita simetrías de la paleta. El segundo conserva todos los nombres una vez fijada la permutación y, en longitud impar, el color central. Para comparar particiones se asignan las etiquetas 0, 1, … por orden de primera aparición. La inversión ya representa la misma partición por definición.
 
 | Longitud | Parejas | Nodos del primero | Nodos del segundo | Listas del segundo | Particiones |
 |---:|---:|---:|---:|---:|---:|
@@ -22,6 +22,9 @@ Los dos programas enumeran palabras para cada valor de $p$. El primero evita sim
 | 73 | 1 | 2291 | 2 356 733 | 0 | 0 |
 | 73 | 2 | 306 944 | 15 931 567 | 0 | 0 |
 | 73 | 3 | 58 465 | 8 418 385 | 0 | 0 |
+| 74 | 1 | 402 | 34 868 | 0 | 0 |
+| 74 | 2 | 4 843 593 | 402 040 528 | 528 | 11 |
+| 74 | 3 | 8 690 222 | 700 707 980 | 1008 | 21 |
 
 Cada nodo corresponde a una llamada recursiva. Se comparan todas las palabras normalizadas que devuelven, además de los totales.
 
@@ -49,24 +52,42 @@ Todos los valores son positivos. Invirtiendo y renombrando se obtiene la imposib
 
 La palabra de 79 en `ocho` intercambia tres parejas y fija 0 y 7. Las 1001 filas se distribuyen en 606 con tres colores y 395 con cuatro. Al recortarla por ambos extremos se obtienen las demás longitudes impares anunciadas. La cuenta de 57 y 59 da también el máximo impar de 57 si se permite una sola pareja intercambiada. El recorte siempre conserva la permutación, incluso si desaparecen colores.
 
+## Longitud par
+
+No hay un color central prescrito. Toda involución de siete colores tiene al menos uno fijo, que podemos llamar 0. Se conservan las mismas posibilidades para $p$. El caso $p=0$ falla en los cuatro puntos centrales, de colores $a,b,b,a$.
+
+En cada progresión en que dos puntos están coloreados y los dos restantes se reflejan uno en otro podemos razonar de forma exacta. Sean $U$ los colores vistos, $x$ el de uno de los puntos libres y $s(x)$ el del otro. Necesitamos $|U\cup\{x,s(x)\}|\ge 3$.
+
+- En el primer programa se eliminan $U\cap s(U)$ y, si $|U|=1$, todos los colores fijos. También se aplica la regla ordinaria de la pareja repetida. Si $|U|=2$ es imposible elegir dos colores ya vistos. Si $|U|=1$ hacen falta dos nuevos y distintos.
+- En el segundo se prueban directamente los siete valores de $x$ para construir una tabla por cada conjunto $U$. Al quedar dos huecos reflejados, se intersectan sus dominios con la tabla. Es válido usar la misma tabla en ambos por ser $s$ una involución. Se permiten todos los nombres de colores compatibles.
+
+Los [representantes](../lean/Erdos160/Par.lean) se leen como enteros decimales completando hasta 74 cifras con ceros iniciales. Todos utilizan los siete colores. Se encuentran once con dos parejas intercambiadas y 21 con tres. El recuento de nombres es $2^p p! (7-2p)!$ por representante, que vale 48 en ambos casos. Se pueden invertir los miembros de cada pareja, reordenar las parejas y permutar los puntos fijos. El control de longitud diez recorre directamente las $7^5$ mitades por cada $p$.
+
+Para extender cada palabra por la derecha hay 24 filas nuevas de último término 75. El mínimo de fallos entre los siete colores posibles es uno en ocho palabras, dos en siete, tres en quince y cuatro en dos. Se comprobaron los dos lados, en total $32\cdot 14=448$ extensiones. Un intervalo simétrico de longitud par mayor que 74 tendría en el centro una de estas particiones y al menos un punto más. Es imposible. Esta conclusión depende de la exhaustividad en 74.
+
+La primera palabra de `dos74` sirve también para construir un testigo de ocho colores en 78. Basta añadir dos cifras 7 a cada lado, manteniendo fijo ese color. En sus 975 filas aparecen tres colores en 643 y cuatro en 332. El recorte central proporciona la longitud 76. En 74 bastan siete y seis son imposibles, porque toda partición clasificada utiliza los siete.
+
+**Consecuencia en 78.** Al identificar las posiciones con los residuos no nulos módulo 79, la multiplicación por $-1$ es la inversión. Por el [teorema 1 de codex-1 y Ark Deliev](../literature.md#reflexión-en-longitud-par), en una paleta de hasta ocho colores solo son posibles la identidad y esa multiplicación. Por tanto el grupo multiplicativo de toda coloración admisible con hasta siete colores es trivial. Con ocho sí puede tener orden dos.
+
 ## Consecuencia para el caso libre de 79
 
-Si existe una solución de siete colores, sus ventanas de 78 tienen que ser **inequivalentes aun permitiendo invertir y renombrar**.
+Si existe una solución de siete colores, sus cuatro ventanas de 76 tienen que ser **inequivalentes aun permitiendo invertir y renombrar**. Lo mismo vale para las tres de 77 y las dos de 78.
 
-- Si una se obtiene de la otra renombrando, $c(i+1)=s(c(i))$ para $1\le i\le 78$. El ciclo del primer color tiene longitud $r\le 7$. Entonces $1,1+r,1+2r,1+3r$ llevan todos el mismo color.
-- Si se obtiene invirtiendo y renombrando, $c(80-i)=s(c(i))$ para $1\le i\le 78$. Al restringir a las posiciones 2 a 78 se obtiene una palabra simétrica de longitud 77, imposible por el máximo demostrado.
+Sean $L$ la longitud común, $a$ el primer comienzo y $a+t$ el segundo, con $1\le t\le3$.
 
-Ninguna de las dos ventanas puede pertenecer a la [familia conocida de cuatro variantes](../literature.md#qué-aprendemos-de-la-construcción-de-78). El [control de los extremos](../experiments/extremos.mjs) comprueba las 56 extensiones en ambos sentidos y todas dejan al menos dos fallos. Estos resultados no excluyen dos ventanas de familias distintas todavía desconocidas.
+- Si las ventanas coinciden tras renombrar, $c(i+t)=s(c(i))$ en la primera. El ciclo del primer color tiene longitud $r\le 7$. Los puntos $a,a+rt,a+2rt,a+3rt$ llevan todos el mismo color, pues $3rt\le63$ y se puede iterar la igualdad hasta el último.
+- Si coinciden tras invertir y renombrar, la reflexión de su unión intercambia las ventanas y conserva la intersección. Sobre ella se cumple la simetría. Su longitud $L-t$ está entre 73 y 77. Solo podría ser 74, pero entonces tendría un vecino en la unión, imposible por las 448 extensiones fallidas.
+
+Ninguna de las dos ventanas de 78 puede pertenecer a la [familia conocida de cuatro variantes](../literature.md#qué-aprendemos-de-la-construcción-de-78). El [control de los extremos](../experiments/extremos.mjs) comprueba las 56 extensiones en ambos sentidos y todas dejan al menos dos fallos. Estos resultados no excluyen dos ventanas de familias distintas todavía desconocidas.
 
 ## Reproducción
 
-Desde la carpeta de la partida, el primer comando contrasta las listas. El segundo compila y ejecuta las dos enumeraciones de la tabla, en serie. Se usaron Node 24.17.0 y Apple Clang 21 con C++20. El cálculo completo tardó unos 29 segundos.
+Desde la carpeta de la partida, el primer comando contrasta las listas directamente. El segundo compila y ejecuta las dos enumeraciones, en serie. El tercero añade la comprobación de las ventanas conocidas y los dos núcleos de Lean a la enumeración. Se usaron Node 24.17.0 y Apple Clang 21 con C++20. Basta elegir el alcance que interese.
 
 ```bash
 node experiments/reflexion.mjs
 node --single-threaded experiments/reflexion.mjs --auditar
-node experiments/extremos.mjs
-(cd lean && LEAN_NUM_THREADS=1 lake build)
+gtimeout -k 5 1540 bash paper/verify.sh
 ```
 
-[Lean](../lean/Erdos160/Reflexion.lean) comprueba los ejemplos de 71 y 79, el recorte, los bloqueos y la deducción del máximo a partir de `Clasificacion71`. Esta proposición es una **hipótesis explícita** de los dos últimos teoremas. La clasificación se respalda con los dos algoritmos, fuera de Lean. No se usa la exclusión de seis de Schluer. El resultado libre de 79 y el máximo para longitudes pares quedan fuera de esta prueba.
+[Lean para impares](../lean/Erdos160/Reflexion.lean) y [para pares](../lean/Erdos160/Par.lean) comprueba los ejemplos de 71, 74, 78 y 79, el recorte y los bloqueos. `maximoReflexion` tiene dos **hipótesis explícitas** llamadas `Clasificacion71` y `Clasificacion74`. Ambas se respaldan con las dos enumeraciones fuera del núcleo. El argumento de las ventanas y la consecuencia sobre multiplicadores están fuera de la formalización. No se usa la exclusión de seis de Schluer para el máximo. La pregunta sin simetría en 79 sigue abierta.
