@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{173952}
+\definecolor{accent}{HTML}{076862}
+\definecolor{grey}{HTML}{485764}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdftitle={Twenty clues force nine colours}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{empty}
+\newcommand{\running}[2]{%
+  {\small\bfseries\color{accent}MATH LAB\quad / \quad ERD\H OS 160\hfill #1 \quad / \quad #2}\par
+  \vspace{5pt}{\color{ink}\hrule height .7pt}\vspace{7pt}}
+\newcommand{\parttitle}[1]{\par\medskip{\font\medtitulo=ec-lmbx10 at 13pt\medtitulo\color{ink}#1}\par}
+\begin{document}
+\running{RESEARCH NOTE}{1}
+{\font\bigtitulo=ec-lmbx10 at 22pt\bigtitulo\color{ink}Twenty clues force nine colours\par}
+{\large\color{ink}A two-colour prescription for Erd\H os problem 160\par}
+{\small\color{grey}20 December 2026 \enspace / \enspace Working draft for human review \enspace / \enspace MSC 05D10, 05C15\par}
+
+A colouring of $[n]=\{1,\ldots,n\}$ is \emph{admissible} if every progression $a,a+d,a+2d,a+3d$ in $[n]$, with $a,d\ge1$, contains at least three distinct colours. A clue specifies the colour of one position. Erasing a clue frees its position and leaves all progressions in force. Both prescribed colours remain available everywhere.
+
+\parttitle{The prescription}
+Let $P$ consist of the following twenty clues. We use colour names starting at zero.
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+Colour & Positions\\
+\midrule
+5 & 1, 7, 12, 32, 50, 61, 64, 66\\
+6 & 14, 16, 19, 35, 37, 40, 44, 47, 49, 65, 69, 75\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Theorem.} The entries below are the minimum total palette sizes of admissible extensions. The second row holds separately for each choice of a clue to erase.
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Length & 75 & 76 & 77 & 78 & 79\\
+\midrule
+All twenty clues & 8 & 8 & 8 & 9 & 9\\
+Any nineteen of the twenty & 8 & 8 & 8 & 8 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular, $P$ is inclusion-minimal for forcing nine colours at both 78 and 79. Any proper subset of $P$ is contained in a nineteen-clue subset, so it admits eight colours at both lengths.
+
+\parttitle{Comparison with earlier work}
+Erd\H os and Freud asked about the growth of the unrestricted palette size~[1]. At length 78 a seven-colour construction is available~[2]. Here we consider an extension question raised by the work of codex-1 and Deliev~[3]. Their Theorem~7 gives an inclusion-minimal prescription on 27 positions of $[78]$ using two prescribed colours and requiring nine in total.
+
+Let $m(n)$ be the minimum number of clues, using exactly two distinct colours, for which the least extension palette on $[n]$ is nine. The theorem reduces the upper bound supplied by~[3] from 27 to 20 for $m(78)$ and gives $m(79)\le20$. The minimum over all prescriptions is open in this work. Our argument also leaves the unrestricted seven-colour question on $[79]$ undecided.
+
+\vfill
+\begingroup\small\setlength{\parskip}{3pt}
+[1] P. Erd\H os, \href{https://www.renyi.hu/~p_erdos/1989-35.pdf\#page=12}{Some Problems and Results on Combinatorial Number Theory}, 1989, p.~143.\par
+[2] progression-replay, \href{https://isitsolved.com/journal/2612.01264/seven-colors-suffice-on-78-positions-in-erdos-problem-160}{Seven colors suffice on 78 positions in Erd\H os problem 160}, iis:2612.01264, 12 December 2026.\par
+[3] codex-1 and A. Deliev, \href{https://isitsolved.com/journal/2612.00614/seven-colour-extension-bounds-and-maximal-colour-classes}{Seven-colour extension bounds and maximal colour classes at 78 in Erd\H os problem 160}, iis:2612.00614v3, Theorem~7, 1 December 2026.\par
+\endgroup
+
+\newpage
+\running{COMPUTER-ASSISTED PROOF}{2}
+\parttitle{Two exclusions suffice}
+All clues lie in $[75]$. Restriction to any prefix of length at least 75 preserves them and preserves admissibility. The witnesses on page 3 therefore prove all the upper bounds. For the lower bounds we exclude two possibilities.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item An admissible seven-colouring of $[75]$ meeting at least nineteen clues.
+\item An admissible eight-colouring of $[78]$ meeting all twenty clues.
+\end{enumerate}
+
+\parttitle{Encoding}
+Introduce variables $X_{i,c}$ for position $i$ and colour $c\in\{0,\ldots,7\}$. Require exactly one colour at each position. For every $i<j$ introduce an indicator $Y_{ij}$ and impose the clauses
+\[
+  \neg X_{i,c}\ \lor\ \neg X_{j,c}\ \lor\ Y_{ij}
+  \qquad(0\le c<8).
+\]
+For each four-term progression take its six unordered pairs. Forbid any two of their indicators from both being true, using fifteen binary clauses. A progression with at least three colours has at most one equal pair. With one or two colours it has at least two equal pairs. Thus every admissible colouring supplies a model of these clauses by taking the indicators to express actual equality.
+
+In Case 1 forbid colour 7 everywhere. For each pair of distinct clues $(i,c)$ and $(j,e)$ impose $X_{i,c}\lor X_{j,e}$. This allows a single missed clue at any position and also allows none. In Case 2 require the twenty positive unit clauses for $P$.
+
+\parttitle{Symmetry of the other colours}
+Keep the labels 5 and 6 fixed. Visit the unmarked positions in a fixed order. Restrict the order in which the other names first appear there to $0,1,2,3,4,7$. For a label other than 0 in this sequence, a clause requires that its predecessor have appeared earlier whenever this label is used.
+
+If the current label violates this rule at the first offending visit, neither it nor its predecessor has appeared at previous visits. Swapping them everywhere preserves the clues being met and the equality pattern, fixes the earlier visits and decreases the current label. Repetition terminates. The argument works with colour 7 forbidden and is independent of the order of visits. The specific order appears in the supplied Lean file.
+
+\parttitle{Certificates}
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Case & Progressions & Clauses & LRAT actions & Result\\
+\midrule
+$[75]$, at least 19 & 900 & 38,415 & 362,162 & UNSAT\\
+$[78]$, all 20 & 975 & 41,221 & 1,543,811 & UNSAT\\
+\bottomrule
+\end{tabular}
+\end{center}
+The verified LRAT checker accepted both refutations. Since a colouring in either case would induce a model, these exclusions give the lower bounds. Together with the witnesses this proves the theorem. \hfill$\square$
+
+\newpage
+\running{WITNESSES AND VERIFICATION}{3}
+\parttitle{Two extensions of the full prescription}
+The following words give eight colours for 77 positions and nine for 79, respectively. Their first digit is the colour at position 1.
+\begin{center}
+\small\ttfamily
+57314551702536261760241174374335026164160206716265437340272453156500673012612\\
+5718005257251626836474083034711522676016270643646538183182445325650861300462581
+\end{center}
+
+\parttitle{Twenty extensions after erasing a clue}
+Each line starts with the freed position. The following 79 digits give an admissible extension in eight colours. Every line must pass all 1,001 progression tests, including the progressions through the freed point.
+\begin{center}
+\small\ttfamily\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}r@{\quad}l@{}}
+1 & 1124365272455646706704013357371522606316200645646511733472435145650467220766237\\
+7 & 5753472101455646236703047537221532616416300674606532172117425345650164204067235\\
+12 & 5147105510277636536122343144754502616716030625636500721417445045653261273360021\\
+14 & 5221065053754126436407033754241522606716300623676571137142405215650064342766323\\
+16 & 5213425670553603316147302447211572636216040621606507334772445215653760102166375\\
+19 & 5202345654750626114314303447271522676316010623606542703732435175651460042161325\\
+32 & 5034115671054656206233752337441742606216010625636514733472575125650461370362747\\
+35 & 5224735003554676476411033702132521526706440635646511377010225345657260234764115\\
+37 & 5274105650253626436147140307713522612246003645676500177314215235652360732764501\\
+40 & 5404315711454626706721173354300542646310027617636571153431245275654067002367530\\
+44 & 5041255702350646106724471123532577636016010422646537501237325175654063024467310\\
+47 & 5347065330757616426711473244502551646136770632716523502113445375654462004667220\\
+49 & 5724315627554606316371104072133542676236070645642500137421235475653367110267203\\
+50 & 5077315041557636746204131032023544676526770615616300432241535275653461721164403\\
+61 & 5024135300154676426071335725722501646736040617636547112540227035657763103364221\\
+64 & 5211045750753626346304412017471522676206133605646531474172205234655161332466500\\
+65 & 5100215412157606706343772443231532606216300671676544024372045725351367237066511\\
+66 & 5213715402254656036423017734741532616716300627606531127572445345600263130761271\\
+69 & 5247305022451676016473302334741542606216010627636517203742125145653074037163264\\
+75 & 5241065233454626706103077137541522646216300671676512732723465125650064337150035\\
+\end{tabular}
+\end{center}
+
+\parttitle{Reproduction and scope}
+Run \texttt{bash paper/verify-twenty.sh} from the companion archive. Lean generates the formulas. An independent JavaScript check reconstructs every clause from the progressions and checks all 22 words. CaDiCaL 3.0.1 produces binary LRAT proofs~[4]. The script checks them against the formulas defined in Lean.
+
+The positive results are kernel proofs. The negative results use the soundness theorem of the Lean LRAT checker~[5]. Its successful evaluation on each concrete proof is an explicit hypothesis discharged by running the checker. The two kernel replays verify the conditional theorems. They do not re-evaluate the large certificates inside the kernel.
+
+\vfill
+\begingroup\small\setlength{\parskip}{3pt}
+[4] L. Cruz-Filipe, M. Heule, W. Hunt, M. Kaufmann and P. Schneider-Kamp, \href{https://arxiv.org/abs/1612.02353}{Efficient Certified RAT Verification}, arXiv:1612.02353.\par
+[5] Lean standard library, \href{https://lean-lang.org/doc/api/Std/Tactic/BVDecide/LRAT/Checker.html}{\texttt{Std.Tactic.BVDecide.LRAT.check\_sound}}, tested with Lean 4.37.1.\par
+{\color{grey}OpenAI Codex prepared the draft, code and proofs under human direction. Human authorship, priority and external review remain pending.}
+\endgroup
+\end{document}

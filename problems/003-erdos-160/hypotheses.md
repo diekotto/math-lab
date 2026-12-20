@@ -247,3 +247,5 @@ Para tres, cuatro y cinco colores partir respectivamente de los intervalos de 13
 **H45.** ¿Ayuda intercambiar dos colores cuando no se puede bajar el número ponderado de fallos con una sola cifra? Dos cambios sucesivos pueden pasar por una lista peor, incluso cuando el intercambio completo mejora. Comparar primero en 53 con seis colores, calculando la variación exacta de las filas compartidas. Probar en 79 con el mismo límite de tiempo que el control. Registrar tanto los aciertos como el coste por cambio.
 
 **H42, nivel 1.** El [máximo de dos colores en 79 sin límite de paleta es 32](proofs/parejas.md). Con siete se descarta 31 por los dos recorridos. La igualdad en 30 se sigue estudiando en H43.
+
+**H44, nivel 1.** Se ha reducido el número de marcas [hasta veinte](proofs/veinte.md) en el propio intervalo de 78. Las [dos exclusiones certificadas](review/2026-12-20-veinte.md) determinan además la tabla completa entre 75 y 79 para ese patrón y sus veinte borrados simples. Queda abierta la posibilidad de bajar de veinte mediante otros patrones.

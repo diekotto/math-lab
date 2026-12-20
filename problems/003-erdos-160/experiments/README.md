@@ -682,3 +682,32 @@ gtimeout -k 2 1610 python3 experiments/parejas.py contrastar-parejas
 ```
 
 [El controlador](parejas.py) genera los ejecutables y las entradas temporales. En el recorrido por cruces, el segundo conjunto pasa por una tubería para evitar guardar varios GB. Las huellas usan una línea de caracteres ASCII por representante con salto LF, sin duplicados y en orden lexicográfico. Las cifras 5 y 6 representan los dos colores prefijados. Los puntos pueden reutilizarlos. [Revisión](../review/2026-12-20-parejas.md).
+
+## Mínimo con veinte marcas
+
+Desde la carpeta del problema, `gtimeout -k 2 995 bash paper/verify-twenty.sh` compila y comprueba la [tabla de las veinte marcas](../proofs/veinte.md) desde las definiciones de Lean. Requiere Bash, Node.js y la cadena Lean fijada en el proyecto con sus ejecutables de CaDiCaL, leanexport, leanchecker y con-ron. La [guía](../paper/twenty.md) explica también cómo conservar un certificado. No hace falta la búsqueda de descubrimiento para comprobar el resultado.
+
+Control adicional de los descartes por los dos algoritmos nativos. Se permite reutilizar cualquier cifra de la paleta. Una marca liberada es un punto libre. El guion en el segundo programa omite una posición posterior al final del intervalo.
+
+```bash
+set -euo pipefail
+dir=$(mktemp -d)
+c++ -O3 -std=c++20 -DGRADO experiments/desigualdades.cpp -o "$dir/a"
+c++ -O3 -std=c++20 experiments/independiente.cpp -o "$dir/b"
+python3 - "$dir" <<'PY'
+from pathlib import Path
+import sys
+p = Path(sys.argv[1])
+w = '5.....5....5.6.6..6............5..6.6..6...6..6.65..........5..565..6.....6...'
+assert len(w) == 78
+for n, casos in [(78, [w]), (75, [w[:i]+'.'+w[i+1:75] for i,c in enumerate(w) if c != '.'])]:
+    (p/f'a{n}').write_text(''.join(v+'\n' for v in casos))
+    (p/f'b{n}').write_text(''.join(v.ljust(79, '-')+'\n' for v in casos))
+PY
+gtimeout -k 2 60 "$dir/a" 75 7 < "$dir/a75"
+gtimeout -k 2 60 "$dir/b" "$dir/b75" 7
+gtimeout -k 2 60 "$dir/a" 78 8 < "$dir/a78"
+gtimeout -k 2 60 "$dir/b" "$dir/b78" 8
+```
+
+Deben terminar los cuatro recorridos, sin solución en las 20, 20, 1 y 1 plantillas respectivamente. [Revisión de los resultados](../review/2026-12-20-veinte.md).
