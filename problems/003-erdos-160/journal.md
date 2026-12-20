@@ -443,3 +443,11 @@ En 76, desde semilla 763829 con 4200 arranques de 10 000 pasos, el desplazamient
 En 79, desde semilla 793801, se hicieron 12 100 arranques de 14 800 pasos, periodo 47 y desplazamiento de una posición. El recorrido tardó 100,18 s. Las 3098 clases distintas de hasta cinco fallos se repartieron en 1, 7, 98, 659 y 2333 según el número de fallos. El caso de un solo fallo coincide con F al invertir, sustituir los colores 0123456 por 2615430 y cambiar la cifra 7 de 5 a 6. La fila afectada sigue siendo $(12,30,48,66)$.
 
 **Nivel 1 para los testigos.** En cuatro pruebas de 76 y la de 79 se recogieron centros válidos de 23 cifras, desplazados hasta dos posiciones en cada sentido alrededor de las ubicaciones centrales. Tras renombrar e invertir quedaron 47 746. Con ellos se visitaron 91 288 315 nodos al intentar llegar a 79. Tampoco se alcanzaron 78 ni 77. En 76 salieron 29 clases, [dos adicionales](proofs/paridad76.md#dos-clases-más-al-desplazar-la-lista). Provienen de un inicio de 79 con dos fallos en $(2,11,20,29)$ y $(3,18,33,48)$.
+
+## 20 de diciembre de 2026 · Centros de 29 con dos cambios
+
+**H40, búsqueda restringida.** Al mover hasta dos cifras de las posiciones 26 a 54 y dejar las demás libres, ¿se puede completar algún centro conocido? Se ensayaron 180 entradas por anchura en 27, 29, 31, 33 y 35. Los tiempos del propagador fueron 6,08, 1,55, 0,99, 0,58 y 0,54 s. En 27 la extrapolación superaba el límite. En 29 rondaba 510 s.
+
+En [59 386 entradas](experiments/centros29.txt.gz) se generaron 24 110 716 plantillas. Tras quitar 537 805 duplicados se probaron 23 572 911 en 1 290 325 279 nodos y 568,84 s. Ninguna dio una lista de 79. El [control de 53](experiments/README.md#dos-cambios-en-el-centro-de-29) recuperó las 99 clases. El prototipo y el programa conservado dieron exactamente la misma huella SHA-256 para el flujo de plantillas de 79, `d827780327cae7ae628b0d6e5349f048ac84b53588e280532efab2513b74affe`.
+
+La búsqueda de 79 usó un único propagador. Es un resultado experimental limitado a esos centros. La colección de origen incluye búsquedas dirigidas desde controles anteriores. La recuperación de patrones de 76 a 78 con esa misma colección no da una estimación imparcial de la probabilidad de encontrar una solución. La siguiente prueba cambia la reponderación de fallos para buscar centros distintos.

@@ -225,3 +225,7 @@ Para tres, cuatro y cinco colores partir respectivamente de los intervalos de 13
 **H39 comprobada, nivel 1.** Los [pares máximos](proofs/fronteras.md) dan todos los mínimos. [Lean](lean/Erdos160/Fronteras.lean) comprueba las construcciones y la reducción a 48 exclusiones [verificadas por dos métodos](review/2026-12-20-fronteras.md).
 
 **H38, evidencia mixta.** En cuatro muestras de 53 el desplazamiento sin desempate por parejas recuperó más clases en conjunto. Con el desempate pasó lo contrario. En 79 se reprodujo el fallo de F invertida y se identificaron [dos clases más en 76](proofs/paridad76.md#dos-clases-más-al-desplazar-la-lista).
+
+## Dar prioridad a los fallos que se resisten
+
+**H41.** ¿Se recuperan más familias válidas si se incrementa el peso de las filas fallidas justo cuando deja de haber una mejora disponible? El método actual las repondera en instantes fijos. Medir también qué ocurre al elegir una fila pendiente al azar y permitir cambios solo en sus cuatro puntos. Comparar por tiempo y por número de cambios con el método anterior. Probar primero en 53 con seis colores, reconstruir los fallos directamente y reservar otras semillas para medir fuera del ensayo inicial. En 79 la señal que interesa es un testigo completo, o en su defecto nuevos centros válidos y nuevas filas aisladas.

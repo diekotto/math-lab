@@ -631,3 +631,23 @@ gtimeout -k 2 75 python3 experiments/cobertura.py
 El [control](cobertura.py) reproduce ambos, compara el primer recorrido con F y calcula en 76 todas las terminaciones posibles de un patrón del segundo, en los dos sentidos, con dos programas. [Conclusiones y listas](../proofs/paridad76.md#dos-clases-más-al-desplazar-la-lista).
 
 En el contraste de 53 se utilizaron `-DCOBERTURA=53` y las semillas 539123, 3574271, 6326717, 15275257 con argumentos `2600 2800 0 47 0 0 2 5` después de la semilla. Se compararon el recorrido habitual y el desplazamiento de una posición, con y sin `-DPAREJAS`. Se retuvo una vez cada centro de las posiciones 17 a 37 de las listas de hasta dos fallos, salvo renombrado e inversión. Los aciertos se cotejaron con las 99 clases completas de 53.
+
+## Dos cambios en el centro de 29
+
+Desde la carpeta del problema ejecutar el [control pequeño](radio.py) y, para repetir el ensayo de 79, la tubería completa con el límite de tiempo aplicado al conjunto.
+
+```bash
+python3 experiments/radio.py
+c++ -O3 -std=c++20 experiments/radio.cpp -o /tmp/erdos160-radio
+c++ -O3 -std=c++20 -DGRADO experiments/desigualdades.cpp -o /tmp/erdos160-desigualdades
+gtimeout -k 2 1320 bash -c 'set -euo pipefail
+  gzip -cd experiments/centros29.txt.gz |
+    /tmp/erdos160-radio 79 |
+    /tmp/erdos160-desigualdades 79 7'
+```
+
+[Entrada comprimida](centros29.txt.gz), 59 386 patrones de 29 posiciones, uno por línea, ordenados y sin repeticiones. Son las posiciones 26 a 54, contadas desde 1, de 3 952 984 registros con repeticiones. Se tomaron los ocho lotes de H24, 456 831 representantes por sus fallos de H27, 8456 observaciones de H32 y 3098 de H38. En cada patrón se renombran los colores por orden de aparición y se conserva la menor orientación. Algunos ya contienen fallos. El ensayo permite corregirlos.
+
+El [generador](radio.cpp) libera cada una de las 406 parejas de posiciones del centro. Esto incluye cambiar una o ninguna porque se pueden reponer los colores anteriores. Las otras 50 posiciones del intervalo largo están libres. Se guardan tres bits por posición en un entero sin signo de 128 bits. El cero queda reservado al punto libre, los otros siete valores son los colores ya renombrados. No hay colisiones entre patrones canónicos diferentes. Se puede invertir el centro porque la posición en el intervalo de 79 es simétrica. Si falta algún nombre, el renombrado parcial se extiende a una permutación de toda la paleta.
+
+El control cambia la cuarta y la vigésima primera cifra del centro de 29 de cada clase de 53, sumando uno módulo seis. Así quedan 42 entradas alteradas. Ninguna reproduce un centro del catálogo, ni por inversión ni por renombrado. Las 14 561 plantillas obtenidas coinciden con la comparación directa en Python y recuperan las 99 clases en 14 916 nodos. El [diario](../journal.md#20-de-diciembre-de-2026--centros-de-29-con-dos-cambios) separa esta comprobación del alcance del ensayo de 79.
