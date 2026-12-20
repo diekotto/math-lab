@@ -116,6 +116,7 @@ Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una famil
 - [x] 2026-12-20 · [Reproducir el paquete de 502 desde una extracción limpia](review/2026-12-20-grupos.md#reproducción-del-paquete). Los dos núcleos aceptaron la exportación.
 - [x] 2026-12-20 · [Reproducir el teorema de tres omisiones en 80 desde el ZIP limpio](review/2026-12-20-ochenta.md#reproducción-del-paquete). JavaScript comprobó las 82 160 ternas y los dos núcleos aceptaron la prueba.
 - [x] 2026-12-20 · [Reproducir la nota de 506 desde una extracción limpia](review/2026-12-20-506.md#reproducción-del-paquete). Ambos núcleos aceptaron la prueba.
+- [x] 2026-12-20 · [Reproducir la nota de 514 desde una extracción limpia](review/2026-12-20-514.md#reproducción-del-paquete). Ambos núcleos aceptaron la prueba de `ca3c0f5`.
 - [x] 2026-12-20 · [Reproducir la nota de veinte marcas desde una copia limpia](review/2026-12-20-veinte.md#reproducción-del-paquete). Pasaron ambos certificados y las dos comprobaciones del núcleo.
 - [x] 2026-12-20 · [Repetir la verificación de las dos tablas y las 44 listas en limpio](review/2026-12-20-siete.md#reproducción-del-paquete). Ambos núcleos aceptaron los teoremas sin premisas externas de búsqueda.
 - [x] 2026-12-20 · [Reproducir la nota de las 21 parejas desde el ZIP limpio](review/2026-12-20-complementos.md#reproducción-del-paquete). Pasaron los dos núcleos y las cuatro enumeraciones.

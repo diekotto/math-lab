@@ -653,3 +653,7 @@ Se han revisado la [nota](paper/subsets.tex) y sus [instrucciones](paper/subsets
 Hay [doce clases adicionales](proofs/un-fallo.md#doce-variantes-adicionales) y suman 60. Los dos recorridos descartan en ellas una reparación de 17 posiciones. [Lean](lean/Erdos160/Obstruccion.lean) comprueba directamente que toda obstrucción necesitaría las 20 progresiones identificadas. Los cómputos de distancia quedan fuera del núcleo. Ningún ejemplo satisface las 1001.
 
 Sigue el [contraste de los tramos de 73](hypotheses.md#tramos-donde-se-alcanzan-los-siete-colores). En 79 probaremos [reconstruir los extremos tras desplazamientos más largos](hypotheses.md#recuperar-desplazamientos-de-varios-lugares).
+
+## 20 de diciembre de 2026 · Reproducción independiente del entorno de 514
+
+**Nivel 1.** [Repetición desde el archivo limpio](review/2026-12-20-514.md#reproducción-del-paquete) en 1285,63 s. Los dos núcleos aceptaron la prueba con dieciséis progresiones concretas de `ca3c0f5`. El [nuevo teorema con veinte](lean/Erdos160/Obstruccion.lean) se comprobó aparte. Se conserva la versión exacta probada mientras se investiga si las nuevas listas permiten subir la garantía de subfamilias.
