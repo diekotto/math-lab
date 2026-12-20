@@ -60,7 +60,7 @@ El resultado solo trata las posiciones de las dos clases conservadas. No excluye
 
 ## Conservar un residuo
 
-Se tomaron las 113 [finalistas](../experiments/finalistas.txt), las 326 listas para [filas incidentes](../experiments/incidencias.txt) y los seis [casos de un fallo](../experiments/casos.json). Son 445 entradas antes de identificar repeticiones.
+Se tomaron las 113 [finalistas](../experiments/finalistas.txt), las 326 listas para [filas incidentes](../experiments/incidencias.txt) y los ocho [casos de un fallo](../experiments/casos.json). Son 447 entradas antes de identificar repeticiones.
 
 **Resultado restringido.** Una solución de 79 tendría que diferir, incluso tras renombrar los colores, de cada lista de esta colección en cada uno de los siguientes cinco conjuntos por separado.
 
@@ -74,7 +74,7 @@ En los dos primeros conjuntos se han dejado libres los siete primeros y los siet
 
 | Salto | Plantillas distintas tras los filtros | Nodos del primer programa | Completables en ambos programas |
 |---:|---:|---:|---:|
-| 2 | 445 | 87 902 099 | 0 |
-| 3 | 718 | 26 263 335 | 0 |
+| 2 | 449 | 87 954 662 | 0 |
+| 3 | 724 | 26 434 688 | 0 |
 
 Se usaron los mismos dos recorridos exactos descritos al principio de esta página. [Reproducción](../experiments/README.md#residuos-de-salto-dos-y-tres). La conclusión solo se aplica a esas entradas. Que dos conjuntos se crucen impide sumar los cinco desacuerdos como si fueran posiciones distintas.

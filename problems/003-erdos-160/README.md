@@ -6,11 +6,11 @@
 
 **Partida en curso.** [Hipótesis y controles](hypotheses.md) · [Experimentos](experiments/README.md) · [Revisión de los certificados](review/2026-12-20-ternas.md)
 
-**El caso libre sigue abierto.** Seis [listas de 79 con siete colores](proofs/un-fallo.md) aciertan 1000 de 1001 progresiones. Una solución tendría que cambiar al menos 18 posiciones de cada una. Si se parte de las cuatro variantes de 78 ya publicadas, cualquier inserción exige al menos 13 cambios de las cifras antiguas.
+**El caso libre sigue abierto.** Ocho [listas de 79 con siete colores](proofs/un-fallo.md) aciertan 1000 de 1001 progresiones. Una solución tendría que cambiar al menos 18 posiciones de cada una. Si se parte de las cuatro variantes de 78 ya publicadas, cualquier inserción exige al menos 13 cambios de las cifras antiguas.
 
 **Subconjuntos del intervalo.** [Siete colores bastan para todo subconjunto propio de las 79 posiciones](proofs/omisiones.md), sin cambiar las distancias. [Lean](lean/Erdos160/SinUnPunto.lean) comprueba las 79 omisiones y la deducción para conjuntos arbitrarios.
 
-**Selecciones de filas.** [Cualquier selección de 470 de las 1001 progresiones](proofs/ternas.md) admite siete colores. Una obstrucción necesitaría al menos 471 filas distintas, utilizar las 79 posiciones y contener [doce progresiones concretas](proofs/un-fallo.md). La lista puede depender de la selección. El [teorema conjunto en Lean](lean/Erdos160/Obstruccion.lean) demuestra las tres condiciones sin presuponer que exista una obstrucción.
+**Selecciones de filas.** [Cualquier selección de 470 de las 1001 progresiones](proofs/ternas.md) admite siete colores. Una obstrucción necesitaría al menos 471 filas distintas, utilizar las 79 posiciones y contener [dieciséis progresiones concretas](proofs/un-fallo.md). La lista puede depender de la selección. El [teorema conjunto en Lean](lean/Erdos160/Obstruccion.lean) incluye doce de ellas. [La ampliación a dieciséis](lean/Erdos160/Restricciones.lean) está verificada por separado.
 
 Desde esta carpeta, `bash paper/verify-subsets.sh` reproduce la [nota de subconjuntos](paper/subsets.tex) y sus [comprobaciones](paper/subsets.md) sin búsqueda. En una copia limpia, los dos núcleos aceptaron la prueba exportada. La revisión externa sigue pendiente.
 
@@ -23,6 +23,8 @@ Desde esta carpeta, `bash paper/verify.sh` reproduce la clasificación mediante 
 **Ventanas.** Las [20 ventanas consecutivas de 60](proofs/ventanas60.md) de cualquier solución de 79 serían todas distintas, incluso al invertir y renombrar. La misma conclusión vale para los intervalos de 75 a 78 con su número correspondiente de ventanas. En 74 ya puede fallar.
 
 **Repeticiones.** Entre los órdenes de 1 a 79, [un círculo permite siete colores](proofs/ciclos.md) exactamente cuando su orden es impar y a lo sumo 23. En el intervalo de 79 una solución tendría que evitar dos copias contiguas idénticas de cualquier bloque de al menos ocho cifras. El máximo con una repetición así es 72. [Lean](lean/Erdos160/Ciclos.lean) prueba la reducción y los doce testigos circulares. Las dos premisas de exclusión descansan en [cálculos externos](review/2026-12-20-ciclos.md).
+
+La [nota sobre periodos](paper/periods.tex) se reproduce con `bash paper/verify-periods.sh`. El [contraste adicional](paper/periods.md) para el bloque de nueve se ejecuta por separado.
 
 **Frecuencia.** Si hay una solución de siete colores, [el color más frecuente aparece entre 12 y 16 veces](proofs/clases.md). Las 118 distribuciones admisibles de 17 posiciones de un color requieren exactamente ocho colores. Dos programas comprueban la clasificación y otros dos la imposibilidad de completar con siete.
 

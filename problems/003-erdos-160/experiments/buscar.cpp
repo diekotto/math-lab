@@ -32,6 +32,7 @@ int omitido=-1;
 bool libre=false;
 Huecos huecos(N,13,K);
 string columna, inicial;
+int basePeso[total]{};
 #ifdef TRAMOS
 unordered_set<string> centros;
 #endif
@@ -39,6 +40,11 @@ unordered_set<string> centros;
 constexpr bool replica=true;
 #else
 constexpr bool replica=false;
+#endif
+#ifdef PAREJAS
+constexpr bool contarPares=true;
+#else
+constexpr bool contarPares=false;
 #endif
 
 int espejo(int i) { return i < longitud ? longitud-1-i : i; }
@@ -52,6 +58,7 @@ int azar(int n) {
 }
 
 int coste(U v, int c) { return (v >> (8*c)) & 255; }
+U unidad(int c) { return U(1) << (8*c); }
 int bit(int x) { return 1 << x; }
 
 void preparar() {
@@ -84,7 +91,7 @@ void preparar() {
 
 struct Busqueda {
     int w[N], tabu[N][K]{}, fallos = 0, mejor = total+1;
-    U puntos[N]{}, extra[N]{};
+    U puntos[N]{}, extra[N]{}, parejas[N]{};
     int peso[total]{};
     string lista;
 
@@ -103,22 +110,25 @@ struct Busqueda {
             suma += fallo;
             if (penalizar) {
                 if (replica && peso[j]==2) peso[j]=1;
-                else peso[j] = fallo ? 2 : max(0, peso[j]-1);
+                else peso[j] = fallo ? 2 : max(basePeso[j], peso[j]-1);
             }
         }
         for (int i=0; i<N; ++i) {
-            U p=0, e=0;
+            U p=0, e=0, q=0;
             for (auto [b,c,d,j] : incide[i]) {
                 U t = tabla[w[b]][w[c]][w[d]];
                 p += t;
                 e += t*recargo(j);
+                if constexpr (contarPares) q+=unidad(w[b])+unidad(w[c])+unidad(w[d]);
             }
             if (fallos) {
                 assert(p == puntos[i]);
                 if (!penalizar) assert(e == extra[i]);
+                if constexpr (contarPares) assert(q == parejas[i]);
             }
             puntos[i] = p;
             extra[i] = e;
+            if constexpr (contarPares) parejas[i]=q;
         }
         assert(!fallos || fallos == suma);
         fallos = suma;
@@ -131,6 +141,10 @@ struct Busqueda {
         for (auto [b,c,d,j] : incide[i]) {
             U db = delta[w[c]][w[d]], dc = delta[w[b]][w[d]], dd = delta[w[b]][w[c]];
             puntos[b] += db; puntos[c] += dc; puntos[d] += dd;
+            if constexpr (contarPares) {
+                U cambioPar=unidad(x)-unidad(a);
+                parejas[b]+=cambioPar; parejas[c]+=cambioPar; parejas[d]+=cambioPar;
+            }
             if (peso[j]) {
                 extra[b] += db*recargo(j); extra[c] += dc*recargo(j); extra[d] += dd*recargo(j);
             }
@@ -262,12 +276,13 @@ struct Busqueda {
             if (i==espejo(i)) w[i]=0;
             if (i>espejo(i)) w[i]=permuta(w[espejo(i)]);
         }
+        if constexpr (contarPares) copy_n(basePeso,total,peso);
         recalcular(false);
         extremos();
         for (int t=1; t<=pasos && mejor; ++t) {
             if (t%periodo == 0) recalcular(true);
             if (t%8192 == 0) recalcular(false);
-            int opciones[N*K], n=0, minimo=1000;
+            int opciones[N*K], n=0, minimo=1000, desempate=0;
             for (int i=0; i<N; ++i) {
                 if (i==omitido || ((libre || !columna.empty()) && i%13==0)) continue;
                 int j=simetria ? espejo(i) : i;
@@ -289,7 +304,14 @@ struct Busqueda {
                     int delta = coste(p,c) - antes + (tabu[i][c] > t ? 500 : 0);
                     if (simetria && i!=j) delta += reflejado(i,j,c);
                     if (delta > minimo) continue;
-                    if (delta < minimo) { minimo = delta; n=0; }
+                    // En empate se puede minimizar la suma de parejas iguales por fila.
+                    int cambioPar=0;
+                    if constexpr (contarPares && !simetria)
+                        cambioPar=coste(parejas[i],c)-coste(parejas[i],w[i]);
+                    if (delta==minimo && cambioPar>desempate) continue;
+                    if (delta<minimo || cambioPar<desempate) {
+                        minimo=delta; desempate=cambioPar; n=0;
+                    }
                     opciones[n++] = i*K+c;
                 }
             }
@@ -315,6 +337,12 @@ struct Busqueda {
 };
 
 int main(int argc, char **argv) {
+    if (contarPares && argc==11) {
+        string precios=argv[--argc];
+        assert(precios.size()==total && precios.find_first_not_of("012")==string::npos);
+        assert(string(argv[6])=="desde" && !replica);
+        for (int j=0; j<total; ++j) basePeso[j]=precios[j]-'0';
+    }
     assert(argc==4 || (argc>=6 && argc<=10));
     if (argc==7 || argc==9) {
         libre=string(argv[6])=="libre";

@@ -33,9 +33,9 @@ awk '/histograma/{s+=$1; n++} /Ya cubierta/{m++} END{print n,m,s}' "$dir/compone
 # Recuento alternativo de A y B, unos 40 s en total.
 node --single-threaded experiments/caminos.mjs 5 "$A"
 node --single-threaded experiments/caminos.mjs 5 "$B"
-# Radios completos de A a F. Unos cuatro minutos de reloj en total.
+# Radios completos de A a H. Unos seis minutos de reloj en total.
 for programa in distancia contrastar-distancia; do
-  for clave in casi otra consecutiva desplazada invertida salto18; do
+  for clave in casi otra consecutiva desplazada invertida salto18 salto17 salto7; do
     lista=$(python3 -c 'import json, sys; print(json.load(open("experiments/casos.json"))[sys.argv[1]])' "$clave")
     "$dir/$programa" 17 "$lista"
   done
@@ -304,7 +304,7 @@ Los umbrales de 14 y 15 en los desempates eligen si empezar cerca del centro fij
 
 ## Residuos de salto dos y tres
 
-Desde la carpeta del problema. Se conserva uno de los [cinco conjuntos de posiciones](../proofs/plantillas.md#conservar-un-residuo) por plantilla. El segundo parámetro de `fases.py` indica cuántos términos se liberan en cada extremo del residuo elegido. Ambos recorridos deben descartar 445 y 718 plantillas respectivamente. Una salida de 79 cifras debe verificarse de inmediato.
+Desde la carpeta del problema. Se conserva uno de los [cinco conjuntos de posiciones](../proofs/plantillas.md#conservar-un-residuo) por plantilla. El segundo parámetro de `fases.py` indica cuántos términos se liberan en cada extremo del residuo elegido. Ambos recorridos deben descartar 449 y 724 plantillas respectivamente. Una salida de 79 cifras debe verificarse de inmediato.
 
 ```bash
 set -euo pipefail
@@ -425,3 +425,24 @@ gtimeout -k 3 1650 ../../.venv/bin/python experiments/nueve.py --contraste
 El [control](probar-desigualdades.py) compila con sanitizadores de memoria y comportamiento indefinido. Enumera las $4^7$ plantillas con tres colores más hueco y las $5^8$ con cuatro colores más hueco. Añade 500 muestras con semilla 1709. Verifica cada respuesta positiva por extremos y prueba todas las sustituciones de cada negativa.
 
 La segunda orden emplea [pilas de desigualdades](desigualdades.cpp). La última usa [filas por extremos](independiente.cpp) con `-DCONTROL_73`, que fija 73 posiciones y desempata por el primer dominio mínimo. Ambas deben prolongar correctamente el prefijo publicado, descartar 12 600 plantillas y visitar 1 570 810 236 nodos. Las dos ejecuciones son contrastes del mismo conjunto. El recuento en 79 es redundante una vez excluido 73. Un corte por tiempo deja el recorrido sin verificar.
+
+## Desempate por parejas
+
+Para reproducir G y H desde la carpeta de la partida, se necesita C++20. Se verifica la única fila fallida con el comprobador independiente.
+
+```bash
+set -euo pipefail
+dir=$(mktemp -d)
+c++ -O3 -std=c++20 -Wall -Wextra -DPAREJAS experiments/buscar.cpp -o "$dir/b"
+{
+  "$dir/b" 4632770162156062294 1 320000 1 4093 0 0 6 8
+  "$dir/b" 4093391821686421351 1 3650 1 703 desde \
+    356610144534665210136201034322044523552641466031630210065512523465101445303.... \
+    6 8 "$(cat experiments/precios7.txt)"
+} | node experiments/contraste.mjs
+node experiments/extremos.mjs
+```
+
+En una jugada sobre una sola posición se minimiza primero el coste de los fallos y los recargos del buscador habitual. Entre los empates se minimiza la variación del número total de parejas iguales, contando cada pareja una vez por cada progresión que la contiene. El parámetro `-DPAREJAS` activa este desempate. Cada coste empaquetado suma a lo sumo tres contribuciones por fila incidente. Se compara su valor incremental con el cálculo completo en cada actualización de recargos y cada 8192 pasos.
+
+En el modo `desde`, un último argumento opcional asigna el recargo mínimo a cada una de las 1001 filas en orden de salto y después de comienzo. Para H, [precios7.txt](precios7.txt) guarda 0, 1 o 2 según se superen cero, uno o los dos umbrales 0,410 y 0,639 del precio dual de la prueba intermedia de 475. Solo hay que reproducir estas cifras enteras. G no usa recargos mínimos. Se conservan las [listas](casos.json) para comprobar las [dieciséis restricciones](../proofs/un-fallo.md) sin búsqueda.

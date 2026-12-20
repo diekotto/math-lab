@@ -103,6 +103,34 @@ theorem doceNecesarias {P : Nat → Nat → Prop} (h : ¬ Admite P) :
   exact ⟨a,b,c,d,e,f,g,i,j,k, necesaria h salto18 (by decide +kernel),
     necesaria h salto18.reverse (by decide +kernel)⟩
 
+def salto17 : List Nat :=
+  [4, 6, 2, 5, 0, 6, 6, 4, 2, 1, 3, 3, 6, 2, 0, 5, 5, 3, 0, 3, 6, 6, 4, 1,
+   4, 5, 1, 4, 5, 0, 0, 2, 5, 6, 3, 1, 3, 2, 1, 3, 6, 3, 2, 6, 6, 0, 1, 0,
+   2, 4, 4, 5, 1, 4, 4, 0, 2, 5, 2, 3, 3, 1, 5, 1, 0, 5, 3, 6, 6, 2, 0, 3,
+   1, 2, 4, 1, 5, 6, 0]
+
+theorem catorceNecesarias {P : Nat → Nat → Prop} (h : ¬ Admite P) :
+    P 2 25 ∧ P 3 25 ∧ P 53 2 ∧ P 21 2 ∧ P 61 1 ∧ P 16 1 ∧
+    P 32 1 ∧ P 45 1 ∧ P 46 1 ∧ P 31 1 ∧ P 14 18 ∧ P 12 18 ∧
+    P 14 17 ∧ P 15 17 := by
+  obtain ⟨a,b,c,d,e,f,g,i,j,k,l,m⟩ := doceNecesarias h
+  exact ⟨a,b,c,d,e,f,g,i,j,k,l,m, necesaria h salto17 (by decide +kernel),
+    necesaria h salto17.reverse (by decide +kernel)⟩
+
+def salto7 : List Nat :=
+  [5, 5, 2, 6, 1, 6, 4, 2, 2, 3, 5, 4, 3, 6, 5, 0, 1, 4, 1, 6, 6, 3, 2, 0,
+   0, 3, 4, 1, 3, 1, 0, 4, 4, 5, 2, 0, 5, 5, 2, 1, 6, 6, 4, 2, 6, 2, 3, 1,
+   0, 3, 3, 5, 1, 1, 0, 2, 5, 2, 1, 5, 1, 4, 6, 4, 0, 3, 2, 0, 2, 6, 6, 0,
+   1, 4, 5, 6, 0, 3, 5]
+
+theorem dieciseisNecesarias {P : Nat → Nat → Prop} (h : ¬ Admite P) :
+    P 2 25 ∧ P 3 25 ∧ P 53 2 ∧ P 21 2 ∧ P 61 1 ∧ P 16 1 ∧
+    P 32 1 ∧ P 45 1 ∧ P 46 1 ∧ P 31 1 ∧ P 14 18 ∧ P 12 18 ∧
+    P 14 17 ∧ P 15 17 ∧ P 40 7 ∧ P 19 7 := by
+  obtain ⟨a,b,c,d,e,f,g,i,j,k,l,m,n,o⟩ := catorceNecesarias h
+  exact ⟨a,b,c,d,e,f,g,i,j,k,l,m,n,o, necesaria h salto7 (by decide +kernel),
+    necesaria h salto7.reverse (by decide +kernel)⟩
+
 #print axioms otraExacta
 #print axioms necesaria
 #print axioms cuatroNecesarias
@@ -110,5 +138,7 @@ theorem doceNecesarias {P : Nat → Nat → Prop} (h : ¬ Admite P) :
 #print axioms seisNecesarias
 #print axioms diezNecesarias
 #print axioms doceNecesarias
+#print axioms catorceNecesarias
+#print axioms dieciseisNecesarias
 
 end Erdos160

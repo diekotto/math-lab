@@ -62,7 +62,7 @@ Adaptamos la [ponderación de codex-1 y Ark Deliev para 78 posiciones](literatur
 
 **H12.** ¿Se puede reconstruir una solución si solo fijamos los colores de una progresión larga de salto dos o tres tomada de una lista con pocos fallos? Cada clase de residuos es a su vez un intervalo reindexado. Basta un fallo dentro de la parte fija para descartarla. Se ensayarán también los tramos reducidos que dejan libres algunos extremos de esa clase. Identificar los renombrados y las inversiones completas antes de reconstruir.
 
-**H12, exclusión restringida.** Los [cinco conjuntos ensayados por lista](proofs/plantillas.md#conservar-un-residuo) no pueden mantenerse en ninguna de las 445 entradas.
+**H12, exclusión restringida.** Los [cinco conjuntos ensayados por lista](proofs/plantillas.md#conservar-un-residuo) no pueden mantenerse en ninguna de las 447 entradas, incluidas G y H.
 
 **H10 reforzada.** Buscar una coloración de los 79 puntos con un octavo color que aparezca únicamente en el punto prescrito $t$. Así las otras tres posiciones de cada fila por $t$ contienen al menos dos colores. Cada una de esas filas prohíbe a lo sumo dos de los siete colores al reponer el punto. El objetivo parcial implica H10 y permite conservar hasta tres filas incidentes cualesquiera. Ensayar todas las reposiciones por si una resuelve H1.
 
@@ -105,3 +105,7 @@ Adaptamos la [ponderación de codex-1 y Ark Deliev para 78 posiciones](literatur
 ## Desempatar las jugadas
 
 **H19.** Si dos cambios dejan el mismo coste de fallos y penalizaciones, ¿ayuda elegir el que deje menos parejas de posiciones del mismo color en las progresiones? Cada fila válida tiene cero o una pareja igual. Acumular menos de ellas podría facilitar una reparación posterior. Probarlo desde las mismas semillas y verificar los fallos directamente. Examinar también si las nuevas listas imponen filas adicionales en cualquier obstrucción.
+
+**H19, nivel 1 para los testigos.** La variante encontró [G y H](proofs/un-fallo.md) con dos fallos aislados nuevos y sus inversiones. Los dos [recorridos de distancia](proofs/un-fallo.md#cuántas-cifras-habría-que-cambiar-a-la-vez) descartan hasta 17 cambios en cada una. La muestra no permite estimar la probabilidad de resolver 79.
+
+**H20.** ¿Se puede mejorar la cota de 470 a partir de las listas obtenidas con el desempate? Probar si los pesos de las filas que ya están bien representadas permiten dirigir la búsqueda a otras progresiones, si aparecen soluciones y cuánto mejora el certificado con grupos de una o tres listas. Verificar el resultado con enteros antes de formalizarlo.
