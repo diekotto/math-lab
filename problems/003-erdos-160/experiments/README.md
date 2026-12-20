@@ -446,3 +446,24 @@ node experiments/extremos.mjs
 En una jugada sobre una sola posición se minimiza primero el coste de los fallos y los recargos del buscador habitual. Entre los empates se minimiza la variación del número total de parejas iguales, contando cada pareja una vez por cada progresión que la contiene. El parámetro `-DPAREJAS` activa este desempate. Cada coste empaquetado suma a lo sumo tres contribuciones por fila incidente. Se compara su valor incremental con el cálculo completo en cada actualización de recargos y cada 8192 pasos.
 
 En el modo `desde`, un último argumento opcional asigna el recargo mínimo a cada una de las 1001 filas en orden de salto y después de comienzo. Para H, [precios7.txt](precios7.txt) guarda 0, 1 o 2 según se superen cero, uno o los dos umbrales 0,410 y 0,639 del precio dual de la prueba intermedia de 475. Solo hay que reproducir estas cifras enteras. G no usa recargos mínimos. Se conservan las [listas](casos.json) para comprobar las [dieciséis restricciones](../proofs/un-fallo.md) sin búsqueda.
+
+## Diecisiete particiones en 77
+
+Desde la carpeta del problema, en Bash con Python 3.9 o posterior, C++20 y GNU timeout. Los recorridos son independientes. El límite se aplica a cada ejecución. El primer programa compila sus tres enumeradores en una carpeta temporal. El segundo modo solo crea las entradas de 79.
+
+```bash
+set -euo pipefail
+dir=$(mktemp -d)
+gtimeout -k 2 1050 python3 experiments/interiores77.py
+python3 experiments/interiores77.py "$dir"
+c++ -O3 -std=c++20 -Wall -Wextra -DGRADO experiments/desigualdades.cpp -o "$dir/desigualdades"
+c++ -O3 -std=c++20 -Wall -Wextra experiments/independiente.cpp -o "$dir/independiente"
+gtimeout -k 2 180 "$dir/desigualdades" 79 7 < "$dir/pares77"
+gtimeout -k 2 180 "$dir/independiente" "$dir/pares77"
+gtimeout -k 2 1100 "$dir/desigualdades" 79 7 < "$dir/bloques21"
+gtimeout -k 2 1530 "$dir/independiente" "$dir/bloques21"
+```
+
+[El controlador](interiores77.py) comprueba las 17 listas y las ampliaciones de las listas válidas por sus dos extremos. Con `CONTROL_77` el programa de paletas recorre las plantillas desde 16 listas y se detiene con código 2 si el cierre rebasa 17. En `REPARTOS_77`, A y B representan grupos de 3 y 4 colores, C y D grupos de 2 y 5. Con los símbolos 5, 6 y punto se fijan las dos clases por separado, con los otros cinco colores en cada hueco. Este último caso se contrasta con el programa de paletas. `GRADO` desempata posiciones con el mismo número de candidatos usando el grado y las desigualdades pendientes.
+
+Las dos búsquedas de 79 deben agotar exactamente 668 y 17 051 plantillas. Una solución interrumpiría el recorrido y se imprimiría en su lugar. Véanse la [justificación del cierre](../proofs/interiores77.md) y la [revisión de las cifras](../review/2026-12-20-interiores77.md).

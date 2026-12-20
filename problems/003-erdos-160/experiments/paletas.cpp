@@ -8,7 +8,11 @@
 #include <vector>
 
 using namespace std;
+#ifdef CONTROL_77
+constexpr int N=77;
+#else
 constexpr int N=79;
+#endif
 using Fila = array<int,4>;
 vector<Fila> filas;
 vector<string> cola;
@@ -47,7 +51,7 @@ void guardar(const string &w, int coste) {
     if (!visitadas.insert(v).second) return;
     assert(fallos(v)==coste);
     cout << coste << ' ' << v << '\n';
-    if (!coste) { cerr << "Solución " << v << endl; exit(0); }
+    if (!coste && N==79) { cerr << "Solución " << v << endl; exit(0); }
     cola.push_back(v);
 }
 
@@ -59,8 +63,8 @@ struct Regla {
 struct Reparto {
     vector<Regla> toca[N];
     string w;
-    int x[N], grado[N]{}, veto[N][4]{};
-    char nombres[4]{};
+    int x[N], grado[N]{}, veto[N][5]{};
+    char nombres[5]{};
 
     void recorrer(int libres, int coste, int usados) {
         ++nodos;
@@ -154,7 +158,7 @@ int main(int argc, char **argv) {
     colores=stoi(argv[1]);
     limite=stoi(argv[2]);
     size_t tope=stoul(argv[3]);
-    assert(colores>=2 && colores<=4 && limite>=0 && tope);
+    assert(colores>=2 && colores<=5 && limite>=0 && tope);
     for (int d=1; 3*d<N; ++d) for (int i=0; i+3*d<N; ++i)
         filas.push_back({i,i+d,i+2*d,i+3*d});
     string w;

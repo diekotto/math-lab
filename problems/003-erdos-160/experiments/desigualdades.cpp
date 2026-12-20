@@ -15,6 +15,7 @@ struct Estado {
 
 struct Rellenar {
     int n, k;
+    int grado[MAX]{};
     vector<array<M,2>> afecta[MAX][MAX];
     // Cada rama conserva los prefijos de las pilas que recibió de su padre.
     M distintos[MAX][MAX], miembros[7][MAX];
@@ -23,7 +24,6 @@ struct Rellenar {
 
     Rellenar(int N, int K): n(N), k(K) {
         assert(4<=n && n<=MAX && 3<=k && k<=7);
-        int grado[MAX]{};
         for (int d=1; 3*d<n; ++d) for (int a=0; a+3*d<n; ++a) {
             int t[4]={a,a+d,a+2*d,a+3*d};
             for (int i : t) {
@@ -83,15 +83,25 @@ struct Rellenar {
         unsigned usados=0;
         for (int i=0; i<n; ++i) {
             int t=popcount(s.dom[i]);
-            if (t==1) usados|=s.dom[i];
-            else if (t<mejor) {
+            if (t==1) { usados|=s.dom[i]; continue; }
+            bool elegir=t<mejor;
+#ifdef GRADO
+            if (t==mejor) elegir=grado[i]+3*s.n[i]>grado[pos]+3*s.n[pos];
+#endif
+            if (elegir) {
                 mejor=t;
                 pos=i;
             }
         }
         if (pos<0) {
             for (int i=0; i<n; ++i) resultado+='0'+countr_zero(s.dom[i]);
+#ifdef REPARTOS_77
+            cout<<resultado<<'\n';
+            resultado.clear();
+            return false; // Enumerar también las otras ramas.
+#else
             return true;
+#endif
         }
         unsigned nuevos=s.dom[pos]&~usados;
         unsigned cand=(s.dom[pos]&usados)|(nuevos & -nuevos);
@@ -105,10 +115,22 @@ struct Rellenar {
     bool completar(const string &w) {
         assert((int)w.size()==n);
         Estado s{};
+#ifdef REPARTOS_77
+        assert(n==77 && k==7);
+        bool fijos=w.find('.')!=string::npos;
+        bool dos=w.find('C')!=string::npos;
+        unsigned grupo=(1u<<(dos ? 2 : 3))-1;
+        assert(w.find_first_not_of(fijos ? ".56" : dos ? "CD" : "AB")==string::npos);
+        for (int i=0; i<n; ++i) {
+            if (fijos) s.dom[i]=w[i]=='.' ? 31 : 1u<<(w[i]-'0');
+            else s.dom[i]=w[i]=='A' || w[i]=='C' ? grupo : 127^grupo;
+        }
+#else
         for (int i=0; i<n; ++i) {
             assert(w[i]=='.' || (w[i]>='0' && w[i]<'0'+k));
             s.dom[i]=w[i]=='.' ? (1u<<k)-1 : 1u<<(w[i]-'0');
         }
+#endif
         resultado.clear();
         return resolver(s);
     }
@@ -132,7 +154,9 @@ int main(int argc, char **argv) {
 #endif
     }
     assert(cin.eof() && casos>0);
-#ifndef TEST
+#ifdef REPARTOS_77
+    cerr<<casos<<" plantillas, "<<e.nodos<<" nodos"<<endl;
+#elif !defined(TEST)
     cout<<casos<<" plantillas sin solución, "<<e.nodos<<" nodos"<<endl;
 #endif
 }

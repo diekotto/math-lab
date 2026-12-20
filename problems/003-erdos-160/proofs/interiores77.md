@@ -1,0 +1,54 @@
+# Diecisiete particiones de 77 y dos formas de bloquear una extensión
+
+**Resultado asistido por ordenador.** Las [17 listas](../experiments/interiores77.txt) válidas de 77 posiciones se distribuyen en cinco familias al permitir redistribuciones de colores en dos grupos de tamaños 2 y 5 o de tamaños 3 y 4. Desde las 17, ninguna sucesión de estos movimientos seguida de dos ampliaciones por los extremos da una solución de 79. Se desconocen las demás componentes que pueda haber en 77.
+
+Tenemos además dos condiciones necesarias para una solución libre de 79. Se aplican incluso si las otras posiciones se cambian simultáneamente.
+
+- No puede conservar, dentro de ninguna de sus tres ventanas de longitud 77, todas las posiciones de dos colores de una de las 17 listas. Se puede invertir el patrón y renombrar los colores. Se permite que esos dos colores ganen posiciones.
+- No puede compartir **ningún bloque consecutivo de 21** con esas listas, aunque varíe el comienzo, el sentido de lectura o los nombres de los colores.
+
+## Dos grupos de colores
+
+Elegimos $k$ colores y marcamos todos los puntos que ocupan. Volvemos a pintar esos puntos con los $k$ colores y el resto con los $7-k$ restantes. Se exige que la nueva lista sea válida. Podemos elegir un grupo distinto en cada paso. Identificamos dos listas por inversión y cambio de nombres. Dos listas así identificadas admiten los mismos movimientos, trasladando la marca por la identificación. Un movimiento entre clases es posible si y solo si ambas listas inducen la misma marca para sendas elecciones de $k$ colores, hasta inversión. En efecto, se pueden renombrar los dos conjuntos de colores de forma independiente.
+
+| Líneas del archivo | Con dos colores fijos por separado | Con $k=2$ o $k=3$ | Líneas que crecen a 78 |
+|---|---:|---:|---|
+| 1, 2, 3, 4 | Dos componentes, 1 con 4 y 2 con 3 | Una componente | Ninguna |
+| 5, 6, 8, 9 | Una | Una | Ninguna |
+| 7, 11, 16 | Una | Una | Ninguna |
+| 10, 17 | Una | Una | 10, 17 |
+| 12, 13, 14, 15 | Una | Una | Las cuatro |
+
+La primera columna de resultados conserva exactamente los dos conjuntos de posiciones de dos colores y solo redistribuye los otros cinco. Con $k=2$ se conserva únicamente la unión de aquellos dos conjuntos. Las cinco componentes coinciden para $k=2$ y $k=3$, luego tampoco se pueden unir alternando movimientos de ambos tipos.
+
+## Por qué basta una ronda
+
+Para cada lista se prueban las 21 parejas y las 35 ternas de nombres. Se eliminan las marcas repetidas, identificándolas también con sus reflejos. En cada marca se permiten exactamente los colores de su grupo. Con dos clases fijas por separado se prescriben los dos nombres en sus posiciones y se usan los otros cinco en el resto. Los totales son los siguientes.
+
+| Restricción | Plantillas distintas | Con 1 resultado | Con 2 | Con 3 | Con 4 | Total de resultados |
+|---|---:|---:|---:|---:|---:|---:|
+| Dos clases fijas por separado | 236 | 136 | 88 | 3 | 9 | 357 |
+| Dos y cinco | 224 | 119 | 88 | 6 | 11 | 357 |
+| Tres y cuatro | 411 | 259 | 132 | 8 | 12 | 595 |
+
+Se compara cada par de plantilla y partición resultante con los pares generados directamente por las 17 listas. Son iguales, con sus multiplicidades. Así cada posible paso desde el catálogo vuelve al catálogo. La inducción sobre la longitud del recorrido da el cierre. La relación entre los elementos de la tabla anterior se comprueba por conectividad sobre marcas comunes. No se presupone que cualquier lista válida de 77 esté en la tabla.
+
+Las líneas 1 a 4 coinciden con A a D de [codex-1 y Ark Deliev](../literature.md#redistribuciones-en-77). En su caso $k=3$ se reproducen las 109 marcas con 79, 29 y 1 marcas de uno, dos y tres resultados. Las seis líneas que admiten ampliación son las ventanas de las cuatro [variantes de 78](../literature.md#qué-aprendemos-de-la-construcción-de-78). Las otras siete listas quedan fuera de esas dos referencias. La comparación no acredita novedad.
+
+## Ampliar por los extremos
+
+Al añadir una cifra solo se forman progresiones que terminan en ella, si se lee la lista hacia el extremo elegido. Probamos los siete colores en ambos sentidos. Desde el catálogo se obtienen exactamente las cuatro variantes de 78 y ninguna de ellas se amplía de nuevo. Toda extensión de un intervalo de 77 a uno de 79 pasa por una extensión intermedia válida a 78, incluso si los dos puntos añadidos están al mismo lado.
+
+## Conservar solo parte de una lista
+
+Se toman las 236 plantillas con dos colores, se prueban los dos sentidos y los tres comienzos en 79. Esta vez todas las posiciones sin marcar quedan libres para usar cualquiera de los siete colores. Se obtienen 668 plantillas distintas salvo inversión y renombrado. Ninguna permite completar el intervalo.
+
+Para los bloques se examinan los 57 comienzos posibles en cada lista. Quedan 289 patrones distintos de 21 posiciones tras identificar los cambios de nombres y el sentido de lectura. Se prueban los 59 comienzos en 79 y ambos sentidos. Al identificar solo las equivalencias de la plantilla completa se obtienen 17 051 casos. No se usa un cambio de nombres distinto en cada punto. Toda correspondencia entre los colores que aparecen en un bloque se extiende a una permutación de los siete. Tampoco se presupone una simetría de la solución. Los dos buscadores rechazan las 17 051 plantillas.
+
+## Cobertura de los buscadores
+
+[Independiente](../experiments/independiente.cpp) genera las filas por extremos y propaga las consecuencias de dos puntos del mismo color en una fila. [Desigualdades](../experiments/desigualdades.cpp) recorre los pasos, guarda las desigualdades forzadas entre los otros dos puntos y las aplica cuando uno se fija. Para tres o más colores por fila es necesario y suficiente que, al haber una pareja repetida, los otros dos puntos eviten su color y sean distintos. En una rama con las posiciones llenas se han comprobado todas las parejas. El argumento de [dominios](plantillas.md#comprobación-por-dominios) justifica las eliminaciones.
+
+Para cada marca, los dominios iniciales son grupos disjuntos o valores fijos. Las eliminaciones afectan solo a nombres ya fijados. Los nombres sin usar de un mismo grupo son intercambiables y basta tomar el primero de ellos en el dominio elegido. Con posiciones libres en 79 el grupo inicial es la paleta completa. El orden de exploración y el desempate por grado no eliminan ninguna rama.
+
+[Paletas](../experiments/paletas.cpp) hace además el cierre con dos clases fijas desde 16 listas, sin la línea 8, y recupera las 17. Las [instrucciones](../experiments/README.md#diecisiete-particiones-en-77) detallan la reproducción y los controles. Los cálculos de esta página son externos a Lean.

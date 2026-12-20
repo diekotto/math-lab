@@ -117,3 +117,9 @@ Adaptamos la [ponderación de codex-1 y Ark Deliev para 78 posiciones](literatur
 **H21.** ¿Se puede llegar a una solución de 79 desde alguna de las particiones de 77 encontradas si se redistribuyen cinco colores cuantas veces se quiera? Cada paso deja dos clases enteras exactamente como estaban y exige que el resultado de longitud 77 sea válido. Probar todos los pares fijos y verificar las ampliaciones de cada estado nuevo. Contrastar el cierre con un segundo enumerador.
 
 **H22.** Si las ampliaciones se atascan, ¿puede una solución de 79 compartir siquiera 21 posiciones consecutivas con alguna de esas particiones de 77? Permitir renombrar, invertir, desplazar y cambiar todas las demás posiciones. Comprobar si la colección de bloques cortos sirve para identificar repeticiones de búsquedas sin excluir soluciones.
+
+**H21 y H22 refutadas, nivel 1.** El [catálogo de 17](proofs/interiores77.md) se cierra incluso redistribuyendo simultáneamente los dos grupos de 2 y 5 o de 3 y 4. Las dos ampliaciones fallan siempre. En 79 se rechazan además las 668 plantillas con dos clases que pueden crecer y las 17 051 con un bloque de 21.
+
+## Cruzar dos listas
+
+**H23.** ¿Se puede elegir en cada posición de una solución de 79 el color de una de dos listas de [A a H](proofs/un-fallo.md)? Permitir invertirlas, renombrarlas independientemente y elegir además un tercer color común disponible en todas las posiciones. Las paletas de los puntos pueden variar, por lo que la simetría habitual entre nombres no usados deja de estar justificada. Comparar dos métodos sin esa poda.

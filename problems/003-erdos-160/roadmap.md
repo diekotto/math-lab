@@ -61,7 +61,8 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Elevar a dieciséis las filas necesarias](proofs/un-fallo.md) y [verificar la implicación en Lean](lean/Erdos160/Restricciones.lean). Comprobar los radios y las diez plantillas nuevas de salto dos o tres.
 - [x] 2026-12-20 · [Garantizar 502 progresiones de las 1001](proofs/ternas.md) y [revisar las cargas](review/2026-12-20-grupos.md) por dos procedimientos.
 - [x] 2026-12-20 · [Formalizar la cuenta de 502 y las dieciséis restricciones](review/2026-12-20-grupos.md#compilación) con reducción en el núcleo de Lean.
-- [ ] **Siguiente jugada** · [Redistribuir hasta cinco colores de los interiores encontrados en 77 y probar bloques de 21](hypotheses.md#cambiar-de-longitud). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-20 · [Clasificar las redistribuciones de 17 interiores y descartar en 79 los bloques de 21 que contienen](proofs/interiores77.md). [Revisión con dos programas](review/2026-12-20-interiores77.md).
+- [ ] **Siguiente jugada** · [Cruzar las ocho listas de un fallo y permitir un color adicional de la paleta](hypotheses.md#cruzar-dos-listas). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.
 

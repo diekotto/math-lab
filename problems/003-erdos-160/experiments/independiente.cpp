@@ -9,6 +9,8 @@
 using namespace std;
 #ifdef CONTROL_73
 constexpr int N = 73;
+#elif defined(REPARTOS_77)
+constexpr int N = 77;
 #else
 constexpr int N = 79;
 #endif
@@ -52,7 +54,7 @@ bool completar(Estado s, int nuevo = -1) {
     for (int i=0; i<N; ++i) {
         int n=popcount(s[i]);
         if (n==1) usados |= s[i];
-        if (n>1 && (n<mejor || (N==79 && n==mejor && filas[i].size()>filas[pos].size()))) {
+        if (n>1 && (n<mejor || (N!=73 && n==mejor && filas[i].size()>filas[pos].size()))) {
             pos=i;
             mejor=n;
         }
@@ -60,7 +62,7 @@ bool completar(Estado s, int nuevo = -1) {
     if (pos<0) {
         for (unsigned x : s) cout << (x ? char('0'+countr_zero(x)) : '-');
         cout << endl;
-        return true;
+        return N!=77;
     }
     // Los colores nuevos del mismo dominio inicial son intercambiables.
     unsigned nuevos=s[pos] & ~usados;
@@ -87,13 +89,21 @@ int main(int argc, char **argv) {
         }
         ++total;
     }
-    assert(total==(N==79 ? 1001 : 852));
+    assert(total==(N==79 ? 1001 : N==77 ? 950 : 852));
     ifstream in(argv[1]);
     string linea;
     int casos=0;
     while (in >> linea) {
         assert(linea.size()==N);
         Estado inicial;
+#ifdef REPARTOS_77
+        assert(linea.find_first_not_of("AB")==string::npos ||
+               linea.find_first_not_of("CD")==string::npos);
+        for (int i=0; i<N; ++i) {
+            char c=linea[i];
+            inicial[i]=c=='A' ? 7u : c=='B' ? 120u : c=='C' ? 3u : 124u;
+        }
+#else
         bool grupos=linea.find_first_of("AB")!=string::npos;
         for (int i=0; i<N; ++i) {
             char c=linea[i];
@@ -109,9 +119,11 @@ int main(int argc, char **argv) {
             assert(c=='.' || ('0'<=c && c<'0'+paleta));
             inicial[i]=c=='.' ? (1u << paleta)-1 : 1u << (c-'0');
         }
+#endif
         if (completar(inicial)) return 0;
         ++casos;
     }
     assert(in.eof() && casos);
-    cout << casos << " plantillas sin solución, " << nodos << " nodos" << endl;
+    if (N==77) cerr << casos << " plantillas, " << nodos << " nodos" << endl;
+    else cout << casos << " plantillas sin solución, " << nodos << " nodos" << endl;
 }
