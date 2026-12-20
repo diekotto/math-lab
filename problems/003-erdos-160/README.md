@@ -22,6 +22,8 @@ Desde esta carpeta, `bash paper/verify.sh` reproduce la clasificación mediante 
 
 **Ventanas.** Las [20 ventanas consecutivas de 60](proofs/ventanas60.md) de cualquier solución de 79 serían todas distintas, incluso al invertir y renombrar. La misma conclusión vale para los intervalos de 75 a 78 con su número correspondiente de ventanas. En 74 ya puede fallar.
 
+**Repeticiones.** Entre los órdenes de 1 a 79, [un círculo permite siete colores](proofs/ciclos.md) exactamente cuando su orden es impar y a lo sumo 23. En el intervalo de 79 una solución tendría que evitar dos copias contiguas idénticas de cualquier bloque de al menos diez cifras. El máximo con una repetición así es 72. [Lean](lean/Erdos160/Ciclos.lean) prueba la reducción y los testigos. Las dos premisas de exclusión descansan en [cálculos externos](review/2026-12-20-ciclos.md).
+
 **Frecuencia.** Si hay una solución de siete colores, [el color más frecuente aparece entre 12 y 16 veces](proofs/clases.md). Las 118 distribuciones admisibles de 17 posiciones de un color requieren exactamente ocho colores. Dos programas comprueban la clasificación y otros dos la imposibilidad de completar con siete.
 
 ## Cómo se juega

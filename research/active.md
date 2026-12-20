@@ -8,6 +8,8 @@
 
 **Subconjuntos.** [Todo subconjunto propio](../problems/003-erdos-160/proofs/omisiones.md) admite siete colores. Las 79 omisiones, las doce filas y la garantía de 470 pasaron la [verificación limpia](../problems/003-erdos-160/review/2026-12-20-ternas.md) con [enunciado conjunto en Lean](../problems/003-erdos-160/lean/Erdos160/Obstruccion.lean). Falta una lista común para todo el intervalo o su exclusión. [Hasta 30 minutos por ejecución local](../problems/003-erdos-160/journal.md#20-de-diciembre-de-2026--recorridos-exteriores), sin cuota acumulada ni AWS.
 
+**Repeticiones.** Una solución tendría [20 ventanas distintas de longitud 60](../problems/003-erdos-160/proofs/ventanas60.md). El [máximo con dos bloques idénticos contiguos de al menos diez cifras cada uno](../problems/003-erdos-160/proofs/ciclos.md) es 72. [Revisión de los cálculos externos y de la parte formal](../problems/003-erdos-160/review/2026-12-20-ciclos.md).
+
 ## En pausa · 002 · Romper todos los cuadrados
 
 [Objetivo G](../problems/002-hipercubo/README.md) · [Hoja de ruta](../problems/002-hipercubo/roadmap.md) · [Diario y pausa](../problems/002-hipercubo/journal.md#19-de-diciembre-de-2026--pausa-de-la-partida-002)

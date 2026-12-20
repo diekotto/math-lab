@@ -396,3 +396,18 @@ gtimeout -k 2 1450 "$dir/auditar" < "$dir/grandes"
 Desde la carpeta del problema ejecutar `gtimeout -k 2 335 node --single-threaded experiments/ventanas60.mjs`. Necesita Node 24, un compilador C++20 y espacio temporal para los binarios. Los dos programas de reflexión se llaman por separado para cada par de longitud y número de intercambios. Se comparan conjuntos completos, tras normalizar cada partición. No se guardan las listas generadas.
 
 El [controlador](ventanas60.mjs) reproduce el máximo de 22 con cuatro colores y comprueba las ventanas de las tres listas conocidas de 76 a 78. El [recorrido directo](desplazamientos.cpp) imprime un testigo por tipo de permutación que admita alguno. Solo hay una salida positiva en los 285 casos. Para la inversión se verifican cada fila y la simetría de cada palabra del primer enumerador y se comprueba que usa los siete colores. Se recorre cada prolongación de cada representante, añadiendo primero por la derecha y luego por la izquierda. Los totales esperados figuran en la [prueba](../proofs/ventanas60.md).
+
+## Círculos y bloques dobles
+
+Los tres comandos parten de la carpeta de la partida. Se usó Python 3.13.18 sin desactivar aserciones. Solo el segundo necesita python-sat 1.9.dev27 con CaDiCaL 3.0.0. El tercero compila los tres programas en un directorio temporal con Apple Clang 21 y C++20. Necesita unos 400 MB de espacio temporal.
+
+```bash
+set -euo pipefail
+gtimeout -k 2 38 ../../.venv/bin/python experiments/ciclos.py
+gtimeout -k 2 140 ../../.venv/bin/python experiments/contrastar-ciclos.py
+gtimeout -k 3 620 ../../.venv/bin/python experiments/dobles.py
+```
+
+[El primer recorrido](ciclos.py) imprime para cada orden impar de 1 a 23 el número de órbitas afines, las particiones y el desglose por número de colores. De 25 a 79 imprime el umbral de frecuencia, el número de representantes y el de clases en todas sus orientaciones. Las 40 raíces son representantes de clases grandes, no particiones completas.
+
+[El control SAT](contrastar-ciclos.py) reconstruye las restricciones sobre dos copias y busca clases omitidas y extensiones no contempladas. En 21 y 23 comprueba primero las listas de las órbitas conocidas. [El control de extensiones](dobles.py) coteja con [C++](dobles.cpp) las 479 033 particiones de los órdenes pequeños, comprueba los 72 términos y contrasta las 9 321 512 colocaciones hasta el centro. La opción de compilación `-DCONTROL_73` fija en 73 la longitud del segundo enumerador. El primero recibe 79 posiciones con seis guiones finales. El control positivo utiliza el prefijo de 72 cifras de la lista válida de 78 y exige a ambos que lo prolonguen, verificando de nuevo la salida completa. [Prueba y totales](../proofs/ciclos.md).

@@ -95,3 +95,7 @@ Adaptamos la [ponderación de codex-1 y Ark Deliev para 78 posiciones](literatur
 ## Bloques consecutivos iguales
 
 **H17.** ¿Puede una lista válida de 79 tener dos copias contiguas idénticas de un bloque de 24 o más cifras? Comprobar la equivalencia entre validar dos copias y exigir todas las progresiones de paso no nulo en el grupo cíclico del tamaño del bloque. Si hay un ejemplo de tamaño entre 27 y 79, tres copias darían directamente una lista válida de 79 por recorte. Para excluirlo, clasificar los posibles conjuntos del color más frecuente y contrastar las extensiones con otra codificación.
+
+**H17 refutada, nivel 1.** El [resultado para órdenes hasta 79](proofs/ciclos.md) deja una sola órbita en el mayor orden, 23. Las repeticiones literales de bloques de longitud individual de 10 a 79 impiden superar 72 posiciones.
+
+**H18.** ¿Permite una repetición literal de nueve cifras llegar a 79? Si no, comprobar cuánto se puede rebajar el umbral. Probar primero las 450 particiones del círculo de nueve y evitar reconstruir las restricciones que ya han impuesto dos puntos de igual color.

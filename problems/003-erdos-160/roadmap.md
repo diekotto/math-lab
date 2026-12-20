@@ -56,7 +56,8 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Excluir con siete colores las 118 clases de tamaño 17](proofs/clases.md#con-siete-colores). Coinciden los dos programas de extensión.
 - [x] 2026-12-20 · [Formalizar la cuenta de 470](proofs/ternas.md#prueba-en-lean) y [reunir las condiciones necesarias](lean/Erdos160/Obstruccion.lean) en un teorema sobre listas de pares.
 - [x] 2026-12-20 · [Distinguir las veinte ventanas de 60](proofs/ventanas60.md) mediante desplazamientos y extensiones de bloques reflejados.
-- [ ] **Siguiente jugada** · [Clasificar las repeticiones de bloques consecutivos](hypotheses.md#bloques-consecutivos-iguales) y comprobar por separado las clases y sus extensiones. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-20 · [Clasificar los círculos de 1 a 79 y probar la cota exacta de 72 con una repetición de al menos diez cifras](proofs/ciclos.md). La [revisión](review/2026-12-20-ciclos.md) identifica las dos premisas externas.
+- [ ] **Siguiente jugada** · [Comprobar el caso de nueve cifras](hypotheses.md#bloques-consecutivos-iguales) mediante propagación de las desigualdades forzadas. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.
 

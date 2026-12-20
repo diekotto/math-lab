@@ -7,7 +7,11 @@
 #include <vector>
 
 using namespace std;
+#ifdef CONTROL_73
+constexpr int N = 73;
+#else
 constexpr int N = 79;
+#endif
 using Opciones = array<unsigned char,N>;
 vector<array<int,4>> toca[N];
 unsigned color[N];

@@ -5,3 +5,4 @@ public import Erdos160.Par
 public import Erdos160.SinUnPunto
 public import Erdos160.Subfamilias
 public import Erdos160.Obstruccion
+public import Erdos160.Ciclos
