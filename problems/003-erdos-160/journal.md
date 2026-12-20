@@ -627,3 +627,9 @@ Para los resultados de grafos [se propone estudiar Theory of Computing Systems](
 El recorrido por condiciones con tope cuatro examinó 16 802 435 listas en 119,14 s y retuvo como máximo 6 962 511 a la vez. A tope tres tardó 3,57 s. Todos los recorridos por progresiones dan las mismas 48 clases de un fallo. A tope tres la versión unificada reprodujo los tres conjuntos completos de listas en 1,82, 5,00 y 41,16 s. Las variantes de una sustitución y permutación con tope cuatro requirieron 47,88 y 125,60 s en los prototipos. [Comandos](experiments/README.md#cambios-y-desplazamientos). No se concluye nada sobre otras componentes.
 
 **Pendiente.** Volver a comprobar las garantías de subfamilias con los testigos de estos recorridos y auditar la deducción para dos apariciones de un color.
+
+## 20 de diciembre de 2026 · Cuántas condiciones hay que imponer
+
+**H60, nivel 1.** [Separar las cuatro ternas y las tres parejas de parejas](proofs/causas.md) permite distinguir qué hace fallar cada fila. Tras identificar las ternas repetidas quedan 6266 condiciones. Cualesquiera 2468 se pueden cumplir simultáneamente. Una obstrucción necesitaría las 28 indicadas y al menos 2469 en total. [Dos comprobaciones y controles negativos](review/2026-12-20-causas.md), [datos](experiments/causas.txt) y [Lean](lean/Erdos160/Condiciones.lean). La cota es una garantía para cualquier selección, no un máximo.
+
+El ensayo exploratorio de penalizar la condición concreta reprodujo 65 aciertos en 5100 intentos de longitud 53. En 8200 intentos de 18 200 cambios en 79, el mínimo fue dos fallos. El certificado utiliza también listas de los recorridos por componentes. Queda medir cuánto mejora la garantía para progresiones completas y terminar el contraste de H62.

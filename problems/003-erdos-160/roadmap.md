@@ -92,7 +92,8 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Comparar distintas frecuencias de elección de una fila antes de mover](journal.md#20-de-diciembre-de-2026--escoger-primero-una-fila).
 - [x] 2026-12-20 · [Comprobar las 48 formas con un fallo](proofs/variantes.md), sus movimientos y su distancia a una solución. 435 recorridos comparados.
 - [x] 2026-12-20 · [Combinar cambios, permutaciones y desplazamientos](proofs/capas.md). [Controles con el coste de cada condición](review/2026-12-20-capas.md).
-- [ ] **Siguiente jugada** · [Contrastar los cuatro recortes para un color que aparece dos veces](hypotheses.md#un-color-que-aparece-dos-veces) y [verificar las garantías por subfamilias](hypotheses.md#separar-los-fallos-de-cada-progresión). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-20 · [Separar las condiciones de cada fila](proofs/causas.md) y [comprobar la garantía de 2468 y las 28 necesarias](review/2026-12-20-causas.md#alcance-formal).
+- [ ] **Siguiente jugada** · [Contrastar los cuatro recortes para un color que aparece dos veces](hypotheses.md#un-color-que-aparece-dos-veces) y medir la garantía sobre progresiones enteras. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 - [x] 2026-12-20 · [Clasificar las 21 parejas en todos los intervalos hasta 79](proofs/complementos.md). [Dieciocho marcas](proofs/dieciocho.md) de 69 a 75 con [prueba completa en Lean](lean/Erdos160/Dieciocho.lean).
 - [x] 2026-12-20 · [Representar grafos en subconjuntos sin colores prescritos](proofs/complejidad.md). [Controles con 63 grafos](review/2026-12-20-complejidad.md#contrastes-pequeños).
 - [x] 2026-12-20 · [Comprobar formalmente la pieza para cualquier paleta desde tres](review/2026-12-20-complejidad.md#la-pieza-en-lean).

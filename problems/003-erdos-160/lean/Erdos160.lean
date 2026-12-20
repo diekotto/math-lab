@@ -20,3 +20,4 @@ public import Erdos160.Preguntas
 public import Erdos160.Subfamilias
 public import Erdos160.Obstruccion
 public import Erdos160.Ciclos
+public import Erdos160.Condiciones

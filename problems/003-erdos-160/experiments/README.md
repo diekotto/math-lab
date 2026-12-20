@@ -907,3 +907,24 @@ gtimeout -k 2 360 "$tmp/desplazar" causas 4 1 < "$tmp/sin-mono" > "$tmp/causas4"
 El primer argumento selecciona el coste y los movimientos. El segundo limita el coste de las listas que se visitan. El último indica hasta qué coste se guardan las listas. Para reproducir la comparación por progresiones del último recorrido elegir 3 en el último argumento. En la salida de diagnóstico se indican el total, el máximo de claves guardadas a la vez y las frecuencias desde cero. El código 2 indica el límite de memoria de ocho millones de claves, el 3 una candidata de coste cero, el 124 el límite de tiempo. Un corte no agota el dominio.
 
 Las claves se comparan por las 79 cifras en [desplazar.cpp](desplazar.cpp). El [control directo](desplazar.py) prueba los cuatro modos sobre cuatro entradas sin utilizar la [tabla de costes](costes.h) ni la poda por el número de progresiones compartidas. [Componente](componente.cpp) mantiene su coste original por progresión.
+
+## Comprobar las condiciones elementales
+
+Desde esta carpeta, con Node.js 24.17.0 y Python 3 con aserciones habilitadas. El [certificado](causas.txt) contiene líneas de peso y lista. Cada lista tiene exactamente 79 cifras conservando los ceros iniciales. Se cuentan ambos sentidos con el mismo peso.
+
+```bash
+node --single-threaded causas.mjs
+python3 revisar-causas.py
+```
+
+[JavaScript](causas.mjs) enumera los extremos de cada fila y las 6266 condiciones. [Python](revisar-causas.py) busca parejas de igual color, junta dos a la vez y comprueba también que las tablas de Lean corresponden palabra por palabra y excepción por excepción al archivo de datos. Para comprobar solo los números de una copia se admite una ruta como primer argumento. Ambos programas deben dar 2725 líneas, peso total 246 899 999 992, máximo 100 000 001, garantía 2468 y 28 condiciones imprescindibles identificadas. [Prueba](../proofs/causas.md) y [controles negativos](../review/2026-12-20-causas.md).
+
+Para repetir la comprobación en el núcleo con la versión de Lean fijada por el proyecto, desde la misma carpeta ejecutar
+
+```bash
+cd ../lean
+export LEAN_NUM_THREADS=1
+gtimeout -k 2 1430 lake build Erdos160.Condiciones
+```
+
+**Origen de los datos.** A las listas con pocos fallos anteriores y a las de los [recorridos por cambios y desplazamientos](#cambios-y-desplazamientos) se les asignó una columna por conjunto de infracciones, incluyendo el reflejo. Una fila de la matriz por órbita de condiciones bajo inversión basta si se suman los coeficientes de la órbita en el conjunto directo y se duplica el coeficiente de las condiciones fijas. El programa lineal maximiza dos veces la suma de pesos no negativos con cada carga a lo sumo uno. Tras seleccionar las columnas activas y las de precio pequeño se incorporan las que violan el dual. Se usó HiGHS 1.16.1 con un hilo y el método de punto interior. Para el certificado se redondeó cada peso multiplicado por cien millones y se recalculó la carga máxima sin redondear las sumas. Los datos se verifican sin instalar el optimizador ni repetir el proceso exploratorio.

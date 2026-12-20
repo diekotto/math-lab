@@ -332,6 +332,8 @@ Para tres, cuatro y cinco colores partir respectivamente de los intervalos de 13
 
 **H60.** En una progresión que usa menos de tres colores hay una terna monocroma o dos parejas disjuntas, cada una de un color. Distinguimos las cuatro ternas y las tres particiones en dos parejas. Identificar las ternas idénticas que aparecen en dos progresiones. ¿Cuántas de esas restricciones distintas hacen falta como mínimo para que no baste una paleta de siete? Buscar listas con conjuntos disjuntos de infracciones, incluidos fallos distintos en una misma fila. Comprobar el certificado contra las posiciones originales. Probar si penalizar solo la causa de cada fallo mejora la búsqueda directa. Sigue pendiente decidir el intervalo completo.
 
+**H60, nivel 1.** Hay [6266 condiciones distintas](proofs/causas.md) y cualquier selección de hasta 2468 se puede satisfacer. [Lean verifica la garantía y las 28 condiciones imprescindibles identificadas](review/2026-12-20-causas.md#alcance-formal). En la búsqueda local del caso libre, puntuar por separado las infracciones no mejoró el mejor resultado de la partida.
+
 ## Cerrar a la vez los cambios y los desplazamientos
 
 **H61.** Probar las 32 856 listas de hasta tres fallos junto con las ocho representantes y las 113 finalistas. Conservar todas las listas alcanzables que no superen tres fallos, sea al cambiar una posición, sea al quitar una cifra por un extremo y añadir otra en el extremo opuesto. Visitar una sola vez cada clase por inversión y cambio de nombres. Comprobar si aparece una solución, un fallo en otra progresión o grupos de fallos que permitan reforzar la [garantía para 506](proofs/ternas.md). Si es pequeño, medir el efecto de admitir un cuarto fallo. Verificar los resultados usados en cualquier certificado sin confiar en el recorrido.
@@ -349,3 +351,7 @@ Para tres, cuatro y cinco colores partir respectivamente de los intervalos de 13
 **H64.** Un fallo del tipo tres más uno puede arruinar dos progresiones por la misma terna de posiciones. Cambiar la función de coste de H61 por la cantidad de condiciones distintas incumplidas de H60, probar con topes de tres y cuatro y contrastar los cambios con un recuento directo. Si hay una sola infracción, identificar si ya era conocida. Comprobar los conjuntos de fallos de cualquier certificado con dos programas independientes del buscador.
 
 **H61, H63 y H64, nivel 1 experimental.** [Los recorridos combinados](proofs/capas.md) incluyen uno de 16 802 435 clases por condiciones. Aparecen saltos de dos cifras imposibles por permutación. Se encuentran las mismas 48 particiones de una progresión fallida y otras 22 de dos progresiones fallidas por una misma terna. El mínimo observado sigue en un fallo.
+
+## Tramos donde se alcanzan los siete colores
+
+**H65.** ¿Se mantiene el mínimo de tres apariciones de cada color en 78? Aquí hay una lista válida conocida, así que la pregunta no depende de que exista una en 79. Si hay solo dos marcas, los tramos inicial y final de 59 vuelven a obligar a que estén en ambos. Al orientar el margen más largo a la izquierda, comprobar exactamente qué parejas no cubren los recortes de H62 y reunirlas en plantillas. Probar también en tramos menores si el mismo método admite una reducción corta.
