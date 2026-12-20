@@ -5,6 +5,9 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#ifdef CRUCES
+#include "cruces.h"
+#endif
 
 using namespace std;
 #ifdef CONTROL_73
@@ -65,6 +68,9 @@ bool completar(Estado s, int nuevo = -1) {
         return N!=77;
     }
     // Los colores nuevos del mismo dominio inicial son intercambiables.
+#ifdef CRUCES
+    usados=127; // Cada posición puede tener un dominio inicial diferente.
+#endif
     unsigned nuevos=s[pos] & ~usados;
     unsigned candidatos=(s[pos] & usados) | (nuevos & -nuevos);
     for (unsigned colores=candidatos; colores; colores &= colores-1) {
@@ -76,8 +82,10 @@ bool completar(Estado s, int nuevo = -1) {
 
 int main(int argc, char **argv) {
     assert(argc==2 || argc==3);
+#ifndef CRUCES
     int paleta=argc==3 ? stoi(argv[2]) : 7;
     assert(paleta==7 || paleta==8);
+#endif
     int total=0;
     for (int a=0; a<N; ++a) for (int b=a+3; b<N; b+=3) {
         array<int,4> f{a,(2*a+b)/3,(a+2*b)/3,b};
@@ -91,6 +99,9 @@ int main(int argc, char **argv) {
     }
     assert(total==(N==79 ? 1001 : N==77 ? 950 : 852));
     ifstream in(argv[1]);
+#ifdef CRUCES
+    return cruzar(in,argc==3 ? stoi(argv[2]) : 79,nodos,[](Estado s){ return completar(s); });
+#else
     string linea;
     int casos=0;
     while (in >> linea) {
@@ -126,4 +137,5 @@ int main(int argc, char **argv) {
     assert(in.eof() && casos);
     if (N==77) cerr << casos << " plantillas, " << nodos << " nodos" << endl;
     else cout << casos << " plantillas sin solución, " << nodos << " nodos" << endl;
+#endif
 }

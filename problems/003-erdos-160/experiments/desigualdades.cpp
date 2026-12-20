@@ -4,6 +4,9 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#ifdef CRUCES
+#include "cruces.h"
+#endif
 
 using namespace std;
 using M = unsigned char;
@@ -103,6 +106,9 @@ struct Rellenar {
             return true;
 #endif
         }
+#ifdef CRUCES
+        usados=127; // Los dominios de un cruce rompen la simetría entre nombres.
+#endif
         unsigned nuevos=s.dom[pos]&~usados;
         unsigned cand=(s.dom[pos]&usados)|(nuevos & -nuevos);
         for (; cand; cand&=cand-1) {
@@ -139,6 +145,16 @@ struct Rellenar {
 int main(int argc, char **argv) {
     assert(argc==3);
     Rellenar e(stoi(argv[1]),stoi(argv[2]));
+#ifdef CRUCES
+    assert(e.k==7);
+    return cruzar(cin,e.n,e.nodos,[&](const auto &dom){
+        Estado s{};
+        copy_n(dom.begin(),e.n,s.dom);
+        if (!e.resolver(s)) return false;
+        cout<<e.resultado<<endl;
+        return true;
+    });
+#else
     string w;
     int casos=0;
     while (cin>>w) {
@@ -158,5 +174,6 @@ int main(int argc, char **argv) {
     cerr<<casos<<" plantillas, "<<e.nodos<<" nodos"<<endl;
 #elif !defined(TEST)
     cout<<casos<<" plantillas sin solución, "<<e.nodos<<" nodos"<<endl;
+#endif
 #endif
 }

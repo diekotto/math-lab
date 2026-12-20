@@ -8,7 +8,7 @@
 
 **Subconjuntos.** [Todo subconjunto propio](../problems/003-erdos-160/proofs/omisiones.md) admite siete colores. Los [grupos impares](../problems/003-erdos-160/review/2026-12-20-grupos.md) garantizan 502 progresiones. El [enunciado conjunto en Lean](../problems/003-erdos-160/lean/Erdos160/Obstruccion.lean) pasó las [dos comprobaciones en limpio](../problems/003-erdos-160/review/2026-12-20-grupos.md#reproducción-del-paquete). Falta una lista común para todo el intervalo o su exclusión. [Hasta 30 minutos por ejecución local](../problems/003-erdos-160/journal.md#20-de-diciembre-de-2026--recorridos-exteriores), sin cuota acumulada ni AWS.
 
-**Interiores.** Las [17 particiones de 77 estudiadas](../problems/003-erdos-160/proofs/interiores77.md) no se pueden ampliar a 79 ni compartir con una solución un bloque de 21. En curso los [cruces de listas](../problems/003-erdos-160/hypotheses.md#cruzar-dos-listas).
+**Interiores.** Las [17 particiones de 77 estudiadas](../problems/003-erdos-160/proofs/interiores77.md) no se pueden ampliar a 79 ni compartir con una solución un bloque de 21. Los [cruces de dos listas](../problems/003-erdos-160/proofs/un-fallo.md#cruzar-dos-listas) con un color común también quedan excluidos. En curso las [ampliaciones de una sola paridad](../problems/003-erdos-160/hypotheses.md#ampliar-desde-una-sola-paridad).
 
 **Repeticiones.** Una solución tendría [20 ventanas distintas de longitud 60](../problems/003-erdos-160/proofs/ventanas60.md). El [máximo con dos bloques idénticos contiguos de al menos ocho cifras cada uno](../problems/003-erdos-160/proofs/ciclos.md) es 72. [Revisión de los cálculos externos y de la parte formal](../problems/003-erdos-160/review/2026-12-20-ciclos.md).
 

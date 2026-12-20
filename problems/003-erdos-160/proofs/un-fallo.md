@@ -117,3 +117,22 @@ En efecto, si la distancia fuese como mucho 12, se podría elegir el hueco elimi
 | 3 y 6 | 28 869 337 | 17 272 435 |
 
 El segundo programa recorre los huecos en sentido inverso. Ambos recuperan la construcción de ocho colores en el ensayo positivo. El valor 13 es una cota inferior. El [tanteo anterior](../journal.md#controles-previos) cubría una variante y radio seis.
+
+## Cruzar dos listas
+
+**Resultado asistido por ordenador.** Elegimos dos de las ocho listas A a H, permitiendo repetir. Podemos leer cada una en cualquier sentido y renombrar sus siete colores independientemente. Elegimos además un color $c$ de la misma paleta. En cada posición podemos copiar el color de la primera lista, copiar el de la segunda o poner $c$. Ninguna lista obtenida así sirve para las 1001 progresiones.
+
+**Cobertura.** Intercambiar los papeles de las dos listas conserva las opciones. Podemos poner primero la de letra más temprana. Si se lee al revés, invertimos el resultado entero junto con ambas listas. Las filas se permutan entre sí. Por último, aplicamos a todas las opciones la inversa del cambio de nombres de la primera lista. Quedan dos sentidos para la segunda, una permutación arbitraria $\pi$ de sus siete nombres y siete opciones para $c$. Si $u$ y $v$ son las dos listas en los sentidos elegidos, el dominio de la posición $i$ es
+
+$$D_i=\{u_i,\pi(v_i),c\}.$$
+
+Hay $36\cdot2\cdot5040\cdot7=2\,540\,160$ elecciones. Pueden coincidir dominios. No necesitamos que las elecciones sean distintas. Las posibilidades de copiar una u otra cifra son independientes en cada posición, sin cota de distancia a ninguna lista.
+
+**Poda.** Los [dos programas](../experiments/README.md#cruces-de-dos-listas) propagan las consecuencias de dos puntos del mismo color en una fila. Los otros dos deben evitar ese color y diferir. El [primero](../experiments/desigualdades.cpp) conserva las desigualdades pendientes y el [segundo](../experiments/independiente.cpp) vuelve a examinar las filas por sus extremos. Se prueban **todos** los colores que quedan en el dominio elegido. La simetría entre nombres aún sin usar de la [prueba con posiciones fijas](plantillas.md#comprobación-por-dominios) podría eliminar una respuesta aquí, porque un nombre puede estar disponible en otros dominios y el otro no.
+
+| Recorrido | Elecciones sin solución | Nodos |
+|---|---:|---:|
+| Desigualdades | 2 540 160 | 1 265 984 528 |
+| Por extremos | 2 540 160 | 1 221 675 940 |
+
+**Límite.** El color común podría no emplearse nunca. También queda excluido el cruce simple. La prueba permite cambiar de lista en cada posición, pero $c$ es el mismo en todas. Elegir dos colores adicionales de la paleta o partir de otras listas queda fuera de esta comprobación.

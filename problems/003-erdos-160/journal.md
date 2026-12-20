@@ -293,3 +293,9 @@ En 77 se completaron dos cifras a izquierda, una por cada lado o dos a derecha. 
 ## 20 de diciembre de 2026 · Reproducción de las 502
 
 **H20, nivel 1.** El [paquete de 27 archivos](review/2026-12-20-grupos.md#reproducción-del-paquete) de la revisión firmada `6f9999e` pasó en 1211,06 s los controles numéricos, la compilación desde cero y las dos comprobaciones de la exportación. Se ha conservado la entrega local de 470 por separado. Sin publicación ni revisión especializada. La siguiente comprobación sobre la construcción sigue siendo el contraste de los cruces de H23.
+
+## 20 de diciembre de 2026 · Cruces de A a H
+
+**H23, nivel 1.** Probamos [combinar dos de las ocho listas](proofs/un-fallo.md#cruzar-dos-listas) posición por posición. El tanteo sin color común agotó 362 880 elecciones y 8 906 932 nodos en 4,47 s. Con un color común opcional de los siete, los dos propagadores descartaron 2 540 160 elecciones. Por desigualdades fueron 519,07 s, por extremos 1150,33 s. Los bucles iniciales generaron las opciones comunes de 0 a 6 y de 6 a 0 respectivamente. Los recuentos finales constan en la prueba. Ninguna de estas dos exclusiones usa Lean.
+
+**Revisión.** Se cotejaron las ocho cadenas de entrada con la prueba y se contó un fallo en cada una. Se comprobó que la pareja A con A recorre 70 560 opciones y 65 012 736 nodos por extremos. Los dos programas recuperaron 78 desde dos listas alteradas. Al reunir la generación en [un archivo](experiments/cruces.h), el primer recorrido con el control positivo reprodujo el mismo total de nodos en 531,79 s. Las [órdenes de reproducción](experiments/README.md#cruces-de-dos-listas) comparten el generador, por lo que un error en la cobertura afectaría a ambas. La reducción a una sola permutación y un solo sentido variable se justifica en la prueba. Siguiente comprobación, completar una paridad de cada lista guardada sin prescribir nada de la otra.

@@ -467,3 +467,16 @@ gtimeout -k 2 1530 "$dir/independiente" "$dir/bloques21"
 [El controlador](interiores77.py) comprueba las 17 listas y las ampliaciones de las listas válidas por sus dos extremos. Con `CONTROL_77` el programa de paletas recorre las plantillas desde 16 listas y se detiene con código 2 si el cierre rebasa 17. En `REPARTOS_77`, A y B representan grupos de 3 y 4 colores, C y D grupos de 2 y 5. Con los símbolos 5, 6 y punto se fijan las dos clases por separado, con los otros cinco colores en cada hueco. Este último caso se contrasta con el programa de paletas. `GRADO` desempata posiciones con el mismo número de candidatos usando el grado y las desigualdades pendientes.
 
 Las dos búsquedas de 79 deben agotar exactamente 668 y 17 051 plantillas. Una solución interrumpiría el recorrido y se imprimiría en su lugar. Véanse la [justificación del cierre](../proofs/interiores77.md) y la [revisión de las cifras](../review/2026-12-20-interiores77.md).
+
+## Cruces de dos listas
+
+Cada orden incluye un control positivo y un recorrido completo. Se ejecutan por separado.
+
+```bash
+gtimeout -k 2 1220 python3 -u experiments/cruces.py desigualdades
+gtimeout -k 2 1650 python3 -u experiments/cruces.py independiente
+```
+
+[El controlador](cruces.py) altera las posiciones alternas de la lista publicada de 78 con semilla 23598. Ninguna de sus dos entradas conserva todas las cifras. Debe recuperar la original al combinarlas en sentido directo con la permutación identidad y el color común 0. En el recorrido por extremos queda un guion final para el punto ausente, cuyas filas se omiten.
+
+Después se cargan las ocho [listas de un fallo](casos.json). Los dos motores usan [el mismo generador](cruces.h) con `-DCRUCES`. Se desactiva la reducción por colores aún sin asignar. Si aparece una solución se imprimen la elección y la lista y se verifican directamente todas las filas. De lo contrario el total debe ser 2 540 160. [Cobertura y recuentos](../proofs/un-fallo.md#cruzar-dos-listas).

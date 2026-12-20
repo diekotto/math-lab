@@ -123,3 +123,11 @@ Adaptamos la [ponderación de codex-1 y Ark Deliev para 78 posiciones](literatur
 ## Cruzar dos listas
 
 **H23.** ¿Se puede elegir en cada posición de una solución de 79 el color de una de dos listas de [A a H](proofs/un-fallo.md)? Permitir invertirlas, renombrarlas independientemente y elegir además un tercer color común disponible en todas las posiciones. Las paletas de los puntos pueden variar, por lo que la simetría habitual entre nombres no usados deja de estar justificada. Comparar dos métodos sin esa poda.
+
+**H23 refutada, nivel 1.** Los [dos recorridos](proofs/un-fallo.md#cruzar-dos-listas) descartan las 2 540 160 elecciones. La tercera opción tiene que ser una misma etiqueta en todos los puntos.
+
+## Ampliar desde una sola paridad
+
+**H24.** ¿Aparece una solución libre completando las posiciones pares o las impares de las listas que habían llegado hasta cuatro fallos? Descartar primero los patrones que ya incumplen una fila interior de su paridad. Comparar por inversión y renombrado para evitar repetir trabajo. Si no basta, probar solo un tramo central de esa paridad y comprobar las extensiones a 77 y 78 como controles. En paralelo, conservar tramos consecutivos válidos y ver si redistribuir colores antes de ampliarlos da nuevas listas largas.
+
+**H25.** ¿Qué orden de magnitud tendría agotar el caso libre con el propagador de desigualdades? Muestrear ramas con pesos que compensen sus probabilidades de selección. Contrastar la cuenta con una enumeración pequeña y distinguirla de una demostración de imposibilidad o una predicción de cuándo saldría un ejemplo.
