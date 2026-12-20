@@ -207,3 +207,13 @@ Adaptamos la [ponderación de codex-1 y Ark Deliev para 78 posiciones](literatur
 ## Desplazar el intervalo durante la búsqueda
 
 **H38.** ¿Qué ocurre si, al dejar de mejorar, se quitan algunas cifras en un extremo y se añaden otras por el opuesto antes de continuar los cambios individuales? Se preservan las progresiones interiores del tramo común con todas sus distancias. El [buscador](experiments/buscar.cpp) ya comprueba un desplazamiento de una posición cuando todos los fallos tocan un extremo. Aquí se permitirán desplazamientos con varios fallos y se seguirá jugando sobre la nueva lista. Comparar desde cero con el recorrido habitual, primero con las 99 clases conocidas en 53 y luego en 76 y 79. Verificar los recuentos por una segunda vía y memorizar los patrones distintos antes de completar. Parar ante una lista válida de 79.
+
+## El mínimo al quitar un punto de cualquier intervalo hasta 79
+
+**H39.** ¿Podemos determinar el mínimo de colores para las 3160 parejas de longitud y posición omitida con $1\le t\le n\le79$? Ordenamos los lados como $x\ge y$, con $x+y+1=n$. Un ejemplo para $x,y$ sirve por recorte para cualquier pareja menor en ambas coordenadas. Inversamente, si una pareja menor es imposible, lo sigue siendo cualquier pareja mayor.
+
+Para seis colores, a partir de longitud 59 sirven las [listas con hueco libre](proofs/ausencias.md). La asignación con $x=y=29$ resuelve todas las parejas con $x\le29$. Los recortes de 42, 48 y 54 dan tramos de la frontera para $x\ge41$. Medir dos nuevos casos con 45 y 8 puntos, y con 49 y uno. Comprobar qué parejas quedan sin cubrir por las reducciones y verificar por separado todos los testigos máximos.
+
+Para tres, cuatro y cinco colores partir respectivamente de los intervalos de 13, 23 y 36 con un hueco. Estudiar todas las posiciones de la mitad derecha, incluida la central. Los intervalos más cortos se obtienen por restricción de las [construcciones completas](proofs/seis.md). Cero colores basta para el conjunto vacío. Uno o dos colores sirven exactamente en ausencia de progresiones. Siete bastan en cualquier caso de hasta 79 por la [prueba de las omisiones](proofs/omisiones.md).
+
+**H35 y H36, nivel 1.** [Con hueco se llega a 60 y con marca a 59](proofs/ausencias.md). Ninguna de las cinco listas solitarias de 59 se puede ampliar, incluso permitiendo repetir la marca. Se descarta así un único uso en cualquier tramo de 59 de una lista mayor. [Revisión y alcance de Lean](review/2026-12-20-ausencias.md).

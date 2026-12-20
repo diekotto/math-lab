@@ -8,6 +8,8 @@ $$h(\{1,\ldots,n\}\setminus\{t\})=7.$$
 
 Así, las **79 maneras de quitar una posición de 79** tienen el mismo mínimo. En el intervalo completo seguimos sin decidir entre siete y ocho. La demostración siguiente no pretende que 71 sea el primer valor de $n$ con esta propiedad.
 
+La [clasificación sin restricciones de posición](ausencias.md) amplía esta igualdad a todas las longitudes de 61 a 79.
+
 ## El paso a 53
 
 La [construcción para cualquier subconjunto propio](omisiones.md) da la cota superior. Para la inferior, supongamos que seis colores bastan. Los dos lados del hueco son intervalos completos. Por el [máximo de seis colores](seis.md), cada uno mide a lo sumo 53. Si $n\ge71$, el más corto mide al menos $n-1-53\ge17$ y el más largo al menos $\lceil(n-1)/2\rceil\ge35$. Invertimos el intervalo si hace falta para que el más largo quede a la izquierda.

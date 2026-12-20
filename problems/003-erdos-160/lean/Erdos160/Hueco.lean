@@ -72,9 +72,18 @@ theorem imposible {n m t : Nat} {c : Nat → Nat} (hc : Exhaustiva datos)
   · exact caso t c a (by omega) h
   · exact caso (n+1-t) _ (by omega) (by omega) (invertir h ht')
 
-theorem intervalo {n m : Nat} (hc : Exhaustiva datos) (hm : Cota m)
-    (hm₁ : 53 ≤ m) (hm₂ : m ≤ 71) (hn : 71 ≤ n) (hn' : n ≤ 79)
-    (t : Nat) (ht : 1 ≤ t) (ht' : t ≤ n) :
+def SinHueco (m : Nat) : Prop :=
+  ∀ t, 1 ≤ t → t ≤ m → ∀ c, ¬ Admite m 6 t c
+
+theorem acotarHueco {n m t : Nat} {c : Nat → Nat} (hm : SinHueco m)
+    (hm₁ : 1 ≤ m) (hm₂ : m ≤ n) (ht : 1 ≤ t) (ht' : t ≤ n)
+    (hc : Admite n 6 t c) : False := by
+  let s := min (t-1) (n-m)
+  have hs : s+m ≤ n ∧ s < t ∧ t ≤ s+m := by unfold s; omega
+  exact hm (t-s) (by omega) (by omega) _ (recortar hc hs.1 (by omega))
+
+theorem minimo {n m : Nat} (hm : SinHueco m) (hm₁ : 1 ≤ m) (hm₂ : m ≤ n)
+    (hn : n ≤ 79) (t : Nat) (ht : 1 ≤ t) (ht' : t ≤ n) :
     (∃ c, Admite n 7 t c) ∧ (∀ k c, Admite n k t c → 7 ≤ k) := by
   constructor
   · obtain ⟨c,hcol,h⟩ := sinUnPunto t ht (by omega)
@@ -85,7 +94,15 @@ theorem intervalo {n m : Nat} (hc : Exhaustiva datos) (hm : Cota m)
     intro hk
     have seis : Admite n 6 t c :=
       ⟨fun i a b e => Nat.lt_of_lt_of_le (h.1 i a b e) (by omega), h.2⟩
-    exact imposible hc hm hm₁ (by omega) hn ht ht' seis
+    exact acotarHueco hm hm₁ hm₂ ht ht' seis
+
+theorem intervalo {n m : Nat} (hc : Exhaustiva datos) (hm : Cota m)
+    (hm₁ : 53 ≤ m) (hm₂ : m ≤ 71) (hn : 71 ≤ n) (hn' : n ≤ 79)
+    (t : Nat) (ht : 1 ≤ t) (ht' : t ≤ n) :
+    (∃ c, Admite n 7 t c) ∧ (∀ k c, Admite n k t c → 7 ≤ k) := by
+  have veto : SinHueco 71 :=
+    fun u hu huv _ h => imposible hc hm hm₁ hm₂ (by decide) hu huv h
+  exact minimo veto (by decide) hn hn' t ht ht'
 
 abbrev Test (n t : Nat) (w : Nat → Nat) : Prop :=
   (∀ i ∈ List.range n, w (i+1) < 6) ∧
@@ -115,6 +132,7 @@ theorem alcanza60 : ∃ c, Admite 60 6 36 c := by
 
 #print axioms alcanza60
 #print axioms imposible
+#print axioms minimo
 #print axioms intervalo
 
 end Erdos160.Hueco

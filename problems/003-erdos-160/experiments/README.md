@@ -578,3 +578,21 @@ Se compararon listas y nodos contra la versión de `7ecc782` con C++20 y `-O3`. 
 | 16 | 5 | 14 | Sí | 7629 | 14 300 |
 | 14 | 6 | 10 | | 422 092 | 563 831 |
 | 22 | 4 | | | 6 | 1235 |
+
+## Hueco libre y color solitario
+
+Desde la carpeta del problema, [la comprobación en Python](ausencias.py) y [la de JavaScript](ausencias.mjs) parten de [93 clases de longitud 59](huecos59.txt). Verifican las filas, los índices posibles, las ampliaciones y las listas en las que se puede poner un color exclusivo en el hueco.
+
+```bash
+python3 experiments/ausencias.py
+node --single-threaded experiments/ausencias.mjs
+```
+
+Para regenerar el catálogo entero, elegir cada método por separado. Ambos parten de un control por fuerza bruta de longitudes 11 y 12 y usan hasta tres trabajadores para las cinco posiciones fijas en 54. El límite en segundos corresponde al tiempo de reloj de cada ejecución. Un corte deja la enumeración incompleta.
+
+```bash
+gtimeout -k 2 1730 python3 experiments/ausencias.py desigualdades
+gtimeout -k 2 1730 python3 experiments/ausencias.py auditar
+```
+
+[Reducción y resultados](../proofs/ausencias.md) · [Controles y alcance](../review/2026-12-20-ausencias.md) · [Verificación de las implicaciones en Lean](../paper/verify-holes.sh).

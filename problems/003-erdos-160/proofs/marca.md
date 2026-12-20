@@ -12,6 +12,8 @@ Consideramos listas válidas de siete colores. Se permiten menos de siete. En ca
 
 En las dos primeras se empieza a contar en la posición 11 y se mira la posición relativa 18. Los colores 2 y 5, respectivamente, solo aparecen una vez en ese tramo. En la tercera se empieza en 3 y se mira la posición relativa 36. El color es 0. Cada palabra pasa sus 672 filas. Ninguna admite una cifra a izquierda o derecha.
 
+La [clasificación posterior](ausencias.md) resuelve por separado el caso de un solo uso en la lista completa y mejora la condición para 79.
+
 ## Consecuencia en 79
 
 **En todo intervalo de 70 posiciones aparecen al menos dos veces cada uno de los siete colores.** En particular se exige esto en los diez intervalos de 70 posiciones de una posible solución de 79.
