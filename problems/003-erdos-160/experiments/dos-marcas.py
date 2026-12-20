@@ -11,30 +11,54 @@ from dobles import compilar, ejecutar
 from marca import huella
 from seis import centros, normal, valida
 
-# Distancias inclusivas y comienzo, desde cero, del bloque de once cifras.
-casos = [(1, 8, 11), (9, 18, 12), (19, 26, 15), (27, 38, 28)]
-contraste = {1: 13, 9: 10, 19: 13, 27: 26}
-cuentas = {1: [48501, 15548, 2975, 278, 24, 0], 9: [127, 2, 0], 19: [0], 27: [0]}
-firmas = {
-    1: '93ae673c277a2c814450ec19eb643bdb9a9106948347e6e69fbafd5203d184d4',
-    9: 'ceeb20ae08dbc42518cc485b0f81adb209cd99e5de99552f46f864e78f610bea',
+# Distancias, marca, longitud, inicios de los dos bloques y cuentas al ampliar.
+# Todas las posiciones empiezan en uno.
+casos = {
+    79: [
+        (1, 8, 36, 57, 12, 14, [48501, 15548, 2975, 278, 24, 0]),
+        (9, 18, 31, 60, 13, 11, [127, 2, 0]),
+        (19, 26, 27, 66, 16, 14, [0]),
+        (27, 38, 21, 68, 29, 27, [0]),
+    ],
+    73: [
+        (1, 14, 45, 60, 19, 22, [0]),
+        (4, 8, 33, 60, 14, 12, [164, 55, 0]),
+        (14, 24, 28, 61, 11, 13, [2, 1, 0]),
+        (22, 32, 24, 65, 27, 25, [0]),
+        (34, 44, 15, 67, 23, 26, [0]),
+    ],
+}
+
+# Longitud y primera marca. Huella tras renombrar y ampliaciones con todos los colores.
+libres = {
+    (57, 36): ('5908053a3cae63a3a0c8beb50b76c3412d330b2d711b970b889afde1da88bf32',
+               [48501, 57306, 50009, 29676, 10509, 3109, 652, 164, 55, 5]),
+    (60, 31): ('a6def2e854f1717186ff5a456f6d739eb7a5751929674a80f5bca16986e179b0',
+               [127, 112, 64, 1]),
+    (60, 33): ('16f9cc8530a4cde78ca6fc91718549d1dd6481b3fe04d5c4efb2ba7d0d12610e',
+               [164, 175, 67, 17, 4]),
+    (61, 28): ('0899ee9e71961335ff25dd2521c44110d670dc197db3841b27cc398b733d9e7b',
+               [2, 3, 2]),
 }
 
 
-def plantilla(d, h):
-    a = (79-h)//2
-    return '.'*a+'6'+'.'*(d-1)+'?'*(h-d+1)+'.'*(20-h+d)
+def plantilla(d, h, t, n):
+    assert 1 <= d <= h and 1 <= t <= n-h
+    return '.'*(t-1)+'6'+'.'*(d-1)+'?'*(h-d+1)+'.'*(n-t-h)
 
 
 def cubrir():
-    for i in range(21, 60):
-        for j in range(i+1, 60):
-            a, b = max(i-1, 79-j), min(i-1, 79-j)
-            (d, h, k), = [c for c in casos if c[0] <= j-i <= c[1]]
-            p = plantilla(d, h)
-            t = p.index('6')
-            assert t <= a and p[t+j-i] == '?' and len(p)-1-t-(j-i) <= b
-            assert p[k:k+11] == '.'*11
+    for longitud, propios in casos.items():
+        recortes = propios if longitud == 79 else propios+casos[79]
+        for d, h, t, n, k1, k2, cuentas in recortes:
+            p = plantilla(d, h, t, n)
+            assert all(p[k-1:k+10] == '.'*11 for k in (k1, k2))
+            assert cuentas[-1] == 0 and n+len(cuentas)-1 <= longitud
+        for i in range(longitud-58, 60):
+            for j in range(i+1, 60):
+                a, b = max(i-1, longitud-j), min(i-1, longitud-j)
+                assert any(d <= j-i <= h and t-1 <= a and n-t-(j-i) <= b
+                           for d, h, t, n, *_ in recortes)
 
 
 def resolver(exe, n, k, entradas):
@@ -94,75 +118,66 @@ def por_pares(centros):
     return siguientes
 
 
-def verificar(exe, d, p, k, palabras):
-    if d not in firmas:
-        assert not palabras
-        return
-    if exe.name == 'auditar':
-        # Reproducir la numeración original solo en los bloques que sí tienen extensión.
-        centros_usados = sorted({normal(w[k:k+11]) for w in palabras})
-        permutadas = [p[:k]+u+p[k+11:] for u in centros_usados]
-        primeras, _ = resolver(exe.with_name('desigualdades'), len(p), 7, permutadas)
-        assert sorted(map(clave, primeras)) == sorted(map(clave, palabras))
-        palabras = primeras
-    assert huella(palabras) == firmas[d]
+def archivo(carpeta, longitud, d):
+    nombre = 'marcas' if longitud == 79 else 'tramo'
+    return Path(carpeta)/f'{nombre}-{d}.txt'
 
 
 def auditar(carpeta, n):
     return compilar(carpeta, 'auditar', f'-DENUMERAR={n}', '-DPLANTILLAS', '-DDOS_MARCAS')
 
 
-def medir(carpeta, principal, segundo):
+def medir(carpeta, principal, segundo, longitud, destino):
     bloques = sorted({u for w in centros() for u in (w, normal(w[::-1]))})
     assert len(bloques) == 82101
     if segundo:
         ref = compilar(carpeta, 'auditar', '-DENUMERAR=11')
         assert sorted(map(normal, ejecutar(ref, '6').splitlines())) == bloques
-
-    with ThreadPoolExecutor(max_workers=4 if segundo else 3) as pool:
-        for d, h, k in casos:
-            p = plantilla(d, h)
-            i = contraste[d] if segundo else k
-            assert p[i:i+11] == '.'*11
-            exe = auditar(carpeta, len(p)) if segundo else principal
+    with ThreadPoolExecutor(max_workers={79: 3, 73: 4}[longitud]+int(segundo)) as pool:
+        for d, h, t, n, k1, k2, cuentas in casos[longitud]:
+            p = plantilla(d, h, t, n)
+            k = (k2 if segundo else k1)-1
+            exe = auditar(carpeta, n) if segundo else principal
 
             def calcular(j):
-                entradas = [p[:i]+w+p[i+11:] for w in bloques[j::96]]
-                return resolver(exe, len(p), 7, entradas)
+                entradas = [p[:k]+w+p[k+11:] for w in bloques[j::96]]
+                return resolver(exe, n, 7, entradas)
 
             total, palabras = 0, []
-            for j, (w, n) in enumerate(pool.map(calcular, range(96))):
+            for j, (w, num) in enumerate(pool.map(calcular, range(96))):
                 palabras.extend(w)
-                total += n
+                total += num
                 if j % 24 == 23:
                     print(d, h, j+1, total, len(palabras), flush=True)
-            verificar(exe, d, p, k, palabras)
-            print(d, h, 'huella', huella(map(clave, palabras)), flush=True)
-            if len(sys.argv) == 3 and palabras:
-                destino = Path(sys.argv[2])/f'marcas-{d}.txt'
-                destino.write_text(''.join(w+'\n' for w in sorted(map(clave, palabras))))
+            assert len(palabras) == cuentas[0]
+            if palabras:
+                texto = ''.join(w+'\n' for w in sorted(map(clave, palabras)))
+                assert huella(texto.split()) == libres[n, t][0]
+                if destino:
+                    ruta = archivo(destino, longitud, d)
+                    if ruta.exists():
+                        assert ruta.read_text() == texto
+                    else:
+                        ruta.write_text(texto)
             formas = set()
             for w in palabras:
-                assert len(w) == len(p) and w.count('6') == 2 and valida(w)
-                assert w[p.index('6')] == '6' and d <= w.rindex('6')-w.index('6') <= h
+                assert len(w) == n and w.count('6') == 2 and valida(w)
+                assert w[t-1] == '6' and d <= w.rindex('6')-w.index('6') <= h
                 formas.add(min(clave(w), clave(w[::-1])))
-            for n, cuenta in enumerate(cuentas[d], len(p)):
-                print(d, h, n, len(formas), flush=True)
+            for m, cuenta in enumerate(cuentas, n):
+                print(d, h, m, len(formas), flush=True)
                 assert len(formas) == cuenta
                 if formas:
                     formas = por_pares(formas) if segundo else ampliar(formas)
 
 
-def liberar(carpeta):
+def liberar(carpeta, longitud):
     from marca import capas, extremos
-    datos = [
-        (1, '5908053a3cae63a3a0c8beb50b76c3412d330b2d711b970b889afde1da88bf32',
-         [48501, 57306, 50009, 29676, 10509, 3109, 652, 164, 55, 5]),
-        (9, 'a6def2e854f1717186ff5a456f6d739eb7a5751929674a80f5bca16986e179b0',
-         [127, 112, 64, 1]),
-    ]
-    for d, firma, totales in datos:
-        palabras = (Path(carpeta)/f'marcas-{d}.txt').read_text().split()
+    for d, _, t, n, *resto in casos[longitud]:
+        if (n, t) not in libres:
+            continue
+        firma, totales = libres[n, t]
+        palabras = archivo(carpeta, longitud, d).read_text().split()
         assert huella(palabras) == firma
         grupos = list(capas(palabras, '0123456'))
         assert list(map(len, grupos)) == totales
@@ -176,13 +191,16 @@ def liberar(carpeta):
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Ejecutar con aserciones habilitadas.')
-    if len(sys.argv) == 3 and sys.argv[1] == 'liberar':
-        liberar(sys.argv[2])
+    accion, *args = sys.argv[1:]
+    longitud = int(args.pop(0)) if args and args[0] in ('73', '79') else 79
+    assert len(args) <= 1
+    if accion == 'liberar':
+        liberar(args[0], longitud)
         raise SystemExit
+    assert accion in ('control', 'desigualdades', 'auditar')
     with TemporaryDirectory() as carpeta:
         exe = compilar(carpeta, 'desigualdades', '-DDOS_MARCAS', '-DENUMERAR')
-        assert len(sys.argv) in (2, 3) and sys.argv[1] in ('control', 'desigualdades', 'auditar')
         control(exe)
         control(auditar(carpeta, 9))
-        if sys.argv[1] != 'control':
-            medir(carpeta, exe, sys.argv[1] == 'auditar')
+        if accion != 'control':
+            medir(carpeta, exe, accion == 'auditar', longitud, args[0] if args else None)

@@ -97,7 +97,8 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Comprobar la garantía de 514 progresiones](review/2026-12-20-514.md#prueba-formal). [Teorema conjunto](lean/Erdos160/Obstruccion.lean).
 - [x] 2026-12-20 · [Comparar desempates y comprobar doce clases nuevas con un fallo](review/2026-12-20-saltos.md). [Veinte filas imprescindibles](lean/Erdos160/Obstruccion.lean).
 - [x] 2026-12-20 · [Subir a 518 la garantía y conservar las veinte condiciones necesarias sobre progresiones](review/2026-12-20-518.md#prueba-formal). [Prueba conjunta](lean/Erdos160/Obstruccion.lean).
-- [ ] **Siguiente jugada** · [Probar desplazamientos de varios lugares en 79](hypotheses.md#recuperar-desplazamientos-de-varios-lugares) y contrastar si [bastan 73 posiciones para forzar tres apariciones](hypotheses.md#tramos-donde-se-alcanzan-los-siete-colores). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-20 · [Excluir dos apariciones en cualquier tramo de 73](proofs/dos-marcas.md#de-79-a-73). [Comprobación de las nueve plantillas](review/2026-12-20-dos-marcas.md#los-cinco-recortes-adicionales-para-73).
+- [ ] **Siguiente jugada** · [Probar desplazamientos de varios lugares en 79](hypotheses.md#recuperar-desplazamientos-de-varios-lugares). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 - [x] 2026-12-20 · [Clasificar las 21 parejas en todos los intervalos hasta 79](proofs/complementos.md). [Dieciocho marcas](proofs/dieciocho.md) de 69 a 75 con [prueba completa en Lean](lean/Erdos160/Dieciocho.lean).
 - [x] 2026-12-20 · [Representar grafos en subconjuntos sin colores prescritos](proofs/complejidad.md). [Controles con 63 grafos](review/2026-12-20-complejidad.md#contrastes-pequeños).
 - [x] 2026-12-20 · [Comprobar formalmente la pieza para cualquier paleta desde tres](review/2026-12-20-complejidad.md#la-pieza-en-lean).

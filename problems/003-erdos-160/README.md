@@ -8,7 +8,7 @@
 
 **El caso libre sigue abierto.** Tenemos **60 formas de acertar 1000 de 1001 progresiones**. A las [48 iniciales](proofs/variantes.md) se añaden [doce con fallos de paso 4 u 11](proofs/un-fallo.md#doce-variantes-adicionales). Entre todas hay diez filas fallidas salvo inversión. Una solución tendría que cambiar al menos 18 posiciones de cada una de las 60. Si se parte de las cuatro variantes de 78 ya publicadas, cualquier inserción exige al menos 13 cambios de las cifras antiguas.
 
-**Frecuencia mínima.** [Cada color tendría que aparecer al menos tres veces](proofs/dos-marcas.md). [Dos programas](review/2026-12-20-dos-marcas.md) comprueban las 38 distancias posibles para dos apariciones. [Lean](lean/Erdos160/DosMarcas.lean) deduce la conclusión con supuestos explícitos de cobertura.
+**Frecuencia mínima.** [Cada tramo de 73 tiene que usar cada color al menos tres veces](proofs/dos-marcas.md#de-79-a-73). [Dos programas](review/2026-12-20-dos-marcas.md#los-cinco-recortes-adicionales-para-73) comprueban nueve recortes que cubren las 990 parejas posibles tras aplicar la restricción de 59. [Lean](lean/Erdos160/DosMarcas.lean) deduce la conclusión con supuestos explícitos de cobertura.
 
 **Condiciones elementales.** Cada progresión se puede descomponer en siete condiciones. [Cualquier selección de 2468 de las 6266 distintas](proofs/causas.md) admite siete colores. Una obstrucción necesitaría al menos 2469 e incluiría 28 condiciones concretas. [Prueba en Lean](lean/Erdos160/Condiciones.lean) · [Verificadores](review/2026-12-20-causas.md).
 

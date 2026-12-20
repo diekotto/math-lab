@@ -389,3 +389,5 @@ Para tres, cuatro y cinco colores partir respectivamente de los intervalos de 13
 ## Prolongar las listas de un hueco con la marca repuesta
 
 **H71.** ¿En qué longitud se vuelven imposibles las posiciones solitarias estudiadas en H36 y H39, aunque se permita repetir el color fuera del tramo? Volver a poner el séptimo color en los siete catálogos con un hueco ya enumerados, descartar las listas que rompen una fila al hacerlo y calcular el máximo prolongando en ambos sentidos con los siete colores. Ensayar una cobertura más corta de ventanas con dos apariciones. Distinguir las posiciones demostradas de las que quedan entre las plantillas.
+
+**H65, nivel 1.** Se probaron las cinco exclusiones en [dos enumeraciones](review/2026-12-20-dos-marcas.md#los-cinco-recortes-adicionales-para-73). [Tres apariciones en cada tramo de 73](proofs/dos-marcas.md#de-79-a-73) es consecuencia de estas y de las cuatro iniciales. Falta saber la menor longitud que lo exige.

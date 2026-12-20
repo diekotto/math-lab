@@ -1,6 +1,8 @@
-# Tres apariciones de cada color en 79
+# Tres apariciones de cada color en todo tramo de 73
 
-**Resultado asistido por ordenador.** En toda lista de siete colores de longitud al menos 79 que da tres o más colores en cada progresión aritmética de cuatro términos y paso positivo, cada tramo de 79 contiene al menos tres veces cada color. La afirmación es condicional a que exista tal lista. En particular sigue siendo posible que el máximo con siete colores sea 78.
+**Resultado asistido por ordenador.** En toda lista de siete colores de longitud al menos 73 que da tres o más colores en cada progresión aritmética de cuatro términos y paso positivo, cada tramo de 73 contiene al menos tres veces cada color. Hay listas válidas de 78. El caso libre de 79 sigue sin decidir. Desconocemos la longitud mínima que fuerza tres apariciones.
+
+Exponemos primero el cálculo para 79 y luego cómo se reutiliza para llegar a 73.
 
 ## Cuatro recortes
 
@@ -60,8 +62,41 @@ La tabla cuenta las clases salvo inversión y renombrado. Las siguientes listas 
 
 En la primera, desde la posición 2 hasta la 58, el color 0 aparece solo en los lugares relativos 36 y 42. En la segunda, desde la 4 hasta la 63, el color 1 aparece solo en los lugares relativos 31 y 41. Ambas vuelven a usar el color fuera del recorte. Estas dos cotas exactas descansan en los cálculos externos.
 
+## De 79 a 73
+
+Si el color solo aparece dos veces en 73, las dos posiciones $p<q$ están a la vez en los tramos inicial y final de 59. Por tanto $15\le p<q\le59$. De las $\binom{45}{2}=990$ parejas posibles basta considerar las orientadas con $p+q\ge74$, invirtiendo la lista si es necesario.
+
+Para que una plantilla de distancia de $l$ a $u$, primera marca en $t$ y longitud $n$ sirva para la pareja $p,q$, basta que
+
+$$l\le q-p\le u,\qquad t\le p,\qquad p+n\le73+t.$$
+
+En efecto, el intervalo de $p-t+1$ a $p-t+n$ contiene las dos marcas, pues $t+u\le n$. Se combinan los cuatro recortes anteriores con los cinco siguientes. Cada entrada de la penúltima columna corresponde a una longitud consecutiva desde $n$, sin permitir una tercera marca.
+
+| Distancia | Primera marca $t$ | Longitud $n$ | Segunda marca | Clases al ampliar | Primera longitud vacía |
+|---|---:|---:|---|---|---:|
+| 1 a 14 | 45 | 60 | 46 a 59 | 0 | 60 |
+| 4 a 8 | 33 | 60 | 37 a 41 | 164, 55, 0 | 62 |
+| 14 a 24 | 28 | 61 | 42 a 52 | 2, 1, 0 | 63 |
+| 22 a 32 | 24 | 65 | 46 a 56 | 0 | 65 |
+| 34 a 44 | 15 | 67 | 49 a 59 | 0 | 67 |
+
+Las nueve opciones cubren las 990 parejas tras orientarlas. Esto se puede comprobar sustituyendo cada pareja en las tres desigualdades. Lean también comprueba la disyunción por aritmética entera. Un mismo par puede servir para varios recortes y basta uno. Por ejemplo, con $p=28,q=46$ tomamos la plantilla de distancia de 14 a 24, que empieza en el primer lugar de la lista. Su ampliación de longitud 63 ya es imposible. Como todas las longitudes vacías son a lo sumo 73, no puede haber exactamente dos usos del color. La posibilidad de menos usos ya estaba excluida por los tramos de 59. La restricción a un tramo conserva todas las progresiones interiores, luego el resultado vale en cualquier intervalo mayor.
+
+## Al permitir otra aparición
+
+Si podemos volver a usar la marca por fuera, las dos plantillas nuevas no vacías se pueden extender hasta **64 y 63** respectivamente. Las cantidades por longitud son 164, 175, 67, 17, 4, 0 y 2, 3, 2, 0. Dos ejemplos máximos son
+
+```text
+0025344122652633545112665446316233011245406554262463531541332100
+001233454262364421552166536310142342251536526630344611425125153
+```
+
+En ambos tomamos el tramo que empieza en 3. En las siguientes 60 posiciones de la primera lista, contando desde ese 3, los ceros están en 33 y 40. En las 61 de la segunda están en 28 y 46. Las ampliaciones libres se usaron como contraste y no son necesarias para el argumento de 73.
+
 ## Prueba formal
 
 [DosMarcas.tresEn79](../lean/Erdos160/DosMarcas.lean) deduce el resultado desde el enunciado de las progresiones. Usa las dos premisas externas de [Ausencias](../lean/Erdos160/Ausencias.lean) y la conjunción de las cuatro exclusiones de esta página. Cada exclusión se refiere a cualquier lista de la primera longitud vacía, con el recorte en cualquier posición y con cualquier nombre para el color especial. La formalización no supone que las marcas sean las dos primeras cifras de la lista ni que sus distancias estén orientadas antes de invertir.
+
+[DosMarcas.tresEn73](../lean/Erdos160/DosMarcas.lean) añade las cinco premisas de los recortes de 73 y deduce el resultado para cada tramo en cualquier lista de longitud suficiente. Ni las cuatro exclusiones iniciales ni las cinco adicionales están demostradas en Lean.
 
 [Controles y alcance](../review/2026-12-20-dos-marcas.md) · [Reproducción](../experiments/README.md#un-color-con-dos-apariciones)

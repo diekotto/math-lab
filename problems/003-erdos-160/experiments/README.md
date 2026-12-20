@@ -972,3 +972,14 @@ c++ -std=c++20 -O3 -Wall -Wextra -DCOBERTURA=79 -DIMPULSO -DFOCO=5 buscar.cpp -o
 gtimeout -k 2 60 "$tmp/corto" 668274 6100 3200 0 17 0 0 2 5
 gtimeout -k 2 200 "$tmp/largo" 668300 9100 18200 0 17 0 0 2 5
 ```
+
+## Cinco recortes más para los tramos de 73
+
+La deducción para 73 reutiliza las [cuatro exclusiones para 79](#un-color-con-dos-apariciones). Estos comandos comprueban las cinco nuevas y sus prolongaciones, con el mismo formato de salida. El primero de los recorridos usa cuatro procesos y el segundo cinco. En ambos se comprueban todos los recortes y sus ampliaciones sin repetir el color. El último comando permite repetirlo fuera del tramo. [Contraste de las plantillas](../review/2026-12-20-dos-marcas.md#los-cinco-recortes-adicionales-para-73).
+
+```bash
+tmp="$(mktemp -d)"
+gtimeout -k 2 1700 python3 dos-marcas.py desigualdades 73 "$tmp"
+gtimeout -k 2 1700 python3 dos-marcas.py auditar 73 "$tmp"
+gtimeout -k 2 35 python3 dos-marcas.py liberar 73 "$tmp"
+```

@@ -663,3 +663,9 @@ Sigue el [contraste de los tramos de 73](hypotheses.md#tramos-donde-se-alcanzan-
 **H67, nivel 1.** Al incorporar nuevas listas la demanda sube a 518 429 900 y la carga máxima se mantiene en 1 000 000. [Las dos lecturas independientes y los controles negativos](review/2026-12-20-518.md) respaldan la cuenta. [Lean](lean/Erdos160/Obstruccion.lean) comprueba sin premisas de búsqueda que toda obstrucción necesitaría 519 progresiones distintas como mínimo, incluidas las veinte señaladas, y utilizaría todas las posiciones de $[79]$.
 
 Hemos actualizado la [nota](paper/subsets.tex) y sus [instrucciones](paper/subsets.md). Falta reproducir el paquete limpio. Sigue el análisis de los tramos de H68 a H71 y el caso general de 79 sigue sin decidir.
+
+## 20 de diciembre de 2026 · Tres apariciones en 73
+
+**H65, nivel 1.** [Los nueve recortes](proofs/dos-marcas.md#de-79-a-73) fuerzan tres apariciones por color en cada tramo de 73. [Dos recorridos independientes](review/2026-12-20-dos-marcas.md#los-cinco-recortes-adicionales-para-73) cubren también los cinco casos nuevos. Lean verifica la deducción con los recuentos como premisas. Hay listas válidas de longitud 78, así que el resultado tiene contenido aunque no se alcance 79. Se desconoce la longitud mínima con esta propiedad.
+
+En el caso libre sigue el [contraste de los desplazamientos](hypotheses.md#recuperar-desplazamientos-de-varios-lugares). Se estudia también si dentro de listas largas puede aparecer un tramo menor con una única aparición de un color.

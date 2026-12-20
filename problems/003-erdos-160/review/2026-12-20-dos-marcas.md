@@ -33,3 +33,24 @@ Las ampliaciones sin reutilizar el 6 coinciden en cada recuento. Un procedimient
 ## Dependencias formales
 
 [DosMarcas](../lean/Erdos160/DosMarcas.lean) compila y las dos inspecciones de axiomas solo muestran `propext`, `Classical.choice` y `Quot.sound`. Los teoremas reciben explícitamente la cobertura de 60 con hueco, la de 59 con marca aislada y las cuatro exclusiones de recortes. Estas últimas incluyen las ampliaciones sin reutilizar el 6, incluso cuando hay cifras por ambos lados. No se suponen comprobadas en Lean. Las ampliaciones libres hasta 66 y 63 son independientes del argumento formal.
+
+## Los cinco recortes adicionales para 73
+
+Se repitieron los controles pequeños. Se comprobó que la unión de las nueve plantillas tras orientar el margen izquierdo alcanza las 990 parejas en las posiciones de 15 a 59. Los dos recortes de once usados para cada rango pueden diferir. El bloque inicial nunca contiene un lugar reservado a la marca.
+
+| Distancia | Bloque 1 | Nodos 1 | Bloque 2 | Nodos 2 | Listas |
+|---|---:|---:|---:|---:|---:|
+| 1 a 14 | 19 a 29 | 693 710 368 | 22 a 32 | 1 876 299 690 | 0 |
+| 4 a 8 | 14 a 24 | 2 356 452 218 | 12 a 22 | 5 019 644 059 | 164 |
+| 14 a 24 | 11 a 21 | 3 491 104 988 | 13 a 23 | 7 618 257 249 | 2 |
+| 22 a 32 | 27 a 37 | 3 902 317 992 | 25 a 35 | 8 853 869 200 | 0 |
+| 34 a 44 | 23 a 33 | 841 825 141 | 26 a 36 | 1 979 460 237 | 0 |
+
+El primer recorrido tardó 1082,61 s de reloj con cuatro procesos. El segundo tardó 1429,69 s con cinco. Se cotejaron los conjuntos completos no vacíos tras normalizar los seis nombres sin alterar el 6. Sus huellas SHA-256 fueron
+
+- 4 a 8 · `16f9cc8530a4cde78ca6fc91718549d1dd6481b3fe04d5c4efb2ba7d0d12610e`
+- 14 a 24 · `0899ee9e71961335ff25dd2521c44110d670dc197db3841b27cc398b733d9e7b`
+
+Las ampliaciones sin reutilizar el 6 coinciden en la [tabla de 73](../proofs/dos-marcas.md#de-79-a-73). Al volver a permitirlo, dos recorridos coincidieron en todas las clases hasta longitudes 64 y 63. También se repitió la prueba de ampliación libre de los cuatro recortes anteriores. En el [control válido de 78](../experiments/casos.json) se cuentan al menos ocho apariciones de cada nombre en cada tramo de 73. Por tanto el tres demostrado no pretende ser óptimo.
+
+Se compiló [DosMarcas](../lean/Erdos160/DosMarcas.lean) con las tres inspecciones de axiomas. Solo aparecen `propext`, `Classical.choice` y `Quot.sound`. Además de las hipótesis de `tresEn79`, la afirmación para 73 exige las cinco exclusiones de `Recortes73`. El argumento aritmético está en Lean. Las dos enumeraciones se han hecho fuera de él.
