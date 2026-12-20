@@ -4,6 +4,7 @@
 #include <bit>
 #include <cassert>
 #include <cstdint>
+#include <cstdlib>
 #include <iostream>
 #include <string>
 #ifdef TRAMOS
@@ -64,6 +65,9 @@ int azar(int n) {
     return (replica ? semilla : semilla >> 16) % n;
 }
 
+#if defined(FOCO) && !defined(IMPULSO)
+#error "FOCO necesita las filas marcadas de IMPULSO"
+#endif
 #ifdef IMPULSO
 constexpr int bits=9, pesoMaximo=3;
 #else
@@ -124,6 +128,22 @@ struct Busqueda {
 #ifdef IMPULSO
     using Marcas = array<U,(total+63)/64>;
     Marcas rotas{}, cargadas{};
+
+#ifdef FOCO
+    int pendiente() const {
+        int n=azar(fallos);
+        for (size_t j=0; j<rotas.size(); ++j) {
+            U u=rotas[j];
+            int t=popcount(u);
+            if (n<t) {
+                while (n--) u&=u-1;
+                return j*64+countr_zero(u);
+            }
+            n-=t;
+        }
+        abort();
+    }
+#endif
 
     void ajustar(bool subir) {
         const auto &conjunto=subir ? rotas : cargadas;
@@ -482,7 +502,14 @@ struct Busqueda {
             if (t%8192 == 0) recalcular(false);
 #endif
             int opciones[N*K], n=0, minimo=1000, desempate=0;
-            for (int i=0; i<N; ++i) {
+#ifdef FOCO
+            static_assert(FOCO>0 && FOCO<=100);
+            int foco=azar(100)<FOCO ? pendiente() : -1;
+#else
+            constexpr int foco=-1;
+#endif
+            for (int u=0; u<(foco<0 ? N : 4); ++u) {
+                int i=foco<0 ? u : filas[foco][u];
                 if (i==omitido || ((libre || !columna.empty()) && i%13==0)) continue;
                 int j=simetria ? espejo(i) : i;
                 if (simetria && i<longitud && i>=j) continue;
@@ -497,6 +524,14 @@ struct Busqueda {
                     candidatos = ~((p|altos) - unos*(antes+minimo+1)) & ~p & altos;
                 }
                 candidatos &= ~(unidad(w[i]) << (bits-1));
+                if (foco>=0) {
+                    int cuenta=0;
+                    for (int j:filas[foco]) {
+                        cuenta+=w[j]==w[i];
+                        candidatos &= ~(unidad(w[j]) << (bits-1));
+                    }
+                    if (cuenta==1) continue;
+                }
                 while (candidatos) {
                     int c=countr_zero(candidatos)/bits;
                     candidatos &= candidatos-1;
@@ -631,7 +666,7 @@ int main(int argc, char **argv) {
     semilla = stoull(argv[1]);
     int repeticiones = stoi(argv[2]), pasos = stoi(argv[3]);
     bool global = argc >= 6 && stoi(argv[4]) != 0;
-#if defined(COMPONENTE) || defined(SESGO)
+#if defined(COMPONENTE) || defined(SESGO) || defined(FOCO)
     assert(!longitud && !libre && columna.empty() && omitido<0 && !global);
 #endif
     int periodo = argc >= 6 ? stoi(argv[5]) : 257;

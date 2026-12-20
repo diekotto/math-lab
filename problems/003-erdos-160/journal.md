@@ -592,3 +592,20 @@ Se han probado ocho pasos de la codificación en [Lean](lean/Erdos160/Direccione
 ## 20 de diciembre de 2026 · Cambiar cinco colores del centro
 
 **H56, nivel 1.** ¿Servirían de base las listas con errores que no tienen un tramo válido de 75? Entre las 878 de uno o dos fallos del [archivo](experiments/casi79.txt.gz) hay 839 así. Se probaron dos clases en toda la lista para las 878 y tres en las 53 posiciones centrales para las 32 856 de uno a tres fallos. [Dos métodos](experiments/README.md#clases-de-listas-con-errores) agotaron las plantillas y recuperaron una solución en los controles de 78. Los [límites de seis y cinco colores afectados](proofs/tramos.md#partir-de-listas-con-errores) dependen de la muestra, sin formalización. Seguimos probando si conviene seleccionar primero una fila y si los mejores intentos regresan a componentes conocidas.
+
+## 20 de diciembre de 2026 · Escoger primero una fila
+
+**H58, experimento.** Se elige un fallo al azar en una fracción de los pasos. En estos pasos solo se cambia uno de sus cuatro puntos, se exige que el color antiguo esté repetido en la fila y se propone uno ausente. Corrige tanto un reparto de tres y uno como dos parejas. Si los cuatro coinciden, ningún cambio individual repara la fila. El resto de los pasos conserva el método de recargos y tabú. En la prueba previa de 1600 arranques de 11 000 pasos en 79, elegir la fila en cada paso dio una media de 12,61 fallos con el filtro y 12,45 sin él, frente a 6,02 sin selección previa. Para el ensayo siguiente conservamos el filtro y probamos frecuencias menores.
+
+Con las [mismas semillas en cada variante](experiments/README.md#escoger-primero-una-fila) se hicieron 5100 arranques de 3200 pasos en 53 y 8200 de 18 200 en 79. Se cuentan clases salvo renombrado e inversión por separado en cada columna. Tiempo en segundos de reloj del prototipo.
+
+| Frecuencia | Aciertos en 53 | Clases válidas en 53 | s en 53 | Clases en 79 con 1, 2, 3 fallos | Media en 79 | s en 79 |
+|---|---:|---:|---:|---|---:|---:|
+| 0 % | 72 | 33 | 5,85 | 0, 5, 110 | 5,6410 | 64,70 |
+| 2 % | 71 | 32 | 5,79 | 1, 8, 145 | 5,4204 | 69,13 |
+| 5 % | 62 | 31 | 5,75 | 0, 9, 152 | 5,3806 | 70,15 |
+| 11 % | 76 | 32 | 5,77 | 1, 9, 145 | 5,4561 | 73,71 |
+
+En 79 no apareció una solución. El 11 % recuperó A invertida. El 2 % dio A con un cambio en el punto 72, tras renombrar. En las dos quedan 683 progresiones con tres colores y 317 con cuatro. La variante de A tiene el mismo fallo que A. La reducción de la media en 79 cuesta tiempo y no vemos evidencia de un mejor porcentaje de acierto en el control de 53.
+
+La versión guardada reproduce las dos semillas de un fallo y coincidió con el prototipo en 79 arranques de 4760 pasos por longitud y porcentaje para 2 y 11. Con 100 % se cotejaron 18 arranques de 2570 pasos por longitud bajo sanitizador y recalculando los costes. [La regresión sin la opción](experiments/cobertura.py) pasó en 16,60 s. Siguiente comprobación de las clases que pertenecen a los caminos de pocos fallos ya examinados.

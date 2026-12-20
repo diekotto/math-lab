@@ -839,3 +839,25 @@ gtimeout -k 2 1200 ../../.venv/bin/python experiments/contrastar-clases.py
 ```
 
 SHA-256 `01d24a3cdb473979cf070c97d94ca686da00b73aa9d424176bf2b01c41d9bb4a`. Una palabra canónica por línea. Se contrasta el número de fallos con los extremos y con los pasos. Ambos programas deben hallar soluciones en los controles de 78 y ninguna en las 490 559 y 15 053 plantillas de 79. [Selección, recuentos y argumento](../proofs/tramos.md#partir-de-listas-con-errores).
+
+## Escoger primero una fila
+
+`-DFOCO=2` selecciona primero una fila fallida en aproximadamente el dos por ciento de los pasos. Usa las marcas de `-DIMPULSO`. Las cuatro variantes se ejecutan por separado sustituyendo 2 por 5 u 11 o quitando la opción para el control. El primer bloque recupera los dos mejores casos en 79.
+
+```bash
+dir=$(mktemp -d)
+c++ -std=c++20 -O3 -DCOBERTURA=79 -DIMPULSO -DFOCO=2 experiments/buscar.cpp -o "$dir/f2"
+c++ -std=c++20 -O3 -DCOBERTURA=79 -DIMPULSO -DFOCO=11 experiments/buscar.cpp -o "$dir/f11"
+"$dir/f2" 9122695713598552622 1 18200 0 17 0 0 2 5
+"$dir/f11" 10442306123428818295 1 18200 0 17 0 0 2 5
+```
+
+Para las series completas de una variante desde la carpeta de la partida.
+
+```bash
+c++ -std=c++20 -O3 -DCOBERTURA=53 -DIMPULSO -DFOCO=2 experiments/buscar.cpp -o "$dir/c2"
+gtimeout -k 2 60 "$dir/c2" 5716583 5100 3200 0 17 0 0 2 5 > "$dir/control"
+gtimeout -k 2 220 "$dir/f2" 5716879 8200 18200 0 17 0 0 2 5 > "$dir/libre"
+```
+
+La primera columna es la semilla, la segunda el mínimo y la tercera la lista. Para los aciertos en 53 se cuentan las filas con cero en la segunda columna. Para las clases se agrupan las listas por `canon` de [seis.py](seis.py). En 79 se detiene el programa al encontrar una solución. [Decisión y recuentos](../journal.md#20-de-diciembre-de-2026--escoger-primero-una-fila).

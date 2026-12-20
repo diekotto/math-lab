@@ -319,3 +319,9 @@ Para tres, cuatro y cinco colores partir respectivamente de los intervalos de 13
 ## Escoger primero una progresión fallida
 
 **H58.** En lugar de comparar siempre todos los cambios que tocan algún fallo, ¿compensa escoger una fila fallida al azar y limitar algunos pasos a sus cuatro puntos? Se podría escapar de un mínimo donde varios conflictos compiten por la misma posición. Probar con y sin la exigencia de reparar la fila elegida en ese paso. Conservar los recargos adaptativos y comparar con la búsqueda sin foco usando las mismas semillas. Exigir un control en 53, ensayar en 79 y medir por separado tiempo, aciertos, mínimos y número de clases. Una mejora media no implica una solución.
+
+**H58, ensayo.** [Con frecuencias de 2, 5 y 11 por ciento](journal.md#20-de-diciembre-de-2026--escoger-primero-una-fila) disminuyó la media de fallos en 79. Dos finales de un fallo pertenecen a la componente de A. Ninguna solución de 79.
+
+## Variantes al cambiar una posición
+
+**H59.** ¿Cuántas particiones con un solo fallo están en las componentes que ya tocamos? Partir de las [113 finalistas](experiments/finalistas.txt) con las 878 [con a lo sumo dos fallos](proofs/tramos.md#partir-de-listas-con-errores) y las ocho representantes A a H. Permitir a lo sumo cinco fallos en cada paso, comparar todos los histogramas y las clases halladas en dos recorridos, comprobar qué filas fallan y si las listas próximas exigen tantas correcciones como las ocho representantes. La equivalencia por renombrado e inversión y la igualdad de filas fallidas son condiciones distintas.
