@@ -2,12 +2,16 @@
 #include <array>
 #include <bit>
 #include <cassert>
+#include <cstdlib>
 #include <iostream>
 #include <string>
 #include <vector>
 
 using namespace std;
-#ifdef CONTROL_73
+#ifdef ENUMERAR
+constexpr int N = ENUMERAR;
+long long nodos;
+#elif defined(CONTROL_73)
 constexpr int N = 73;
 #else
 constexpr int N = 79;
@@ -39,15 +43,31 @@ bool poner(int i, unsigned x, Opciones &libres) {
 }
 
 bool completar(const Opciones &libres, unsigned usados) {
+#ifdef ENUMERAR
+    ++nodos;
+#endif
     int mejor=-1, minimo=10;
     for (int i=N-1; i>=0; --i) if (!color[i]) {
         int n=popcount(libres[i]);
+#ifdef ENUMERAR
+        // Empezar por el centro evita separar las dos paridades.
+        if (n<minimo || (n==minimo && abs(2*i+1-N)<abs(2*mejor+1-N))) {
+#else
         if (n<minimo || (n==minimo && toca[i].size()>toca[mejor].size())) {
+#endif
             mejor=i;
             minimo=n;
         }
     }
-    if (mejor<0) return true;
+    if (mejor<0) {
+#ifdef ENUMERAR
+        for (unsigned x : color) cout << countr_zero(x);
+        cout << '\n';
+        return false;
+#else
+        return true;
+#endif
+    }
     bool nuevo=false;
     for (unsigned x=128; x; x>>=1) if (libres[mejor] & x) {
         if (!(usados & x)) {
@@ -63,6 +83,17 @@ bool completar(const Opciones &libres, unsigned usados) {
 
 int main(int argc, char **argv) {
     int k=argc==2 ? stoi(argv[1]) : 7;
+#ifdef ENUMERAR
+    assert(argc==2 && 3<=k && k<=7);
+    for (int a=0; a<N; ++a) for (int b=a+3; b<N; b+=3) {
+        array<int,4> fila{a,(2*a+b)/3,(a+2*b)/3,b};
+        for (int j : fila) toca[j].push_back(fila);
+    }
+    Opciones libres;
+    libres.fill((1<<k)-1);
+    completar(libres,0);
+    cerr << nodos << " nodos" << endl;
+#else
     assert(k==7 || k==8);
     for (int d=1; d<=26; ++d) for (int i=0; i+3*d<N; ++i) {
         array<int,4> fila{i,i+d,i+2*d,i+3*d};
@@ -99,4 +130,5 @@ int main(int argc, char **argv) {
     }
     assert(cin.eof() && casos);
     cout << casos << " plantillas sin solución" << endl;
+#endif
 }

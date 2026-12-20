@@ -513,3 +513,17 @@ bash paper/verify-80.sh
 ```
 
 [El primer control](ochenta.mjs) lee las 366 entradas directamente de [Lean](../lean/Erdos160/Ochenta.lean). Cada palabra tiene 80 cifras, con ceros iniciales implícitos. Se comprueban las 1027 progresiones por extremos y se cotejan los índices cubiertos. Una segunda cuenta elige una lista y verifica las filas supervivientes, por comienzo y paso, para cada una de las 82 160 formas de retirar tres puntos. La segunda orden incluye la primera, construye la prueba formal y vuelve a comprobar la exportación. [Alcance](../proofs/ochenta.md) · [Guía de la entrega](../paper/eighty.md).
+
+## Clasificación con seis colores
+
+Desde la carpeta del problema, con Python 3.9 o posterior y un compilador de C++20, ejecutar las siguientes pruebas con aserciones habilitadas. Cada una tiene su propio límite en segundos.
+
+```bash
+gtimeout -k 2 15 python3 experiments/seis.py
+gtimeout -k 2 360 python3 experiments/seis.py desigualdades
+gtimeout -k 2 1450 python3 experiments/seis.py auditar
+```
+
+[El controlador](seis.py) lee la tabla de 198 palabras de [Seis.lean](../lean/Erdos160/Seis.lean) y repone los ceros iniciales. Sin argumento verifica las palabras, los recuentos, la tabla por centro y las extensiones con seis y siete colores. Con un argumento compila el motor elegido y compara las salidas completas con el catálogo tras renombrar. Antes reproduce los máximos de 12, 22 y 35 y los contrasta en 12 con las $3^{12}$ listas etiquetadas.
+
+Para el [primer recorrido](desigualdades.cpp) se definen `ENUMERAR` y `GRADO`. Los centros de longitud 11 se construyen también sin usar ese programa, se reducen por inversión y se solicita la lista completa de terminaciones a partir de las 41 218 plantillas. El [segundo](auditar.cpp) define `ENUMERAR` con el valor de la longitud. Parte desde cero, desempata hacia el centro y mantiene los dos sentidos hasta el final. Las dos ejecuciones deben reproducir las 198 particiones, las 99 clases y la [tabla de ampliaciones](../proofs/seis.md). El verificador de ampliaciones solo usa Python estándar. Las comprobaciones de Lean no requieren un compilador de C++.

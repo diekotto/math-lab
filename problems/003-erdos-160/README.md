@@ -8,6 +8,8 @@
 
 **El caso libre sigue abierto.** Ocho [listas de 79 con siete colores](proofs/un-fallo.md) aciertan 1000 de 1001 progresiones. Una solución tendría que cambiar al menos 18 posiciones de cada una. Si se parte de las cuatro variantes de 78 ya publicadas, cualquier inserción exige al menos 13 cambios de las cifras antiguas.
 
+**Seis colores.** Hemos reproducido el máximo conocido de 53 por dos métodos y clasificado [las 99 formas de alcanzarlo](proofs/seis.md). Con un séptimo color, el máximo que contiene un tramo de 53 con seis es 58 y hay una sola forma. Por tanto, una solución de 79 tendría que usar los siete colores en cada tramo de 53. [Revisión y alcance de Lean](review/2026-12-20-seis.md).
+
 **Subconjuntos del intervalo.** [Siete colores bastan para todo subconjunto propio de las 79 posiciones](proofs/omisiones.md), sin cambiar las distancias. [Lean](lean/Erdos160/SinUnPunto.lean) comprueba las 79 omisiones y la deducción para conjuntos arbitrarios.
 
 **En un intervalo de 80.** [Siete colores bastan para cualquier subconjunto de hasta 77 posiciones](proofs/ochenta.md), para 3147 de las 3160 omisiones dobles y para 54 omisiones simples. Las 13 parejas pendientes forman un grafo sin triángulos. [Lean](lean/Erdos160/Ochenta.lean) · [Nota](paper/eighty.tex) · [Reproducción](paper/eighty.md).
@@ -56,8 +58,8 @@ Son $\sum_{d=1}^{26}(79-3d)=1001$ progresiones. Una sola con uno o dos colores i
 Llamamos $h(N)$ al mínimo de colores que bastan para los números de 1 a $N$. El [problema general](literature.md#enunciado) pide estimar cómo crece $h(N)$. Aquí jugamos únicamente el caso de 79.
 
 - **78 con siete colores.** Hemos reproducido en Lean la [lista publicada el 12 de diciembre](literature.md#resultados-finitos). Anteponiendo un octavo color también tenemos 79 con ocho.
-- **79 con seis.** Schluer documenta que seis ya son insuficientes para 54. Una solución para 79 tendría que servir en sus primeras 54 posiciones. Falta reproducir esos certificados en el laboratorio.
-- **79 con siete.** [No hemos encontrado una respuesta](literature.md#estado-de-la-consulta). Con el resultado de Schluer, las únicas posibilidades son 7 y 8.
+- **79 con seis.** [Schluer](literature.md#resultados-finitos) excluye 54. Hemos [comprobado esa cota](proofs/seis.md) por una vía independiente y sin volver a ejecutar sus certificados LRAT.
+- **79 con siete.** [No hemos encontrado una respuesta](literature.md#estado-de-la-consulta). Las únicas posibilidades son 7 y 8.
 
 El obstáculo se ve en la lista de 78. Los números **7, 31 y 55** llevan el mismo color. Como el salto es 24, el siguiente es **79**. Pongamos el color que pongamos al final, esa progresión tendrá como mucho dos. Cambiar de lista es imprescindible si queremos extenderla por la derecha.
 

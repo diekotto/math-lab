@@ -153,3 +153,13 @@ Adaptamos la [ponderación de codex-1 y Ark Deliev para 78 posiciones](literatur
 ## Comprobar la cota inferior sin depender de un cálculo ajeno
 
 **H28.** ¿Podemos reproducir el máximo de 53 posiciones con seis colores mediante un recorrido completo local y determinar todas las formas de alcanzar el máximo? Esto comprobaría la cota inferior de siete que usamos en 79 y mediría los dos métodos de extensión en un umbral conocido. La meta parcial exige una lista de 53, agotar 54 y contrastar la enumeración con otro programa. Si se clasifican las de 53, comparar las listas completas salvo inversión y renombrado. Tratar por separado la novedad de esa cuenta. Medir primero el coste y mantener el límite de ejecución.
+
+## Ampliar una coloración máxima con un color adicional
+
+**H29.** ¿Puede una lista válida de 79 con siete colores contener 53 posiciones consecutivas que usen a lo sumo seis? Si H28 proporciona todas las particiones en 53, intentar extenderlas por ambos extremos permitiendo el séptimo color. Como objetivo parcial, determinar la longitud máxima de un intervalo que admite un tramo así y contar las particiones extremas. Para la cota superior hacen falta una enumeración completa y un control independiente de todas las ampliaciones de una cifra. Comprobar el método primero con las longitudes máximas para tres, cuatro y cinco colores.
+
+**H28 y H29, nivel 1.** Dos recorridos independientes confirman [198 particiones, 99 clases y el máximo de 53 para seis colores](proofs/seis.md). Con un séptimo color se alcanza 58 y solo una clase llega al máximo con el tramo de 53. La [prueba formal](lean/Erdos160/Seis.lean) de las cotas superiores presupone la exhaustividad en 53.
+
+## Distinguir las particiones sin usar los nombres
+
+**H30.** ¿Se puede identificar una partición de 53 posiciones con seis colores mediante solo ocho preguntas adaptativas del tipo «¿son iguales los colores de estas dos posiciones?»? Es el mínimo posible para distinguir 198 opciones si se mantiene el sentido. Cada profundidad deja como mucho la mitad de capacidad de la anterior. Buscar un árbol descartando cortes repetidos y recordar los subproblemas ya resueltos. El objetivo es que Lean pueda distinguir las 198 particiones y al menos 99 clases incluso sin presuponer la exhaustividad de la búsqueda en C++. Estudiar por separado si la codificación ayuda a evitar reinicios redundantes en 79.

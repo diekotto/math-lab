@@ -98,7 +98,7 @@ struct Rellenar {
         }
         if (pos<0) {
             for (int i=0; i<n; ++i) resultado+='0'+countr_zero(s.dom[i]);
-#if defined(REPARTOS_77) || defined(PARIDAD_76)
+#if defined(REPARTOS_77) || defined(PARIDAD_76) || defined(ENUMERAR)
             cout<<resultado<<'\n';
             resultado.clear();
             return false; // Enumerar también las otras ramas.
@@ -176,7 +176,7 @@ int main(int argc, char **argv) {
 #endif
     }
     assert(cin.eof() && casos>0);
-#if defined(REPARTOS_77) || defined(PARIDAD_76)
+#if defined(REPARTOS_77) || defined(PARIDAD_76) || defined(ENUMERAR)
     cerr<<casos<<" plantillas, "<<e.nodos<<" nodos"<<endl;
 #elif !defined(TEST)
     cout<<casos<<" plantillas sin solución, "<<e.nodos<<" nodos"<<endl;

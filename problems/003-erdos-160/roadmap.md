@@ -67,7 +67,9 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Comprobar todas las omisiones triples de 80](proofs/ochenta.md), 3147 parejas y 54 puntos sueltos. [Prueba formal](lean/Erdos160/Ochenta.lean) y [control por extremos y por paso](experiments/ochenta.mjs).
 - [x] 2026-12-20 · [Evitar centros repetidos y buscar restricciones nuevas](journal.md#20-de-diciembre-de-2026--de-79-a-80-y-vuelta).
 - [x] 2026-12-20 · [Subir a 506 la garantía de subfamilias](review/2026-12-20-506.md) y [comprobar en Lean la exigencia de al menos 507](lean/Erdos160/Obstruccion.lean).
-- [ ] **Siguiente jugada** · [Comprobar independientemente la cota inferior de siete y el máximo para seis](hypotheses.md#comprobar-la-cota-inferior-sin-depender-de-un-cálculo-ajeno). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-20 · [Clasificar las 99 formas de alcanzar 53 con seis colores](proofs/seis.md) y comprobar independientemente la cota inferior. [Contraste de las enumeraciones](review/2026-12-20-seis.md).
+- [x] 2026-12-20 · [Probar el máximo de 58 con un tramo de 53 de seis colores](lean/Erdos160/Seis.lean) y la unicidad en el máximo bajo la hipótesis de cobertura.
+- [ ] **Siguiente jugada** · [Distinguir las 198 particiones en Lean con preguntas de igualdad](hypotheses.md#distinguir-las-particiones-sin-usar-los-nombres). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.
 
