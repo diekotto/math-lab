@@ -685,3 +685,9 @@ En 75 dos semillas proporcionan 31 clases nuevas. Al conservar tres clases de co
 **H73, nivel 1.** Se supera la garantía anterior para [selecciones de hasta 2486 condiciones](proofs/causas.md). Hay 32 condiciones que una obstrucción tendría que incluir. De ahí se extraen, además de las veinte progresiones fijas, diez parejas disjuntas de las que habría que elegir una o ambas. [Lean verifica el recuento y la deducción](review/2026-12-20-2486.md#alcance-formal) sin premisas de búsqueda. Dos programas coinciden y rechazan las tres manipulaciones.
 
 Se deja [una nota](paper/conditions.md) para revisión. Sigue pendiente reproducir la prueba desde su paquete. La comprobación de las posiciones solitarias continúa por separado.
+
+## 20 de diciembre de 2026 · Cuatro formas de llegar a 65
+
+**H71 y H72, nivel 1.** Se repuso un color en siete recortes donde antes había un hueco. Los máximos de esas familias van de 58 a 65. Para un tramo de 53 con un color solitario en cualquier posición, ambos recorridos dieron las mismas 1 195 625 listas. [Controles y huella](review/2026-12-20-solitarias.md). Al admitir prolongaciones con los siete colores aparecen [cuatro clases máximas en 65](proofs/solitarias.md), tres ya conocidas y una con la marca en la posición relativa 28. [Lean](lean/Erdos160/Solitarias.lean) comprueba las cuatro directamente y la cota superior con la exhaustividad como premisa.
+
+En cualquier intervalo válido de longitud al menos 66 con siete colores, todos aparecen por lo menos dos veces en cada tramo de 53. Sigue abierta la pregunta de las 79 posiciones. La comprobación siguiente mide el nuevo criterio de desempate en esa longitud. También se ensayan los ocho recortes elegidos para 71.

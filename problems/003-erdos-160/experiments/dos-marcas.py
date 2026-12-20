@@ -1,6 +1,7 @@
-"""Recortar y ampliar intervalos en que un color tiene exactamente dos posiciones."""
+"""Recortar y ampliar intervalos en que un color tiene una o dos posiciones."""
 
 import sys
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from itertools import product
 from pathlib import Path
@@ -8,8 +9,10 @@ from subprocess import run
 from tempfile import TemporaryDirectory
 
 from dobles import compilar, ejecutar
-from marca import huella
+from marca import capas, extremos, huella, huella_marca
 from seis import centros, normal, valida
+
+firma53 = '751d6abf6a2cc05209e2a0e41a6585fd0e00d73fb68f9c5e800d4879108ac67e'
 
 # Distancias, marca, longitud, inicios de los dos bloques y cuentas al ampliar.
 # Todas las posiciones empiezan en uno.
@@ -71,25 +74,26 @@ def resolver(exe, n, k, entradas):
 
 
 def control(exe):
-    for p in ('.3??...?.', '3.??.?...', '....3????', '.?3......'):
+    for p in ('.3??...?.', '3.??.?...', '....3????', '.?3......',
+              '....?????', '?........', '??..??.??'):
         n = len(p)
         ref = set()
-        for v in product('012', repeat=n-2):
+        for v in product('012', repeat=n-1-p.count('3')):
             for i, c in enumerate(p):
                 if c != '?':
                     continue
                 it = iter(v)
                 w = ''.join('3' if j == i or b == '3' else next(it) for j, b in enumerate(p))
                 if valida(w):
-                    ref.add(normal(w))
+                    ref.add(clave(w, '3'))
         palabras, _ = resolver(exe, n, 4, [p])
-        assert len(palabras) == len(ref) and set(map(normal, palabras)) == ref
+        assert len(palabras) == len(ref) and {clave(w, '3') for w in palabras} == ref
     cubrir()
 
 
-def clave(w):
+def clave(w, marca='6'):
     tabla = {}
-    return ''.join('6' if c == '6' else tabla.setdefault(c, str(len(tabla))) for c in w)
+    return ''.join(marca if c == marca else tabla.setdefault(c, str(len(tabla))) for c in w)
 
 
 def ampliar(centros):
@@ -133,6 +137,9 @@ def medir(carpeta, principal, segundo, longitud, destino):
     if segundo:
         ref = compilar(carpeta, 'auditar', '-DENUMERAR=11')
         assert sorted(map(normal, ejecutar(ref, '6').splitlines())) == bloques
+    if longitud == 53:
+        unica(carpeta, principal, segundo, bloques, destino)
+        return
     with ThreadPoolExecutor(max_workers={79: 3, 73: 4}[longitud]+int(segundo)) as pool:
         for d, h, t, n, k1, k2, cuentas in casos[longitud]:
             p = plantilla(d, h, t, n)
@@ -171,8 +178,71 @@ def medir(carpeta, principal, segundo, longitud, destino):
                     formas = por_pares(formas) if segundo else ampliar(formas)
 
 
+def unica(carpeta, principal, segundo, bloques, destino):
+    p = '.'*26+'?'*27
+    k = 13 if segundo else 12
+    exe = auditar(carpeta, 53) if segundo else principal
+
+    def calcular(j):
+        entradas = [p[:k]+w+p[k+11:] for w in bloques[j::144]]
+        return resolver(exe, 53, 7, entradas)
+
+    total, palabras = 0, []
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for j, (parte, num) in enumerate(pool.map(calcular, range(144)), 1):
+            assert all(len(w) == 53 and w.count('6') == 1 and w.index('6') >= 26 for w in parte)
+            palabras.extend(map(clave, parte))
+            total += num
+            if j % 12 == 0:
+                print(j, total, len(palabras), flush=True)
+    palabras.sort()
+    assert all(a != b for a, b in zip(palabras, palabras[1:]))
+    assert len(palabras) == 1195625
+    assert huella(palabras) == firma53
+    assert huella(w for w in palabras if w[35] == '6') == huella_marca
+    print(firma53, flush=True)
+    if destino:
+        ruta = Path(destino)/'unica53.txt'
+        texto = ''.join(w+'\n' for w in palabras)
+        if ruta.exists():
+            assert ruta.read_text() == texto
+        else:
+            ruta.write_text(texto)
+
+
+def liberar53(carpeta):
+    texto = (Path(carpeta)/'unica53.txt').read_text()
+    inicial = texto.split()
+    assert huella(inicial) == firma53
+    assert huella(w for w in inicial if w[35] == '6') == huella_marca
+    centrales = [w for w in inicial if w[26] == '6']
+    assert len(centrales) == 108636 and sum(w == clave(w[::-1]) for w in centrales) == 50
+    minimos = Counter(min(w.count(c) for c in '012345') for w in inicial)
+    assert minimos == {4: 2, 5: 510, 6: 38508, 7: 527334, 8: 629271}
+    for w in inicial:
+        if any(w.count(c) == 4 for c in '012345'):
+            assert valida(w) and w[31] == '6' and w[16]+w[17]+w[24]+w[30] == '5555'
+            print(w, flush=True)
+    cuentas = [1141332, 1502405, 1380214, 827387, 461721, 172327, 64562,
+               23999, 7551, 2460, 635, 103, 4]
+    for n, (grupo, total) in enumerate(zip(capas(inicial, '0123456'), cuentas, strict=True), 53):
+        assert len(grupo) == total
+        print(n, total, flush=True)
+    assert all(valida(w) and any(w[i:i+53].count(c) == 1 for c in set(w) for i in range(13))
+               for w in grupo)
+    with TemporaryDirectory() as tmp:
+        exe = compilar(tmp, 'recortes')
+        for n, esperadas in [(65, grupo), (66, set())]:
+            r = run([exe, str(n), '7', '53', '0'], input=texto, text=True, capture_output=True, check=True)
+            assert r.stderr.startswith('1195625 entradas 1195625 tramos 1141332 clases ')
+            assert sorted(r.stdout.splitlines()) == sorted('0 '+w for w in esperadas)
+    print(*sorted(grupo), sep='\n')
+
+
 def liberar(carpeta, longitud):
-    from marca import capas, extremos
+    if longitud == 53:
+        liberar53(carpeta)
+        return
     for d, _, t, n, *resto in casos[longitud]:
         if (n, t) not in libres:
             continue
@@ -192,7 +262,7 @@ if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Ejecutar con aserciones habilitadas.')
     accion, *args = sys.argv[1:]
-    longitud = int(args.pop(0)) if args and args[0] in ('73', '79') else 79
+    longitud = int(args.pop(0)) if args and args[0] in ('53', '73', '79') else 79
     assert len(args) <= 1
     if accion == 'liberar':
         liberar(args[0], longitud)

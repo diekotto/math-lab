@@ -149,8 +149,9 @@ int main(int argc, char **argv) {
         libres.fill((1<<k)-1);
         bool posible=true;
 #ifdef DOS_MARCAS
-        assert(count(w.begin(),w.end(),'0'+k-1)==1);
+        assert(count(w.begin(),w.end(),'0'+k-1)<=1);
         marca=1u<<(k-1);
+        usados|=marca;
         for (int i=0; i<N; ++i) if (w[i]=='.') libres[i]&=~marca;
         replace(w.begin(),w.end(),'?','.');
 #endif

@@ -100,7 +100,8 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Excluir dos apariciones en cualquier tramo de 73](proofs/dos-marcas.md#de-79-a-73). [Comprobación de las nueve plantillas](review/2026-12-20-dos-marcas.md#los-cinco-recortes-adicionales-para-73).
 - [x] 2026-12-20 · [Comparar la reconstrucción de extremos con y sin estados intermedios](review/2026-12-20-recortes.md). [Ampliar la exclusión a 5349 tramos de 53](proofs/tramos.md#otras-68-clases-y-418-tramos).
 - [x] 2026-12-20 · [Subir a 2486 las condiciones y comprobar las 32 necesarias](review/2026-12-20-2486.md#alcance-formal). [Lean verifica las diez parejas disjuntas](lean/Erdos160/Universo.lean).
-- [ ] **Siguiente jugada** · [Medir la longitud máxima si un tramo de 53 tiene un color solitario](hypotheses.md#el-tramo-crítico-de-seis-colores-dentro-de-una-lista-de-siete). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-20 · [Clasificar los cuatro máximos de 65 con un color solitario en un tramo de 53](proofs/solitarias.md). [Recuentos y alcance formal](review/2026-12-20-solitarias.md).
+- [ ] **Siguiente jugada** · [Comprobar el criterio de desempate en 79 con semillas reservadas](hypotheses.md#elegir-una-posición-que-deje-más-alternativas). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 - [x] 2026-12-20 · [Clasificar las 21 parejas en todos los intervalos hasta 79](proofs/complementos.md). [Dieciocho marcas](proofs/dieciocho.md) de 69 a 75 con [prueba completa en Lean](lean/Erdos160/Dieciocho.lean).
 - [x] 2026-12-20 · [Representar grafos en subconjuntos sin colores prescritos](proofs/complejidad.md). [Controles con 63 grafos](review/2026-12-20-complejidad.md#contrastes-pequeños).
 - [x] 2026-12-20 · [Comprobar formalmente la pieza para cualquier paleta desde tres](review/2026-12-20-complejidad.md#la-pieza-en-lean).

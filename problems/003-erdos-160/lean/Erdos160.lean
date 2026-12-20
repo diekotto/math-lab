@@ -5,7 +5,7 @@ public import Erdos160.Par
 public import Erdos160.SinUnPunto
 public import Erdos160.Ochenta
 public import Erdos160.Seis
-public import Erdos160.Marca
+public import Erdos160.Solitarias
 public import Erdos160.Hueco
 public import Erdos160.Ausencias
 public import Erdos160.Fronteras

@@ -28,6 +28,9 @@ struct Estado {
 
 struct Rellenar {
     int n, k;
+#ifdef DOS_MARCAS
+    int marcas;
+#endif
     int grado[MAX]{};
     vector<array<M,2>> afecta[MAX][MAX];
     // Cada rama conserva los prefijos de las pilas que recibió de su padre.
@@ -89,7 +92,7 @@ struct Rellenar {
             }
             miembros[c][s.fijos[c]++]=i;
 #ifdef DOS_MARCAS
-            if (c==k-1 && s.fijos[c]==2) {
+            if (c==k-1 && s.fijos[c]==marcas) {
                 for (int j=0; j<n; ++j)
                     if (j!=i && j!=miembros[c][0] && !quitar(j,x)) return false;
             }
@@ -103,6 +106,10 @@ struct Rellenar {
         if (!propagar(s,inicio)) return false;
         int pos=-1, mejor=COLORES+1;
         unsigned usados=0;
+#ifdef DOS_MARCAS
+        // La marca no es intercambiable con los colores ordinarios aún sin usar.
+        usados=1u<<(k-1);
+#endif
         for (int i=0; i<n; ++i) {
             int t=popcount(s.dom[i]);
             if (t==1) { usados|=s.dom[i]; continue; }
@@ -119,7 +126,7 @@ struct Rellenar {
         }
         if (pos<0) {
 #ifdef DOS_MARCAS
-            if (s.fijos[k-1]!=2) return false;
+            if (s.fijos[k-1]!=marcas) return false;
 #endif
             for (int i=0; i<n; ++i) resultado+='0'+countr_zero(s.dom[i]);
 #if defined(REPARTOS_77) || defined(PARIDAD_76) || defined(ENUMERAR)
@@ -158,7 +165,12 @@ struct Rellenar {
 #else
         unsigned permitidos=(1u<<k)-1;
 #if defined(MARCA) || defined(DOS_MARCAS)
+#ifdef DOS_MARCAS
+        marcas=1+count(w.begin(),w.end(),char('0'+k-1));
+        assert(marcas<=2);
+#else
         assert(count(w.begin(),w.end(),char('0'+k-1))==1);
+#endif
 #ifdef OMITIR
         assert(1<=OMITIR && OMITIR<=n && w[OMITIR-1]==char('0'+k-1));
 #endif

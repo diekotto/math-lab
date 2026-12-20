@@ -1033,3 +1033,43 @@ gtimeout -k 2 128 "$tmp/recortes" 75 7 46 0 < "$tmp/records"
 gtimeout -k 2 128 "$tmp/recortes" 75 7 46 0 < "$tmp/pasos"
 gtimeout -k 2 128 "$tmp/recortes" 75 7 46 0 < "$tmp/listas79"
 ```
+
+## Un color solitario en cualquier lugar del tramo de 53
+
+Desde esta carpeta con Python 3.13.18, Apple Clang 21.0.0, C++20 y GNU timeout. Los dos recorridos emplean seis procesos y se hacen por separado. El segundo compara todo el archivo generado por el primero. Se puede invertir el orden. Un resultado incompleto no pasa las aserciones.
+
+```bash
+tmp="$(mktemp -d)"
+gtimeout -k 2 35 python3 dos-marcas.py control
+gtimeout -k 2 1700 python3 dos-marcas.py desigualdades 53 "$tmp"
+gtimeout -k 2 1700 python3 dos-marcas.py auditar 53 "$tmp"
+gtimeout -k 2 420 python3 dos-marcas.py liberar 53 "$tmp"
+```
+
+[El programa](dos-marcas.py) escribe en `unica53.txt` las 1 195 625 listas orientadas. En el fichero el 6 designa al color único y los demás nombres se asignan por primer uso, comenzando por 0. La operación `liberar` olvida la designación después de comprobar el catálogo y usa dos procedimientos para las ampliaciones. El último nivel no vacío debe contener [las cuatro listas de longitud 65](../proofs/solitarias.md#los-cuatro-ejemplos-máximos). [Controles](../review/2026-12-20-solitarias.md).
+
+Para repetir la parte formal, desde esta carpeta, ejecutar `cd ../lean` y `LEAN_NUM_THREADS=1 lake build Erdos160.Solitarias`. La exhaustividad de los catálogos se mantiene como hipótesis explícita.
+
+### Reponer el séptimo color en los siete recortes anteriores
+
+Comprobación independiente de H71, innecesaria para H72. Usar una pareja de longitud y posición de la [tabla de recortes](../review/2026-12-20-solitarias.md#las-siete-posiciones-de-h71) por ensayo, desde esta carpeta. El ejemplo corresponde al tramo de 54 con la marca en 30. El hueco se rellena con el 6 y se revisan las progresiones que vuelven a estar presentes al hacerlo. Se permite emplear cualquier color fuera del tramo.
+
+```bash
+gtimeout -k 2 1600 python3 - 54 30 <<'PY'
+import sys
+from tempfile import TemporaryDirectory
+import ausencias, fronteras, marca
+from seis import valida
+
+n, t = map(int, sys.argv[1:])
+with TemporaryDirectory() as carpeta:
+    huecos = marca.enumerar(carpeta, 'desigualdades', n, 6, t, True)
+assert marca.huella(huecos) == (ausencias.firmas | fronteras.firmas)[t]
+tocan = [f for f in marca.filas(n) if t-1 in f]
+origen = [w.replace('.', '6') for w in huecos if marca.valida(w.replace('.', '6'), tocan)]
+grupos = list(marca.capas(origen, '0123456'))
+assert set.union(*grupos) == marca.extremos(origen, '0123456')
+assert all(valida(w) for w in grupos[-1])
+print(n, t, len(origen), n+len(grupos)-1, len(grupos[-1]))
+PY
+```
