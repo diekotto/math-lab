@@ -32,3 +32,23 @@ Desde una lista válida, al añadir una cifra por la derecha basta comprobar par
 Solo 29 de las 145 listas crecen a 77. Producen exactamente las [17 clases de 77](interiores77.md). De ellas se pasa a cuatro clases de 78 y ninguna de 79. Toda ventana de 76 en 79 puede ampliarse por los extremos de esta manera. Queda probada la exclusión bajo la hipótesis indicada.
 
 [Órdenes de reproducción](../experiments/README.md#tramos-de-paso-dos) · [Origen de las listas y revisión](../journal.md#20-de-diciembre-de-2026--veintiocho-posiciones-alternas)
+
+## Otro centro de 76
+
+**Resultado independiente del cierre anterior.** Hay al menos **178** clases de listas válidas de longitud 76 con siete colores. Se han añadido 33 clases a las 145 anteriores. Para obtener las nuevas basta exigir que las posiciones 25 a 52, una vez normalizadas y con la posibilidad de invertir, den la palabra
+
+```text
+0120034035512152366214366045
+```
+
+Por ejemplo, una lista completa es
+
+```text
+0123023435256603121356461462204352205135311064066536212545040322531612440143
+```
+
+La inversión conserva el intervalo de 28 posiciones. Como contiene los siete nombres, fijar literalmente el patrón solo elige un representante de cada renombrado. En las otras 48 posiciones se permiten todos los colores. El programa de desigualdades visitó 169 nodos y el de extremos 195. Cada uno devolvió 33 palabras. Se verificaron sus 925 progresiones, se compararon las clases completas y se comprobó que ninguna figura en el catálogo $C$. Las 462 adiciones posibles de un color en un extremo fallan en 77.
+
+Por lo tanto, ninguna solución de 79 puede contener este patrón en las posiciones 25 a 52, 26 a 53, 27 a 54 o 28 a 55. En cada caso el patrón quedaría centrado en una de sus cuatro ventanas de 76 y al menos uno de los dos vecinos de la ventana estaría disponible para ampliarla. [Control reproducible](../experiments/cobertura.py).
+
+El catálogo $C$ de las primeras 145 entradas se mantiene sin cambios. Su teorema es condicional a uno de sus 736 patrones de paso dos. Las nuevas clases no invalidan esa condición. Tampoco se ha establecido que las 178 agoten los casos.

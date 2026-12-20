@@ -24,7 +24,7 @@ Desde esta carpeta, `bash paper/verify.sh` reproduce la clasificación mediante 
 
 **Simetrías afines.** El mínimo en 79 sigue siendo ocho si se exige que **alguna** aplicación afín no trivial de las posiciones módulo 79 equivalga a renombrar los colores. La [prueba asistida por ordenador](proofs/afines.md) conserva las progresiones ordinarias. Se ha comprobado por separado, fuera de Lean y de las dos notas.
 
-**Interiores.** Una solución no podría compartir con [ninguna de las 17 particiones de 77 estudiadas](proofs/interiores77.md) un solo bloque de 21 cifras, incluso con inversión y cambio de nombres. Cualquier sucesión de redistribuciones en grupos de 2 y 5 o de 3 y 4 colores se queda en el catálogo.
+**Interiores.** Una solución no podría compartir con [ninguna de las 17 particiones de 77 estudiadas](proofs/interiores77.md) un solo bloque de 21 cifras, incluso con inversión y cambio de nombres. Cualquier sucesión de redistribuciones en grupos de 2 y 5 o de 3 y 4 colores se queda en el catálogo. En 76 tenemos [al menos 178 clases](proofs/paridad76.md#otro-centro-de-76). Las 33 halladas en la [prueba de cobertura](experiments/README.md#cobertura-a-ciegas) comparten un centro y ninguna se prolonga a 77.
 
 **Ventanas.** Las [20 ventanas consecutivas de 60](proofs/ventanas60.md) de cualquier solución de 79 serían todas distintas, incluso al invertir y renombrar. La misma conclusión vale para los intervalos de 75 a 78 con su número correspondiente de ventanas. En 74 ya puede fallar.
 

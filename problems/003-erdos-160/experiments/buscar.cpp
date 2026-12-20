@@ -13,12 +13,15 @@
 
 using namespace std;
 using U = uint64_t;
-#ifdef CONTROL_78
+#if defined(COBERTURA)
+constexpr int N = COBERTURA;
+static_assert(N==53 || N==76 || N==77 || N==79);
+#elif defined(CONTROL_78)
 constexpr int N = 78;
 #else
 constexpr int N = 79;
 #endif
-constexpr int K = 7, saltos=(N-1)/3, total=saltos*N - 3*saltos*(saltos+1)/2;
+constexpr int K = N==53 ? 6 : 7, saltos=(N-1)/3, total=saltos*N - 3*saltos*(saltos+1)/2;
 using Fila = array<int, 4>;
 struct Vecinos { int b, c, d, fila; };
 vector<Fila> filas;
@@ -291,7 +294,7 @@ struct Busqueda {
                 int antes = coste(p,w[i]);
                 if (!global && antes == 0 && (i==j || !coste(puntos[j],w[j]))) continue;
                 // El bit alto de cada byte marca los costes que aún pueden empatar.
-                constexpr U altos=0x0080808080808080ULL, unos=altos>>7;
+                constexpr U altos=0x0080808080808080ULL & ((U(1)<<(8*K))-1), unos=altos>>7;
                 U candidatos=altos;
                 if (!simetria && antes+minimo < 127) {
                     if (antes+minimo < 0) continue;
@@ -378,13 +381,24 @@ int main(int argc, char **argv) {
     assert(semilla && repeticiones > 0 && pasos > 0);
     if (libre) assert(filas.size()==total-(N==79?5:3));
     else assert(omitido<0 ? filas.size()==total : filas.size()<total);
+#ifdef COBERTURA
+    assert(!longitud && !libre && columna.empty() && inicial.empty() && omitido<0);
+    U base = semilla;
+#endif
     for (int r=0; r<repeticiones; ++r) {
+#ifdef COBERTURA
+        semilla=base+U(r)*0x9E3779B97F4A7C15ULL;
+#endif
         U inicio = semilla;
         Busqueda b;
         if (longitud) b.buscar<true>(pasos,global,periodo);
         else b.buscar<false>(pasos,global,periodo);
         cout << inicio << " " << b.mejor << " " << b.lista << endl;
+#ifdef COBERTURA
+        if (!b.mejor && N==79) break;
+#else
         if (!b.mejor) break;
+#endif
     }
     if (libre) cerr << "Memoria " << huecos.aciertos << '/' << huecos.consultas << endl;
 }

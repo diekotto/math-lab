@@ -368,3 +368,22 @@ Se buscaron grupos de una pareja o de tres sin pregunta común a las tres. Una r
 ## 20 de diciembre de 2026 · Reproducción del catálogo y sus aplicaciones
 
 **H28 a H31, nivel 1.** La [nota de seis colores](paper/six.tex) quedó reproducida desde un ZIP limpio en 631,55 s. Pasaron los dos cálculos completos en C++, las dos comprobaciones de extensiones en Python, las preguntas y los dos verificadores de Lean. [Detalles y límites](review/2026-12-20-seis.md#reproducción-del-paquete). La existencia en 79 sigue abierta. Se usará el catálogo para medir la cobertura de la búsqueda a ciegas y el límite de 58 para estudiar [un posible color solitario](hypotheses.md#un-único-uso-del-séptimo-color).
+
+## 20 de diciembre de 2026 · Aprender de las 99 clases
+
+**H32.** Con semilla 531976 se hicieron 500 arranques de hasta 2500 cambios con desempate por parejas en 53 posiciones. Aparecieron cinco aciertos, cuatro distintos. Entre las 113 listas diferentes de hasta dos fallos se extrajeron 108 centros de 21 cifras. Bastaron 774 nodos de terminación exacta para recuperar 87 de las 99 clases. Acortar el centro a 17 o incluir todos los desplazamientos de 21 no mejoró ese resultado.
+
+Con semilla 534323 se ensayaron 54 combinaciones de plazo tabú, periodo, tipo de movimiento y desempate, con 1100 arranques de 2800 pasos por combinación. Solo una produjo los ocho centros de las 99 clases. Se reservó una segunda muestra de cuatro semillas con ocho configuraciones y 3000 arranques por semilla y configuración. Las siguientes son las cifras de la variante sin desempate con periodo 47 y plazo de 2 a 6 elegida tras comparar las ocho. La última muestra tampoco da una estimación imparcial de su ventaja.
+
+| Semilla | Aciertos distintos | Centros distintos | Clases al completar |
+|---:|---:|---:|---:|
+| 958471 | 17 | 753 | 99 |
+| 2872593 | 15 | 742 | 99 |
+| 5740007 | 17 | 774 | 94 |
+| 13402351 | 18 | 758 | 94 |
+
+La cobertura se comprobó ejecutando la [terminación](experiments/cobertura.py) y cotejando las particiones con el catálogo, en los 32 ensayos. Con periodo 1297, plazo de 5 a 14 y desempate por parejas, exigir un cambio en el centro de 21 al repetirlo con hasta tres fallos bajó de 51 a 21 la suma de aciertos distintos por muestra. Pasó de 94, 99, 37 y 99 clases recuperadas a 91, 91, 94 y 82. Las repeticiones se eliminan antes de completar. Forzar un movimiento para salir del centro no se adopta como regla.
+
+**76, nivel 1.** Con semilla base 763121, 2600 arranques por variante, cinco variantes y hasta 9300 cambios, un inicio con el desempate por parejas y periodo 47 dio una lista válida fuera de las 145 anteriores. Su centro de 28 cifras da [33 clases adicionales](proofs/paridad76.md#otro-centro-de-76). Dos enumeraciones coincidieron y el verificador de JavaScript confirmó las 33 listas y las 462 extensiones fallidas. El control reproducible de 53 y 76 tardó 12,18 s. Las compilaciones ordinaria, con desempate y para 78 dieron los mismos 18 resultados que antes de introducir el modo de medición, con semilla 1234567, 8301 pasos y periodo 415.
+
+**79, experimental.** Al recolocar los centros de 27 cifras visitados en 76 con hasta cinco fallos y los mínimos de hasta cuatro, se agotaron 133 669 plantillas en 10 031 140 nodos. Ninguna llegó a 79. Desde cero en 79, con semilla 790333, se probaron cuatro variantes de 6100 arranques de 11 810 pasos, 288 164 000 cambios en total. El mejor resultado, con periodo 1297 y sin desempate, volvió a fallar solo en 3, 28, 53 y 78. Los 3692 centros válidos distintos de 23 cifras guardados fallaron en 7 726 090 nodos. Recortar y completar a 76 y 77 dio 18 y cuatro clases conocidas. El siguiente paso explota la clasificación en 53 para estudiar una marca solitaria.
