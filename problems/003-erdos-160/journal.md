@@ -121,3 +121,9 @@ Ninguno de los 113 exteriores admite solución al cambiar solo la columna. Los 1
 **Formalización.** `lake build` terminó en 237,48 s con la parte de omisiones en caché. El [argumento general](lean/Erdos160/Pesos.lean) y la comprobación de cada muestra y cada carga se incluyen en `Erdos160.Pesos.subfamilias`. Los únicos axiomas indicados son `propext`, `Classical.choice` y `Quot.sound`. Falta reproducir todo desde una copia limpia y contrastar la exportación.
 
 **Límites.** Los ensayos de precios duales y los desplazamientos no dieron una lista para las 1001 filas. Para [H10](hypotheses.md#subfamilias-de-progresiones) la posición 2 admite, además de A, una lista que falla únicamente en $(2,7,12,17)$ y $(2,17,32,47)$. Persisten bloqueos para 4, 8, 9 y sus inversiones. El [antecedente de codex-1 y Ark Deliev](literature.md#quitar-posiciones) trata 78 posiciones. La prioridad de estos resultados en 79 sigue sin determinarse.
+
+## 20 de diciembre de 2026 · Nota y reproducción independiente
+
+**Nivel 1.** La [nota en inglés](paper/subsets.tex) reúne tres resultados de la revisión `a32c646`. Se verificaron los [18 archivos de prueba](paper/verify-subsets.sh) en un directorio vacío y se compararon con los incluidos en el paquete final. Lake, Lean, `leanchecker` y `con-ron` aceptaron la comprobación en 666,34 s. Se verificaron las 46 listas del PDF y los 384 representantes ponderados. [Objeciones, huellas y comandos](review/2026-12-20.md).
+
+**Estado.** Queda abierta la pregunta conjunta para 79 y pendiente la posible difusión. Sin envío, validación externa ni atribución de prioridad. Para [H6](hypotheses.md#resultados-y-objetivo-de-reflexión) se detectaron 190 ventanas válidas de longitud 78 contando repeticiones entre colecciones. Al identificar los renombrados y la inversión, todas correspondían a las cuatro variantes de progression-replay. Buscar ahora otra órbita y comprobar si se extiende.

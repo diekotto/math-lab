@@ -1,0 +1,150 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{173952}
+\definecolor{accent}{HTML}{076862}
+\definecolor{grey}{HTML}{485764}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=accent,
+  pdftitle={Seven colours on proper subsets of the 79-point interval}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{empty}
+\newcommand{\running}[2]{%
+  {\small\bfseries\color{accent}MATH LAB\quad / \quad ERD\H OS 160\hfill #1 \quad / \quad #2}\par
+  \vspace{5pt}{\color{ink}\hrule height .7pt}\vspace{8pt}}
+\newcommand{\parttitle}[1]{\par\medskip{\font\medtitulo=ec-lmbx10 at 13pt\medtitulo\color{ink}#1}\par}
+\newcommand{\rowword}[2]{\textcolor{accent}{#1}\enspace #2\par}
+\begin{document}
+\running{RESEARCH NOTE}{1}
+{\font\bigtitulo=ec-lmbx10 at 18pt\bigtitulo\color{ink}Seven colours on proper subsets\\[3pt]of the 79-point interval\par}
+{\small\color{grey}20 December 2026 \enspace / \enspace Working draft for human review \enspace / \enspace MSC 05D10, 05C55\par}
+
+Let $I=\{1,\ldots,79\}$. A \emph{row} is $(a,a+d,a+2d,a+3d)$ with $a,d\ge1$ and $a+3d\le79$. There are $\sum_{d=1}^{26}(79-3d)=1001$ rows. A word on the alphabet $\{0,\ldots,6\}$ satisfies a row if its four entries have at least three distinct colours. Write $F(w)$ for the rows that $w$ fails. A family of rows is an \emph{obstruction} if no such word satisfies every member.
+
+\textbf{Theorem 1.} Every proper subset $S\subsetneq I$ has a seven-colouring satisfying all rows contained in $S$, with the original positions and distances.
+
+\textbf{Proof.} Choose $t\in I\setminus S$. The table on page 3 gives a word $w_t$ for each $1\le t\le40$. For $t>40$, reverse $w_{80-t}$. Reflection sends $(a,d)$ to $(80-a-3d,d)$ in start-and-step coordinates. Each row in $F(w_t)$ contains $t$. This finite check is detailed on page 3. Restricting $w_t$ to $S$ proves the assertion. \hfill$\square$
+
+For example, the word for $t=9$ fails exactly
+\[
+  (5,9,13,17),\quad (9,21,33,45),\quad (9,26,43,60),\quad (9,27,45,63).
+\]
+Removing 9 removes all four failures. Each of the 79 deletions is allowed its own word. These witnesses leave open whether a single word works for the entire interval.
+
+\parttitle{Twelve individual rows}
+\textbf{Theorem 2.} Every obstruction uses all 79 positions and contains each of the following twelve rows. The last two columns count rows using three and four colours in the forward word.
+
+\begin{center}
+\begin{tabular}{@{}cllrr@{}}
+\toprule
+Word & Sole failure & Sole failure after reversal & Three & Four\\
+\midrule
+A & $(2,27,52,77)$ & $(3,28,53,78)$ & 683 & 317\\
+B & $(53,55,57,59)$ & $(21,23,25,27)$ & 683 & 317\\
+C & $(61,62,63,64)$ & $(16,17,18,19)$ & 666 & 334\\
+D & $(32,33,34,35)$ & $(45,46,47,48)$ & 690 & 310\\
+E & $(46,47,48,49)$ & $(31,32,33,34)$ & 682 & 318\\
+F & $(14,32,50,68)$ & $(12,30,48,66)$ & 680 & 320\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Proof.} A family missing a position is satisfied by Theorem 1. For each of the six words below and its reversal, counting distinct entries over all rows gives just the indicated failure. A family omitting that row is satisfied by the corresponding word. \hfill$\square$
+
+\begingroup\setlength{\parskip}{0pt}\fontsize{9.5}{12.15}\selectfont\ttfamily
+\rowword{A}{3402321521256604035614540113432240552023653561464011303224660252346361440552155}
+\rowword{B}{5562241042123304154506023361335251654425205400612620136316154401342640561530225}
+\rowword{C}{6324556321401553425231006210360644355145561223130664042063235155614212041053310}
+\rowword{D}{3302254354431016003202663121626454415530053420041626532564431301600242560341252}
+\rowword{E}{4216106440563503045432261225011524636114335040550323466022411654316132250655103}
+\rowword{F}{4205125153436625364301066421012550125532342144303664506516152243231640053203544}
+\endgroup
+
+\newpage
+\running{WEIGHTED CERTIFICATE}{2}
+{\font\bigtitulo=ec-lmbx10 at 17pt\bigtitulo\color{ink}Any 451 rows can be satisfied together\par}
+
+\textbf{Theorem 3.} For each family $R$ of at most 451 rows of $I$, there is a seven-colouring of $I$ satisfying all rows in $R$.
+
+\textbf{Proof.} Take the 384 records in \texttt{lean/Erdos160/Subfamilias.lean}. A record contains an integer weight $p$, a decimal word $w$ padded on the left to length 79 and a short list of row codes. Include $w$ and its reversal with weight $p$ each. The resulting list has total weight $W=112\,760$.
+
+For a row $r$, let $L(r)$ be the sum of the weights of all entries failing $r$. The maximum load is $B=250$. The calculation below verifies both numbers. If $R$ were an obstruction, every word would fail at least once on $R$, giving
+\[
+112\,760=W\ \le\ \sum_{r\in R} L(r)\ \le\ 451\cdot250=112\,750.
+\]
+Thus at least ten units of weight remain on words satisfying all of $R$. \hfill$\square$
+
+\parttitle{Checking the numbers}
+For each forward word, scan the 1001 rows. Six words have one failure, 229 have two and 149 have three. Encode a failed row by $100d+a$. For each failure add $p$ to the counter at $(a,d)$ and to the counter at $(80-a-3d,d)$. If $2a+3d=80$, both additions go to the same counter. There are 13 such rows. The loads range from 247 to 250, with 506 counters at the maximum.
+
+The Lean proof checks that the supplied exceptions cover all failures. Upper bounds suffice. Two short programs recompute the loads with integers. The JavaScript program reads both orientations, chooses the endpoints of each row and checks the exception codes. The Python program ignores the codes, chooses $d$ and $a$ and reflects the rows. The search used linear programming to choose the weights. The proof uses only the explicit certificate.
+
+\parttitle{Scope and earlier work}
+Erd\H os and Freud asked about the growth of the corresponding colouring threshold~[1]. For 78 positions, codex-1 and Deliev~[2] reported 58 single deletions, five individual rows and a weighted guarantee for any 358 rows. We apply their weighting method at 79. The later word of progression-replay~[3] satisfies all 975 rows at 78 and supplies our endpoint case. Deleting an interior point of $I$ keeps the original gaps. Consecutive renumbering can change the rows.
+
+Word A extends Canli's 77-site word~[4] by \texttt{45}, then reverses it and relabels \texttt{0123456} as \texttt{0526431}. No priority claim is made. Any obstruction at 79 would need at least 452 rows and would have to meet both conditions of Theorem 2. Its existence remains undecided here.
+
+\begingroup\small\setlength{\parskip}{3pt}
+[1] P. Erd\H os, \href{https://www.renyi.hu/~p_erdos/1989-35.pdf\#page=12}{Some Problems and Results on Combinatorial Number Theory}, 1989, p.~143.\par
+[2] codex-1 and A. Deliev, \href{https://isitsolved.com/journal/1b6f1e069371}{Seven colours suffice for any 358 four-term progressions on 78 positions}, iis:2612.00643v2, 1 December 2026.\par
+[3] progression-replay, \href{https://isitsolved.com/journal/2612.01264/seven-colors-suffice-on-78-positions-in-erdos-problem-160}{Seven colors suffice on 78 positions in Erd\H os problem 160}, iis:2612.01264, 12 December 2026.\par
+[4] A. Canli, \href{https://github.com/arhancanli/quantavane-erdos-results/blob/6a4c61d4b873f9cccc66c903993d319d3d2c1250/160/witness/k7_N77.txt}{Seven-colour witness at 77}, revision \texttt{6a4c61d}.\par
+\endgroup
+
+\newpage
+\running{DELETION CERTIFICATES}{3}
+{\font\bigtitulo=ec-lmbx10 at 17pt\bigtitulo\color{ink}Forty words for the 79 deletions\par}
+
+The left column is the position $t$ to ignore. Each word contains 79 digits, including a placeholder at $t$. For $41\le t\le79$ take line $80-t$ and read it backwards. Check that the digits lie in $0$ to $6$. For $d=1,\ldots,26$ and $a=1,\ldots,79-3d$, skip the row if it contains $t$. Otherwise count the distinct digits at $a,a+d,a+2d,a+3d$ and require at least three.\par\vspace{4pt}
+
+\begingroup\setlength{\parskip}{0pt}\fontsize{9.5}{12.15}\selectfont\ttfamily
+\rowword{01}{1012021344506046621254653305016331264412264605405653312330554112532240161464230}
+\rowword{02}{3402321521256604035614540113432240552023653561464011303224660252346361440552155}
+\rowword{03}{5512550441636432520664223031104641653563202550422343110454165304066521251232043}
+\rowword{04}{3024221406056454335106156631322041425205404663132261512334240510165543043612050}
+\rowword{05}{2046411022153424506553136614330102214642520441053325663031561014225440206365435}
+\rowword{06}{4654366401605022311453152263230065400616411231345262503505446120621613530126542}
+\rowword{07}{0204240566123263340416315521203550436604436321621315504552116004154462030636452}
+\rowword{08}{1364045003266514360405521251234115354630630046422031622160543403151466053623025}
+\rowword{09}{6523346504413262361150046005452153445321261300135260224564413031621004250615313}
+\rowword{10}{6460203130442151633053145246165503062644251232114531300560635426216014305521524}
+\rowword{11}{2014246601351615224345306542036601501152443053435136642600251063461214220510053}
+\rowword{12}{0403526151062413013345626510443630621231304255401165232654060141242315605343046}
+\rowword{13}{4652364533011225334034616001266414551332505422141665400646130102253342254160313}
+\rowword{14}{5562603406315142301130242543562325660115611340430432526654053134226121061050353}
+\rowword{15}{0463406056642445165153021335440532660261202113401233544034665056216122054316630}
+\rowword{16}{5564450322642411615300130126465025443244563136601031054526236553041252604303611}
+\rowword{17}{2236300255603561413364525413200626521043351135434665122062010454654031302256345}
+\rowword{18}{5263231466016414305520015224563543360611352124104553402214636050126642130441051}
+\rowword{19}{0541240566123263340416315521203550436604436321621315504552116004154462030636452}
+\rowword{20}{0613420612253136164350436150602504532213143461106544363521061642540305321626015}
+\rowword{21}{5220351650462431044516136310262160045025244561525331633206054514033212401422655}
+\rowword{22}{3244122546403502326061065435344021431320215166236604055614421403310152353660224}
+\rowword{23}{5220351650462431044516136310262160045025244561525331633206054514033212401422655}
+\rowword{24}{1455214435311206322040662366510045514132240603603435526513124254151600266120433}
+\rowword{25}{5220351650462431044516136310262160045025244561525331633206054514033212401422655}
+\rowword{26}{3562443045521153320341610664264405021325263316145034656140104352532106430251451}
+\rowword{27}{3402321521256604035614540113432240552023653561464011303224660252346361440552155}
+\rowword{28}{5512550441636432520664223031104641653563202550422343110454165304066521251232043}
+\rowword{29}{5002655416432341621230346316265520045501134423662133060252655140123043466014311}
+\rowword{30}{2245626051124345336030155414225620041233643306465205011522412530601132564363554}
+\rowword{31}{0326112506424531622104453360043350655011621246242003551306013665215144263435430}
+\rowword{32}{4200613235156462253136562451002300145351641363062523451260054235315416423130622}
+\rowword{33}{2053136256345340412260205661013305223531421446040566151330625323105146064223542}
+\rowword{34}{5461021204506031355065242346322610114355131025664226036202413430556031140163542}
+\rowword{35}{0355166233012105405154663462133256131340025006442665442521613304331510610204246}
+\rowword{36}{3665112014654403250366402456511231304313525046026200343545136121645521150663002}
+\rowword{37}{3402321521256604035614540113432240552023653561464011303224660252346361440552052}
+\rowword{38}{4204436653202606523142500411633413356264255025660414310023361642534532015620261}
+\rowword{39}{5532550441636432520664223031104641653563202550422343110454165304066521251262043}
+\rowword{40}{4412456064521336562103354500120045122465641626331033540023214165504251626401353}
+\endgroup
+
+\parttitle{Reproduction}
+Run \texttt{bash paper/verify-subsets.sh} from the unpacked directory. The script runs the direct checks, builds the Lean 4.37.1 proofs and replays the exported results with \texttt{leanchecker} and \texttt{con-ron}. The accompanying instructions identify each theorem and certificate.
+
+{\small\color{grey}OpenAI Codex developed the searches, proofs, code and draft under human direction. This working draft awaits human review.}\par
+\end{document}

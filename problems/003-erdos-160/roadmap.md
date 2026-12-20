@@ -43,7 +43,7 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Seis filas necesarias](proofs/un-fallo.md), con prueba en Lean y dos cálculos de distancia para la lista C.
 - [x] 2026-12-20 · [Reconstruir centros de 21 cifras sin omitir puntos](experiments/README.md#centros-sin-omitir-puntos) y [pasar de seis a diez filas necesarias](journal.md#20-de-diciembre-de-2026--desplazar-y-reparar).
 - [x] 2026-12-20 · [Doce filas necesarias y garantía para cualquier selección de 451](journal.md#20-de-diciembre-de-2026--subfamilias-de-progresiones). Se comprobaron las dos afirmaciones en Lean.
-- [ ] **Siguiente jugada** · [Revisar el certificado](proofs/subfamilias.md) desde una copia limpia y ensayar [H10](hypotheses.md#subfamilias-de-progresiones) en 4, 8 y 9. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [ ] **Siguiente jugada** · Buscar nuevas ventanas de 78 para [H6](hypotheses.md#resultados-y-objetivo-de-reflexión) y comprobar sus posibles extensiones. Ensayar [H10](hypotheses.md#subfamilias-de-progresiones) en 4, 8 y 9 si no aparece una solución. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.
 
@@ -51,6 +51,8 @@ Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una famil
 
 - [x] 2026-12-19 · [Equivalencia en Lean para todo tamaño y toda paleta](lean/Erdos160/Problema.lean) y [comprobación de las cuatro filas](lean/Erdos160/Restricciones.lean).
 - [x] 2026-12-19 · [Nota, revisión y reproducción desde el ZIP limpio](review/2026-12-19.md). La [prueba formal de reflexión](lean/Erdos160/Reflexion.lean) presupone la clasificación finita que se comprobó en C++.
+- [x] 2026-12-20 · [Nota de subconjuntos y reproducción desde una copia limpia](review/2026-12-20.md). Dos núcleos aceptaron las omisiones, las doce filas necesarias y las subfamilias de hasta 451.
+- [ ] Revisar con una persona la nota y su interés para un registro. [Palomar](literature.md#entrega) requiere una comparación formal del enunciado, atribución, licencia, responsables humanos y repositorio público. Sin autorización de envío.
 - [ ] Para la aportación sobre reflexión, revisar la clasificación con una persona, resolver autoría, novedad y licencia, y decidir si interesa un depósito reproducible. Cualquier envío requiere autorización expresa.
 
 - [ ] **Si encontramos una lista**, guardar las 79 cifras, verificar longitud, paleta y las 1001 progresiones sin depender del buscador. Demostrar en Lean que el verificador con índices desde cero refleja el enunciado desde uno, compilar el teorema y revisar sus axiomas. Justificar por separado la cota de seis si afirmamos el mínimo exacto.
