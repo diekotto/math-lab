@@ -433,3 +433,13 @@ Se enumeraron los recortes de 54 con hueco en 46 y de 51 con hueco en 50. Los [d
 **Siguiente comprobación.** Reproducir la nota desde una carpeta limpia. En el caso libre de 79 se están dejando dos cambios en un centro de 29 y las otras 50 posiciones sin fijar.
 
 **H35, H36 y H39, reproducción parcial del ZIP, nivel 1.** Se comprobaron los ejemplos, los mínimos calculados a partir de la tabla y los teoremas de Lean desde una [extracción limpia](review/2026-12-20-fronteras.md#reproducción-del-paquete). La nota y el archivo de reproducción son locales. Se repiten además los cálculos de exclusión a partir del código extraído.
+
+## 20 de diciembre de 2026 · Desplazar durante el recorrido
+
+**H38.** Con cuatro semillas y 2600 salidas de 2800 pasos por semilla medimos la recuperación de clases de 53. Con periodo 47 sin desempate por parejas se obtuvieron 9, 18, 16, 22 clases directas sin desplazar y 19, 18, 17, 21 desplazando un lugar al perder la mejora. Tras completar los centros de longitud 21 se pasó de 84, 99, 94, 99 a 99, 97, 97, 99. Con el desempate el efecto fue el contrario, de 99, 96, 99, 99 a 94, 25, 99, 92. [Reproducción](experiments/README.md#deslizar-el-intervalo).
+
+En 76, desde semilla 763829 con 4200 arranques de 10 000 pasos, el desplazamiento sin desempate por parejas dio un acierto. Al completar los centros válidos de las posiciones 26 a 51, con hasta cuatro fallos exteriores, se recuperaron 27 clases ya conocidas. El recorrido con desempate sin desplazar no recuperó ninguna en esta prueba. Comparar dos variantes que difieren en más de un parámetro no aísla el efecto del desplazamiento.
+
+En 79, desde semilla 793801, se hicieron 12 100 arranques de 14 800 pasos, periodo 47 y desplazamiento de una posición. El recorrido tardó 100,18 s. Las 3098 clases distintas de hasta cinco fallos se repartieron en 1, 7, 98, 659 y 2333 según el número de fallos. El caso de un solo fallo coincide con F al invertir, sustituir los colores 0123456 por 2615430 y cambiar la cifra 7 de 5 a 6. La fila afectada sigue siendo $(12,30,48,66)$.
+
+**Nivel 1 para los testigos.** En cuatro pruebas de 76 y la de 79 se recogieron centros válidos de 23 cifras, desplazados hasta dos posiciones en cada sentido alrededor de las ubicaciones centrales. Tras renombrar e invertir quedaron 47 746. Con ellos se visitaron 91 288 315 nodos al intentar llegar a 79. Tampoco se alcanzaron 78 ni 77. En 76 salieron 29 clases, [dos adicionales](proofs/paridad76.md#dos-clases-más-al-desplazar-la-lista). Provienen de un inicio de 79 con dos fallos en $(2,11,20,29)$ y $(3,18,33,48)$.

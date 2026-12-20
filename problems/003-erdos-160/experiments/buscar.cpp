@@ -266,6 +266,36 @@ struct Busqueda {
         return delta;
     }
 
+#ifdef DESLIZAR
+    void deslizar() {
+        static_assert(0 < DESLIZAR && DESLIZAR < N);
+        int salto=1+azar(DESLIZAR), a=0, b=0;
+        for (int i=0; i<salto; ++i) {
+            a+=coste(puntos[i],w[i]);
+            b+=coste(puntos[N-1-i],w[N-1-i]);
+        }
+        if (b>a || (a==b && azar(2))) reverse(w,w+N);
+        for (int i=0; i<N-salto; ++i) w[i]=w[i+salto];
+        for (int i=N-salto; i<N; ++i) {
+            U bloqueos=0;
+            for (int d=1; 3*d<=i; ++d)
+                bloqueos+=tabla[w[i-d]][w[i-2*d]][w[i-3*d]];
+            int mejores[K], n=0, minimo=N;
+            for (int c=0; c<K; ++c) {
+                int f=coste(bloqueos,c);
+                if (f<minimo) { minimo=f; n=0; }
+                if (f==minimo) mejores[n++]=c;
+            }
+            w[i]=mejores[azar(n)];
+        }
+        for (auto &v : tabu) fill_n(v,K,0);
+        copy_n(basePeso,total,peso);
+        fallos=0;
+        recalcular(false);
+        extremos();
+    }
+#endif
+
     template<bool simetria>
     void buscar(int pasos, bool global, int periodo) {
 #ifdef TRAMOS
@@ -282,7 +312,18 @@ struct Busqueda {
         if constexpr (contarPares) copy_n(basePeso,total,peso);
         recalcular(false);
         extremos();
+#ifdef DESLIZAR
+        assert(!simetria && !libre && columna.empty() && inicial.empty() && omitido<0);
+        int ultimo=0;
+#endif
         for (int t=1; t<=pasos && mejor; ++t) {
+#ifdef DESLIZAR
+            if (t-ultimo>=periodo) {
+                deslizar();
+                if (!mejor) break;
+                ultimo=t;
+            }
+#endif
             if (t%periodo == 0) recalcular(true);
             if (t%8192 == 0) recalcular(false);
             int opciones[N*K], n=0, minimo=1000, desempate=0;
@@ -323,10 +364,13 @@ struct Busqueda {
             tabu[i][w[i]] = t+plazo+azar(intervalo);
             cambiar(i,m%K);
             if (simetria && i!=espejo(i)) cambiar(espejo(i),permuta(m%K));
-#ifdef TRAMOS
+#if defined(TRAMOS) || defined(DESLIZAR)
             int anterior=mejor;
 #endif
             extremos();
+#ifdef DESLIZAR
+            if (mejor<anterior) ultimo=t;
+#endif
 #ifdef TRAMOS
             if (fallos<=4 || (mejor<anterior && mejor<=4)) {
                 string centro;

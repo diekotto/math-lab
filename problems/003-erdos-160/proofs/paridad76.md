@@ -52,3 +52,22 @@ La inversión conserva el intervalo de 28 posiciones. Como contiene los siete no
 Por lo tanto, ninguna solución de 79 puede contener este patrón en las posiciones 25 a 52, 26 a 53, 27 a 54 o 28 a 55. En cada caso el patrón quedaría centrado en una de sus cuatro ventanas de 76 y al menos uno de los dos vecinos de la ventana estaría disponible para ampliarla. [Control reproducible](../experiments/cobertura.py).
 
 El catálogo $C$ de las primeras 145 entradas se mantiene sin cambios. Su teorema es condicional a uno de sus 736 patrones de paso dos. Las nuevas clases no invalidan esa condición. Tampoco se ha establecido que las 178 agoten los casos.
+
+## Dos clases más al desplazar la lista
+
+Un recorrido libre en 79 con dos fallos dio el bloque normalizado por renombrado e inversión
+
+```text
+00120343515663166455020
+```
+
+al tomar de la posición 31 a la 53. Lo colocamos en las posiciones 27 a 49 de un intervalo de 76. Se probaron las dos orientaciones. Las otras 53 posiciones están libres. Los dos [enumeradores](../experiments/cobertura.py) recuperan estas dos clases.
+
+```text
+0120343561406012251530342644524636050116511300424332645465201663211305024134
+0120345412231662435605063110304412256224546160350063014152533246402651016324
+```
+
+Las cadenas muestran un representante de cada clase, que puede estar invertido. Las dos pasan las 925 filas y ninguna de las 28 ampliaciones por una posición funciona. Si una lista válida de 79 tuviera el bloque, en cualquier orientación y con cualquier renombrado, empezando en 27, 28, 29 o 30, contendría una de estas dos clases en una ventana de 76 con al menos un vecino disponible. La inversión de la lista completa añade el inicio en 31 a los excluidos.
+
+Las dos son distintas de las 178 anteriores. El total local alcanza 180 clases de longitud 76. La [reproducción](../experiments/README.md#deslizar-el-intervalo) no afirma exhaustividad fuera del patrón fijado.

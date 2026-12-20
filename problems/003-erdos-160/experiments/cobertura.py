@@ -1,5 +1,6 @@
 """Medir qué se recupera al completar una sola vez cada centro distinto."""
 
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -59,6 +60,34 @@ def nuevas76(carpeta, exacto):
     assert canon(w) in grupo and len(grupo) == 33 and len(grupo | previas) == 178
     assert all(not fallos(v) for v in grupo) and not ampliar(grupo, 7)
     print(centro, len(grupo), 'clases adicionales sin ampliación directa a 77')
+    return grupo | previas
+
+
+def desplazar(carpeta, exacto, previas):
+    exe = compilar(carpeta, 'buscar', '-DCOBERTURA=79', '-DDESLIZAR=1')
+
+    def ensayo(semilla, errores):
+        _, b, w = ejecutar(exe, semilla, '1', '14800', '0', '47', '0', '0', '2', '5').split()
+        assert len(w) == 79 and set(w) == set('0123456') and fallos(w) == int(b) == errores
+        return w
+
+    w = ensayo('9884163804176447466', 1)
+    f = json.loads((base/'casos.json').read_text())['salto18']
+    v = f[::-1].translate(str.maketrans('0123456', '2615430'))
+    assert w == v[:6]+'6'+v[7:] and v[6] == '5'
+    assert len({w[i-1] for i in (12,30,48,66)}) == 2
+    z = ensayo('14162871085033128665', 2)
+    centro = canon(z[30:53])
+    t = ''.join('.'*26+u+'.'*27+'\n' for u in (centro, centro[::-1]))
+    grupo = set(map(canon, ejecutar(exacto, '76', '7', entrada=t).splitlines()))
+    patron = Path(carpeta)/'plantilla'
+    patron.write_text(t)
+    segundo = compilar(carpeta, 'independiente', '-DPARIDAD_76')
+    assert grupo == set(map(canon, ejecutar(segundo, patron).splitlines()))
+    assert len(grupo) == 2 and len(grupo | previas) == 180
+    assert all(len(u) == 76 and not fallos(u) for u in grupo) and not ampliar(grupo, 7)
+    print(centro, 'dos clases más en 76 sin ampliación directa a 77')
+    print(*sorted(grupo), sep='\n')
 
 
 if __name__ == '__main__':
@@ -72,4 +101,5 @@ if __name__ == '__main__':
         referencia = set(map(canon, catalogo()))
         for semilla, valores in datos.items():
             assert medir(buscador, exacto, semilla, referencia) == valores
-        nuevas76(carpeta, exacto)
+        previas = nuevas76(carpeta, exacto)
+        desplazar(carpeta, exacto, previas)

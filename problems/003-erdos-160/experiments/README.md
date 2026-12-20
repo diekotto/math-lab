@@ -614,3 +614,20 @@ gtimeout -k 2 900 python3 experiments/fronteras.py auditar
 ```
 
 En cada recorrido se comprueban tres casos positivos y 29 negativos con tres, cuatro y cinco colores. A continuación se resuelven dos casos con seis colores, cada uno en un trabajador independiente. [Prueba](../proofs/fronteras.md) · [Auditoría](../review/2026-12-20-fronteras.md).
+
+## Deslizar el intervalo
+
+En [buscar.cpp](buscar.cpp), `-DDESLIZAR=1` mueve una posición la lista tras un periodo sin mejorar el mínimo. Se retira el extremo con más fallos y se desempata al azar. Al otro lado se elige un color que deje el mínimo posible de filas incorrectas entre las recién añadidas. Se reinician los pesos y la prohibición temporal de movimientos, y se reconstruyen todos los costes. El modo se usa en intervalos completos sin posiciones fijas.
+
+Desde la carpeta del problema, estas órdenes reproducen los dos recorridos de interés en 79.
+
+```bash
+c++ -std=c++20 -O3 -DCOBERTURA=79 -DDESLIZAR=1 experiments/buscar.cpp -o /tmp/erdos160-deslizar
+/tmp/erdos160-deslizar 9884163804176447466 1 14800 0 47 0 0 2 5
+/tmp/erdos160-deslizar 14162871085033128665 1 14800 0 47 0 0 2 5
+gtimeout -k 2 75 python3 experiments/cobertura.py
+```
+
+El [control](cobertura.py) reproduce ambos, compara el primer recorrido con F y calcula en 76 todas las terminaciones posibles de un patrón del segundo, en los dos sentidos, con dos programas. [Conclusiones y listas](../proofs/paridad76.md#dos-clases-más-al-desplazar-la-lista).
+
+En el contraste de 53 se utilizaron `-DCOBERTURA=53` y las semillas 539123, 3574271, 6326717, 15275257 con argumentos `2600 2800 0 47 0 0 2 5` después de la semilla. Se compararon el recorrido habitual y el desplazamiento de una posición, con y sin `-DPAREJAS`. Se retuvo una vez cada centro de las posiciones 17 a 37 de las listas de hasta dos fallos, salvo renombrado e inversión. Los aciertos se cotejaron con las 99 clases completas de 53.
