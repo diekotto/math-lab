@@ -62,4 +62,10 @@ Adaptamos la [ponderación de codex-1 y Ark Deliev para 78 posiciones](literatur
 
 **H12.** ¿Se puede reconstruir una solución si solo fijamos los colores de una progresión larga de salto dos o tres tomada de una lista con pocos fallos? Cada clase de residuos es a su vez un intervalo reindexado. Basta un fallo dentro de la parte fija para descartarla. Se ensayarán también los tramos reducidos que dejan libres algunos extremos de esa clase. Identificar los renombrados y las inversiones completas antes de reconstruir.
 
+**H12, exclusión restringida.** Los [cinco conjuntos ensayados por lista](proofs/plantillas.md#conservar-un-residuo) no pueden mantenerse en ninguna de las 445 entradas.
+
 **H10 reforzada.** Buscar una coloración de los 79 puntos con un octavo color que aparezca únicamente en el punto prescrito $t$. Así las otras tres posiciones de cada fila por $t$ contienen al menos dos colores. Cada una de esas filas prohíbe a lo sumo dos de los siete colores al reponer el punto. El objetivo parcial implica H10 y permite conservar hasta tres filas incidentes cualesquiera. Ensayar todas las reposiciones por si una resuelve H1.
+
+## Colores frecuentes
+
+**H13.** ¿Puede haber una solución en la que algún color ocupe al menos 17 posiciones? Una clase solo puede tocar cada fila en dos puntos. Hay que clasificar los conjuntos de 17 que cumplan esa condición e intentar completar los demás puntos. El [resultado previo para 78](literature.md#clases-de-un-color) deja en particular la posibilidad de una clase de 17 con ambos extremos del intervalo de 79. Se comprobará primero el recuento en 78. Si no existen soluciones, distinguir la cota puramente combinatoria sobre una clase de la cota al exigir siete colores.

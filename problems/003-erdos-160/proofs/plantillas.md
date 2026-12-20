@@ -57,3 +57,24 @@ Se eligieron dos colores distintos y se conservaron todas sus posiciones. Las de
 Si se añade un punto basta restringir una hipotética solución a la ventana original para llegar a una contradicción. Como control adicional se dejaron libres las posiciones restantes y el punto nuevo a la derecha, esta vez usando las dos orientaciones de cada ventana. El segundo programa descartó las 4556 plantillas de longitud 79.
 
 El resultado solo trata las posiciones de las dos clases conservadas. No excluye trabajar desde una de estas listas si se tocan seis o siete clases. Tampoco clasifica todas las listas de un fallo ni todas las soluciones de longitud 78.
+
+## Conservar un residuo
+
+Se tomaron las 113 [finalistas](../experiments/finalistas.txt), las 326 listas para [filas incidentes](../experiments/incidencias.txt) y los seis [casos de un fallo](../experiments/casos.json). Son 445 entradas antes de identificar repeticiones.
+
+**Resultado restringido.** Una solución de 79 tendría que diferir, incluso tras renombrar los colores, de cada lista de esta colección en cada uno de los siguientes cinco conjuntos por separado.
+
+- Las posiciones impares entre 15 y 65, ambas incluidas.
+- Las posiciones pares entre 16 y 64, ambas incluidas.
+- Cada una de las tres clases de residuos módulo tres, sin recortar.
+
+En los dos primeros conjuntos se han dejado libres los siete primeros y los siete últimos términos de cada paridad. Si se fijan las cifras de un conjunto, solo entre 25 y 27 posiciones quedan decididas de antemano. Se permiten todos los colores en las restantes.
+
+**Cobertura.** Un fallo dentro del conjunto fijado descarta la plantilla, pues la reindexación de una progresión preserva todas sus subprogresiones. El [generador](../experiments/fases.py) elimina esos casos y normaliza los nombres por orden de aparición. La inversión se aplica a la plantilla entera. Se obtiene la misma pregunta de existencia porque cualquier renombrado se prolonga a una permutación de los siete colores y la inversión intercambia las soluciones. La prueba no restringe cuántas veces aparece un color.
+
+| Salto | Plantillas distintas tras los filtros | Nodos del primer programa | Completables en ambos programas |
+|---:|---:|---:|---:|
+| 2 | 445 | 87 902 099 | 0 |
+| 3 | 718 | 26 263 335 | 0 |
+
+Se usaron los mismos dos recorridos exactos descritos al principio de esta página. [Reproducción](../experiments/README.md#residuos-de-salto-dos-y-tres). La conclusión solo se aplica a esas entradas. Que dos conjuntos se crucen impide sumar los cinco desacuerdos como si fueran posiciones distintas.

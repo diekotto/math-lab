@@ -301,3 +301,22 @@ python3 experiments/afines.py "$dir/afines.txt" "$dir/contrastar-afines.txt"
 [El controlador](afines.py) escribe por línea el número de posiciones, el orden, el multiplicador, la traslación, la cantidad de ciclos no triviales de colores y el módulo. Para 25 controles de 7 a 13 posiciones compara las particiones con una enumeración directa de todos los colores de cada órbita. Comprueba también que las 280 instancias grandes, junto con sus inversas y conjugadas por la inversión del intervalo, cubren las 790 combinaciones de orden dos o tres en 79. Se añaden tres instancias sobre los residuos no nulos. [Reducción y podas](../proofs/afines.md).
 
 Los umbrales de 14 y 15 en los desempates eligen si empezar cerca del centro fijo o lejos de él. Lo único que cambia es el orden. Las aserciones deben estar activas tanto en Python como en C++.
+
+## Residuos de salto dos y tres
+
+Desde la carpeta del problema. Se conserva uno de los [cinco conjuntos de posiciones](../proofs/plantillas.md#conservar-un-residuo) por plantilla. El segundo parámetro de `fases.py` indica cuántos términos se liberan en cada extremo del residuo elegido. Ambos recorridos deben descartar 445 y 718 plantillas respectivamente. Una salida de 79 cifras debe verificarse de inmediato.
+
+```bash
+set -euo pipefail
+dir=$(mktemp -d)
+python3 experiments/fases.py 2 7 > "$dir/2"
+python3 experiments/fases.py 3 0 > "$dir/3"
+c++ -O3 -std=c++20 experiments/independiente.cpp -o "$dir/i"
+c++ -O3 -std=c++20 experiments/auditar.cpp -o "$dir/a"
+for salto in 2 3; do
+  gtimeout -k 2 300 "$dir/i" "$dir/$salto"
+  gtimeout -k 2 300 "$dir/a" < "$dir/$salto"
+done
+```
+
+Como control positivo se puede tomar la palabra `7` seguida de la lista publicada de 78, conservar solo los índices de uno de los conjuntos y pasar 8 como último argumento a ambos programas. Se debe obtener una palabra válida con ocho colores. Con el `7` al final y fijando todos los impares, la fila $(7,31,55,79)$ ya impide completar la plantilla.
