@@ -752,3 +752,19 @@ lake env leanexport Erdos160.Ocupacion -- Erdos160.Ocupacion.{aplicar,superior,l
 ```
 
 La formalización supone las tres exclusiones. [Revisión independiente y contadores](../review/2026-12-20-treinta.md).
+
+## Intercambiar dos cifras
+
+En el modo libre con pesos adaptativos, `-DINTERCAMBIO=1` prueba una permutación en cada empate o subida. Un entero $r>1$ en su lugar la prueba con probabilidad aproximada $1/r$ y permite medir cuánto cuesta examinar más parejas. El primer punto se toma de la misma opción de cambio individual. Para el segundo se consideran las posiciones con color distinto, sin veto temporal y con alguna fila común de tres colores. La cuenta ponderada de fallos se evalúa antes de modificar los pesos.
+
+Desde la carpeta del problema, `gtimeout -k 2 110 python3 experiments/cobertura.py` repite los controles anteriores y comprueba la mejor lista con `-DAUDITAR_INTERCAMBIO`. Para cada intercambio elegido, este modo vuelve a contar las 1001 filas alterando las dos posiciones a la vez. A continuación se muestran el caso de control y el caso de 79 con el intercambio activado.
+
+```bash
+dir=$(mktemp -d)
+c++ -std=c++20 -O3 -DCOBERTURA=53 -DIMPULSO -DINTERCAMBIO=1 experiments/buscar.cpp -o "$dir/i53"
+c++ -std=c++20 -O3 -DCOBERTURA=79 -DIMPULSO -DINTERCAMBIO=1 experiments/buscar.cpp -o "$dir/i79"
+gtimeout -k 2 60 "$dir/i53" 204553 3600 2800 0 17 0 0 2 5
+gtimeout -k 2 160 "$dir/i79" 204579 5800 11800 0 17 0 0 2 5
+```
+
+Para los controles sin intercambio omitir la opción `-DINTERCAMBIO=1` y cambiar 3600 a 6600 y 5800 a 11200. Para reproducir solo la mejor salida en 79 usar la semilla 7846849882722170015 y una repetición. [Coste, resultados y alcance](../journal.md#20-de-diciembre-de-2026--intercambiar-dos-posiciones-a-la-vez).

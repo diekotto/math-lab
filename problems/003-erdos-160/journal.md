@@ -510,3 +510,18 @@ El [control](experiments/cobertura.py) la comprueba por comienzos y pasos y por 
 **H43, nivel 1.** ¿Puede haber dos clases de suma 30? Repetimos la construcción de parejas desiguales y creamos dos recorridos para los tamaños 15 y 15. El control de siete casos pequeños reprodujo los conjuntos de la definición directa. Los dos métodos dieron los mismos 1 399 585 representantes de tamaños 16 y 14 y los mismos 1 850 303 de tamaños 15 y 15. Se incluyeron también los que omiten algún extremo. Ninguno se pudo completar con siete, comprobado por dos métodos de extensión. El recorrido independiente más largo tardó 1228,21 s de pared con dos procesos simultáneos. [Parámetros y reproducción](experiments/README.md#parejas-de-suma-treinta).
 
 **Conclusión.** Junto con la [exclusión de 17](proofs/clases.md), en cualquier solución de siete en 79 [dos nombres reúnen entre 8 y 29 posiciones](proofs/treinta.md). No se afirma que exista ni que se alcancen esos extremos. [Lean](lean/Erdos160/Ocupacion.lean) y los [dos núcleos](review/2026-12-20-treinta.md#parte-formal) comprobaron la deducción bajo las tres exclusiones externas. Pendientes la comparación de intercambios en la búsqueda libre y la clasificación de las 21 parejas forzadas. Sin gasto externo.
+
+## 20 de diciembre de 2026 · Intercambiar dos posiciones a la vez
+
+**H45, nivel 1.** Si los dos puntos están en la misma fila, intercambiar sus colores conserva el número de colores de esa fila. Cuando hay tres colores y los dos puntos tienen colores distintos, hacer los cambios por separado produce dos fallos si los otros dos puntos son iguales y uno si son distintos. Con cualquier otro número de colores, ambos cambios individuales conservan el estado de la fila. Así se restan los cargos contados de más en la suma de las dos variaciones individuales. Se comparó cada intercambio aceptado con un recuento desde cero para la mejor semilla de 79. Pasó también el [control de cobertura](experiments/README.md#intercambiar-dos-cifras) en 16,14 s.
+
+**Comparación con tiempo parecido.** Misma semilla inicial en cada longitud, 2800 pasos en 53 y 11 800 en 79. Se calibró primero en muestras distintas. En 53 contamos aciertos directos y, entre ellos, clases salvo inversión y renombrado. En 79 se cuentan clases con uno y dos fallos.
+
+| Longitud | Permutar | Inicios | Segundos | Aciertos directos | Clases válidas | Un fallo | Dos fallos |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 53 | Sí | 3600 | 5,93 | 49 | 26 | — | — |
+| 53 | No | 6600 | 5,72 | 83 | 25 | — | — |
+| 79 | Sí | 5800 | 53,63 | 0 | 0 | 1 | 2 |
+| 79 | No | 11 200 | 52,50 | 0 | 0 | 0 | 5 |
+
+Con la semilla 7846849882722170015 apareció [A](proofs/un-fallo.md) al revés y con otros nombres. La única fila mal coloreada fue $(3,28,53,78)$. La media del mejor número de fallos por inicio en 79 bajó de 5,963 a 5,648 y casi se duplicó el coste de cada inicio. La muestra no permite estimar el tiempo hasta una solución ni concluir que sea preferible permutar. No se cuenta A dos veces. El siguiente ensayo utilizará los grupos de puntos ligados por filas de tres colores.

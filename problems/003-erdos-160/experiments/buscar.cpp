@@ -297,6 +297,32 @@ struct Busqueda {
         }
     }
 
+#ifdef INTERCAMBIO
+    int intercambio(int i, int t, int &minimo) {
+        int correccion[N]{}, a=w[i];
+        // Al permutar dos puntos, las filas comunes conservan su multiconjunto de colores.
+        for (auto [b,c,d,f] : incide[i]) {
+            if (popcount(unsigned(bit(a)|bit(w[b])|bit(w[c])|bit(w[d])))!=3) continue;
+            int k=1+recargo(f);
+            correccion[b]+=k*(1+(w[c]==w[d]));
+            correccion[c]+=k*(1+(w[d]==w[b]));
+            correccion[d]+=k*(1+(w[b]==w[c]));
+        }
+        int elegidos[N], n=0;
+        U p=puntos[i]+extra[i];
+        for (int j=0; j<N; ++j) {
+            int b=w[j];
+            if (a==b || tabu[i][b]>t || tabu[j][a]>t || !correccion[j]) continue;
+            U q=puntos[j]+extra[j];
+            int delta=coste(p,b)-coste(p,a)+coste(q,a)-coste(q,b)-correccion[j];
+            if (delta>minimo) continue;
+            if (delta<minimo) { minimo=delta; n=0; }
+            elegidos[n++]=j;
+        }
+        return n ? elegidos[azar(n)] : -1;
+    }
+#endif
+
     int reflejado(int i, int j, int x) const {
         int y=permuta(x);
         U q=puntos[j]+extra[j];
@@ -409,11 +435,35 @@ struct Busqueda {
                 }
             }
             assert(n);
+            int m = opciones[azar(n)], i = m/K;
+#ifdef INTERCAMBIO
+            assert(!simetria && !libre && columna.empty() && omitido<0 && !global);
+            int j=minimo>=0 && !azar(INTERCAMBIO) ? intercambio(i,t,minimo) : -1;
+#ifdef AUDITAR_INTERCAMBIO
+            if (j>=0) {
+                int diferencia=0;
+                for (int f=0; f<total; ++f) {
+                    bool antes=mala(filas[f]);
+                    swap(w[i],w[j]);
+                    diferencia+=(mala(filas[f])-antes)*(1+recargo(f));
+                    swap(w[i],w[j]);
+                }
+                assert(diferencia==minimo);
+            }
+#endif
+#endif
 #ifdef IMPULSO
             if (minimo>0) ajustar(true);
 #endif
-            int m = opciones[azar(n)], i = m/K;
             tabu[i][w[i]] = t+plazo+azar(intervalo);
+#ifdef INTERCAMBIO
+            if (j>=0) {
+                int a=w[i];
+                tabu[j][w[j]]=t+plazo+azar(intervalo);
+                cambiar(i,w[j]);
+                cambiar(j,a);
+            } else
+#endif
             cambiar(i,m%K);
             if (simetria && i!=espejo(i)) cambiar(espejo(i),permuta(m%K));
 #if defined(TRAMOS) || defined(DESLIZAR)

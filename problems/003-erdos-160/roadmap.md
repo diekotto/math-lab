@@ -85,7 +85,8 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Forzar nueve colores con veinte marcas en 78 y 79](proofs/veinte.md). [Dos certificados LRAT, 22 construcciones y prueba de la reducción](review/2026-12-20-veinte.md).
 - [x] 2026-12-20 · [Forzar nueve colores mediante 21 progresiones](proofs/siete.md). [Prueba en Lean](lean/Erdos160/Siete.lean) y [comprobación de las 44 listas](review/2026-12-20-siete.md).
 - [x] 2026-12-20 · [Excluir la suma de 30 entre dos de los siete colores](proofs/treinta.md). [Recuentos y contraste del cálculo](review/2026-12-20-treinta.md) y [reducción formal](lean/Erdos160/Ocupacion.lean).
-- [ ] **Siguiente jugada** · En el caso libre comparar los [intercambios](hypotheses.md#permutar-dos-posiciones-en-una-lista-casi-válida) con los cambios individuales. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-20 · [Comparar intercambios y cambios individuales](journal.md#20-de-diciembre-de-2026--intercambiar-dos-posiciones-a-la-vez). Verificada la inversión de A.
+- [ ] **Siguiente jugada** · Probar [cambios conjuntos en los grupos de dos colores](hypotheses.md#mover-grupos-de-dos-colores) y comparar con el control de 53. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 - [ ] [Determinar la menor cantidad de marcas que fuerza las 21 parejas en 79](hypotheses.md#forzar-colores-por-parejas-de-lugares-libres) y separar esa pregunta del mínimo general.
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.

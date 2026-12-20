@@ -99,6 +99,16 @@ def impulso(carpeta, previas):
     print(canon(w), 'clase adicional en 76')
 
 
+def intercambio(carpeta):
+    exe = compilar(carpeta, 'buscar', '-DCOBERTURA=79', '-DIMPULSO', '-DINTERCAMBIO=1',
+                   '-DAUDITAR_INTERCAMBIO')
+    _, b, w = ejecutar(exe, '7846849882722170015', '1', '11800', '0', '17', '0', '0', '2', '5').split()
+    a = json.loads((base/'casos.json').read_text())['casi']
+    assert len(w) == 79 and set(w) == set('0123456') and fallos(w) == int(b) == 1
+    assert canon(a) == canon(w) and len({w[i-1] for i in (3, 28, 53, 78)}) == 2
+    print(w, 'inversión de A con otros nombres')
+
+
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Ejecutar con aserciones habilitadas.')
@@ -113,3 +123,4 @@ if __name__ == '__main__':
         previas = nuevas76(carpeta, exacto)
         previas = desplazar(carpeta, exacto, previas)
         impulso(carpeta, previas)
+        intercambio(carpeta)

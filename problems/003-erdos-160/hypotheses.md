@@ -263,3 +263,9 @@ Para tres, cuatro y cinco colores partir respectivamente de los intervalos de 13
 **H48, longitudes menores.** Al acortar el intervalo pueden desaparecer progresiones que prohibían tres marcas iguales. Para $n\le79$ estudiaremos el mínimo de marcas que fuerza las 21 parejas en $[1,n]$ y la menor longitud donde es posible. Una configuración ocupa desde el primer hasta el último de sus puntos, contando tanto los libres elegidos como las marcas. Hay que volver a comprobar la compatibilidad con cada intervalo en que se inserte esa configuración.
 
 **H43, nivel 1.** Se ha descartado la igualdad. [Dos colores reúnen entre 8 y 29 posiciones](proofs/treinta.md) en toda solución de siete en 79. Se incluyeron las parejas que no tocan uno o ambos extremos. La [prueba formal](lean/Erdos160/Ocupacion.lean) conserva como premisas las exclusiones en C++.
+
+**H45, nivel 1.** [Intercambiar dos puntos recuperó A al revés](journal.md#20-de-diciembre-de-2026--intercambiar-dos-posiciones-a-la-vez) con el mismo fallo reflejado. Mejoró el resultado medio por inicio a costa de tiempo. No ha dado una clase nueva con un fallo.
+
+## Mover grupos de dos colores
+
+**H49.** Si elegimos dos colores $a,b$ para redistribuir, toda fila con dos posiciones de esos colores y otras dos del mismo color exterior obliga a distinguir las dos primeras. Cuando ya son distintas, cambiar una obliga a cambiar también la otra si se conserva esa fila. Al elegir un punto de un fallo, ¿compensa invertir su componente completa en este grafo de obligaciones? Hay que comprobar además las filas con tres posiciones en $a,b$, pues en ellas se necesitan ambos colores. Comparar primero en 53 y después en 79, verificando los cambios por recuento directo. Un atasco al mantener filas ya válidas no prueba que una solución sea imposible.
