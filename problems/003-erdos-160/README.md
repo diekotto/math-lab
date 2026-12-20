@@ -40,6 +40,8 @@ La [nota sobre periodos](paper/periods.tex) se reproduce con `bash paper/verify-
 
 **Frecuencia.** Si hay una solución de siete colores, [el color más frecuente aparece entre 12 y 16 veces](proofs/clases.md). Las 118 distribuciones admisibles de 17 posiciones de un color requieren exactamente ocho colores. Dos programas comprueban la clasificación y otros dos la imposibilidad de completar con siete. [Dos colores juntos](proofs/treinta.md) reúnen **entre 8 y 29 posiciones** con siete colores. La [deducción en Lean](lean/Erdos160/Ocupacion.lean) parte de tres [exclusiones comprobadas externamente](review/2026-12-20-treinta.md). Sin límite de paleta se alcanzan [32 de cuatro maneras](proofs/parejas.md), tres con ocho colores y una que exige nueve.
 
+**Si se permiten huecos.** Para cada $k\ge3$ fijo, [decidir si bastan $k$ colores es NP-completo en conjuntos de enteros dados como entrada](proofs/complejidad.md), incluso cuando se entrega una lista válida con $k+1$. [Revisión y controles](review/2026-12-20-complejidad.md). Esta reducción no se aplica al intervalo completo.
+
 ## Cómo se juega
 
 Por ejemplo, 3, 7, 11 y 15 forman una progresión porque el salto siempre es 4.

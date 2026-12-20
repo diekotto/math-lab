@@ -281,3 +281,13 @@ Para tres, cuatro y cinco colores partir respectivamente de los intervalos de 13
 ## Conservar tres clases de un tramo
 
 **H52.** Si una solución contiene un tramo final que respeta todas las posiciones de tres colores de una palabra conocida, basta completar dejando las demás posiciones enteramente libres. Se permite reutilizar cualquiera de los siete nombres. Extraer tramos de 70 a 75 de los catálogos de la partida y ensayar ambas orientaciones. Memorizar las particiones parciales, con los nombres en orden de primera aparición. Probar también el caso de H10 con un punto de color exclusivo y conservando solo una progresión incidente concreta. En ese caso hay que comprobar por separado si la cifra se puede devolver a la paleta de siete.
+
+## Tratar de forma distinta los dos tipos de fallo
+
+**H53.** Un fallo de tipo $3+1$ sobrevive a cualquier cambio en el punto de color solitario. En uno de tipo $2+2$ hay cuatro oportunidades de introducir un tercer color. ¿Conviene encarecer las ternas o las parejas durante la búsqueda? Cambiar los pesos sin cambiar la condición de victoria. Comparar ambos sesgos en 53 y 79 desde las mismas semillas. Al evaluar los resultados se contarán siempre las filas fallidas sin pesos.
+
+## Colorear un conjunto de enteros sin prescribir nada
+
+**H54, pregunta separada.** Para cada $k\ge3$ fijo, ¿es NP-completo decidir si un conjunto finito de enteros positivos admite $k$ colores con al menos tres colores en toda progresión de cuatro términos que contenga? Intentar que siempre basten $k+1$ y que nunca basten $k-1$, y que la entrada incluya un testigo de la cota superior. El problema es distinto del de un intervalo completo. La hipótesis de que las posiciones se pueden elegir es esencial para el método.
+
+**Camino.** Construir un conjunto que obligue a que dos posiciones concretas tengan el mismo color. Insertar dos puntos entre ellas para obligar a que esos nuevos puntos difieran. Usar una copia por arista de un grafo y evitar toda progresión que cruce dos copias. Para el primer paso probar palabras sobre cuatro cifras en base siete, dejando entrar solo algunas de las que contienen un tres. Para la reducción efectiva comprobar el tamaño de los enteros, el número de progresiones por punto y cómo se obtienen los testigos. Contrastar el caso de tres colores con el intervalo de doce posiciones. La meta original en 79 sigue en pie.

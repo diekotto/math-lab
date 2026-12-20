@@ -88,6 +88,8 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Comparar intercambios y cambios individuales](journal.md#20-de-diciembre-de-2026--intercambiar-dos-posiciones-a-la-vez). Verificada la inversión de A.
 - [ ] **Siguiente jugada** · Probar [cambios conjuntos en los grupos de dos colores](hypotheses.md#mover-grupos-de-dos-colores) y comparar con el control de 53. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 - [x] 2026-12-20 · [Clasificar las 21 parejas en todos los intervalos hasta 79](proofs/complementos.md). [Dieciocho marcas](proofs/dieciocho.md) de 69 a 75 con [prueba completa en Lean](lean/Erdos160/Dieciocho.lean).
+- [x] 2026-12-20 · [Representar grafos en subconjuntos sin colores prescritos](proofs/complejidad.md). [Controles con 63 grafos](review/2026-12-20-complejidad.md#contrastes-pequeños).
+- [ ] Comprobar formalmente el argumento de las filas privadas y la reducción de grafos.
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.
 
