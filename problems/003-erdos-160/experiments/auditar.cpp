@@ -20,6 +20,9 @@ constexpr int N = 79;
 using Opciones = array<unsigned char,N>;
 vector<array<int,4>> toca[N];
 unsigned color[N];
+#ifdef DOS_MARCAS
+unsigned marca;
+#endif
 
 // Cada casilla vacía añade a lo sumo un color a los ya visibles.
 bool poner(int i, unsigned x, Opciones &libres) {
@@ -43,7 +46,11 @@ bool poner(int i, unsigned x, Opciones &libres) {
     return true;
 }
 
+#ifdef DOS_MARCAS
+bool completar(const Opciones &libres, unsigned usados, bool dos=false) {
+#else
 bool completar(const Opciones &libres, unsigned usados) {
+#endif
 #ifdef ENUMERAR
     ++nodos;
 #endif
@@ -67,6 +74,9 @@ bool completar(const Opciones &libres, unsigned usados) {
     }
 #endif
     if (mejor<0) {
+#ifdef DOS_MARCAS
+        if (!dos) return false;
+#endif
 #ifdef ENUMERAR
         for (unsigned x : color) cout << countr_zero(x);
         cout << '\n';
@@ -82,7 +92,20 @@ bool completar(const Opciones &libres, unsigned usados) {
             nuevo=true;
         }
         Opciones copia=libres;
+#ifdef DOS_MARCAS
+        if (x==marca) {
+            assert(!dos);
+            bool ok=true;
+            for (int j=0; j<N; ++j) if (!color[j] && j!=mejor) {
+                copia[j]&=~marca;
+                if (!copia[j]) ok=false;
+            }
+            if (!ok) continue;
+        }
+        if (poner(mejor,x,copia) && completar(copia,usados|x,dos || x==marca)) return true;
+#else
         if (poner(mejor,x,copia) && completar(copia,usados|x)) return true;
+#endif
         color[mejor]=0;
     }
     return false;
@@ -125,6 +148,12 @@ int main(int argc, char **argv) {
         unsigned usados=0;
         libres.fill((1<<k)-1);
         bool posible=true;
+#ifdef DOS_MARCAS
+        assert(count(w.begin(),w.end(),'0'+k-1)==1);
+        marca=1u<<(k-1);
+        for (int i=0; i<N; ++i) if (w[i]=='.') libres[i]&=~marca;
+        replace(w.begin(),w.end(),'?','.');
+#endif
         for (int i=N-1; i>=0; --i) if (w[i]!='.') {
             assert('0'<=w[i] && w[i]<'0'+k);
             unsigned x=1u<<(w[i]-'0');

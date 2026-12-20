@@ -88,6 +88,12 @@ struct Rellenar {
                 }
             }
             miembros[c][s.fijos[c]++]=i;
+#ifdef DOS_MARCAS
+            if (c==k-1 && s.fijos[c]==2) {
+                for (int j=0; j<n; ++j)
+                    if (j!=i && j!=miembros[c][0] && !quitar(j,x)) return false;
+            }
+#endif
         }
         return true;
     }
@@ -101,7 +107,9 @@ struct Rellenar {
             int t=popcount(s.dom[i]);
             if (t==1) { usados|=s.dom[i]; continue; }
             bool elegir=t<mejor;
-#ifdef GRADO
+#ifdef DOS_MARCAS
+            if (t==mejor) elegir=abs(2*i+1-n)<abs(2*pos+1-n);
+#elif defined(GRADO)
             if (t==mejor) elegir=grado[i]+3*s.n[i]>grado[pos]+3*s.n[pos];
 #endif
             if (elegir) {
@@ -110,6 +118,9 @@ struct Rellenar {
             }
         }
         if (pos<0) {
+#ifdef DOS_MARCAS
+            if (s.fijos[k-1]!=2) return false;
+#endif
             for (int i=0; i<n; ++i) resultado+='0'+countr_zero(s.dom[i]);
 #if defined(REPARTOS_77) || defined(PARIDAD_76) || defined(ENUMERAR)
             cout<<resultado<<'\n';
@@ -146,14 +157,17 @@ struct Rellenar {
         }
 #else
         unsigned permitidos=(1u<<k)-1;
-#ifdef MARCA
+#if defined(MARCA) || defined(DOS_MARCAS)
         assert(count(w.begin(),w.end(),char('0'+k-1))==1);
 #ifdef OMITIR
         assert(1<=OMITIR && OMITIR<=n && w[OMITIR-1]==char('0'+k-1));
 #endif
-        permitidos>>=1; // El último color ya tiene su única posición.
+        permitidos>>=1; // El último nombre queda reservado para las marcas.
 #endif
         for (int i=0; i<n; ++i) {
+#ifdef DOS_MARCAS
+            if (w[i]=='?') { s.dom[i]=(1u<<k)-1; continue; }
+#endif
             assert(w[i]=='.' || (w[i]>='0' && w[i]<'0'+k));
             s.dom[i]=w[i]=='.' ? permitidos : 1u<<(w[i]-'0');
         }

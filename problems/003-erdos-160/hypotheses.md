@@ -342,6 +342,8 @@ Para tres, cuatro y cinco colores partir respectivamente de los intervalos de 13
 
 **H62.** ¿Puede haber un color con solo dos apariciones en una solución de 79? Por [la clasificación de marcas aisladas](proofs/ausencias.md), todos los tramos de 59 tendrían ambas. Estarían en 21 a 59 y su distancia sería de 1 a 38. Fijada la distancia, tras invertir podemos poner el margen largo a la izquierda y recortar márgenes sobrantes. Medir con muestras de prefijos el coste de excluir las 38 distancias o hallar un recorte que sí se pueda prolongar. No contar como exclusión una distancia no agotada.
 
+**H62, nivel 1.** [Dos recuentos](review/2026-12-20-dos-marcas.md) descartan las 38 distancias. Con [la deducción en Lean](lean/Erdos160/DosMarcas.lean), se obtiene el mínimo de tres apariciones de cada color en cualquier solución de 79, sujeto a las premisas externas indicadas. Los [dos recortes con listas](proofs/dos-marcas.md#si-permitimos-repetir-el-color-fuera-del-recorte) llegan a 66 y 63 si se permite usar cualquier color a ambos lados.
+
 ## Cambiar dos posiciones a la vez
 
 **H63.** Al recorrer las componentes de H61, permitir también permutar dos posiciones o cambiar ambas por otros colores. Si una de las dos operaciones intermedias ya satisface el tope, basta la ruta de dos pasos. Comprobar si los saltos restantes permiten llegar a menos de dos fallos en una fila distinta o mejorar la cota para subfamilias.
@@ -355,3 +357,5 @@ Para tres, cuatro y cinco colores partir respectivamente de los intervalos de 13
 ## Tramos donde se alcanzan los siete colores
 
 **H65.** ¿Se mantiene el mínimo de tres apariciones de cada color en 78? Aquí hay una lista válida conocida, así que la pregunta no depende de que exista una en 79. Si hay solo dos marcas, los tramos inicial y final de 59 vuelven a obligar a que estén en ambos. Al orientar el margen más largo a la izquierda, comprobar exactamente qué parejas no cubren los recortes de H62 y reunirlas en plantillas. Probar también en tramos menores si el mismo método admite una reducción corta.
+
+**H65, ensayo en 73.** Al combinar los cuatro recortes anteriores con cinco nuevos se cubren las 990 parejas en las posiciones de 15 a 59 de una lista de 73. Se probarán las plantillas con distancia, primera marca y longitud $(1..14,45,60)$, $(4..8,33,60)$, $(14..24,28,61)$, $(22..32,24,65)$ y $(34..44,15,67)$. Los ensayos locales sugieren unos 4200 s de CPU para el primer recorrido y 6900 s para el control, con cuatro y cinco procesos respectivamente. Tope de 1700 s de reloj por ejecución. Se aceptará la restricción solo si coinciden los cálculos completos y se revisa el paso a 73.

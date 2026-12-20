@@ -633,3 +633,9 @@ El recorrido por condiciones con tope cuatro examinó 16 802 435 listas en 119,1
 **H60, nivel 1.** [Separar las cuatro ternas y las tres parejas de parejas](proofs/causas.md) permite distinguir qué hace fallar cada fila. Tras identificar las ternas repetidas quedan 6266 condiciones. Cualesquiera 2468 se pueden cumplir simultáneamente. Una obstrucción necesitaría las 28 indicadas y al menos 2469 en total. [Dos comprobaciones y controles negativos](review/2026-12-20-causas.md), [datos](experiments/causas.txt) y [Lean](lean/Erdos160/Condiciones.lean). La cota es una garantía para cualquier selección, no un máximo.
 
 El ensayo exploratorio de penalizar la condición concreta reprodujo 65 aciertos en 5100 intentos de longitud 53. En 8200 intentos de 18 200 cambios en 79, el mínimo fue dos fallos. El certificado utiliza también listas de los recorridos por componentes. Queda medir cuánto mejora la garantía para progresiones completas y terminar el contraste de H62.
+
+## 20 de diciembre de 2026 · La frecuencia de un solo color
+
+**H62, nivel 1 asistido por ordenador.** En una lista válida de 79, cada color tendría que aparecer al menos tres veces. [Los cuatro recortes](proofs/dos-marcas.md) reducen las 741 parejas de posiciones a 38 distancias. [Dos programas](review/2026-12-20-dos-marcas.md) coinciden en las listas y en los límites al prolongarlas. Tiempos de reloj de 1134,34 s y 1453,71 s. [Lean](lean/Erdos160/DosMarcas.lean) prueba la implicación bajo las coberturas indicadas. No se afirma que exista una lista válida de 79.
+
+En las dos familias con recortes realizables se obtienen [máximos exactos de 66 y 63](proofs/dos-marcas.md#si-permitimos-repetir-el-color-fuera-del-recorte) al volver a permitir cualquier cifra fuera de ellos. [Comandos](experiments/README.md#un-color-con-dos-apariciones). Para H65, averiguar si la conclusión de frecuencia mínima se mantiene en 73, donde hay listas válidas conocidas.

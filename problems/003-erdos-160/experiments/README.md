@@ -928,3 +928,24 @@ gtimeout -k 2 1430 lake build Erdos160.Condiciones
 ```
 
 **Origen de los datos.** A las listas con pocos fallos anteriores y a las de los [recorridos por cambios y desplazamientos](#cambios-y-desplazamientos) se les asignó una columna por conjunto de infracciones, incluyendo el reflejo. Una fila de la matriz por órbita de condiciones bajo inversión basta si se suman los coeficientes de la órbita en el conjunto directo y se duplica el coeficiente de las condiciones fijas. El programa lineal maximiza dos veces la suma de pesos no negativos con cada carga a lo sumo uno. Tras seleccionar las columnas activas y las de precio pequeño se incorporan las que violan el dual. Se usó HiGHS 1.16.1 con un hilo y el método de punto interior. Para el certificado se redondeó cada peso multiplicado por cien millones y se recalculó la carga máxima sin redondear las sumas. Los datos se verifican sin instalar el optimizador ni repetir el proceso exploratorio.
+
+## Un color con dos apariciones
+
+Desde esta carpeta con Python 3.13.18, Apple Clang 21.0.0, C++20 y GNU timeout. [Reducción y alcances](../proofs/dos-marcas.md) y [control de la cobertura](../review/2026-12-20-dos-marcas.md). Son ejecuciones independientes. El directorio temporal permite conservar los recortes de las dos primeras distancias para el último control.
+
+```bash
+tmp="$(mktemp -d)"
+gtimeout -k 2 35 python3 dos-marcas.py control
+gtimeout -k 2 1700 python3 dos-marcas.py desigualdades "$tmp"
+gtimeout -k 2 1700 python3 dos-marcas.py auditar "$tmp"
+gtimeout -k 2 70 python3 dos-marcas.py liberar "$tmp"
+```
+
+[El controlador](dos-marcas.py) compila los dos programas y comprueba cuatro casos pequeños por fuerza bruta. Con `desigualdades` usa tres procesos y con `auditar` cuatro. Para cada uno de los cuatro recortes distribuye las 82 101 entradas en 96 partes disjuntas por índice módulo 96. La segunda ejecución puede repetirse sin haber hecho la primera. En ambas se comprueban las huellas y se puede omitir la carpeta de salida si no se desea seguir con `liberar`. El contraste adicional permite volver a usar el séptimo color en cualquier posición añadida.
+
+Para comprobar en Lean las implicaciones de los recuentos se puede ejecutar desde el mismo lugar
+
+```bash
+cd ../lean
+LEAN_NUM_THREADS=1 gtimeout -k 2 450 lake build Erdos160.DosMarcas
+```
