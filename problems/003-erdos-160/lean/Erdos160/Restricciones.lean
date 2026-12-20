@@ -52,8 +52,27 @@ theorem cuatroNecesarias {P : Nat → Nat → Prop} (h : ¬ Admite P) :
    necesaria h otra (by decide +kernel),
    necesaria h otra.reverse (by decide +kernel)⟩
 
+def consecutiva : List Nat :=
+  [6, 3, 2, 4, 5, 5, 6, 3, 2, 1, 4, 0, 1, 5, 5, 3, 4, 2, 5, 2, 3, 1, 0, 0,
+   6, 2, 1, 0, 3, 6, 0, 6, 4, 4, 3, 5, 5, 1, 4, 5, 5, 6, 1, 2, 2, 3, 1, 3,
+   0, 6, 6, 4, 0, 4, 2, 0, 6, 3, 2, 3, 5, 1, 5, 5, 6, 1, 4, 2, 1, 2, 0, 4,
+   1, 0, 5, 3, 3, 1, 0]
+
+theorem consecutivaExacta :
+    Prueba 79 7 consecutiva (61,1) ∧
+    [pintar consecutiva 61, pintar consecutiva 62, pintar consecutiva 63,
+      pintar consecutiva 64].eraseDups.length = 2 := by decide +kernel
+
+theorem seisNecesarias {P : Nat → Nat → Prop} (h : ¬ Admite P) :
+    P 2 25 ∧ P 3 25 ∧ P 53 2 ∧ P 21 2 ∧ P 61 1 ∧ P 16 1 := by
+  obtain ⟨a,b,c,d⟩ := cuatroNecesarias h
+  exact ⟨a,b,c,d, necesaria h consecutiva consecutivaExacta.1,
+    necesaria h consecutiva.reverse (by decide +kernel)⟩
+
 #print axioms otraExacta
 #print axioms necesaria
 #print axioms cuatroNecesarias
+#print axioms consecutivaExacta
+#print axioms seisNecesarias
 
 end Erdos160

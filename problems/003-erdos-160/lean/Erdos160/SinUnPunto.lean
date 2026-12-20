@@ -10,18 +10,18 @@ def ColoreaEn (S : Nat → Prop) : Prop :=
       S a → S (a+d) → S (a+2*d) → S (a+3*d) →
       3 ≤ [c a, c (a+d), c (a+2*d), c (a+3*d)].eraseDups.length
 
-/-- Una palabra decimal de 79 cifras por posición de 1 a 40. Cero indica un caso pendiente. -/
+/-- Una palabra decimal de 79 cifras por posición de 1 a 40, con ceros iniciales implícitos. -/
 def filasSinPunto : List Nat :=
   [1012021344506046621254653305016331264412264605405653312330554112532240161464230,
    3402321521256604035614540113432240552023653561464011303224660252346361440552155,
    5512550441636432520664223031104641653563202550422343110454165304066521251232043,
    3024221406056454335106156631322041425205404663132261512334240510165543043612050,
-   0,
+   2046411022153424506553136614330102214642520441053325663031561014225440206365435,
    4654366401605022311453152263230065400616411231345262503505446120621613530126542,
    204240566123263340416315521203550436604436321621315504552116004154462030636452,
    1364045003266514360405521251234115354630630046422031622160543403151466053623025,
-   0,
-   0,
+   6523346504413262361150046005452153445321261300135260224564413031621004250615313,
+   6460203130442151633053145246165503062644251232114531300560635426216014305521524,
    2014246601351615224345306542036601501152443053435136642600251063461214220510053,
    403526151062413013345626510443630621231304255401165232654060141242315605343046,
    4652364533011225334034616001266414551332505422141665400646130102253342254160313,
@@ -78,24 +78,25 @@ theorem enParte {S : Nat → Prop} {t : Nat} {w : Nat → Nat} (fuera : ¬ S t)
     · simp only [List.mem_cons, List.not_mem_nil, or_false] at r
       rcases r with rfl | rfl | rfl | rfl <;> contradiction
 
-def faltan : List Nat := [5, 9, 10]
-abbrev CasoSinPunto (i : Nat) := min (i+1) (79-i) ∈ faltan ∨ PasaSin (i+1) (testigoSin (i+1))
-
 set_option maxHeartbeats 2000000 in
-theorem verificacionSinPunto : ∀ i ∈ List.range 79, CasoSinPunto i := by
+theorem verificacionSinPunto : ∀ i ∈ List.range 79, PasaSin (i+1) (testigoSin (i+1)) := by
   simp only [List.range_succ, List.range_zero, List.forall_mem_append,
     List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, true_and]
   repeat' first | apply And.intro | as_aux_lemma => decide +kernel
 
-theorem sinUnPunto (S : Nat → Prop) (h : ∃ t, 1 ≤ t ∧ t ≤ 79 ∧ ¬ S t ∧ min t (80-t) ∉ faltan) :
+theorem subconjuntoPropio (S : Nat → Prop) (h : ∃ t, 1 ≤ t ∧ t ≤ 79 ∧ ¬ S t) :
     ColoreaEn S := by
-  obtain ⟨t, h1, h2, fuera, cubierto⟩ := h
+  obtain ⟨t, h1, h2, fuera⟩ := h
   have r := verificacionSinPunto (t-1) (List.mem_range.mpr (by omega))
-  unfold CasoSinPunto at r
-  rw [show t-1+1 = t by omega, show 79-(t-1) = 80-t by omega] at r
-  exact enParte fuera (r.resolve_left cubierto)
+  rw [show t-1+1 = t by omega] at r
+  exact enParte fuera r
+
+theorem sinUnPunto (t : Nat) (ht : 1 ≤ t) (ht' : t ≤ 79) :
+    ColoreaEn (fun i => i ≠ t) :=
+  subconjuntoPropio _ ⟨t, ht, ht', fun hn => hn rfl⟩
 
 #print axioms enParte
 #print axioms verificacionSinPunto
+#print axioms subconjuntoPropio
 #print axioms sinUnPunto
 end Erdos160

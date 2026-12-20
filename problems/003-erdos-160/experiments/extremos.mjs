@@ -25,6 +25,8 @@ assert.deepEqual(verificar(casi), { recuento: [0, 0, 1, 683, 317], fallos: ['2,2
 assert.deepEqual(verificar(casos.otra), { recuento: [0, 0, 1, 683, 317], fallos: ['53,55,57,59'] })
 assert.deepEqual(verificar([...casi].reverse().join('')).fallos, ['3,28,53,78'])
 assert.deepEqual(verificar([...casos.otra].reverse().join('')).fallos, ['21,23,25,27'])
+assert.deepEqual(verificar(casos.consecutiva), { recuento: [0, 0, 1, 666, 334], fallos: ['61,62,63,64'] })
+assert.deepEqual(verificar([...casos.consecutiva].reverse().join('')).fallos, ['16,17,18,19'])
 assert.deepEqual(verificar(base, 77).fallos, [])
 assert.deepEqual(verificar(publicada, 78).recuento, [0, 0, 0, 679, 296])
 assert.throws(() => verificar(publicada))

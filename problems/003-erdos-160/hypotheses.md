@@ -37,4 +37,10 @@
 
 **H8, objetivo parcial.** Para cada entero $t$ entre 1 y 79, ¿hay una lista de siete colores que satisfaga todas las progresiones que evitan $t$? Se mantienen los índices originales, sin cerrar el hueco. Por inversión, bastan los 40 casos hasta el centro. Si funciona, todo subconjunto propio del intervalo admite siete colores. Se exige una lista comprobable para cada caso, con las 1001 filas examinadas directamente. Comprobar también las siete maneras de reponer el punto y parar si se obtiene una solución al objetivo original.
 
-La lista publicada de 78 resuelve los extremos. Cuando varios fallos de una lista de 79 coinciden en un punto, quitarlo da otro caso. Separar el fallo único de A o B y la posibilidad de tener varios fallos incidentes en $t$. El estado del intervalo completo no depende de que hayamos encontrado una lista para cada eliminación.
+**H8 demostrada.** La lista publicada de 78 resuelve los extremos. Cuando varios fallos de una lista de 79 coinciden en un punto, quitarlo da otro caso. [Los 40 testigos y sus inversiones](proofs/omisiones.md) cubren todos los puntos. La búsqueda de una lista común continúa.
+
+## Subfamilias de progresiones
+
+**H9, objetivo parcial.** Para el intervalo de 79, ¿podemos garantizar una coloración de siete colores para cualquier selección de 400 filas? Buscamos un entero $q\ge400$ tal que **toda familia de a lo sumo $q$ filas** sea simultáneamente satisfacible. La coloración puede depender de las filas elegidas.
+
+Adaptamos la [ponderación de codex-1 y Ark Deliev para 78 posiciones](literature.md#quitar-posiciones). Bastará una colección explícita de listas con pesos enteros positivos de suma $W$ tal que el peso de las listas que fallan una fila cualquiera sea como máximo $B$ y $qB<W$. Una búsqueda lineal puede orientar la elección de listas. El certificado se comprobará con enteros sin depender de la optimalidad del cálculo. Si una lista no falla en ninguna fila, comprobarla de inmediato para el objetivo principal.

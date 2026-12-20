@@ -4,9 +4,9 @@
 
 **¿Bastan siete colores para que cada progresión aritmética de cuatro términos entre 1 y 79 tenga al menos tres colores?** Ganamos con una lista válida o con una prueba de imposibilidad. El problema general queda fuera de esta partida.
 
-**[Caso libre en curso](../problems/003-erdos-160/roadmap.md#3-si-la-construcción-se-atasca).** Las [dos mejores listas](../problems/003-erdos-160/proofs/un-fallo.md) dejan un fallo entre 1001. La [clasificación bajo reflexión](../problems/003-erdos-160/proofs/reflexion.md) da máximo impar 71 y mínimo ocho en 79 con esa simetría. [Nota y verificación](../problems/003-erdos-160/review/2026-12-19.md) pendientes de revisión humana.
+**[Caso libre en curso](../problems/003-erdos-160/roadmap.md#3-si-la-construcción-se-atasca).** Las [tres mejores listas](../problems/003-erdos-160/proofs/un-fallo.md) dejan un fallo entre 1001. La [clasificación bajo reflexión](../problems/003-erdos-160/proofs/reflexion.md) da máximo impar 71 y mínimo ocho en 79 con esa simetría. [Nota y verificación](../problems/003-erdos-160/review/2026-12-19.md) pendientes de revisión humana.
 
-**Subconjuntos.** [Cualquier selección de 77 posiciones](../problems/003-erdos-160/proofs/omisiones.md) admite siete colores. Para 78 posiciones faltan las omisiones 5, 9, 10 y sus reflejos. Reconstruir los extremos mientras se buscan listas completas. [Hasta 30 minutos por ejecución local](../problems/003-erdos-160/journal.md#20-de-diciembre-de-2026--recorridos-exteriores), sin cuota acumulada ni AWS.
+**Subconjuntos.** [Todo subconjunto propio](../problems/003-erdos-160/proofs/omisiones.md) admite siete colores. Lean comprueba las 79 omisiones. Falta una lista común para todo el intervalo o su exclusión. [Hasta 30 minutos por ejecución local](../problems/003-erdos-160/journal.md#20-de-diciembre-de-2026--recorridos-exteriores), sin cuota acumulada ni AWS.
 
 ## En pausa · 002 · Romper todos los cuadrados
 

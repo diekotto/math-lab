@@ -6,6 +6,9 @@
 #include <cstdint>
 #include <iostream>
 #include <string>
+#ifdef TRAMOS
+#include <unordered_set>
+#endif
 #include <vector>
 
 using namespace std;
@@ -29,6 +32,9 @@ int omitido=-1;
 bool libre=false;
 Huecos huecos(N,13,K);
 string columna;
+#ifdef TRAMOS
+unordered_set<string> centros;
+#endif
 #ifdef REPLICA
 constexpr bool replica=true;
 #else
@@ -245,6 +251,10 @@ struct Busqueda {
 
     template<bool simetria>
     void buscar(int pasos, bool global, int periodo) {
+#ifdef TRAMOS
+        U origen=semilla;
+        assert(N==79 && !libre && (omitido<26 || omitido>=53));
+#endif
         for (int &c : w) c = azar(K);
         for (size_t j=0; j<columna.size(); ++j) w[13*j]=columna[j]-'0';
         for (int i=0; i<longitud; ++i) {
@@ -287,7 +297,18 @@ struct Busqueda {
             tabu[i][w[i]] = t+plazo+azar(intervalo);
             cambiar(i,m%K);
             if (simetria && i!=espejo(i)) cambiar(espejo(i),permuta(m%K));
+#ifdef TRAMOS
+            int anterior=mejor;
+#endif
             extremos();
+#ifdef TRAMOS
+            if (fallos<=4 || (mejor<anterior && mejor<=4)) {
+                string centro;
+                for (int j=26; j<53; ++j) centro+=char('0'+w[j]);
+                if (centros.insert(centro).second)
+                    cerr << centro << ' ' << origen << ' ' << t << '\n';
+            }
+#endif
         }
     }
 };

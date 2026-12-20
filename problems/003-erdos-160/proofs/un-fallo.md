@@ -1,14 +1,15 @@
-# Cuatro restricciones necesarias y dos listas bloqueadas
+# Seis restricciones necesarias y tres listas con un fallo
 
 Numeramos las posiciones del 1 al 79. Una fila es una progresión aritmética de cuatro términos con salto positivo. Falla si sus cuatro términos usan menos de tres colores.
 
-## Cuatro maneras de acertar 1000 de 1001
+## Seis maneras de acertar 1000 de 1001
 
-Estas son las dos [listas encontradas](../experiments/casos.json), leídas de izquierda a derecha.
+Estas son las tres [listas encontradas](../experiments/casos.json), leídas de izquierda a derecha.
 
 ```text
 A  3402321521256604035614540113432240552023653561464011303224660252346361440552155
 B  5562241042123304154506023361335251654425205400612620136316154401342640561530225
+C  6324556321401553425231006210360644355145561223130664042063235155614212041053310
 ```
 
 **Procedencia de A.** A es la [lista de Canli de 77](../literature.md#resultados-finitos) seguida de `45`, leída al revés y con las etiquetas `0123456` sustituidas por `0526431`, en ese orden. El [control directo](../experiments/omisiones.mjs) comprueba que, de las 49 parejas que se pueden añadir a la derecha de Canli, solo `45` deja a lo sumo un fallo. Es distinto de añadir un extremo por cada lado. El buscador recuperó así una construcción anterior dentro de A.
@@ -19,12 +20,16 @@ B  55622410421233041545060233613352516544252054006126201363161544013426405615302
 | A invertida | 3, 28, 53, 78 | 1, 1, 1, 4 | 683 | 317 |
 | B | 53, 55, 57, 59 | 1, 6, 1, 1 | 683 | 317 |
 | B invertida | 21, 23, 25, 27 | 1, 1, 6, 1 | 683 | 317 |
+| C | 61, 62, 63, 64 | 5, 1, 5, 5 | 666 | 334 |
+| C invertida | 16, 17, 18, 19 | 5, 5, 1, 5 | 666 | 334 |
 
-**Proposición.** Toda colección de filas de este intervalo que impida una coloración válida con siete colores debe contener las cuatro filas de la tabla.
+**Proposición.** Toda colección de filas de este intervalo que impida una coloración válida con siete colores debe contener las seis filas de la tabla.
 
-**Prueba.** Si falta alguna, su lista correspondiente sirve para toda la colección. Para verificar cada lista se recorren los comienzos $1\le a\le79-3d$ para $1\le d\le26$, contando los colores distintos en los cuatro términos. Invertir las posiciones mediante $i\mapsto80-i$ conserva el salto y cambia el comienzo a $80-a-3d$. El [control independiente](../experiments/extremos.mjs) comprueba las cuatro listas y el teorema [`cuatroNecesarias`](../lean/Erdos160/Restricciones.lean) verifica la proposición en Lean.
+**Prueba.** Si falta alguna, su lista correspondiente sirve para toda la colección. Para verificar cada lista se recorren los comienzos $1\le a\le79-3d$ para $1\le d\le26$, contando los colores distintos en los cuatro términos. Invertir las posiciones mediante $i\mapsto80-i$ conserva el salto y cambia el comienzo a $80-a-3d$. El [control independiente](../experiments/extremos.mjs) comprueba las seis listas y el teorema [`seisNecesarias`](../lean/Erdos160/Restricciones.lean) verifica la proposición en Lean.
 
-**Alcance.** El mínimo número de fallos es cero o uno. Si se quita cualquiera de esas cuatro filas, el mínimo baja o se mantiene en cero. Aún podría existir una lista que satisfaga todas las filas. Los ejemplos A y B no se obtienen uno de otro renombrando colores o invirtiendo el intervalo, porque sus fallos tienen saltos distintos.
+**Alcance.** El mínimo número de fallos es cero o uno. Si se quita cualquiera de esas seis filas, el mínimo baja o se mantiene en cero. Aún podría existir una lista que satisfaga todas las filas. A, B y C son inequivalentes incluso renombrando colores e invirtiendo el intervalo, porque sus fallos tienen saltos distintos.
+
+**Procedencia de C.** Se obtuvo al buscar listas que fallan en progresiones diferentes. Para reproducirla, ejecutar `buscar 9201227421644156211 1 700000 1 8191 sin 10` y cambiar las posiciones 2 y 10 por 3 y 1 respectivamente. La [lista guardada](../experiments/casos.json) se llama `consecutiva`.
 
 ## Cambiar una posición cada vez
 
@@ -46,7 +51,7 @@ La suma de los recuentos por número de fallos y la máxima distancia coinciden.
 
 ## Cuántas cifras habría que cambiar a la vez
 
-**Resultado asistido por ordenador.** Cualquier lista válida de 79 con siete colores difiere de A en al menos 18 posiciones y de B en al menos 18. El mismo límite se aplica a cada una de sus inversiones y permutaciones de colores, porque se puede aplicar la operación inversa a la presunta solución. Esta prueba admite cambios simultáneos sin limitar los fallos de ninguna lista intermedia.
+**Resultado asistido por ordenador.** Cualquier lista válida de 79 con siete colores difiere de cada una de A, B y C en al menos 18 posiciones. El mismo límite se aplica a cada una de sus inversiones y permutaciones de colores, porque se puede aplicar la operación inversa a la presunta solución. Esta prueba admite cambios simultáneos sin limitar los fallos de ninguna lista intermedia.
 
 Se parte de la palabra original. Las posiciones libres aún tienen su valor original. Las demás han recibido su valor definitivo. Un conflicto es una terna monocroma de una fila o dos parejas disjuntas de posiciones iguales en color dentro de una fila. Una fila falla si y solo si contiene un conflicto. En todo conflicto hay que cambiar al menos una posición libre.
 
@@ -60,6 +65,7 @@ Se parte de la palabra original. Las posiciones libres aún tienen su valor orig
 |---|---:|---:|
 | A | 172 148 845 | 295 372 615 |
 | B | 100 707 241 | 120 222 553 |
+| C | 166 424 251 | 228 463 285 |
 
 Los dos programas recuperan una lista válida al dañar una o dos posiciones del control de ocho colores. Las [instrucciones de reproducción](../experiments/README.md) separan los controles de los recorridos completos.
 

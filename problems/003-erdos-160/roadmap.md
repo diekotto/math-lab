@@ -39,7 +39,9 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Reutilizar los bloqueos y contrastar los descartes](experiments/README.md#exteriores-y-memoria). [Agotar los recorridos con hasta cuatro huecos bloqueados](proofs/columna.md#caminos-en-las-72-posiciones).
 - [x] 2026-12-20 · [Buscar desde cero y estimar el coste de completar la columna](experiments/README.md#buscar-con-una-columna-libre-o-un-punto-omitido). El mejor resultado en esa prueba fue de dos fallos.
 - [x] 2026-12-20 · [Colorear cualquier selección de 77 posiciones y 73 de las 79 de tamaño 78](proofs/omisiones.md). El [teorema formal](lean/Erdos160/SinUnPunto.lean) cubre los 73 casos con un punto omitido.
-- [ ] **Siguiente jugada** · Conservar tramos interiores durante la búsqueda y [reconstruir los extremos](experiments/README.md#reconstruir-los-extremos) para el intervalo completo y los tres huecos pendientes hasta inversión, 5, 9 y 10. Volver a probar los siete colores al reponer el punto. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-20 · [Completar las 79 omisiones y demostrar en Lean el caso de todo subconjunto propio](proofs/omisiones.md). Ninguna de las 553 reposiciones resuelve el caso libre.
+- [x] 2026-12-20 · [Seis filas necesarias](proofs/un-fallo.md), con prueba en Lean y dos cálculos de distancia para la lista C.
+- [ ] **Siguiente jugada** · [Reconstruir los extremos](experiments/README.md#reconstruir-los-extremos) de tramos obtenidos sin omitir puntos. Combinar las listas con pocos fallos para [garantizar cualquier selección de 400 filas](hypotheses.md#subfamilias-de-progresiones). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.
 

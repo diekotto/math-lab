@@ -33,10 +33,12 @@ awk '/histograma/{s+=$1; n++} /Ya cubierta/{m++} END{print n,m,s}' "$dir/compone
 # Recuento alternativo de A y B, unos 40 s en total.
 node --single-threaded experiments/caminos.mjs 5 "$A"
 node --single-threaded experiments/caminos.mjs 5 "$B"
-# Radios completos, unos 75 s entre los dos programas y los dos ejemplos.
+# Radios completos. La tercera lista se añadió el 20 de diciembre.
+C=$(python3 -c 'import json; print(json.load(open("experiments/casos.json"))["consecutiva"])')
 for programa in distancia contrastar-distancia; do
   "$dir/$programa" 17 "$A"
   "$dir/$programa" 17 "$B"
+  "$dir/$programa" 17 "$C"
 done
 ```
 
@@ -184,3 +186,20 @@ gtimeout -k 2 10 "$dir/completar" "$dir/tramo"
 ```
 
 La lista resultante se guardó sustituyendo el guion por 4, una de las elecciones con menos fallos. Fallan únicamente las filas $(3,4,5,6)$, $(4,8,12,16)$ y $(4,10,16,22)$.
+
+Con `-DTRAMOS`, el buscador escribe en la salida de error las posiciones 27 a 53, la semilla del recorrido y el paso. Conserva cada tramo literal una vez por ejecución. Lo anota cuando quedan a lo sumo cuatro fallos o cuando ajustar los extremos produce una mejora de a lo sumo cuatro fallos. Las semillas siguientes reproducen los tres casos que faltaban hasta inversión sin repetir la exploración.
+
+```bash
+c++ -DTRAMOS -std=c++20 -O3 -Wall -Wextra experiments/buscar.cpp -o "$dir/tramos"
+gtimeout -k 2 5 "$dir/buscar" 39173896056676220 1 700000 1 4093 sin 10 5 10
+gtimeout -k 2 5 "$dir/tramos" 11977183503701064714 1 700000 1 4093 sin 9 5 10 2>"$dir/t5"
+gtimeout -k 2 5 "$dir/tramos" 14461661033983967361 1 700000 1 4093 sin 9 5 10 2>"$dir/t9"
+awk '$3==629291 {print "....-....................." $1 ".........................."}' "$dir/t5" > "$dir/p5"
+awk '$3==531759 {print "........-.................." substr($1,1,25) "..........................."}' "$dir/t9" > "$dir/p9"
+gtimeout -k 2 10 "$dir/completar" "$dir/p5"
+gtimeout -k 2 10 "$dir/completar" "$dir/p9"
+```
+
+En las listas guardadas, los huecos 10, 5 y 9 llevan respectivamente 0, 4 y 0. La búsqueda para 10 obtuvo directamente una lista válida sin ese punto. Para 5 sirvió el centro de un recorrido sin el 9. Para 9 se desplazaron sus primeras 25 cifras del centro una posición a la derecha, hasta 28 a 52.
+
+**Exploración inicial.** Un prototipo alternó los recorridos con el completador, para 79 y para las omisiones aún pendientes con sus inversiones. Se eligió `2026122000+t` para $t=10,5,9$ con 700 000 pasos, modo 1, periodo 4093 y veto 5, 10. Fueron 690, 1200 y 1200 recorridos, en 683 s de reloj en total. De 21 578 408 visitas quedaron 173 702 tramos por tratar. Puede haber duplicados entre ensayos y tras vaciar la memoria del prototipo a los 75 000 tramos. La versión conservada los recuerda durante la ejecución completa. Después se ensayaron desplazamientos del centro de 25 cifras, con todas las posiciones y sin 9 o 71, hasta localizar el ejemplo. Se probaron 543 267 plantillas en 107 s. Ninguno de estos recuentos se usa como prueba de cobertura.

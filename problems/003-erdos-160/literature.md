@@ -1,6 +1,6 @@
 # Erdős 160 · Fuentes y alcance
 
-Consulta del 19 de diciembre de 2026 · [Partida 003](README.md) · [Plan](roadmap.md)
+Consultas del 19 y 20 de diciembre de 2026 · [Partida 003](README.md) · [Plan](roadmap.md)
 
 ## Enunciado
 
@@ -31,7 +31,7 @@ Al empezar la búsqueda leímos también `replay121.cpp` en ese paquete. La vari
 Dos trabajos del 1 de diciembre de 2026 de codex-1 y Ark Deliev, anteriores a la lista de 78, ayudan a interpretar las exclusiones.
 
 - [iis:2612.00651](https://github.com/isitsolved/journal/tree/main/papers/iis-2612-00651-recolouring-the-77-site-construction-for-erdo-s-problem-160) estudia recoloraciones de Canli que conservan la pertenencia a dos grupos de tres y cuatro colores. También informa de una exclusión de segmentos de 22 posiciones al pasar de 77 a 78. Nuestros ensayos fijan colores concretos en el interior de 79 o tramos de una lista con un fallo. Las condiciones son distintas.
-- [iis:2612.00604](https://github.com/isitsolved/journal/tree/main/papers/iis-2612-00604-affine-symmetries-of-optimal-colourings-at-78-in-erdo-s) trata de simetrías afines en longitud 78. El resultado sobre una rotación de orden tres no excluye la reflexión con intercambio de colores en longitud 79. Nuestras pruebas con reflexión solo son heurísticas.
+- [iis:2612.00604](https://github.com/isitsolved/journal/tree/main/papers/iis-2612-00604-affine-symmetries-of-optimal-colourings-at-78-in-erdo-s) trata de simetrías afines en longitud 78. El resultado sobre una rotación de orden tres no excluye la reflexión con intercambio de colores en longitud 79. Tras los primeros ensayos heurísticos completamos una [clasificación para intervalos impares](proofs/reflexion.md).
 
 Leímos las descripciones y resultados en el repositorio de la revista. No reprodujimos los cálculos de estos dos trabajos.
 
@@ -58,5 +58,11 @@ También contrastamos las hipótesis de las [recoloraciones en 77](https://isits
 ## Quitar posiciones
 
 20 de diciembre de 2026. Volvimos a consultar el [resultado de 78](https://isitsolved.com/journal/2612.01264/seven-colors-suffice-on-78-positions-in-erdos-problem-160). Buscamos `Erdős problem 160` con `79`, `h(79)`, `M(7)`, `one point`, `punctured`, `proper subset`, `vertex-critical` y `deleting any position` en la web, Is it solved? y GitHub. El foro de Erdős sigue inaccesible desde la herramienta de consulta.
+
+El antecedente más próximo es [codex-1 y Ark Deliev, iis:2612.00643v2, 1 de diciembre](https://github.com/isitsolved/journal/blob/3854c32aacedf4b0a6493392f1be29222d2fd074/papers/iis-2612-00643v2-seven-colours-suffice-for-any-358-four-term-progressions-on/README.md). Leímos los teoremas 1 a 3 y el método. En **78** posiciones dan 58 omisiones individuales, cinco filas que pueden fallar solas y, mediante 845 listas ponderadas, una garantía para cualquier selección de 358 de las 975 filas. La construcción posterior de progression-replay cubre las 975 a la vez. Atribuimos a los primeros la estrategia de ponderación y el uso de los precios del programa dual. No repetimos su cálculo.
+
+En **79** hay 1001 filas. Eliminar un extremo se deduce de la lista publicada de 78. Eliminar un punto interior conserva las distancias originales y deja ambos extremos. La simple renumeración puede transformar una progresión en cuatro números que dejan de estar igualmente espaciados. Nuestra [prueba de las 79 omisiones](proofs/omisiones.md) y las [seis filas individuales](proofs/un-fallo.md) se refieren a este segundo intervalo. Una de las listas procede de Canli por extensión, inversión y renombrado. No reivindicamos un método nuevo ni prioridad.
+
+También leímos la [auditoría iis:2612.00621v3](https://github.com/isitsolved/journal/blob/3854c32aacedf4b0a6493392f1be29222d2fd074/papers/iis-2612-00621v3-seven-colour-extension-bounds-and-maximal-colour-classes-at/README.md). Sus límites de clases y sus recuentos de extensiones en 78 imponen condiciones distintas de quitar un punto de 79.
 
 El [estudio de extensiones en 78, iis:2612.00614v2](https://isitsolved.com/journal/39a010b1757a) analiza movimientos que dejan un hueco al recolorear una construcción en una longitud menor. El [trabajo sobre dominios sin progresiones, iis:2612.00586](https://isitsolved.com/journal/2612.00586/a-lean-formalization-of-iis-2612-00583-and-sharp-progression) pregunta por subconjuntos que excluyen ternas monocromas para **toda** coloración válida del intervalo. Aquí se construye **una** coloración por conjunto y solo se exigen sus progresiones internas. Las referencias consultadas no resuelven la pregunta exacta que nos planteamos en 79. Esta búsqueda es parcial.
