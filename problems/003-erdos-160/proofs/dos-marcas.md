@@ -1,8 +1,8 @@
-# Tres apariciones de cada color en todo tramo de 73
+# Tres apariciones de cada color en todo tramo de 71
 
-**Resultado asistido por ordenador.** En toda lista de siete colores de longitud al menos 73 que da tres o más colores en cada progresión aritmética de cuatro términos y paso positivo, cada tramo de 73 contiene al menos tres veces cada color. Hay listas válidas de 78. El caso libre de 79 sigue sin decidir. Desconocemos la longitud mínima que fuerza tres apariciones.
+**Resultado asistido por ordenador.** En toda lista de siete colores de longitud al menos 71 que da tres o más colores en cada progresión aritmética de cuatro términos y paso positivo, cada tramo de 71 contiene al menos tres veces cada color. Hay listas válidas de 78. El caso libre de 79 sigue sin decidir. Desconocemos la longitud mínima que fuerza tres apariciones.
 
-Exponemos primero el cálculo para 79 y luego cómo se reutiliza para llegar a 73.
+Exponemos primero el cálculo para 79 y luego cómo se reutiliza para llegar a 73 y a 71.
 
 ## Cuatro recortes
 
@@ -82,6 +82,29 @@ En efecto, el intervalo de $p-t+1$ a $p-t+n$ contiene las dos marcas, pues $t+u\
 
 Las nueve opciones cubren las 990 parejas tras orientarlas. Esto se puede comprobar sustituyendo cada pareja en las tres desigualdades. Lean también comprueba la disyunción por aritmética entera. Un mismo par puede servir para varios recortes y basta uno. Por ejemplo, con $p=28,q=46$ tomamos la plantilla de distancia de 14 a 24, que empieza en el primer lugar de la lista. Su ampliación de longitud 63 ya es imposible. Como todas las longitudes vacías son a lo sumo 73, no puede haber exactamente dos usos del color. La posibilidad de menos usos ya estaba excluida por los tramos de 59. La restricción a un tramo conserva todas las progresiones interiores, luego el resultado vale en cualquier intervalo mayor.
 
+## De 73 a 71
+
+En una lista válida de 71 cada tramo de 53 tiene **dos apariciones de cada color** como mínimo, por el [resultado de las listas solitarias](solitarias.md). Si un color aparece solo dos veces en 71, sus posiciones $p<q$ se encuentran en la intersección de los tramos inicial y final de 53. Así
+
+$$19\le p<q\le53.$$
+
+Hay $\binom{35}{2}=595$ parejas. La inversión $(p,q)\mapsto(72-q,72-p)$ fija 17. Orientando la lista para que $p+q\ge72$ quedan 306 parejas incluidas las fijas.
+
+Un recorte de longitud $n$ y primera marca $t$ se inicia en $p-t+1$. Cabe cuando $t\le p$ y $p+n\le71+t$. La distancia $q-p$ debe pertenecer al intervalo ensayado. Si la primera longitud vacía es mayor que $n$ y a lo sumo 71, podemos ampliar el recorte por ambos lados hasta esa longitud sin volver a usar la marca. Las nueve exclusiones anteriores cubren 292 de las 306 parejas. Las otras 14 se agrupan así.
+
+| Distancia | $n$ | $t$ | Parejas originales $(p,q)$ |
+|---|---:|---:|---|
+| 32 a 33 | 71 | 20 | (20, 52), (20, 53) |
+| 26 | 71 | 23 | (23, 49) |
+| 20 a 21 | 71 | 26 | (26, 46), (26, 47) |
+| 18 | 71 | 27 | (27, 45) |
+| 12 a 13 | 71 | 30 | (30, 42), (30, 43) |
+| 8 | 71 | 32 | (32, 40) |
+| 2 a 3 | 71 | 35 | (35, 37), (35, 38) |
+| 9 a 10 | 70 | 43 | (43, 52), (43, 53), (44, 53) |
+
+En la última fila se toman las primeras 70 posiciones si $p=43$ y las últimas 70 si $p=44$. Las ocho plantillas tienen [cero listas desde el recorte inicial](../review/2026-12-20-dos-marcas.md#las-ocho-plantillas-para-71). Se descarta el caso de dos apariciones. Al restringir cualquier lista más larga a un tramo de 71 se obtiene el resultado anunciado.
+
 ## Al permitir otra aparición
 
 Si podemos volver a usar la marca por fuera, las dos plantillas nuevas no vacías se pueden extender hasta **64 y 63** respectivamente. Las cantidades por longitud son 164, 175, 67, 17, 4, 0 y 2, 3, 2, 0. Dos ejemplos máximos son
@@ -98,5 +121,7 @@ En ambos tomamos el tramo que empieza en 3. En las siguientes 60 posiciones de l
 [DosMarcas.tresEn79](../lean/Erdos160/DosMarcas.lean) deduce el resultado desde el enunciado de las progresiones. Usa las dos premisas externas de [Ausencias](../lean/Erdos160/Ausencias.lean) y la conjunción de las cuatro exclusiones de esta página. Cada exclusión se refiere a cualquier lista de la primera longitud vacía, con el recorte en cualquier posición y con cualquier nombre para el color especial. La formalización no supone que las marcas sean las dos primeras cifras de la lista ni que sus distancias estén orientadas antes de invertir.
 
 [DosMarcas.tresEn73](../lean/Erdos160/DosMarcas.lean) añade las cinco premisas de los recortes de 73 y deduce el resultado para cada tramo en cualquier lista de longitud suficiente. Ni las cuatro exclusiones iniciales ni las cinco adicionales están demostradas en Lean.
+
+[DosMarcas.tresEn71](../lean/Erdos160/DosMarcas.lean) utiliza las nueve exclusiones anteriores y las ocho de `Recortes71`. Para la reducción inicial utiliza [la hipótesis `Solitarias.Catalogo`](solitarias.md#por-qué-basta-estudiar-una-aparición). Lean comprueba que las 17 plantillas cubren las parejas orientadas y deduce el resultado de las hipótesis. Quedan fuera del núcleo las enumeraciones que establecen esas hipótesis.
 
 [Controles y alcance](../review/2026-12-20-dos-marcas.md) · [Reproducción](../experiments/README.md#un-color-con-dos-apariciones)

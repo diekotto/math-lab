@@ -1144,3 +1144,18 @@ LEAN_NUM_THREADS=1 gtimeout -k 2 1210 lake build Erdos160.Obstruccion
 ```
 
 [Resultados y tiempos](../review/2026-12-20-alternativas.md). El límite de compilación permite reconstruir la prueba de las 518 filas si procede.
+
+
+## Las ocho plantillas para 71
+
+Se necesitan las [nueve plantillas para 73](#un-color-con-dos-apariciones) y [el control del tramo de 53](../proofs/solitarias.md) como premisas. Para las ocho que faltan, ejecutar desde esta carpeta con Python 3.13 y C++20
+
+```bash
+gtimeout -k 2 35 python3 dos-marcas.py control
+gtimeout -k 2 1700 python3 dos-marcas.py desigualdades 71
+gtimeout -k 2 1700 python3 dos-marcas.py auditar 71
+cd ../lean
+LEAN_NUM_THREADS=1 gtimeout -k 2 450 lake build Erdos160.DosMarcas
+```
+
+[El controlador](dos-marcas.py) usa siete procesos para el primer recorrido y ocho para el segundo. Cada plantilla tiene 96 partes. La línea de progreso de la parte 96 da el total de nodos y de listas, seguida de otra línea con la cuenta de clases por longitud. Las plantillas nuevas se agotan de entrada, sin ampliación. [Recuentos y alcance formal](../review/2026-12-20-dos-marcas.md#las-ocho-plantillas-para-71).

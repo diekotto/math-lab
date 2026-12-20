@@ -1,6 +1,6 @@
 # Erdős 160 · Fuentes y alcance
 
-Consultas del 19 y 20 de diciembre de 2026 · [Partida 003](README.md) · [Plan](roadmap.md)
+Consultas del 19 al 21 de diciembre de 2026 · [Partida 003](README.md) · [Plan](roadmap.md)
 
 ## Enunciado
 
@@ -256,3 +256,7 @@ La comparación pertinente con [H60](#dos-apariciones-y-condiciones-elementales)
 20 de diciembre de 2026. Consultas `"Erdos" problem 160 "seven" "colours" 65 53 "twice" maximal singleton 4-term progression`, `"53" "65" "seven colors" "Erdős Problem 160" 4 terms singleton "six colors"`, `site:isitsolved.com "79" "seventh" minimum "160" arithmetic seven-colours 53 four-terms` y `site:github.com "Erdos160" "79" "seven" colours 78 singleton 53`. Se pudo acceder otra vez a la [construcción de 78](https://isitsolved.com/journal/2612.01264/seven-colors-suffice-on-78-positions-in-erdos-problem-160). Falló el enlace directo a [Erdős 160](https://www.erdosproblems.com/160). Los resultados indexados conducen al trabajo sobre [clases grandes en 78](https://isitsolved.com/journal/39a010b1757a) y a la versión que quita progresiones.
 
 El [máximo ya conocido de 53 con seis colores](#extremales-con-seis-colores) atañe a un intervalo completo. Aquí se permiten siete colores en toda la lista, se prescribe una sola aparición de alguno de ellos en un tramo y se dejan fuera del tramo tantas repeticiones como permitan las progresiones. El máximo de 59 con un color solitario en la lista completa, [H36](proofs/ausencias.md), no resuelve esta otra pregunta. No localizamos un antecedente con la misma clasificación. La ausencia de resultados en los índices revisados deja abierta la prioridad.
+
+## Tres apariciones en 71
+
+20 de diciembre de 2026. Consultas `"Erdos problem 160" "71" "three times" seven colours progressions 4-AP`, `"every interval" "seven colors" "71" Erdos 160 4-term progression multiplicity`, `site:isitsolved.com "160" "seven" "71" seven colors 4-term arithmetic progressions` y `"seven colors" "79" "Erdős" "160" 4-AP or 78`. La [lista de 78](https://isitsolved.com/journal/2612.01264/seven-colors-suffice-on-78-positions-in-erdos-problem-160) confirma que el dominio no está vacío. El [teorema 1 de iis:2612.00644](https://isitsolved.com/journal/2612.00644/sharp-seven-colour-cutoffs-of-70-and-67-for-consecutive-four) limita la longitud si un tramo de 19 usa como máximo cuatro colores. Tener un color que aparezca dos veces en 71 no da esa hipótesis de forma inmediata. No encontramos la misma [conclusión sobre todas las frecuencias](proofs/dos-marcas.md#de-73-a-71). La búsqueda no demuestra prioridad ni la optimalidad del 71.

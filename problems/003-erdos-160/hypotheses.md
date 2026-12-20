@@ -412,6 +412,8 @@ En la muestra de 128 bloques con comienzo en 13 se proyectan unos 4330 y 5660 se
 
 **H74.** Si H72 da dos apariciones en todo tramo de 53 desde longitud 66, ¿cuánto se puede acortar el tramo de 73 de H65 que obliga a una tercera aparición? Para un tramo de longitud $N$ entre 66 y 72, cualquier pareja de posiciones $p<q$ que contenga todas las apariciones del color estaría en $[N-52,53]$. Usar los recortes de H65 donde quepan e identificar los pares restantes salvo inversión. Medir distintas plantillas breves y elegir una cobertura que quepa en dos recorridos independientes de menos de 30 minutos cada uno. Si se encuentra una lista, comprobarla y conservarla. También puede servir para localizar el umbral exacto.
 
+**H74, nivel 1.** [Tres apariciones en 71](proofs/dos-marcas.md#de-73-a-71). Ocho plantillas adicionales bastan para cubrir las 14 parejas pendientes. Se agotaron por dos métodos. [Premisas y controles](review/2026-12-20-dos-marcas.md#las-ocho-plantillas-para-71). Sigue abierta la longitud mínima.
+
 ## Elegir una posición que deje más alternativas
 
 **H75.** Entre las sustituciones empatadas del buscador, ¿conviene preferir las que dejen más opciones de color en las posiciones vecinas? Probar el efecto en los dos sentidos, porque una solución aislada puede tener pocas alternativas. Medir la diversidad de clases en el control de seis colores y la proporción de llegadas a pocos fallos en 79 con semillas distintas de las de ajuste. Si la prueba es demasiado costosa, revisar la misma idea mediante una aproximación que solo mire las filas tocadas. Confirmar los candidatos fuera del buscador. Parar ante una solución de 79 y comprobar sus 1001 filas.

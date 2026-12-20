@@ -709,3 +709,9 @@ En cualquier intervalo válido de longitud al menos 66 con siete colores, todos 
 ## 21 de diciembre de 2026 · Una sola premisa para las listas de 65
 
 **H80, nivel 1.** ¿Hace falta clasificar los tramos de 53 con seis colores para descartar que un color falte desde longitud 65? El [argumento de la ventana deslizante](proofs/solitarias.md#por-qué-basta-estudiar-una-aparición) elimina esa dependencia. Lean confirma con 728 controles que la conclusión para cero usos se deduce del catálogo de cuatro clases para un uso. Se ha comprobado el caso de un color ausente en todo el intervalo. [Comprobación de la formalización](review/2026-12-20-solitarias.md#retirar-la-segunda-hipótesis). Sigue pendiente la incorporación a una nota reproducible y continúa el contraste de los recortes de 71.
+
+## 21 de diciembre de 2026 · Tres apariciones en 71
+
+**H74, nivel 1.** ¿Se puede bajar de 73? El resultado de H72 deja 595 parejas posibles, 306 salvo inversión. Las nueve exclusiones anteriores cubren 292 de las 306. Ocho recortes con los bloques iniciales en posiciones distintas en cada programa eliminan las otras 14. [Prueba](proofs/dos-marcas.md#de-73-a-71) y [reproducción](review/2026-12-20-dos-marcas.md#las-ocho-plantillas-para-71). Los recorridos duraron 895,84 y 1528,67 s. [Lean](lean/Erdos160/DosMarcas.lean) comprueba la deducción con los 17 recortes y el catálogo de 65 como premisas. Para el control de 78 el mínimo en 71 es ocho. Queda abierta la cota óptima y el caso libre de 79.
+
+**Siguiente comprobación.** Medir el beneficio de anticipar dos cambios, revisar los interiores recuperados y aprovechar las nuevas listas para buscar un ejemplo de 79.

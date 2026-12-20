@@ -8,7 +8,7 @@
 
 **El caso libre sigue abierto.** Tenemos **61 formas de acertar 1000 de 1001 progresiones**. A las [48 iniciales](proofs/variantes.md) se añaden [doce con fallos de paso 4 u 11](proofs/un-fallo.md#doce-variantes-adicionales) y [una de paso 10](proofs/un-fallo.md#la-lista-de-paso-diez). Entre todas hay once filas fallidas salvo inversión. Una solución tendría que cambiar al menos 18 posiciones de cada una de las 61. Si se parte de las cuatro variantes de 78 ya publicadas, cualquier inserción exige al menos 13 cambios de las cifras antiguas.
 
-**Frecuencia mínima.** [Cada tramo de 73 tiene que usar cada color al menos tres veces](proofs/dos-marcas.md#de-79-a-73). [Dos programas](review/2026-12-20-dos-marcas.md#los-cinco-recortes-adicionales-para-73) comprueban nueve recortes que cubren las 990 parejas posibles tras aplicar la restricción de 59. [Lean](lean/Erdos160/DosMarcas.lean) deduce la conclusión con supuestos explícitos de cobertura.
+**Frecuencia mínima.** [Cada tramo de 71 tiene que usar cada color al menos tres veces](proofs/dos-marcas.md#de-73-a-71). [Dos programas](review/2026-12-20-dos-marcas.md#las-ocho-plantillas-para-71) comprueban 17 recortes que cubren las 595 parejas posibles tras aplicar la restricción de 53. [Lean](lean/Erdos160/DosMarcas.lean) deduce la conclusión con supuestos explícitos de cobertura.
 
 **Color solitario en un tramo de 53.** La [longitud total máxima es 65 y hay cuatro listas máximas](proofs/solitarias.md). Por tanto, en una solución de 79 cada uno de los 27 tramos de 53 contendría al menos dos veces cada uno de los siete colores. [Dos enumeraciones y prueba condicional en Lean](review/2026-12-20-solitarias.md#auditoría-formal).
 

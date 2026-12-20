@@ -54,3 +54,24 @@ El primer recorrido tardó 1082,61 s de reloj con cuatro procesos. El segundo ta
 Las ampliaciones sin reutilizar el 6 coinciden en la [tabla de 73](../proofs/dos-marcas.md#de-79-a-73). Al volver a permitirlo, dos recorridos coincidieron en todas las clases hasta longitudes 64 y 63. También se repitió la prueba de ampliación libre de los cuatro recortes anteriores. En el [control válido de 78](../experiments/casos.json) se cuentan al menos ocho apariciones de cada nombre en cada tramo de 73. Por tanto el tres demostrado no pretende ser óptimo.
 
 Se compiló [DosMarcas](../lean/Erdos160/DosMarcas.lean) con las tres inspecciones de axiomas. Solo aparecen `propext`, `Classical.choice` y `Quot.sound`. Además de las hipótesis de `tresEn79`, la afirmación para 73 exige las cinco exclusiones de `Recortes73`. El argumento aritmético está en Lean. Las dos enumeraciones se han hecho fuera de él.
+
+## Las ocho plantillas para 71
+
+21 de diciembre de 2026. La [reducción a 14 parejas](../proofs/dos-marcas.md#de-73-a-71) se comprobó recorriendo los pares de 19 a 53 con suma al menos 72. De los 306, las nueve plantillas anteriores dejan solo las 14 parejas indicadas. En particular para (44, 53) hay que quitar la primera posición. Se cotejaron los parámetros de las 17 plantillas entre Python y Lean, incluidos los tamaños a los que se vacía cada familia. En la lista de 78 el mínimo en un tramo de 71 es ocho.
+
+Cada algoritmo probó las 82 101 opciones iniciales de un bloque de once por plantilla. Se eligieron bloques diferentes para los dos algoritmos. La columna de nodos indica trabajo del recorrido y las posiciones de los bloques son inclusivas. No hubo listas completas en ninguna de las ocho plantillas de uno ni de otro.
+
+| Distancia | Bloque inicial de desigualdades | Nodos | Bloque inicial de auditoría | Nodos |
+|---|---:|---:|---:|---:|
+| 32 a 33 | 26 a 36 | 764 667 536 | 29 a 39 | 1 437 698 343 |
+| 26 | 26 a 36 | 1 089 612 674 | 29 a 39 | 2 063 494 991 |
+| 20 a 21 | 28 a 38 | 2 726 533 135 | 30 a 40 | 5 692 306 332 |
+| 18 | 30 a 40 | 1 911 470 927 | 33 a 43 | 4 332 829 981 |
+| 12 a 13 | 15 a 25 | 2 349 467 703 | 18 a 28 | 7 199 425 713 |
+| 8 | 15 a 25 | 1 681 555 290 | 18 a 28 | 4 832 684 075 |
+| 2 a 3 | 16 a 26 | 1 955 498 190 | 19 a 29 | 6 477 150 287 |
+| 9 a 10 | 21 a 31 | 658 161 257 | 24 a 34 | 1 613 559 397 |
+
+[Órdenes de reproducción](../experiments/README.md#las-ocho-plantillas-para-71). La primera ejecución terminó en 895,84 s con siete procesos y 13 136 966 712 nodos. La segunda en 1528,67 s con ocho y 33 649 149 119 nodos. Se mantuvo el corte de 1700 s de reloj por ejecución. Se pasó también el control pequeño de `dos-marcas.py`.
+
+[Lean](../lean/Erdos160/DosMarcas.lean) comprueba la cobertura y la deducción para cualquier color y cualquier tramo de 71. `#print axioms tresEn71` da solo `propext`, `Classical.choice` y `Quot.sound`. Sus premisas explícitas son el [catálogo de 65](../proofs/solitarias.md), las cuatro exclusiones de 79, las cinco de 73 y las ocho de 71. La formalización deja esas enumeraciones fuera del núcleo. El límite de 71 podría mejorarse.

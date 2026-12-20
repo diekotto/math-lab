@@ -23,6 +23,16 @@ casos = {
         (19, 26, 27, 66, 16, 14, [0]),
         (27, 38, 21, 68, 29, 27, [0]),
     ],
+    71: [
+        (32, 33, 20, 71, 26, 29, [0]),
+        (26, 26, 23, 71, 26, 29, [0]),
+        (20, 21, 26, 71, 28, 30, [0]),
+        (18, 18, 27, 71, 30, 33, [0]),
+        (12, 13, 30, 71, 15, 18, [0]),
+        (8, 8, 32, 71, 15, 18, [0]),
+        (2, 3, 35, 71, 16, 19, [0]),
+        (9, 10, 43, 70, 21, 24, [0]),
+    ],
     73: [
         (1, 14, 45, 60, 19, 22, [0]),
         (4, 8, 33, 60, 14, 12, [164, 55, 0]),
@@ -51,14 +61,15 @@ def plantilla(d, h, t, n):
 
 
 def cubrir():
-    for longitud, propios in casos.items():
-        recortes = propios if longitud == 79 else propios+casos[79]
+    for longitud in casos:
+        recortes = [r for m, grupo in casos.items() if m >= longitud for r in grupo]
+        tramo = 53 if longitud == 71 else 59
         for d, h, t, n, k1, k2, cuentas in recortes:
             p = plantilla(d, h, t, n)
             assert all(p[k-1:k+10] == '.'*11 for k in (k1, k2))
             assert cuentas[-1] == 0 and n+len(cuentas)-1 <= longitud
-        for i in range(longitud-58, 60):
-            for j in range(i+1, 60):
+        for i in range(longitud-tramo+1, tramo+1):
+            for j in range(i+1, tramo+1):
                 a, b = max(i-1, longitud-j), min(i-1, longitud-j)
                 assert any(d <= j-i <= h and t-1 <= a and n-t-(j-i) <= b
                            for d, h, t, n, *_ in recortes)
@@ -140,7 +151,7 @@ def medir(carpeta, principal, segundo, longitud, destino):
     if longitud == 53:
         unica(carpeta, principal, segundo, bloques, destino)
         return
-    with ThreadPoolExecutor(max_workers={79: 3, 73: 4}[longitud]+int(segundo)) as pool:
+    with ThreadPoolExecutor(max_workers={79: 3, 73: 4, 71: 7}[longitud]+int(segundo)) as pool:
         for d, h, t, n, k1, k2, cuentas in casos[longitud]:
             p = plantilla(d, h, t, n)
             k = (k2 if segundo else k1)-1
@@ -156,7 +167,7 @@ def medir(carpeta, principal, segundo, longitud, destino):
                 total += num
                 if j % 24 == 23:
                     print(d, h, j+1, total, len(palabras), flush=True)
-            assert len(palabras) == cuentas[0]
+            assert len(palabras) == cuentas[0], palabras[:3]
             if palabras:
                 texto = ''.join(w+'\n' for w in sorted(map(clave, palabras)))
                 assert huella(texto.split()) == libres[n, t][0]
@@ -262,7 +273,7 @@ if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Ejecutar con aserciones habilitadas.')
     accion, *args = sys.argv[1:]
-    longitud = int(args.pop(0)) if args and args[0] in ('53', '73', '79') else 79
+    longitud = int(args.pop(0)) if args and args[0] in ('53', '71', '73', '79') else 79
     assert len(args) <= 1
     if accion == 'liberar':
         liberar(args[0], longitud)
