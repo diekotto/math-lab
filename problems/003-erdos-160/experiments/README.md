@@ -883,3 +883,27 @@ Para [las 40 formas adicionales](vecinas.py) se prueban las correcciones simult�
 gtimeout -k 2 1520 ../../.venv/bin/python experiments/vecinas.py distancia
 gtimeout -k 2 1520 ../../.venv/bin/python experiments/vecinas.py contrastar-distancia
 ```
+
+## Cambios y desplazamientos
+
+[Argumento y resultados](../proofs/capas.md) · [Revisión](../review/2026-12-20-capas.md). Desde esta carpeta, Python 3 con las aserciones habilitadas y C++20. Un proceso de cálculo por prueba. Con `gtimeout` de GNU coreutils las pruebas grandes se cortan automáticamente. Cada línea de búsqueda es un experimento independiente.
+
+```bash
+set -euo pipefail
+tmp=$(mktemp -d)
+c++ -std=c++20 -O3 -Wall -Wextra -Werror desplazar.cpp -o "$tmp/desplazar"
+python3 desplazar.py control
+python3 desplazar.py > "$tmp/listas"
+python3 desplazar.py causas > "$tmp/sin-mono"
+gtimeout -k 2 120 "$tmp/desplazar" uno 3 1 < "$tmp/listas" > "$tmp/uno"
+gtimeout -k 2 120 "$tmp/desplazar" permuta 3 1 < "$tmp/listas" > "$tmp/permuta"
+gtimeout -k 2 200 "$tmp/desplazar" dos 3 1 < "$tmp/listas" > "$tmp/dos"
+gtimeout -k 2 240 "$tmp/desplazar" uno 4 1 < "$tmp/listas" > "$tmp/uno4"
+gtimeout -k 2 360 "$tmp/desplazar" permuta 4 1 < "$tmp/listas" > "$tmp/permuta4"
+gtimeout -k 2 120 "$tmp/desplazar" causas 3 1 < "$tmp/sin-mono" > "$tmp/causas3"
+gtimeout -k 2 360 "$tmp/desplazar" causas 4 1 < "$tmp/sin-mono" > "$tmp/causas4"
+```
+
+El primer argumento selecciona el coste y los movimientos. El segundo limita el coste de las listas que se visitan. El último indica hasta qué coste se guardan las listas. Para reproducir la comparación por progresiones del último recorrido elegir 3 en el último argumento. En la salida de diagnóstico se indican el total, el máximo de claves guardadas a la vez y las frecuencias desde cero. El código 2 indica el límite de memoria de ocho millones de claves, el 3 una candidata de coste cero, el 124 el límite de tiempo. Un corte no agota el dominio.
+
+Las claves se comparan por las 79 cifras en [desplazar.cpp](desplazar.cpp). El [control directo](desplazar.py) prueba los cuatro modos sobre cuatro entradas sin utilizar la [tabla de costes](costes.h) ni la poda por el número de progresiones compartidas. [Componente](componente.cpp) mantiene su coste original por progresión.

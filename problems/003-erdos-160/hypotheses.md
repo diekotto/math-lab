@@ -335,3 +335,17 @@ Para tres, cuatro y cinco colores partir respectivamente de los intervalos de 13
 ## Cerrar a la vez los cambios y los desplazamientos
 
 **H61.** Probar las 32 856 listas de hasta tres fallos junto con las ocho representantes y las 113 finalistas. Conservar todas las listas alcanzables que no superen tres fallos, sea al cambiar una posición, sea al quitar una cifra por un extremo y añadir otra en el extremo opuesto. Visitar una sola vez cada clase por inversión y cambio de nombres. Comprobar si aparece una solución, un fallo en otra progresión o grupos de fallos que permitan reforzar la [garantía para 506](proofs/ternas.md). Si es pequeño, medir el efecto de admitir un cuarto fallo. Verificar los resultados usados en cualquier certificado sin confiar en el recorrido.
+
+## Un color que aparece dos veces
+
+**H62.** ¿Puede haber un color con solo dos apariciones en una solución de 79? Por [la clasificación de marcas aisladas](proofs/ausencias.md), todos los tramos de 59 tendrían ambas. Estarían en 21 a 59 y su distancia sería de 1 a 38. Fijada la distancia, tras invertir podemos poner el margen largo a la izquierda y recortar márgenes sobrantes. Medir con muestras de prefijos el coste de excluir las 38 distancias o hallar un recorte que sí se pueda prolongar. No contar como exclusión una distancia no agotada.
+
+## Cambiar dos posiciones a la vez
+
+**H63.** Al recorrer las componentes de H61, permitir también permutar dos posiciones o cambiar ambas por otros colores. Si una de las dos operaciones intermedias ya satisface el tope, basta la ruta de dos pasos. Comprobar si los saltos restantes permiten llegar a menos de dos fallos en una fila distinta o mejorar la cota para subfamilias.
+
+## Contar una sola vez cada terna repetida
+
+**H64.** Un fallo del tipo tres más uno puede arruinar dos progresiones por la misma terna de posiciones. Cambiar la función de coste de H61 por la cantidad de condiciones distintas incumplidas de H60, probar con topes de tres y cuatro y contrastar los cambios con un recuento directo. Si hay una sola infracción, identificar si ya era conocida. Comprobar los conjuntos de fallos de cualquier certificado con dos programas independientes del buscador.
+
+**H61, H63 y H64, nivel 1 experimental.** [Los recorridos combinados](proofs/capas.md) incluyen uno de 16 802 435 clases por condiciones. Aparecen saltos de dos cifras imposibles por permutación. Se encuentran las mismas 48 particiones de una progresión fallida y otras 22 de dos progresiones fallidas por una misma terna. El mínimo observado sigue en un fallo.
