@@ -78,11 +78,110 @@ theorem maximo (hc : Catalogo) {n s p : Nat} {c : Nat → Nat}
     omega
   · omega
 
-theorem dosEn53 (hd : Exhaustiva datos) (hc : Catalogo)
+private theorem separar {a b c d z : Nat}
+    (h : 3 ≤ [a,b,c,d].eraseDups.length) (hb : b ≠ z) (hc : c ≠ z) (hd : d ≠ z) :
+    3 ≤ [z,b,c,d].eraseDups.length := by
+  by_cases e : c = b
+  · subst c
+    by_cases f : d = b
+    · subst d
+      by_cases eq : b = a <;> simp [List.eraseDups_cons,eq] at h
+    · simp [List.eraseDups_cons,hb,hd,f]
+  · by_cases f : d = b <;> by_cases g : d = c <;>
+      simp [List.eraseDups_cons,hb,hc,hd,e,f,g] <;> grind
+
+theorem completos : ∀ e ∈ casos, ∀ b : Bool, ∀ s ∈ List.range 13, ∀ z ∈ List.range 7,
+    ∃ i ∈ List.range 53, leer e.1 b (s+(i+1)) = z := by
+  decide +kernel
+
+/-- Al tener una marca solitaria desde longitud 65, todos los tramos usan los siete colores. -/
+private theorem toca (hc : Catalogo) {n r p : Nat} {c : Nat → Nat}
+    (h : Colorea n 7 c) (hn : 65 ≤ n) (hr : r+53 ≤ n) (hp : 1 ≤ p) (hq : p ≤ 53)
+    (hu : Unica c r p) (z : Nat) (hz : z < 7) {s : Nat} (hs : s+53 ≤ n) :
+    ∃ i, 1 ≤ i ∧ i ≤ 53 ∧ c (s+i) = z := by
+  have top := maximo hc h hr hp hq hu
+  have eq : n = 65 := by omega
+  subst n
+  obtain ⟨e,he,b,f,hf,ht⟩ := hc c h r hr p hp hq hu
+  obtain ⟨x,hx,rfl⟩ := hf z hz
+  obtain ⟨i,hi,hit⟩ := completos e he b s (List.mem_range.mpr (by omega)) x (List.mem_range.mpr hx)
+  have := List.mem_range.mp hi
+  refine ⟨i+1,by omega,by omega,?_⟩
+  simpa only [Nat.zero_add,hit] using ht (s+(i+1)) (by omega) (by omega)
+
+theorem aparece (hc : Catalogo) {n s : Nat} {c : Nat → Nat}
+    (h : Colorea n 7 c) (hn : 65 ≤ n) (hs : s+53 ≤ n)
+    (z : Nat) (hz : z < 7) :
+    ∃ p, 1 ≤ p ∧ p ≤ 53 ∧ c (s+p) = z := by
+  apply Classical.byContradiction
+  intro ausente
+  -- Si un tramo carece de z, una primera aparición al salir daría una marca solitaria.
+  have ampliar (k i : Nat) (hi : 1 ≤ i) (hi' : i ≤ n)
+      (hl : s < i+k) (hr : i ≤ s+53+k) : c i ≠ z := by
+    induction k generalizing i with
+    | zero =>
+      intro e
+      exact ausente ⟨i-s, by omega, by omega, by rwa [Nat.add_sub_of_le (by omega)]⟩
+    | succ k ih =>
+      intro e
+      by_cases izq : i+k = s
+      · have hu : Unica c (i-1) 1 := by
+          intro j hj hj' eq
+          by_cases g : j = 1
+          · exact g
+          rw [Nat.sub_add_cancel hi, e] at eq
+          exact (ih (i-1+j) (by omega) (by omega) (by omega) (by omega) eq).elim
+        exact ausente (toca hc h hn (by omega : i-1+53 ≤ n) (by decide) (by decide) hu z hz hs)
+      by_cases der : i = s+53+k+1
+      · have hu : Unica c (i-53) 53 := by
+          intro j hj hj' eq
+          by_cases g : j = 53
+          · exact g
+          rw [Nat.sub_add_cancel (by omega : 53 ≤ i), e] at eq
+          exact (ih (i-53+j) (by omega) (by omega) (by omega) (by omega) eq).elim
+        exact ausente (toca hc h hn (by omega : i-53+53 ≤ n) (by decide) (by decide) hu z hz hs)
+      exact ih i hi hi' (by omega) (by omega) e
+  have falta (i : Nat) (hi : 1 ≤ i) (hi' : i ≤ n) : c i ≠ z :=
+    ampliar n i hi hi' (by omega) (by omega)
+  -- Un color que no se usa en ninguna posición puede darse a la primera.
+  let f := fun i => if i = 1 then z else c i
+  have hf : Colorea n 7 f := by
+    constructor
+    · intro i hi hj
+      unfold f
+      split
+      · exact hz
+      · exact h.1 i hi hj
+    · intro a d ha hd he
+      simp only [f, ite_eq_right (by omega : a+d ≠ 1), ite_eq_right (by omega : a+2*d ≠ 1),
+        ite_eq_right (by omega : a+3*d ≠ 1)]
+      split
+      · exact separar (h.2 a d ha hd he) (falta _ (by omega) (by omega))
+          (falta _ (by omega) (by omega)) (falta _ (by omega) (by omega))
+      · exact h.2 a d ha hd he
+  have hu : Unica f 0 1 := by
+    intro i hi hj e
+    by_cases g : i = 1
+    · exact g
+    simp [f,g] at e
+    exact (falta i hi (by omega) e).elim
+  obtain ⟨i,hi,hj,he⟩ := toca hc hf hn (by omega : 0+53 ≤ n) (by decide) (by decide)
+    hu z hz (by omega : 12+53 ≤ n)
+  exact falta (12+i) (by omega) (by omega) (by simpa [f,show 12+i ≠ 1 by omega] using he)
+
+theorem clasificacion (hc : Catalogo) {s z : Nat} {c : Nat → Nat}
+    (h : Colorea 65 7 c) (hs : s+53 ≤ 65) (hz : z < 7)
+    (hu : ∀ i j, 1 ≤ i → i ≤ 53 → 1 ≤ j → j ≤ 53 → c (s+i) = z → c (s+j) = z → i = j) :
+    ∃ e ∈ casos, ∃ (b : Bool) (f : Nat → Nat),
+      (∀ y, y < 7 → ∃ z, z < 7 ∧ f z = y) ∧ EnTramo c (leer e.1 b) f 0 65 := by
+  obtain ⟨p,hp,hq,hz'⟩ := aparece hc h (by decide) hs z hz
+  exact hc c h s hs p hp hq fun i hi hj e => hu i p hi hj hp hq (e.trans hz') hz'
+
+theorem dosEn53 (hc : Catalogo)
     {n s : Nat} {c : Nat → Nat} (h : Colorea n 7 c) (hn : 66 ≤ n) (hs : s+53 ≤ n)
     (z : Nat) (hz : z < 7) :
     ∃ i j, 1 ≤ i ∧ i < j ∧ j ≤ 53 ∧ c (s+i) = z ∧ c (s+j) = z := by
-  obtain ⟨p,hp,hq,hz'⟩ := todoTramo hd h (by omega) hs z hz
+  obtain ⟨p,hp,hq,hz'⟩ := aparece hc h (by omega) hs z hz
   apply Classical.byContradiction
   intro no
   have hu : Unica c s p := by
@@ -101,5 +200,8 @@ theorem dosEn53 (hd : Exhaustiva datos) (hc : Catalogo)
 #print axioms controles
 #print axioms cuatro
 #print axioms maximo
+#print axioms completos
+#print axioms aparece
+#print axioms clasificacion
 #print axioms dosEn53
 end Erdos160.Solitarias

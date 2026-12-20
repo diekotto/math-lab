@@ -46,4 +46,12 @@ El contraste final con `liberar 53` duró 134,14 s de reloj. En las 1 195 625 en
 
 ## Auditoría formal
 
-La [formalización](../lean/Erdos160/Solitarias.lean) se incluyó en la raíz y se completaron las 91 tareas del proyecto. Las seis inspecciones de axiomas solo emplean `propext`, `Classical.choice` y `Quot.sound`. Los controles positivos y la inexistencia de ampliaciones inmediatas de las cuatro listas no dependen de la enumeración. La existencia de una marca única en un intervalo de longitud 65 solo implica la pertenencia al catálogo bajo la premisa `Catalogo`, comprobada fuera de Lean. Para abarcar cero apariciones también hace falta la exhaustividad externa de [las listas de seis colores](2026-12-20-seis.md).
+La [formalización](../lean/Erdos160/Solitarias.lean) se incluyó en la raíz y se completaron las 91 tareas del proyecto. Las seis inspecciones de axiomas solo emplean `propext`, `Classical.choice` y `Quot.sound`. Los controles positivos y la inexistencia de ampliaciones inmediatas de las cuatro listas no dependen de la enumeración. La existencia de una marca única en un intervalo de longitud 65 solo implica la pertenencia al catálogo bajo la premisa `Catalogo`, comprobada fuera de Lean. La primera versión para cero apariciones usaba además la exhaustividad externa de [las listas de seis colores](2026-12-20-seis.md).
+
+## Retirar la segunda hipótesis
+
+21 de diciembre de 2026. La [prueba por desplazamiento del tramo](../proofs/solitarias.md#por-qué-basta-estudiar-una-aparición) permite prescindir de la segunda clasificación. Para evitar depender de la orientación se comprobaron las dos lecturas de cada ejemplo. Hay $4\cdot2\cdot13\cdot7=728$ búsquedas de un color en un tramo. `completos` garantiza que en cada una existe una posición adecuada.
+
+**Caso extremo.** Si el color no aparece nunca, mover el tramo no basta. La prueba `aparece` lo asigna solo a la primera posición. La condición local de tres colores se conserva mediante el lema `separar`. En cualquier progresión afectada, esa posición solo puede ser la primera al usar saltos positivos. Las posiciones 13 a 65 siguen sin contener el color.
+
+La compilación del proyecto completó 93 tareas en 5,25 s con las demás dependencias ya compiladas. Se revisaron las nueve inspecciones de axiomas en `Solitarias`, incluidas `completos`, `aparece`, `clasificacion` y `dosEn53`. Solo aparecen `propext`, `Classical.choice` y `Quot.sound`. `Catalogo` queda visible como premisa en el enunciado de las tres últimas. Los módulos de seis colores siguen proporcionando definiciones y lemas genéricos.

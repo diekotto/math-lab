@@ -433,3 +433,11 @@ En la muestra de 128 bloques con comienzo en 13 se proyectan unos 4330 y 5660 se
 ## Anticipar la jugada siguiente
 
 **H78.** La cuenta de alternativas de H75 incluye muchas posiciones ajenas al mejor cambio inmediato. ¿Mejora el coste por acierto estimar el mejor segundo cambio solo en las posiciones de las filas que seguirían fallando? Evitar la vuelta inmediata y comprobar la estimación contra el recuento directo. Comparar trayectorias emparejadas, tiempo y diversidad, recuperar los mejores interiores de 77 a 79 y detenerse si se encuentra una solución de 79.
+
+## Volver a las omisiones con las listas nuevas
+
+**H79.** ¿Qué queda de las excepciones de H10 y H27 al usar las listas de H75 y las anteriores? Comprobar el octavo color en 4, 8 y 9. Extender las listas nuevas a 80 por los dos extremos y guardar una por cada punto o pareja pendiente que toque todos los fallos. Para buscar conjuntos que falten, aprovechar que las parejas pendientes dejan un intervalo largo sin huecos. Completar ambos extremos, incluida la parte aislada, a partir de tramos válidos. Conservar las posiciones originales. Si basta omitir 1 u 80 se habrá encontrado la lista buscada. Verificar los resultados directamente con las 1027 progresiones antes de sacar conclusiones.
+
+## Eliminar la premisa de seis colores para las marcas
+
+**H80, nivel 1.** Si un color se ausenta en 53 posiciones, basta deslizar el tramo hacia su primera aparición. Si no está en ninguna posición, se le puede asignar el primer punto. [Esta reducción](proofs/solitarias.md#por-qué-basta-estudiar-una-aparición) quita la premisa externa `Seis.Exhaustiva` para la clasificación de 65 y la doble aparición desde 66. Se conserva la hipótesis `Solitarias.Catalogo` para las listas de 65 con una copia.

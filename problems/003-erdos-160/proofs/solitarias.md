@@ -32,7 +32,7 @@ Los ocho resultados son diferentes. Un renombrado conserva las cuatro comparacio
 
 ## Cómo se cubren todos los casos
 
-Si el color no aparece, el [máximo ya comprobado](seis.md) es 58. Supongamos que aparece una vez. Elegimos un tramo que lo atestigüe, orientamos la lista para que la posición de esa aparición en el tramo sea al menos 27 y le damos el nombre 6. En el empate central son admisibles ambos sentidos.
+Estudiamos primero el caso en que el color aparece exactamente una vez. Elegimos un tramo que lo atestigüe, orientamos la lista para que la posición de esa aparición en el tramo sea al menos 27 y le damos el nombre 6. En el empate central son admisibles ambos sentidos.
 
 En las posiciones 1 a 26 del tramo se usan como mucho seis colores. En particular, el bloque de posiciones de 13 a 23 es una lista válida de once posiciones con seis colores disponibles. Renombramos por orden de primera aparición en ese bloque. Hay 82 101 posibilidades orientadas, incluidas las que dejan colores sin usar. El nombre 6 se mantiene separado incluso antes de haber aparecido. Solo se puede asignar una vez, en una de las posiciones 27 a 53. El [segundo programa](../experiments/auditar.cpp) parte del bloque 14 a 24 y hace la comprobación de cada fila a partir de sus extremos.
 
@@ -75,10 +75,19 @@ Solo estas dos formas alcanzan cuatro, salvo simetrías. La marca está en 32 y 
 
 Al prolongar por la derecha solo comprobamos progresiones cuyo último término sea el nuevo. La inversión cubre las ampliaciones por la izquierda. Recíprocamente, toda lista válida con un tramo así se obtiene borrando primero los puntos externos hasta recuperar ese tramo y deshaciendo las eliminaciones en orden inverso. De haber una lista de longitud mayor que 66, también la habría de 66 conservando el tramo. El último nivel vacío da la cota superior.
 
+## Por qué basta estudiar una aparición
+
+Para el máximo y la clasificación en 65 podemos eliminar la dependencia del cálculo con seis colores. Supongamos que en longitud $N\ge65$ hay un tramo de 53 sin el color $z$.
+
+- Si $z$ aparece fuera, deslicemos el tramo de uno en uno hacia una posición de ese color. El primer tramo que lo contiene tiene exactamente una copia, porque en un paso solo entra una posición. La clasificación con una copia y la imposibilidad de ampliar los cuatro ejemplos fuerzan $N=65$. En los cuatro ejemplos se comprueba que **todos** los tramos de 53 contienen los siete colores. Contradicción con el tramo inicial.
+- Si $z$ no aparece en ninguna parte, damos ese color a la primera posición. Una fila por el primer punto pierde a lo sumo un color y gana uno nuevo. Las demás no cambian. Las primeras 53 posiciones tienen ahora una copia de $z$ y las posiciones 13 a 65 ninguna. Es el caso anterior.
+
+Esto solo requiere el catálogo de las listas con **una** copia y los controles directos de esas cuatro listas. En particular, el argumento sigue siendo válido si la búsqueda con seis colores no está disponible. El [máximo de 58](seis.md) para el caso sin copias da información más precisa por separado.
+
 ## Qué parte está formalizada
 
 [Lean](../lean/Erdos160/Solitarias.lean) comprueba las cuatro construcciones, las comparaciones de igualdad, el color solitario especificado en cada una y la imposibilidad de añadir un símbolo por cualquiera de los extremos. Estas comprobaciones son incondicionales.
 
-El teorema `maximo` recibe la premisa externa `Catalogo` de que en longitud 65 están cubiertas todas las listas con **un** uso en el tramo. La deducción formal recorta 65 posiciones alrededor del tramo de 53, identifica una lista del catálogo y usa la imposibilidad de ampliarla. El teorema `dosEn53` añade la premisa del [catálogo de seis colores](../lean/Erdos160/Seis.lean) para tratar cero usos. Ninguna de las dos enumeraciones se da por formalizada.
+El teorema `maximo` recibe la premisa externa `Catalogo` de que en longitud 65 están cubiertas todas las listas con **un** uso en el tramo. La deducción formal recorta 65 posiciones alrededor del tramo de 53, identifica una lista del catálogo y usa la imposibilidad de ampliarla. Con la misma premisa, `aparece` trata la ausencia de un color desde 65, `clasificacion` cubre el caso de a lo sumo un uso en 65 y `dosEn53` da las dos apariciones desde 66. La enumeración que justifica `Catalogo` se comprobó fuera de Lean.
 
 [Revisión de los cálculos](../review/2026-12-20-solitarias.md) · [Comandos](../experiments/README.md#un-color-solitario-en-cualquier-lugar-del-tramo-de-53)
