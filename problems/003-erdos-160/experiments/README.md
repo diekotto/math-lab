@@ -717,3 +717,38 @@ Deben terminar los cuatro recorridos, sin solución en las 20, 20, 1 y 1 plantil
 Desde la carpeta del problema ejecutar `node --single-threaded experiments/siete.mjs` para comprobar los dos ejemplos de la [prueba a mano](../proofs/siete.md) por extremos. Deben verificarse 21 parejas en cada tabla, 23 listas para el caso de 63 y 21 para el de 71. Cada lista tiene 79 cifras. Las marcas se liberan de una en una sobre ese mismo intervalo.
 
 Para la comprobación formal completa ejecutar `gtimeout -k 2 490 bash paper/verify-seven.sh`. El [guion](../paper/verify-seven.sh) compila y exporta los teoremas de [Siete.lean](../lean/Erdos160/Siete.lean) y los somete a dos núcleos. La [guía](../paper/seven.md) documenta las versiones. La prueba se puede repetir directamente desde esas tablas, sin el buscador.
+
+## Parejas de suma treinta
+
+Desde la carpeta del problema, con Python 3.9 o posterior, C++20 con enteros de 128 bits y las aserciones activas. Ejecutar por separado cada línea de cálculo y conservar el directorio temporal entre ellas. Los generadores exigen un fichero nuevo. El primer control compara los casos pequeños con la enumeración directa. Para los casos grandes dejar libres al menos 2 GB en disco. Solo se guardan las listas ordenadas de representantes, unos 520 MB si se conservan las cuatro copias.
+
+```bash
+dir=$(mktemp -d)
+gtimeout -k 2 60 python3 experiments/treinta.py
+gtimeout -k 2 1650 python3 experiments/treinta.py orden 16 "$dir/a16"
+gtimeout -k 2 1650 python3 experiments/treinta.py cruce 16 "$dir/b16"
+cmp "$dir/a16" "$dir/b16"
+gtimeout -k 2 1650 python3 experiments/treinta.py orden 15 "$dir/a15"
+gtimeout -k 2 1650 python3 experiments/treinta.py cruce 15 "$dir/b15"
+cmp "$dir/a15" "$dir/b15"
+gtimeout -k 2 1650 python3 experiments/treinta.py desigualdades 16 "$dir/a16"
+gtimeout -k 2 1650 python3 experiments/treinta.py independiente 16 "$dir/b16"
+gtimeout -k 2 1650 python3 experiments/treinta.py desigualdades 15 "$dir/a15"
+gtimeout -k 2 1650 python3 experiments/treinta.py independiente 15 "$dir/b15"
+```
+
+[El controlador](treinta.py) comprueba el número de representantes y la huella SHA-256 de cada tabla con orden de bytes, fin de línea LF y sin duplicados. Para 16 y 14, el cruce produce y consume los conjuntos de 14 por una tubería. El método independiente de extensión usa dos procesos simultáneos para las líneas alternas de la tabla. El cálculo de [un solo color de tamaño 17](#conjuntos-de-un-color) se comprueba por separado.
+
+Para repetir la parte formal de [la prueba](../proofs/treinta.md) con Lean 4.37.1 se puede reutilizar el mismo directorio temporal desde Bash.
+
+```bash
+cd lean
+export LEAN_NUM_THREADS=1
+lake build Erdos160.Ocupacion
+bin="$(lean --print-prefix)/bin"
+lake env leanexport Erdos160.Ocupacion -- Erdos160.Ocupacion.{aplicar,superior,limites} > "$dir/ocupacion"
+"$bin/leanchecker" --from-export "$dir/ocupacion"
+"$bin/con-ron" --verified --jobs=1 "$dir/ocupacion"
+```
+
+La formalización supone las tres exclusiones. [Revisión independiente y contadores](../review/2026-12-20-treinta.md).

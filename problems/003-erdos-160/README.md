@@ -36,7 +36,7 @@ Desde esta carpeta, `bash paper/verify.sh` reproduce la clasificación mediante 
 
 La [nota sobre periodos](paper/periods.tex) se reproduce con `bash paper/verify-periods.sh`. El [contraste adicional](paper/periods.md) para el bloque de nueve se ejecuta por separado.
 
-**Frecuencia.** Si hay una solución de siete colores, [el color más frecuente aparece entre 12 y 16 veces](proofs/clases.md). Las 118 distribuciones admisibles de 17 posiciones de un color requieren exactamente ocho colores. Dos programas comprueban la clasificación y otros dos la imposibilidad de completar con siete. [Dos colores juntos](proofs/parejas.md) reúnen como máximo 30 posiciones con siete colores. Sin límite de paleta se alcanzan 32 de cuatro maneras, tres con ocho colores y una que exige nueve.
+**Frecuencia.** Si hay una solución de siete colores, [el color más frecuente aparece entre 12 y 16 veces](proofs/clases.md). Las 118 distribuciones admisibles de 17 posiciones de un color requieren exactamente ocho colores. Dos programas comprueban la clasificación y otros dos la imposibilidad de completar con siete. [Dos colores juntos](proofs/treinta.md) reúnen **entre 8 y 29 posiciones** con siete colores. La [deducción en Lean](lean/Erdos160/Ocupacion.lean) parte de tres [exclusiones comprobadas externamente](review/2026-12-20-treinta.md). Sin límite de paleta se alcanzan [32 de cuatro maneras](proofs/parejas.md), tres con ocho colores y una que exige nueve.
 
 ## Cómo se juega
 

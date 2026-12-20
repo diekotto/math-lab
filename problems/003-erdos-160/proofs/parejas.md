@@ -2,7 +2,7 @@
 
 **Pregunta.** ¿Cuántas posiciones pueden compartir dos colores distintos entre 1 y 79 si cada progresión aritmética ordinaria de cuatro términos tiene al menos tres colores?
 
-**Resultado asistido por ordenador.** Sin restringir la paleta el máximo es 32. Salvo inversión del intervalo e intercambio de los dos nombres, hay cuatro patrones de 32. En tres se necesitan y bastan ocho colores. En el restante se necesitan y bastan nueve. Si basta una paleta de siete, dos colores reúnen como máximo 30 puntos. Esta última desigualdad también se deduce del [resultado previo en 78](../literature.md#parejas-de-colores-y-prescripciones) borrando un extremo. La clasificación en 79 se hace directamente.
+**Resultado asistido por ordenador.** Sin restringir la paleta el máximo es 32. Salvo inversión del intervalo e intercambio de los dos nombres, hay cuatro patrones de 32. En tres se necesitan y bastan ocho colores. En el restante se necesitan y bastan nueve. Con siete colores, el cálculo de esta página limita la suma a 30, como también se deduce del [resultado previo en 78](../literature.md#parejas-de-colores-y-prescripciones) borrando un extremo. La [exclusión posterior de la igualdad en 30](treinta.md) deja una suma entre 8 y 29. Los cálculos de 79 se hacen directamente.
 
 ## Compatibilidad y cobertura
 

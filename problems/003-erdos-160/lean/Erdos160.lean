@@ -10,6 +10,7 @@ public import Erdos160.Hueco
 public import Erdos160.Ausencias
 public import Erdos160.Fronteras
 public import Erdos160.Marcas
+public import Erdos160.Ocupacion
 public import Erdos160.Veinte
 public import Erdos160.Siete
 public import Erdos160.Preguntas

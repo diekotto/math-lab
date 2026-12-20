@@ -52,11 +52,74 @@ void emitir(B x, B y, bool iguales) {
     cout<<min(ordenar(w),ordenar(string(w.rbegin(),w.rend())))<<'\n';
 }
 
+// Intercambiar los dos conjuntos e invertir ambos permite fijar la orientación
+// del que aparece antes en la tabla. Dentro del mismo bloque se prueban ambos órdenes.
+void iguales(int k) {
+    constexpr int L=16;
+    struct Grupo {
+        B x;
+        unsigned char pos[15]{};
+        explicit Grupo(B y):x(y) {
+            int m=0;
+            for (int i=0; i<n; ++i) if ((x>>i)&1) pos[m++]=i;
+        }
+    };
+    assert(1<=k && k<=15 && 2*k<=n);
+    vector<Grupo> v;
+    vector<B> bases;
+    vector<size_t> indice;
+    string s;
+    while (cin>>s) {
+        string r(s.rbegin(),s.rend());
+        if (s>r) continue;
+        B x=leer(s,k);
+        bases.push_back(x);
+        indice.push_back(v.size());
+        v.emplace_back(x);
+        if (s<r) v.emplace_back(leer(r,k));
+    }
+    assert(cin.eof() && !v.empty());
+    long long pares=0, disjuntas=0, total=0;
+    for (size_t h=0; h<bases.size(); h+=64*L) {
+        U tabla[79][L]{}, fin[L]{};
+        size_t m=min(bases.size()-h,size_t(64*L));
+        for (size_t i=0; i<m; ++i) {
+            B x=bases[h+i];
+            for (int j=0; j<n; ++j) if ((x>>j)&1) tabla[j][i/64]|=U(1)<<(i%64);
+        }
+        for (size_t i=m; i<64*L; ++i) fin[i/64]|=U(1)<<(i%64);
+        pares+=m*(v.size()-indice[h]);
+        for (size_t j=indice[h]; j<v.size(); ++j) {
+            U veto[L];
+            copy_n(fin,L,veto);
+            for (int t=0; t<k; ++t)
+                for (int l=0; l<L; ++l) veto[l]|=tabla[v[j].pos[t]][l];
+            B y=v[j].x;
+            for (int l=0; l<L; ++l) for (U p=~veto[l]; p; p&=p-1) {
+                B x=bases[h+l*64+countr_zero(p)];
+                assert(!(x&y));
+                ++disjuntas;
+                if (compatible(x|y)) {
+                    emitir(x,y,true);
+                    ++total;
+                }
+            }
+        }
+    }
+    cerr<<bases.size()<<" bases, "<<v.size()<<" orientadas, "<<pares<<" pares, "
+        <<disjuntas<<" disjuntas, "<<total<<" parejas\n";
+}
+
 int main(int argc, char **argv) {
-    assert(argc==5);
+    assert(argc==5 || argc==3);
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
     n=stoi(argv[1]);
+    assert(4<=n && n<=79);
+    if (argc==3) {
+        iguales(stoi(argv[2]));
+        return 0;
+    }
     int a=stoi(argv[2]), b=stoi(argv[3]);
     assert(4<=n && n<=79 && 1<=b && b<=a && a+b<=n);
     ifstream entrada(argv[4]);
