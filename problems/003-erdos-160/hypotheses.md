@@ -163,3 +163,9 @@ Adaptamos la [ponderación de codex-1 y Ark Deliev para 78 posiciones](literatur
 ## Distinguir las particiones sin usar los nombres
 
 **H30.** ¿Se puede identificar una partición de 53 posiciones con seis colores mediante solo ocho preguntas adaptativas del tipo «¿son iguales los colores de estas dos posiciones?»? Es el mínimo posible para distinguir 198 opciones si se mantiene el sentido. Cada profundidad deja como mucho la mitad de capacidad de la anterior. Buscar un árbol descartando cortes repetidos y recordar los subproblemas ya resueltos. El objetivo es que Lean pueda distinguir las 198 particiones y al menos 99 clases incluso sin presuponer la exhaustividad de la búsqueda en C++. Estudiar por separado si la codificación ayuda a evitar reinicios redundantes en 79.
+
+## Comparaciones fijadas antes de ver la lista
+
+**H31.** Si las preguntas de igualdad en 53 se tienen que fijar todas de antemano, ¿cuántas se necesitan? Las primeras optimizaciones sugieren 22. Conservar una lista de preguntas que funcione, buscar un conjunto pequeño de pares de particiones que descarte cualquier selección de 21 y comprobar ambas direcciones sin confiar en el optimizador. Separar las afirmaciones sobre el catálogo verificado de la extensión a toda solución de 53.
+
+**H30 y H31, nivel 1.** Los [mínimos 8 y 22](proofs/preguntas.md) están probados en Lean para el catálogo. Las 198 particiones y las 99 clases se distinguen sin suponer la cobertura de los enumeradores. La [extensión del resultado](review/2026-12-20-preguntas.md) a todas las listas de 53 depende de esa cobertura. Fuera del catálogo, antes de memorizar una equivalencia hay que cotejar la partición entera.

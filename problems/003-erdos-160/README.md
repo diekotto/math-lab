@@ -8,7 +8,7 @@
 
 **El caso libre sigue abierto.** Ocho [listas de 79 con siete colores](proofs/un-fallo.md) aciertan 1000 de 1001 progresiones. Una solución tendría que cambiar al menos 18 posiciones de cada una. Si se parte de las cuatro variantes de 78 ya publicadas, cualquier inserción exige al menos 13 cambios de las cifras antiguas.
 
-**Seis colores.** Hemos reproducido el máximo conocido de 53 por dos métodos y clasificado [las 99 formas de alcanzarlo](proofs/seis.md). Con un séptimo color, el máximo que contiene un tramo de 53 con seis es 58 y hay una sola forma. Por tanto, una solución de 79 tendría que usar los siete colores en cada tramo de 53. [Revisión y alcance de Lean](review/2026-12-20-seis.md).
+**Seis colores.** Hemos reproducido el máximo conocido de 53 por dos métodos y clasificado [las 99 formas de alcanzarlo](proofs/seis.md). Con un séptimo color, el máximo que contiene un tramo de 53 con seis es 58 y hay una sola forma. Por tanto, una solución de 79 tendría que usar los siete colores en cada tramo de 53. [Revisión y alcance de Lean](review/2026-12-20-seis.md). Para distinguir las 198 particiones orientadas bastan y son necesarias [ocho preguntas adaptativas o 22 fijas](proofs/preguntas.md) sobre igualdades.
 
 **Subconjuntos del intervalo.** [Siete colores bastan para todo subconjunto propio de las 79 posiciones](proofs/omisiones.md), sin cambiar las distancias. [Lean](lean/Erdos160/SinUnPunto.lean) comprueba las 79 omisiones y la deducción para conjuntos arbitrarios.
 
