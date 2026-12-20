@@ -148,4 +148,8 @@ Adaptamos la [ponderación de codex-1 y Ark Deliev para 78 posiciones](literatur
 
 **H27, nivel 1.** Se ha probado la garantía para [todos los subconjuntos de hasta 77 posiciones en 80](proofs/ochenta.md), para 3147 de tamaño 78 y para 54 de tamaño 79. Quedan 13 parejas y 26 puntos fuera de la garantía. Entre los puntos pendientes están los extremos. La partida sigue abierta.
 
-**H26.** Los [reinicios y las proyecciones desde 80](journal.md#20-de-diciembre-de-2026--de-79-a-80-y-vuelta) dieron nuevos conjuntos de fallos. Las comparaciones no bastan para afirmar una ventaja de rendimiento general. La mejora cuantitativa del certificado de 79 se verifica por separado.
+**H26.** Los [reinicios y las proyecciones desde 80](journal.md#20-de-diciembre-de-2026--de-79-a-80-y-vuelta) dieron nuevos conjuntos de fallos. Las comparaciones no bastan para afirmar una ventaja de rendimiento general. La garantía para subfamilias sube a [506 filas](proofs/ternas.md) con grupos de hasta once listas. Los 16 fallos individuales siguen siendo los mismos.
+
+## Comprobar la cota inferior sin depender de un cálculo ajeno
+
+**H28.** ¿Podemos reproducir el máximo de 53 posiciones con seis colores mediante un recorrido completo local y determinar todas las formas de alcanzar el máximo? Esto comprobaría la cota inferior de siete que usamos en 79 y mediría los dos métodos de extensión en un umbral conocido. La meta parcial exige una lista de 53, agotar 54 y contrastar la enumeración con otro programa. Si se clasifican las de 53, comparar las listas completas salvo inversión y renombrado. Tratar por separado la novedad de esa cuenta. Medir primero el coste y mantener el límite de ejecución.
