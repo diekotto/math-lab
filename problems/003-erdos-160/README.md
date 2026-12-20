@@ -6,7 +6,7 @@
 
 **Partida en curso.** [Hipótesis y controles](hypotheses.md) · [Experimentos](experiments/README.md) · [Revisión de los certificados](review/2026-12-20-514.md)
 
-**El caso libre sigue abierto.** Hay [48 formas de acertar 1000 de 1001 progresiones](proofs/variantes.md) en las componentes estudiadas. Representan las mismas [ocho filas fallidas salvo inversión](proofs/un-fallo.md). Una solución tendría que cambiar al menos 18 posiciones de cada una de las 48. Si se parte de las cuatro variantes de 78 ya publicadas, cualquier inserción exige al menos 13 cambios de las cifras antiguas.
+**El caso libre sigue abierto.** Tenemos **60 formas de acertar 1000 de 1001 progresiones**. A las [48 iniciales](proofs/variantes.md) se añaden [doce con fallos de paso 4 u 11](proofs/un-fallo.md#doce-variantes-adicionales). Entre todas hay diez filas fallidas salvo inversión. Una solución tendría que cambiar al menos 18 posiciones de cada una de las 60. Si se parte de las cuatro variantes de 78 ya publicadas, cualquier inserción exige al menos 13 cambios de las cifras antiguas.
 
 **Frecuencia mínima.** [Cada color tendría que aparecer al menos tres veces](proofs/dos-marcas.md). [Dos programas](review/2026-12-20-dos-marcas.md) comprueban las 38 distancias posibles para dos apariciones. [Lean](lean/Erdos160/DosMarcas.lean) deduce la conclusión con supuestos explícitos de cobertura.
 
@@ -28,7 +28,7 @@ Cada uno de los 27 tramos de 53 de una solución de 79 [tendría que diferir en 
 
 **En un intervalo de 80.** [Siete colores bastan para cualquier subconjunto de hasta 77 posiciones](proofs/ochenta.md), para 3147 de las 3160 omisiones dobles y para 54 omisiones simples. Las 13 parejas pendientes forman un grafo sin triángulos. [Lean](lean/Erdos160/Ochenta.lean) · [Nota](paper/eighty.tex) · [Reproducción](paper/eighty.md).
 
-**Selecciones de filas.** [Cualquier selección de 514 de las 1001 progresiones](proofs/ternas.md) admite siete colores. Una obstrucción necesitaría al menos 515 filas distintas, utilizar las 79 posiciones y contener [dieciséis progresiones concretas](proofs/un-fallo.md). La lista puede depender de la selección. El [teorema conjunto en Lean](lean/Erdos160/Obstruccion.lean) recoge las tres condiciones.
+**Selecciones de filas.** [Cualquier selección de 514 de las 1001 progresiones](proofs/ternas.md) admite siete colores. Una obstrucción necesitaría al menos 515 filas distintas, utilizar las 79 posiciones y contener [veinte progresiones concretas](proofs/un-fallo.md). La lista puede depender de la selección. El [teorema conjunto en Lean](lean/Erdos160/Obstruccion.lean) recoge las tres condiciones.
 
 Desde esta carpeta, `bash paper/verify-subsets.sh` reproduce la [nota de subconjuntos](paper/subsets.tex) y sus [comprobaciones](paper/subsets.md) sin búsqueda. [Lean ya comprueba la prueba de 514](review/2026-12-20-514.md#prueba-formal). Sigue pendiente la revisión externa.
 

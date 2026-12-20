@@ -949,3 +949,26 @@ Para comprobar en Lean las implicaciones de los recuentos se puede ejecutar desd
 cd ../lean
 LEAN_NUM_THREADS=1 gtimeout -k 2 450 lake build Erdos160.DosMarcas
 ```
+
+## Dos familias de pasos 4 y 11
+
+[Las dos listas](saltos.txt) se regeneran a partir de dos semillas con el método de referencia. El [control de doce formas](saltos.py) comprueba los fallos, las sustituciones de una cifra y los desplazamientos unitarios. Los dos recorridos con cinco fallos como máximo se contrastan con los de corrección de 17 cifras sin limitar los fallos intermedios. [Resultados y tiempos](../review/2026-12-20-saltos.md).
+
+```bash
+gtimeout -k 2 35 python3 saltos.py
+node --single-threaded extremos.mjs
+gtimeout -k 2 120 python3 saltos.py cpp
+gtimeout -k 2 160 python3 saltos.py js
+gtimeout -k 2 980 python3 saltos.py distancia
+gtimeout -k 2 980 python3 saltos.py contrastar-distancia
+```
+
+Para repetir el contraste con semillas reservadas, compilar cada longitud una vez como se indica y otra añadiendo `-DASPIRACION`. Se mide una ejecución por combinación. Al usar la aspiración, se levanta la penalización temporal de una vuelta atrás si mejora el récord de fallos ordinarios y en caso de empate de coste ponderado se favorece el menor número de fallos.
+
+```bash
+tmp="$(mktemp -d)"
+c++ -std=c++20 -O3 -Wall -Wextra -DCOBERTURA=53 -DIMPULSO -DFOCO=5 buscar.cpp -o "$tmp/corto"
+c++ -std=c++20 -O3 -Wall -Wextra -DCOBERTURA=79 -DIMPULSO -DFOCO=5 buscar.cpp -o "$tmp/largo"
+gtimeout -k 2 60 "$tmp/corto" 668274 6100 3200 0 17 0 0 2 5
+gtimeout -k 2 200 "$tmp/largo" 668300 9100 18200 0 17 0 0 2 5
+```

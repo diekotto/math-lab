@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { verificar } from './verificar.mjs'
 
 // Fuentes y versiones en literature.md.
@@ -37,6 +38,12 @@ assert.deepEqual(verificar(casos.salto17), { recuento: [0, 0, 1, 657, 343], fall
 assert.deepEqual(verificar([...casos.salto17].reverse().join('')).fallos, ['15,32,49,66'])
 assert.deepEqual(verificar(casos.salto7), { recuento: [0, 0, 1, 668, 332], fallos: ['40,47,54,61'] })
 assert.deepEqual(verificar([...casos.salto7].reverse().join('')).fallos, ['19,26,33,40'])
+
+const [salto4, salto11] = readFileSync(new URL('saltos.txt', import.meta.url), 'utf8').trim().split('\n')
+assert.deepEqual(verificar(salto4), { recuento: [0, 0, 1, 656, 344], fallos: ['12,16,20,24'] })
+assert.deepEqual(verificar([...salto4].reverse().join('')).fallos, ['56,60,64,68'])
+assert.deepEqual(verificar(salto11), { recuento: [0, 0, 1, 677, 323], fallos: ['8,19,30,41'] })
+assert.deepEqual(verificar([...salto11].reverse().join('')).fallos, ['39,50,61,72'])
 assert.deepEqual(verificar(base, 77).fallos, [])
 assert.deepEqual(verificar(publicada, 78).recuento, [0, 0, 0, 679, 296])
 assert.throws(() => verificar(publicada))

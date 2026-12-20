@@ -535,16 +535,25 @@ struct Busqueda {
                 while (candidatos) {
                     int c=countr_zero(candidatos)/bits;
                     candidatos &= candidatos-1;
+#ifdef ASPIRACION
+                    int cambio = coste(puntos[i],c)-coste(puntos[i],w[i]);
+                    int delta = coste(p,c)-antes;
+                    if (tabu[i][c]>t && fallos+cambio>=mejor) delta+=500;
+#else
                     int delta = coste(p,c) - antes + (tabu[i][c] > t ? 500 : 0);
+#endif
                     if (simetria && i!=j) delta += reflejado(i,j,c);
                     if (delta > minimo) continue;
-                    // En empate se puede minimizar la suma de parejas iguales por fila.
-                    int cambioPar=0;
+#ifdef ASPIRACION
+                    int criterio=cambio;
+#else
+                    int criterio=0;
                     if constexpr (contarPares && !simetria)
-                        cambioPar=coste(parejas[i],c)-coste(parejas[i],w[i]);
-                    if (delta==minimo && cambioPar>desempate) continue;
-                    if (delta<minimo || cambioPar<desempate) {
-                        minimo=delta; desempate=cambioPar; n=0;
+                        criterio=coste(parejas[i],c)-coste(parejas[i],w[i]);
+#endif
+                    if (delta==minimo && criterio>desempate) continue;
+                    if (delta<minimo || criterio<desempate) {
+                        minimo=delta; desempate=criterio; n=0;
                     }
                     opciones[n++] = i*K+c;
                 }
@@ -617,7 +626,10 @@ struct Busqueda {
 };
 
 int main(int argc, char **argv) {
-#if (defined(COMPONENTE)+defined(SESGO)+defined(INTERCAMBIO)) > 1
+#if defined(ASPIRACION) && (!defined(IMPULSO) || defined(PAREJAS))
+#error "ASPIRACION requiere IMPULSO y desempata por fallos sin recargos"
+#endif
+#if (defined(COMPONENTE)+defined(SESGO)+defined(INTERCAMBIO)+defined(ASPIRACION)) > 1
 #error "Elegir una sola variante de movimiento o coste"
 #endif
 #ifdef SESGO
@@ -666,7 +678,7 @@ int main(int argc, char **argv) {
     semilla = stoull(argv[1]);
     int repeticiones = stoi(argv[2]), pasos = stoi(argv[3]);
     bool global = argc >= 6 && stoi(argv[4]) != 0;
-#if defined(COMPONENTE) || defined(SESGO) || defined(FOCO)
+#if defined(COMPONENTE) || defined(SESGO) || defined(FOCO) || defined(ASPIRACION)
     assert(!longitud && !libre && columna.empty() && omitido<0 && !global);
 #endif
     int periodo = argc >= 6 ? stoi(argv[5]) : 257;

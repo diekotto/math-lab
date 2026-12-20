@@ -645,3 +645,11 @@ En las dos familias con recortes realizables se obtienen [máximos exactos de 66
 **H61, H63 y H64, nivel 1.** [La ponderación de 473 grupos](proofs/ternas.md) garantiza cualquier selección de 514 progresiones. Los dos verificadores y el recuento por parejas dan demanda 514 026 430 y carga máxima 1 000 000. [Controles y prueba formal](review/2026-12-20-514.md). El [teorema conjunto](lean/Erdos160/Obstruccion.lean) exige al menos 515 progresiones distintas, incluidas las dieciséis indicadas, y el uso de todas las posiciones en cualquier obstrucción.
 
 Se han revisado la [nota](paper/subsets.tex) y sus [instrucciones](paper/subsets.md). Falta reproducir el archivo limpio, contrastar las comprobaciones en 73 y probar los desempates de H66 en el caso libre de 79.
+
+## 20 de diciembre de 2026 · Los saltos 4 y 11
+
+**H66 y H67, nivel 1.** [La comparación con semillas reservadas](review/2026-12-20-saltos.md) dio una pequeña mejora en la media con aspiración. El método de referencia llevó a las dos nuevas familias. La primera apareció directamente. La segunda se obtuvo al desplazar dos lugares una lista con tres fallos.
+
+Hay [doce clases adicionales](proofs/un-fallo.md#doce-variantes-adicionales) y suman 60. Los dos recorridos descartan en ellas una reparación de 17 posiciones. [Lean](lean/Erdos160/Obstruccion.lean) comprueba directamente que toda obstrucción necesitaría las 20 progresiones identificadas. Los cómputos de distancia quedan fuera del núcleo. Ningún ejemplo satisface las 1001.
+
+Sigue el [contraste de los tramos de 73](hypotheses.md#tramos-donde-se-alcanzan-los-siete-colores). En 79 probaremos [reconstruir los extremos tras desplazamientos más largos](hypotheses.md#recuperar-desplazamientos-de-varios-lugares).

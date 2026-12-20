@@ -365,3 +365,15 @@ Para tres, cuatro y cinco colores partir respectivamente de los intervalos de 13
 ## Desempatar por la historia de los cambios
 
 **H66.** Al proponer cambiar una cifra, ¿conviene dar prioridad en los empates a una posición que lleva más tiempo quieta, a una cifra que se ha usado menos recientemente allí o a una que acaba de cambiar? Un empate puede ocultar un incremento de fallos ordinarios compensado por el precio de los fallos antiguos. Comparar también el número de fallos sin recargos y la posibilidad de saltarse el veto temporal cuando el cambio bate el mejor coste de la lista. Usar muestras emparejadas y reservar semillas distintas del ensayo de selección. Medir cobertura en 53, frecuencia de errores bajos en 79, tiempo y soluciones verificadas directamente. El mismo mínimo en dos ejecuciones puede corresponder a particiones distintas.
+
+**H66, nivel 1 experimental.** [Con semillas reservadas](review/2026-12-20-saltos.md) el criterio de aspiración dio más aciertos en 53 con la misma cantidad de clases y redujo ligeramente la media en 79. Las dos familias nuevas de un fallo aparecieron gracias al método de referencia.
+
+## De una lista con tres fallos a otra con uno
+
+**H67.** La nueva lista I y la desplazada J tienen fallos de saltos distintos de los ocho casos anteriores. Comprobar si aparecen más variantes y si alguna está a distancia inferior a 18 de una solución.
+
+**H67, nivel 1.** [Tres clases en I y nueve en J](proofs/un-fallo.md#doce-variantes-adicionales). Dos enumeradores descartan todas las correcciones de hasta 17 posiciones. [Lean](lean/Erdos160/Obstruccion.lean) verifica las 20 progresiones imprescindibles sin depender de las enumeraciones.
+
+## Recuperar desplazamientos de varios lugares
+
+**H68.** La lista que produjo J tenía dos de sus tres fallos en las dos últimas posiciones. Recortar varias posiciones de una vez y reconstruir los extremos puede cruzar una lista intermedia con más fallos de los que queremos conservar. Guardar una única copia de cada tramo salvo inversión y renombrado. Comparar primero con los controles de 53 y con la lista de J. Intentar corregir todas las filas en 79 y medir cuántas nuevas clases se rescatan permitiendo un único fallo. Aprovechar también los testigos para las garantías ponderadas.

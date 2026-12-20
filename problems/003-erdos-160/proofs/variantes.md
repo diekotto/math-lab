@@ -1,6 +1,8 @@
 # Cuarenta y ocho formas con un fallo
 
-**Pregunta.** ¿Cuántas listas distintas hay detrás de las [ocho filas fallidas, salvo inversión](un-fallo.md)? La respuesta en todo el espacio es desconocida. Dentro de las componentes descritas aquí hay exactamente 48 particiones salvo inversión y cambio de nombres, o 96 si solo se permite renombrar. La siguiente tabla da una forma de contar sin confundir la progresión con la lista.
+**Actualización.** Se encontraron después [doce clases más](un-fallo.md#doce-variantes-adicionales) con dos fallos posibles de pasos 4 y 11, salvo inversión. Aquí se conserva el cálculo de las primeras 48.
+
+**Pregunta.** ¿Cuántas listas distintas hay detrás de las [ocho filas fallidas iniciales, salvo inversión](un-fallo.md)? La respuesta en todo el espacio es desconocida. Dentro de las componentes descritas aquí hay exactamente 48 particiones salvo inversión y cambio de nombres, o 96 si solo se permite renombrar. La siguiente tabla da una forma de contar sin confundir la progresión con la lista.
 
 | Fila, en uno de los dos sentidos | Patrón | Formas |
 |---|---|---:|

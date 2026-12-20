@@ -1,0 +1,80 @@
+"""Reproducir las listas I y J y comprobar sus doce variantes de un fallo."""
+
+import sys
+from itertools import product
+from tempfile import TemporaryDirectory
+
+from dobles import base, compilar, ejecutar
+from seis import canon
+from variantes import capas, caminos
+from vecinas import distancia, errores
+
+i, j = (base/'saltos.txt').read_text().split()
+
+
+def sustituir(w, puntos, cifras):
+    lista = list(w)
+    for k, c in zip(puntos, cifras, strict=True):
+        lista[k-1] = c
+    return ''.join(lista)
+
+
+def variantes():
+    unas = {sustituir(i, (3, 9), v) for v in ('23', '52', '53')}
+    otras = {sustituir(j, (5, 12, 72), v+x) for v in ('10', '15', '65') for x in '034'}
+    assert i in unas and j in otras and len(set(map(canon, unas | otras))) == 12
+    return unas, otras
+
+
+def reproducir():
+    with TemporaryDirectory() as carpeta:
+        exe = compilar(carpeta, 'buscar', '-DCOBERTURA=79', '-DIMPULSO', '-DFOCO=5')
+
+        def buscar(semilla):
+            s, k, w = ejecutar(exe, semilla, '1', '18200', '0', '17', '0', '0', '2', '5').split()
+            assert s == semilla and int(k) == len(errores(w))
+            return w
+
+        assert buscar('6496998892583089315') == i
+        inicio = buscar('15299064888196106308')
+        assert len(errores(inicio)) == 3 and '54'+inicio[:-2] == j
+        print('I y J reproducidas')
+
+
+def comprobar(formas, fallo):
+    aristas = set()
+    for w in formas:
+        assert len(w) == 79 and set(w) == set('0123456') and errores(w) == [fallo]
+        for v in (w, w[::-1]):
+            for x in '0123456':
+                assert len(errores(v+x)) > 1 and len(errores(v[1:]+x)) > 1
+        for k, x in product(range(79), '0123456'):
+            if w[k] == x:
+                continue
+            u = w[:k]+x+w[k+1:]
+            if len(errores(u)) <= 1:
+                assert u in formas
+                aristas.add(tuple(sorted((u, w))))
+    print(fallo, len(formas), len(aristas))
+    return len(aristas)
+
+
+if __name__ == '__main__':
+    if not __debug__:
+        raise SystemExit('Ejecutar con aserciones habilitadas.')
+    una, otra = variantes()
+    if len(sys.argv) == 1:
+        reproducir()
+        assert comprobar(una, (12, 4, '0100')) == 2
+        assert comprobar(otra, (8, 11, '0110')) == 15
+        previas = set((base/'variantes79.txt').read_text().split())
+        assert len(previas | set(map(canon, una | otra))) == 60
+    elif sys.argv[1] in ('cpp', 'js'):
+        recorrer = capas if sys.argv[1] == 'cpp' else caminos
+        registros = list(recorrer([canon(i), canon(j)]))
+        assert len(registros) == 2
+        for (origen, cambio, hist, formas), grupo in zip(registros, (una, otra), strict=True):
+            assert hist[0] == 0 and sorted(map(canon, formas)) == sorted(map(canon, grupo))
+            print(origen, cambio, hist)
+    else:
+        distancia(set(map(canon, una | otra)), sys.argv[1])
