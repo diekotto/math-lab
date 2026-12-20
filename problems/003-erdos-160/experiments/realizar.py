@@ -62,6 +62,9 @@ def grafos():
     copias = {(i, j): [tuple((11-t)*(l == i)+t*(l == j) for l in range(n)) for t in range(12)]
               for i, j in combinations(range(n), 2)}
     imagen = proyectar({p for copia in copias.values() for p in copia}, n)
+    assert [imagen[v] for v in vertices] == [12, 23, 265, 2806]
+    assert len(imagen) == 64 and len(filas(set(imagen.values()))) == 108
+    assert tuple(map(int, '001210210122')) in plantillas
     total = 0
     for mascara in range(1, 1 << len(copias)):
         aristas = {a: [imagen[p] for p in copias[a]] for i, a in enumerate(copias) if mascara >> i & 1}
@@ -82,12 +85,14 @@ def grafos():
                     c.update(zip(copia, opciones[a][0]))
                 assert valida(c, progresiones)
                 total += 1
+    assert total == 1554
     print('K4 y sus 62 subgrafos no vacíos', len(imagen), 'puntos', max(imagen.values()),
           'máximo', len(progresiones), 'filas en K4', total, 'coloraciones de tres')
 
 
 if __name__ == '__main__':
-    assert __debug__
+    if not __debug__:
+        raise RuntimeError('Hay que ejecutar las comprobaciones sin -O')
     for n in range(1, 7):
         palabras(n)
     grafos()

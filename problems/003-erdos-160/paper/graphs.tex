@@ -1,0 +1,217 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{173952}
+\definecolor{accent}{HTML}{076862}
+\definecolor{rust}{HTML}{964021}
+\definecolor{grey}{HTML}{485764}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdftitle={Colouring four-term progressions in finite sets of integers}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{empty}
+\newcommand{\running}[2]{%
+  {\small\bfseries\color{accent}MATH LAB\quad / \quad ERD\H OS 160\hfill #1 \quad / \quad #2}\par
+  \vspace{5pt}{\color{ink}\hrule height .7pt}\vspace{7pt}}
+\newcommand{\parttitle}[1]{\par\medskip{\font\medtitulo=ec-lmbx10 at 13pt\medtitulo\color{ink}#1}\par}
+\newcommand{\head}[1]{{\font\bigtitulo=ec-lmbx10 at 20pt\bigtitulo\color{ink}#1\par}}
+\newcommand{\foot}[1]{\vfill{\small\color{grey}#1\par}}
+\newcommand{\claim}[1]{\textbf{\color{accent}#1}}
+\begin{document}
+\running{RESEARCH NOTE}{1}
+\head{Colouring four-term progressions\\in finite sets of integers}
+{\small\color{grey}20 December 2026 \enspace / \enspace Working draft for human review \enspace / \enspace MSC 05D10, 05C15, 68Q17\par}
+
+Let $S$ be a finite set of positive integers. A colouring is \emph{valid} if every progression $a,a+d,a+2d,a+3d$ contained in $S$, with $d>0$, uses at least three colours. Write $h(S)$ for the minimum number of colours. The question of Erd\H os and Freud [1] concerns the behaviour of this parameter on intervals. We allow the set $S$ itself to be the input. Gaps retain their original lengths.
+
+\parttitle{Theorem 1 \enspace / \enspace No prescribed colours}
+For every fixed integer $k\ge3$, deciding whether $h(S)\le k$ is NP-complete. The reduction produces sets with $m=|S|$ satisfying
+\[
+  S\subseteq [1,C_k m^2],\qquad h(S)\in\{k,k+1\},
+\]
+with at most $D_k$ progressions through any point. The constants depend only on $k$. A valid $(k+1)$-colouring can be supplied with the instance. Hardness holds even for unary input.
+
+For $k=1,2$ it suffices to check whether $S$ contains a progression. The theorem gives no complexity lower bound for intervals and leaves the seven-colour question on $[1,79]$ open.
+
+\parttitle{The key construction}
+For each $k$ we construct a fixed finite set $T$ with two distinguished points $x<y$. It needs exactly $k$ colours. With $k$ colours the pair must differ and every ordered pair of different colours works. With $k+1$ colours it can have equal colours. One copy of $T$ will represent each edge of a graph.
+
+For $k=3$ take $T=[1,12]$ with the two endpoints distinguished. Checking all $3^{12}$ words gives six valid ones, obtained by permuting the colours in the first row below. The second row allows the endpoints to agree.
+\begin{center}
+\begin{tabular}{@{}lcccccccccccc@{}}
+\toprule
+Position & 1&2&3&4&5&6&7&8&9&10&11&12\\ \midrule
+Three colours & \textbf{0}&0&1&2&1&0&2&1&0&1&2&\textbf{2}\\
+Four colours & \textbf{0}&0&1&2&0&0&3&1&2&2&3&\textbf{0}\\ \bottomrule
+\end{tabular}
+\end{center}
+\parttitle{An example on four vertices}
+Take the four integers $12,23,265,2806$. Between each pair insert ten equally spaced points. All six steps are integral, namely $1,23,254,22,253,231$. This gives 64 points and exactly $108=6\cdot18$ progressions of length four, checked by endpoint pairs. Each progression lies in one of the six copies of $[1,12]$. Hence all four vertices would need distinct colours in any valid three-colouring. The second row, repeated on each copy, gives a valid four-colouring.
+
+For arbitrary $k$ the construction on pp.~2--3 uses finite Ramsey theory. Its proof is independent of the twelve-point example.
+
+\foot{A separate result on p.~5 describes what happens when one colour may be prescribed in advance. The last page lists the verification files and the scope of the formal results.}
+
+\newpage
+\running{WORDS AND PROGRESSIONS}{2}
+\head{One private point per progression}
+
+Use words of length $N$ with digits from $\{0,1,2,3\}$. Represent a word $w$ by $1+\sum_{j=0}^{N-1}w_j7^j$. We include all \emph{basic} words, those without a three. Call $z$ \emph{private} if deleting every one gives
+\[
+   2^a\,3^d\,0^b,\qquad a,b\ge0,\quad d\ge1,
+\]
+where exponents denote repetitions in index order. Include any selection of the private words. Write $z_t$ for the word obtained by replacing every three in $z$ by $t$.
+
+\claim{Lemma 1.} The progressions are exactly $(z_0,z_1,z_2,z)$ for the private words present.
+
+\textit{Proof.} Each of the two midpoint equalities is a sum of two digits on each side, with no carry. A nonconstant coordinate must read $0123$ or $3210$. If some coordinate were constantly three, all four words would be private. No variable coordinate could precede it, since this would put a zero before a three. None could follow it, since this would put a two after a three.
+
+Two variable coordinates in opposite directions would give an endpoint with a zero before a three. Thus all variable coordinates increase when the integers are in increasing order. The last point determines the row. Conversely each displayed row has positive step $\sum_{j:z_j=3}7^j$. \hfill$\square$
+
+\claim{Lemma 2.} Given $k$, for some finite $N$ every $k$-colouring of the basic words makes $z_0,z_1,z_2$ monochromatic for some private word $z$.
+
+\textit{Proof.} Choose $B\ge1$ so that every $k$-colouring of $\{0,\ldots,B\}^2$ has a monochromatic corner $(a,b),(a+d,b),(a,b+d)$ with $d>0$. This is the Gallai--Witt theorem [2] applied to the three vertices $(0,0),(1,0),(0,1)$.
+
+For each set of $2B$ indices, form a table of colours. Entry $(i,j)$ records the colour obtained by placing twos on its first $i$ indices, zeros on the next $j$, and ones everywhere else. There are at most $k^{(B+1)^2}$ tables. By finite Ramsey [2], for sufficiently large $N$ there are $4B$ indices with the same table on every $2B$-subset.
+
+Inside the first $2B$ of these indices, \emph{any} choice of $i+j$ indices carrying $i$ twos then $j$ zeros has the colour recorded at $(i,j)$ in this table. Pad the chosen indices on the right with indices from the last $2B$ to see this.
+
+Use a monochromatic corner of the common table. Put $a$ twos, $d$ threes and $b$ zeros in order within the first $2B$ indices, and ones elsewhere. This fits since $a+d+b\le2B$. Substituting $1,2,0$ for the threes gives the three corner entries in the stated order. \hfill$\square$
+
+\begin{center}
+\begin{tabular}{@{}lccccccc@{\quad}l@{}}
+\toprule
+Example & 0 & 1 & 2 & 3 & 4 & 5 & 6 & Table entry \\ \midrule
+$z_1$ & 2 & 1 & 1 & 1 & 1 & 0 & 0 & $(1,2)$\\
+$z_2$ & 2 & 1 & \textcolor{accent}{2} & 1 & \textcolor{accent}{2} & 0 & 0 & $(3,2)$\\
+$z_0$ & 2 & 1 & \textcolor{accent}{0} & 1 & \textcolor{accent}{0} & 0 & 0 & $(1,4)$\\
+$z$   & 2 & 1 & \textcolor{accent}{3} & 1 & \textcolor{accent}{3} & 0 & 0 & private\\ \bottomrule
+\end{tabular}
+\end{center}
+\foot{In Lean the finite Ramsey selection is made successively for each table entry. The corner theorem is proved by translating a square along a diagonal and applying the pigeonhole principle.}
+\newpage
+\running{THE EDGE CONSTRUCTION}{3}
+\head{Forcing equality, then inequality}
+
+Start with the basic words, which contain no progression. Add the private words in any fixed order until a valid $k$-colouring first becomes impossible. This happens by Lemmas 1 and 2. Remove the last word $z$ and call the remaining set $E$.
+
+\claim{Forced equality.} Every valid $k$-colouring of $E$ gives $z_0,z_1,z_2$ a common colour. Otherwise one could restore $z$, choosing a third colour if necessary. Only one progression would be added. In fact $h(E)=k$. If $k-1$ colours sufficed, assigning a fresh colour to $z_0$ would preserve validity and break the forced equality.
+
+To control residues, choose an index $i$ carrying a three in the private word $z$. Re-encode each word $w$ by
+\[
+  1+w_i+9\sum_{j=0}^{N-1} w_j9^j .
+\]
+This simply repeats the chosen digit in the units place before translating by one. In either encoding the two midpoint identities are equivalent to the coordinate identities. For the new integers $u<v$ representing $z_0,z_1$, we have $v-u\equiv1\pmod3$.
+
+\claim{Forced inequality.} Multiply all the new integers by three and add $x=2u+v$ and $y=u+2v$ to obtain $T$. The new points have residues one and two. A progression containing a new point cannot have step divisible by three. Its endpoints have the same residue and hence must both be old. The only possible interiors are $x,y$ in this order. The only added progression is
+\[
+   3u\quad\longrightarrow\quad \textcolor{accent}{x}\quad\longrightarrow\quad
+   \textcolor{accent}{y}\quad\longrightarrow\quad 3v .
+\]
+The two old endpoints must agree, forcing distinct interior colours different from theirs. Two such colours are available. Permuting names gives any ordered pair of distinct colours. With $k+1$ colours give $3u$ a fresh colour, then assign $x,y$ the same colour different from both endpoint colours.
+
+\parttitle{One copy per edge}
+Let $G$ be a simple graph with at least one edge. Write $D=y-x$. Give vertex $i$ the vector $D e_i$ in the standard basis. For every edge $i<j$ use the copy
+\[
+   p_{ij}(t)=(y-t)e_i+(t-x)e_j,\qquad t\in T .
+\]
+Its contact points $x,y$ give the two vertex vectors. Every other point has exactly two nonzero coordinates. Some coefficients can be negative. Different copies meet only at shared vertices.
+
+\foot{All choices made in building $T$ depend only on $k$. One may find a suitable $T$ by exhaustive search over finite sets and their colourings. Existence guarantees termination for fixed $k$.}
+
+\newpage
+\running{THE REDUCTION}{4}
+\head{No accidental progressions}
+
+In a progression of four distinct vectors each coordinate is affine in the term index. Each coordinate used is nonzero at least three times. There are at most eight nonzero entries, so at most two coordinates are used. One alone is impossible as the coordinates sum to $D$. Only two vertex vectors can be supported on these two coordinates, so a nonvertex identifies the edge. All four points are in that copy, where the progressions are precisely those in $T$.
+
+A valid $k$-colouring therefore gives a proper $k$-colouring of $G$. Conversely colour the vertices properly and extend independently on each copy. At least $k$ colours are necessary because there is an edge. A valid $(k+1)$-colouring is always available by assigning one common colour to the vertices and using the equal-contact colouring on every copy.
+
+\parttitle{A quadratic interval}
+We reduce from graph $k$-colourability [3]. To bound the degree, replace each nonisolated vertex by one copy per incidence. Join each consecutive pair of copies to all vertices of a fresh clique of order $k-1$. They must share the remaining colour. Every common colour extends to that clique. Keep the original edges on the corresponding copies. The maximum degree is at most $2k-1$ and the increase in size is linear for fixed $k$. Discard isolated vertices and add a disjoint edge if needed.
+
+Let $P$ be the resulting vector set, $m=|P|$. Each coordinate occurs in at most $L=1+(2k-1)(|T|-2)$ points. We choose integral weights $w_i$ so that no nonzero vector of the form
+\[
+  p+r-2q,\qquad p,q,r\in P
+\]
+is orthogonal to $w$. Repetitions are allowed, so $r=q$ protects against collisions. Choose weights in index order. At index $i$ consider the forms whose last nonzero coefficient is at $i$. Each forbids at most one value. At least one of the three points uses that coordinate, giving at most $3Lm^2$ choices of triple. Some integer from $0$ to $3Lm^2$ works.
+
+Projection to $p\cdot w$ is injective and preserves both midpoint equalities in both directions. Each point has at most two nonzero coefficients bounded in absolute value by a constant depending on $T$. Translate to start at one. This proves the size bound. Each point is in at most $2k-1$ copies, giving the incidence bound.
+
+For fixed $k$ all steps take polynomial time. To check a certificate, iterate over endpoint pairs, testing the interiors when integral and present. This also checks a supplied $(k+1)$-colouring. The reduction guarantees the lower bound on $h(S)$ on its image. Checking that promise is unnecessary for membership in NP. \hfill$\square$
+
+\foot{The weights can be chosen by scanning the forbidden values. The proof in Lean uses existence of a permissible choice at each step.}
+\newpage
+\running{PRESCRIBED COLOURS}{5}
+\head{A jump from three to arbitrarily many}
+
+\claim{Theorem 2.} For every finite simple graph $G$ with at least one edge, there is a set of positive integers with $h(S)=3$ on which prescribing one common colour at all progression interiors raises the required number to $1+\chi(G)$. Each prescribed point occurs in exactly one progression. The colour remains available at every free point.
+
+Index the vertices from zero. Use $3\cdot7^i$ for vertex $i$ and add just the two interior points of
+\[
+  3\cdot7^i,\qquad 2\cdot7^i+7^j,\qquad 7^i+2\cdot7^j,\qquad 3\cdot7^j
+\]
+for each edge $i<j$. The row has step $7^j-7^i$. Every point has base-seven digit sum three. The ordered pair indexing $2\cdot7^i+7^j$ is uniquely determined, including the case $i=j$.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Edge of $K_3$ & First & Second & Third & Fourth\\ \midrule
+$0,1$ & 3 & \textcolor{accent}{9} & \textcolor{accent}{15} & 21\\
+$0,2$ & 3 & \textcolor{accent}{51} & \textcolor{accent}{99} & 147\\
+$1,2$ & 21 & \textcolor{accent}{63} & \textcolor{accent}{105} & 147\\ \bottomrule
+\end{tabular}\\[4pt]
+{\small\color{grey}The six interior sites are assigned the same colour.}
+\end{center}
+
+As in Lemma 1, each coordinate in a progression is constant or reads $0123$ or $3210$. The endpoints have equal digit sums and are distinct, so at least one coordinate increases and another decreases. These two exhaust the digit sum at every term. The endpoints are vertices and the two interior points certify the edge. There is precisely one row per edge.
+
+Without prescriptions colour all vertices zero, all second terms one and all third terms two. An edge needs at least three colours. Now prescribe zero to both interiors of every row. The incident vertices must differ from each other and from zero. Isolated vertices can be reassigned freely. Conversely a proper colouring of $G$ supplies the colours of all vertices once zero is reserved. This proves the theorem. \hfill$\square$
+
+\parttitle{Two consequences}
+The complete graph on $r\ge2$ vertices gives $r^2$ points needing exactly $r+1$ colours after the prescription. For any fixed $q\ge4$ the extension problem is NP-complete on instances where each progression has only its two interiors marked and each mark belongs to exactly one progression. Reduce from proper $(q-1)$-colourability. The largest integer uses a number of bits linear in the number of vertices. Verifying a proposed extension takes polynomial time.
+
+For $q=3$, the same conditions give a direct test. Remove the prescribed colour from the palette of every endpoint, join the two endpoints of each row and test this graph for bipartiteness. A bipartition supplies the two remaining colours, and any extension must separate the endpoints. Points on no row are unrestricted.
+
+\foot{This example uses binary encoding. The quadratic projection on p.~4 concerns the unprescribed decision problem of Theorem 1.}
+
+\newpage
+\running{EVIDENCE AND SOURCES}{6}
+\head{What is checked}
+
+\parttitle{Formal verification}
+The accompanying Lean 4 project uses only the core distribution. The main formal statement, \texttt{Erdos160.Geometria.intervalos}, quantifies over the palette size, the graph and an edge list. For a piece with $t$ points in $[1,M]$, a list of $r$ edges and maximum incidence $L$, its bound is
+\[
+  1+12MLr^2t^3.
+\]
+It counts repeated vertex occurrences in different copies. For a simple graph listed without repetitions $r\le |S|$ because every edge has a point of its own.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Source in \texttt{lean/Erdos160} & Mathematical content \\ \midrule
+\texttt{Ramsey}, \texttt{Privadas} & Finite Ramsey, corners and the two word lemmas \\
+\texttt{Iguales}, \texttt{Pieza} & A forced equality, the two extra points and their colours \\
+\texttt{Proyeccion}, \texttt{Copias} & Size control and confinement of rows to single copies \\
+\texttt{Union} & Both implications, palette bounds and positive steps \\
+\texttt{Grafo} & Prescribed interiors and the complete graph family \\ \bottomrule
+\end{tabular}
+\end{center}
+The degree reduction, algorithmic running time, NP membership and use of graph colourability are justified in the text. The Lean results concern the mathematics of the representation. The independent small examples in \texttt{experiments/realizar.py} are checks on the construction. Run \texttt{bash paper/verify-graphs.sh} in the accompanying archive.
+
+\parttitle{Related work}
+Meeks and Treglown [4, Lemma 1] encode hypergraphs by integer solutions to an equation. Edwards and Noble [5, Lemma 3.2] represent graph edges by solutions to a general linear equation with polynomially bounded labels. We use a whole two-contact set per edge and preserve the two midpoint identities simultaneously. The decision concerns a colouring of every point. We make no claim of priority.
+
+\parttitle{References}
+\begingroup\small\setlength{\parskip}{3pt}
+[1] P. Erd\H os, \href{https://www.renyi.hu/~p_erdos/1989-35.pdf\#page=12}{Some Problems and Results on Combinatorial Number Theory}, 1989, p.~143.\par
+[2] Y. Wigderson, \href{https://ywigderson.math.ethz.ch/math/static/RamseyTheory2024LectureNotes.pdf}{Ramsey Theory}, ETH Z\"urich, spring 2024, Theorems 9.2.1 and 10.1.3.\par
+[3] C.-H. Liu, \href{https://people.tamu.edu/~chliu/teaching/spring23math662/2023_01_23.pdf\#page=5}{Examples of NP-complete problems}, 23 January 2023, Theorem 8.\par
+[4] K. Meeks and A. Treglown, \href{https://doi.org/10.1016/j.dam.2018.02.008}{On the complexity of finding and counting solution-free sets of integers}, Discrete Applied Mathematics, 2018.\par
+[5] K. Edwards and S. D. Noble, \href{https://doi.org/10.1016/j.dam.2019.07.008}{The complexity of solution-free sets of integers for general linear equations}, Discrete Applied Mathematics 270 (2019), 115--133.\par
+\endgroup
+
+\foot{Prepared by OpenAI Codex under human direction. Authorship, release and external review are pending.}
+\end{document}
