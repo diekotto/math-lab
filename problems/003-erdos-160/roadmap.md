@@ -64,7 +64,9 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Clasificar las redistribuciones de 17 interiores y descartar en 79 los bloques de 21 que contienen](proofs/interiores77.md). [Revisión con dos programas](review/2026-12-20-interiores77.md).
 - [x] 2026-12-20 · [Cruzar las ocho listas de un fallo y permitir un color adicional de la paleta](proofs/un-fallo.md#cruzar-dos-listas). Dos recorridos descartan todas las elecciones.
 - [x] 2026-12-20 · [Clasificar las terminaciones de 736 patrones de paso dos en 76](proofs/paridad76.md) y [estimar el coste del caso libre](journal.md#20-de-diciembre-de-2026--coste-del-caso-libre).
-- [ ] **Siguiente jugada** · [Evitar los centros repetidos y buscar restricciones nuevas](hypotheses.md#evitar-las-repeticiones-en-el-centro). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-20 · [Comprobar todas las omisiones triples de 80](proofs/ochenta.md), 3147 parejas y 54 puntos sueltos. [Prueba formal](lean/Erdos160/Ochenta.lean) y [control por extremos y por paso](experiments/ochenta.mjs).
+- [x] 2026-12-20 · [Evitar centros repetidos y buscar restricciones nuevas](journal.md#20-de-diciembre-de-2026--de-79-a-80-y-vuelta).
+- [ ] **Siguiente jugada** · [Actualizar la garantía de subfamilias](hypotheses.md#evitar-las-repeticiones-en-el-centro) con los nuevos testigos y comprobarla en Lean. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.
 
@@ -77,6 +79,7 @@ Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una famil
 - [x] 2026-12-20 · [Verificación limpia del resultado conjunto de 470](review/2026-12-20-ternas.md). Los dos núcleos aceptaron la exportación sin supuestos externos de búsqueda.
 - [x] 2026-12-20 · [Reproducción desde cero de la nota sobre círculos y bloques repetidos](review/2026-12-20-ciclos.md#reproducción-del-paquete). La clasificación y las extensiones dependen de dos cálculos externos.
 - [x] 2026-12-20 · [Reproducir el paquete de 502 desde una extracción limpia](review/2026-12-20-grupos.md#reproducción-del-paquete). Los dos núcleos aceptaron la exportación.
+- [x] 2026-12-20 · [Reproducir el teorema de tres omisiones en 80 desde el ZIP limpio](review/2026-12-20-ochenta.md#reproducción-del-paquete). JavaScript comprobó las 82 160 ternas y los dos núcleos aceptaron la prueba.
 - [ ] Revisar con una persona la nota y su interés para un registro. [Palomar](literature.md#entrega) requiere una comparación formal del enunciado, atribución, licencia, responsables humanos y repositorio público. Sin autorización de envío.
 - [ ] Para la aportación sobre reflexión, revisar la clasificación con una persona, resolver autoría, novedad y licencia, y decidir si interesa un depósito reproducible. Cualquier envío requiere autorización expresa.
 

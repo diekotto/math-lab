@@ -139,3 +139,13 @@ Adaptamos la [ponderación de codex-1 y Ark Deliev para 78 posiciones](literatur
 ## Evitar las repeticiones en el centro
 
 **H26.** ¿Puede una búsqueda que se aparte de los centros ya descartados encontrar una solución o, en su defecto, nuevos conjuntos de uno o dos fallos? Comparar por inversión y renombrado, conservar los nuevos testigos y contrastar el certificado por dos métodos. La hipótesis de utilidad del cambio de estrategia se separa de la validez de las listas que se encuentren.
+
+## Dejar dos huecos en 80
+
+**H27.** ¿Se puede llegar a 79 consecutivos al elegir y mover dos huecos en 80 posiciones? Las distancias se miden antes de quitar puntos. Rellenar uno dejando el otro en un extremo resolvería la partida. Si el hueco restante es interior, los 79 puntos no son consecutivos y no habremos ganado. Verificar las dos ventanas por separado.
+
+**Objetivo parcial.** Para cada par de posiciones distintas de $[80]$, intentar pintar las 78 restantes con siete colores. Un certificado debe permitir verificar las 3160 omisiones dobles en las 1027 progresiones originales y justificar por restricción el resultado para subconjuntos de menor tamaño. Separar las omisiones simples que funcionen. La comprobación de una lista con un hueco interior no permite desplazar ese hueco sin repetir el control.
+
+**H27, nivel 1.** Se ha probado la garantía para [todos los subconjuntos de hasta 77 posiciones en 80](proofs/ochenta.md), para 3147 de tamaño 78 y para 54 de tamaño 79. Quedan 13 parejas y 26 puntos fuera de la garantía. Entre los puntos pendientes están los extremos. La partida sigue abierta.
+
+**H26.** Los [reinicios y las proyecciones desde 80](journal.md#20-de-diciembre-de-2026--de-79-a-80-y-vuelta) dieron nuevos conjuntos de fallos. Las comparaciones no bastan para afirmar una ventaja de rendimiento general. La mejora cuantitativa del certificado de 79 se verifica por separado.

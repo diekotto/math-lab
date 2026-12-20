@@ -120,3 +120,9 @@ Buscamos combinaciones de `Recolouring the 77-site construction`, `109`, `Erdős
 ## Patrones alternos en 76
 
 20 de diciembre. Repetimos consultas por `Erdős problem 160`, `76`, `79`, `145`, `common segment`, `even odd positions`, `arithmetic progressions` y `seven colours`. El antecedente de [redistribución en 77](#redistribuciones-en-77) compara segmentos consecutivos. La [comprobación en 76](proofs/paridad76.md) prescribe solo una progresión de paso dos, identifica todos los resultados en ese intervalo bajo la hipótesis correspondiente y luego prueba las extensiones. No encontramos la misma cuenta en esas consultas. No basta para establecer prioridad.
+
+## Tres omisiones en 80
+
+20 de diciembre. Se repitió la búsqueda con `Erdős problem 160`, `80`, `77`, `78`, `seven colours`, `every subset`, `omitting`, `three deleted vertices`, `4-AP` y `proper subsets`, también por repositorio GitHub e Is It Solved. La [nota sobre 358 filas en 78](https://isitsolved.com/journal/1b6f1e069371) trata 58 omisiones simples en 78. La [construcción de 78](#resultados-finitos) implica por restricción todas las omisiones en ese intervalo. No permite trasladar por separado los puntos para ocupar huecos en uno de 80.
+
+El [teorema sobre dominios sin progresiones](https://isitsolved.com/journal/2612.00586/a-lean-formalization-of-iis-2612-00583-and-sharp-progression) se refiere a evitar ternas monocromáticas en una parte del intervalo para toda coloración válida del intervalo. Se consultó el enunciado indexado. [Nuestro resultado en 80](proofs/ochenta.md) permite que la coloración dependa del conjunto elegido y solo exige las filas que sobreviven. No localizamos la misma garantía de tres omisiones ni la lista de 13 parejas. Hubo páginas de la revista no accesibles directamente y la consulta no agota repositorios ni versiones. Sigue pendiente contrastar la aportación con especialistas.

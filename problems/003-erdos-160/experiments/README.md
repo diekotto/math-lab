@@ -504,3 +504,12 @@ gtimeout -k 2 990 python3 -u experiments/paridad76.py independiente
 ```
 
 [El controlador](paridad76.py) verifica las 145 listas, genera los 736 patrones, contrasta las 3190 terminaciones en 16 192 plantillas y comprueba las ampliaciones hasta 79. Con `-DPARIDAD_76` se conservan todas las hojas, incluida cada aparición de una lista cuando varias plantillas la permiten. No hacen falta los lotes de búsqueda que dieron las listas. [Cobertura y alcance](../proofs/paridad76.md).
+
+## Omisiones en 80
+
+```bash
+node --single-threaded experiments/ochenta.mjs
+bash paper/verify-80.sh
+```
+
+[El primer control](ochenta.mjs) lee las 366 entradas directamente de [Lean](../lean/Erdos160/Ochenta.lean). Cada palabra tiene 80 cifras, con ceros iniciales implícitos. Se comprueban las 1027 progresiones por extremos y se cotejan los índices cubiertos. Una segunda cuenta elige una lista y verifica las filas supervivientes, por comienzo y paso, para cada una de las 82 160 formas de retirar tres puntos. La segunda orden incluye la primera, construye la prueba formal y vuelve a comprobar la exportación. [Alcance](../proofs/ochenta.md) · [Guía de la entrega](../paper/eighty.md).

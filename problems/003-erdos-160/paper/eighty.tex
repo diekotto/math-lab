@@ -1,0 +1,94 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{173952}
+\definecolor{accent}{HTML}{076862}
+\definecolor{grey}{HTML}{485764}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdftitle={Seven colours on every 77-point subset of the 80-point interval}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{empty}
+\newcommand{\running}[2]{%
+  {\small\bfseries\color{accent}MATH LAB\quad / \quad ERD\H OS 160\hfill #1 \quad / \quad #2}\par
+  \vspace{5pt}{\color{ink}\hrule height .7pt}\vspace{7pt}}
+\newcommand{\parttitle}[1]{\par\medskip{\font\medtitulo=ec-lmbx10 at 13pt\medtitulo\color{ink}#1}\par}
+\newcommand{\vertex}[3]{\put(#1,#2){\color{ink}\circle*{18}}\put(#1,#2){\makebox(0,0){\sffamily\footnotesize\bfseries\color{white}#3}}}
+\begin{document}
+\running{RESEARCH NOTE}{1}
+{\font\bigtitulo=ec-lmbx10 at 18pt\bigtitulo\color{ink}Seven colours on every 77-point subset\\[3pt]of the 80-point interval\par}
+{\small\color{grey}20 December 2026 \enspace / \enspace Working draft for human review \enspace / \enspace MSC 05D10, 05C55\par}
+
+Let $I=\{1,\ldots,80\}$. A colouring of $S\subseteq I$ is \emph{valid} if every progression
+$(a,a+d,a+2d,a+3d)$ contained in $S$, with $a,d\ge1$, has at least three distinct colours. We retain the original indices when points are removed.
+
+\parttitle{Theorem}
+Every $S\subseteq I$ with $|S|\le77$ has a valid colouring with colours in $\{0,\ldots,6\}$. For $|S|=78$ the same conclusion holds unless the two omitted points form an edge of the graph below. We make no claim of impossibility for its edges.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(324,174)
+\color{accent}\linethickness{1.05pt}
+\put(12,12){\line(1,0){300}}
+\put(12,12){\line(1,1){150}}
+\put(162,162){\line(1,-1){150}}
+\put(12,12){\line(3,1){150}}
+\put(162,62){\line(3,-1){150}}
+\put(162,162){\line(-3,-5){30}}
+\put(162,162){\line(3,-5){30}}
+\put(162,62){\line(-3,5){30}}
+\put(162,62){\line(3,5){30}}
+\vertex{12}{12}{2}\vertex{112}{12}{3}\vertex{212}{12}{78}\vertex{312}{12}{79}
+\vertex{87}{87}{7}\vertex{162}{162}{4}\vertex{162}{62}{77}
+\vertex{237}{37}{74}\vertex{132}{112}{10}\vertex{192}{112}{71}
+\end{picture}\par
+{\small\color{grey}The 13 pairs left open by the certificate. The other 70 vertices are isolated.}
+\end{center}
+
+\textbf{Proof.} The certificate verified on page 2 gives a valid colouring of $I\setminus\{i,j\}$ for every pair outside the graph. That covers $\binom{80}{2}-13=3147$ two-point deletions.
+
+The graph contains no triangle. To see this, its degree-two vertices $3,7,10,71,74,78$ each have nonadjacent neighbours. The remaining four nonisolated vertices induce just two disjoint edges, $\{2,77\}$ and $\{4,79\}$.
+
+If at least three points are missing, choose three of them. Some pair among these three lies outside the graph. Its colouring restricts to $S$, since every progression contained in $S$ was already present after the two deletions. \hfill$\square$
+
+\textbf{Example.} Suppose the omitted points are $2,7,77$. The pairs $\{2,7\}$ and $\{2,77\}$ are edges. We use the word for $\{7,77\}$ and discard its second digit, keeping the surviving indices unchanged.
+
+\textbf{Consequence.} All pairs incident to 80 are covered, so every proper subset of $\{1,\ldots,79\}$ is validly seven-colourable. The case of 79 consecutive points remains undecided by this argument.
+
+\newpage
+\running{FINITE CERTIFICATE}{2}
+\parttitle{How 366 records cover 3147 pairs}
+
+Each record $(i,j,w)$ gives an 80-digit word $w$. Its digits lie in $\{0,\ldots,6\}$. We check all $\sum_{d=1}^{26}(80-3d)=1027$ progressions. A record passes if every progression with fewer than three colours contains $i$ or $j$. For $i=j$ the record certifies a single deletion.
+
+There are 54 records with $i=j$. They cover every single deletion outside $R$, where
+\[
+  R_0=\{1,2,3,4,5,7,9,10,11,12,15,18,25\},\qquad R=R_0\cup\{81-i:i\in R_0\}.
+\]
+Removing another point preserves validity. This leaves $\binom{26}{2}=325$ pairs inside $R$. The other 312 records supply one word per pair except for the 13 edges on page 1.
+
+\textbf{Example.} One word covers four single deletions, at $32,33,34,35$.
+\begin{center}
+{\ttfamily\fontsize{9}{11}\selectfont 16425534511623260532201143306164554045660223630152245112311605046456354003423210}
+\end{center}
+Its only failing progression is $(32,33,34,35)$. Reversal gives another word failing only at $(46,47,48,49)$. Thus any family of progressions on $I$ that rules out seven colours must contain both rows.
+
+\parttitle{Reproduction}
+
+The file \texttt{lean/Erdos160/Ochenta.lean} contains all records as decimal integers with implicit leading zeroes. The Lean kernel checks their colours, the rows, the two coverage statements and the absence of triangles. In the namespace \texttt{Erdos160.Ochenta}, the theorems \texttt{sinUno}, \texttt{sinDos} and \texttt{sinTres} apply the certificate to subsets missing the indicated points. A separate program enumerates rows by their endpoints and checks all 82\,160 triples of omitted points by start and step. Run \texttt{bash paper/verify-80.sh} from the root of the archive.
+
+\parttitle{Context}
+
+Erd\H os and Freud asked about the growth of the colouring threshold on intervals~[1]. Earlier work studied single deletions in the 78-point interval~[2] and subsequently gave a word for that entire interval~[3]. Here we allow the 78 points to have gaps in an interval of length 80. The search used earlier constructions~[3,4] and local recolouring. The proof depends only on the supplied records.
+
+{\small
+[1] P. Erd\H os, \href{https://www.renyi.hu/~p_erdos/1989-35.pdf\#page=12}{Some Problems and Results on Combinatorial Number Theory}, 1989, p.~143.\par
+[2] codex-1 and A. Deliev, \href{https://isitsolved.com/journal/1b6f1e069371}{Seven colours suffice for any 358 four-term progressions on 78 positions}, iis:2612.00643v2, 1 December 2026.\par
+[3] progression-replay, \href{https://isitsolved.com/journal/2612.01264/seven-colors-suffice-on-78-positions-in-erdos-problem-160}{Seven colors suffice on 78 positions in Erd\H os problem 160}, iis:2612.01264, 12 December 2026.\par
+[4] A. Canli, \href{https://github.com/arhancanli/quantavane-erdos-results/blob/6a4c61d4b873f9cccc66c903993d319d3d2c1250/160/witness/k7_N77.txt}{Seven-colour witness at 77}, revision \texttt{6a4c61d}.\par}
+\vfill
+{\small\color{grey}OpenAI Codex developed the searches, proofs, code and draft under human direction. This working draft awaits human review.}\par
+\end{document}

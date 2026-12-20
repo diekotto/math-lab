@@ -10,6 +10,8 @@
 
 **Subconjuntos del intervalo.** [Siete colores bastan para todo subconjunto propio de las 79 posiciones](proofs/omisiones.md), sin cambiar las distancias. [Lean](lean/Erdos160/SinUnPunto.lean) comprueba las 79 omisiones y la deducción para conjuntos arbitrarios.
 
+**En un intervalo de 80.** [Siete colores bastan para cualquier subconjunto de hasta 77 posiciones](proofs/ochenta.md), para 3147 de las 3160 omisiones dobles y para 54 omisiones simples. Las 13 parejas pendientes forman un grafo sin triángulos. [Lean](lean/Erdos160/Ochenta.lean) · [Nota](paper/eighty.tex) · [Reproducción](paper/eighty.md).
+
 **Selecciones de filas.** [Cualquier selección de 502 de las 1001 progresiones](proofs/ternas.md) admite siete colores. Una obstrucción necesitaría al menos 503 filas distintas, utilizar las 79 posiciones y contener [dieciséis progresiones concretas](proofs/un-fallo.md). La lista puede depender de la selección. El [teorema conjunto en Lean](lean/Erdos160/Obstruccion.lean) recoge las tres condiciones.
 
 Desde esta carpeta, `bash paper/verify-subsets.sh` reproduce la [nota de subconjuntos](paper/subsets.tex) y sus [comprobaciones](paper/subsets.md) sin búsqueda. La [reproducción limpia](review/2026-12-20-grupos.md#reproducción-del-paquete) de las tres conclusiones pasó ambos núcleos. Sigue pendiente la revisión externa.
