@@ -49,3 +49,25 @@ La historia de la búsqueda no es una premisa del resultado anterior.
 Las cuatro adicionales son las líneas 296, 297, 509 y 510 del catálogo ordenado, contando desde uno. Que ambos últimos ensayos den las mismas clases no predice qué ocurriría con ventanas más cortas.
 
 [Reproducción](../experiments/README.md#tres-colores-de-un-tramo) · [Controles y alcance](../review/2026-12-20-tramos.md)
+
+## Partir de listas con errores
+
+El [archivo de entrada](../experiments/casi79.txt.gz) contiene 32 856 listas de 79, sin equivalencias por renombrado o inversión. Hay ocho con un fallo, 870 con dos y 31 978 con tres. Es una muestra fija de los recorridos del laboratorio, seleccionada por conjuntos de filas fallidas y ampliada con las salidas de los ensayos de grupos y costes. Puede haber muchas listas distintas para las mismas filas. Ninguna conclusión presupone que el archivo sea exhaustivo.
+
+**Resultado asistido por ordenador.** Sea $v$ una solución de 79 con siete colores. En las comparaciones se admite cualquier permutación de los nombres y cualquiera de los dos sentidos.
+
+- Para cada una de las 878 listas con uno o dos fallos, $v$ debe cambiar **alguna posición de cada uno de al menos seis colores**. En particular hay al menos seis diferencias en 79.
+- Para cada una de las 32 856 listas hay que cambiar, **entre las posiciones 14 y 66**, alguna posición de cada uno de al menos cinco colores de esa zona. En particular hay al menos cinco diferencias centrales.
+
+Los colores se cuentan en la lista de partida. En el primer caso, conservar dos clases significaría que todos los puntos de un color se pintan de un mismo color y todos los del otro, de otro distinto. Los puntos libres pueden reutilizar esos dos nombres. Para el segundo caso se conservan tres clases en el tramo indicado y no se fija ninguna cifra fuera de él. Si una de las conclusiones fallara quedaría una de esas plantillas en la solución. Cada tramo considerado usa los siete colores.
+
+De las 878 listas, 839 carecen de tramo válido de 75. En las 32 856 hay 16 077 centros inequivalentes de 53, de los que 4041 son válidos, 7225 tienen un fallo, 4048 dos y 763 tres. Así se comprueban también orígenes ajenos al cierre anterior. Aquí se fija el centro en el centro, sin trasladarlo.
+
+| Posiciones y clases conservadas | Plantillas distintas | Nodos por desigualdades | Nodos por filas |
+|---|---:|---:|---:|
+| 1 a 79, dos | 15 053 | 472 783 009 | 866 449 277 |
+| 14 a 66, tres | 490 559 | 239 261 511 | 553 282 600 |
+
+[Primera generación](../experiments/clases.py) por orden de aparición y cifras libres, [segunda](../experiments/contrastar-clases.py) por conjuntos de posiciones codificados como enteros y ordenados antes de renombrar. La reversión preserva exactamente los dos intervalos elegidos. Las dos enumeraciones aplican las podas justificadas en el [cierre en 75](#cierre-en-75). No hay extensiones. En el control de 78 ambas encuentran extensiones para cada uno de los dos tipos de ensayo.
+
+[Reproducción](../experiments/README.md#clases-de-listas-con-errores). El cálculo depende de estos programas y de la muestra indicada. No está certificado en Lean y no excluye que siete colores basten.

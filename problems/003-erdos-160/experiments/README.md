@@ -827,3 +827,15 @@ gtimeout -k 2 600 ../../.venv/bin/python experiments/tramos.py 59
 ```
 
 Los [recuentos y controles](../review/2026-12-20-tramos.md) distinguen el origen del catálogo de la verificación de su cierre. Cada orden comprueba por sí misma las extensiones a 79.
+
+## Clases de listas con errores
+
+Desde la carpeta de la partida. Python 3.13 con aserciones habilitadas y Clang con C++20. Las dos órdenes son independientes. Se midieron 274,24 y 378,86 s.
+
+```bash
+shasum -a 256 experiments/casi79.txt.gz
+gtimeout -k 2 690 ../../.venv/bin/python experiments/clases.py
+gtimeout -k 2 1200 ../../.venv/bin/python experiments/contrastar-clases.py
+```
+
+SHA-256 `01d24a3cdb473979cf070c97d94ca686da00b73aa9d424176bf2b01c41d9bb4a`. Una palabra canónica por línea. Se contrasta el número de fallos con los extremos y con los pasos. Ambos programas deben hallar soluciones en los controles de 78 y ninguna en las 490 559 y 15 053 plantillas de 79. [Selección, recuentos y argumento](../proofs/tramos.md#partir-de-listas-con-errores).

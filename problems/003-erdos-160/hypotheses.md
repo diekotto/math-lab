@@ -306,6 +306,8 @@ Para tres, cuatro y cinco colores partir respectivamente de los intervalos de 13
 
 **H56.** Una lista de 79 con a lo sumo tres fallos no tiene por qué contener una lista válida de 75. ¿Puede servir de origen una de estas listas al conservar únicamente dos clases en los 79 puntos o tres clases de las posiciones 14 a 66? La plantilla conserva solo los colores elegidos en ese tramo, con reutilización permitida fuera de las posiciones fijadas. El resto de colores puede cambiar por completo. Eliminar coincidencias por inversión y renombrado, medir dos muestras y comprobar antes que el procedimiento reconstruye una lista válida de 78. Si una plantilla de 79 se completa hay que comprobar las 1001 progresiones originales. Agotar esas plantillas no excluye el resto.
 
+**H56, nivel 1.** En el [archivo de 32 856 listas](proofs/tramos.md#partir-de-listas-con-errores) no se pudo conservar ninguna terna de colores en el centro de 53 ni ninguna pareja en toda la lista para las 878 de uno o dos fallos. Ambos métodos recuperan el control en 78.
+
 ## Representar grafos en intervalos mucho más cortos
 
 **H57, pregunta separada.** ¿Se puede pasar de un grafo de $r$ aristas sin aislados a la instancia de [H54](proofs/complejidad.md) con $O_k(r\sqrt{\log(r+2)})$ posiciones activas y entero mayor a lo sumo $r\exp(O_k(\sqrt{\log(r+2)}))$? El objetivo mide el tamaño frente al grafo original para que no baste añadir posiciones de relleno.

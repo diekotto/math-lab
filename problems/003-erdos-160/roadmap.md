@@ -88,7 +88,8 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Comparar intercambios y cambios individuales](journal.md#20-de-diciembre-de-2026--intercambiar-dos-posiciones-a-la-vez). Verificada la inversión de A.
 - [x] 2026-12-20 · [Comparar grupos, huecos y costes de los dos tipos de fallo en 53 y 79](journal.md#20-de-diciembre-de-2026--grupos-huecos-y-costes). [Reproducción](experiments/README.md#probar-grupos-huecos-y-distintos-costes).
 - [x] 2026-12-20 · [Excluir los tramos de 53 que conservan tres colores de los 4931 patrones](proofs/tramos.md). [Reproducción por dos métodos](review/2026-12-20-tramos.md).
-- [ ] **Siguiente jugada** · [Probar clases de color de listas con pocos fallos](hypotheses.md#conservar-colores-de-listas-casi-válidas), con desplazamiento central en 53 o manteniendo dos en 79. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-20 · [Excluir plantillas de 32 856 listas con errores](proofs/tramos.md#partir-de-listas-con-errores). Dos enumeraciones independientes.
+- [ ] **Siguiente jugada** · [Escoger una progresión antes de mover](hypotheses.md#escoger-primero-una-progresión-fallida) y comparar las listas por simetrías y por los caminos ya agotados. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 - [x] 2026-12-20 · [Clasificar las 21 parejas en todos los intervalos hasta 79](proofs/complementos.md). [Dieciocho marcas](proofs/dieciocho.md) de 69 a 75 con [prueba completa en Lean](lean/Erdos160/Dieciocho.lean).
 - [x] 2026-12-20 · [Representar grafos en subconjuntos sin colores prescritos](proofs/complejidad.md). [Controles con 63 grafos](review/2026-12-20-complejidad.md#contrastes-pequeños).
 - [x] 2026-12-20 · [Comprobar formalmente la pieza para cualquier paleta desde tres](review/2026-12-20-complejidad.md#la-pieza-en-lean).

@@ -588,3 +588,7 @@ Se han probado ocho pasos de la codificación en [Lean](lean/Erdos160/Direccione
 ## 20 de diciembre de 2026 · Nota ampliada de grafos
 
 **H57, nivel 1.** El [teorema 3](paper/graphs.tex) y sus [controles](paper/graphs.md) ya están juntos. La [extracción limpia](review/2026-12-20-rutas.md#reproducción-del-paquete) incluye los nueve módulos, la inspección de 35 teoremas y los dos programas de ejemplos. Duró 12,83 s. La revisión de la reducción en el texto sigue siendo necesaria. El resultado se refiere a conjuntos elegidos, con las posiciones en la entrada. No decide el mínimo para un intervalo de tamaño dado.
+
+## 20 de diciembre de 2026 · Cambiar cinco colores del centro
+
+**H56, nivel 1.** ¿Servirían de base las listas con errores que no tienen un tramo válido de 75? Entre las 878 de uno o dos fallos del [archivo](experiments/casi79.txt.gz) hay 839 así. Se probaron dos clases en toda la lista para las 878 y tres en las 53 posiciones centrales para las 32 856 de uno a tres fallos. [Dos métodos](experiments/README.md#clases-de-listas-con-errores) agotaron las plantillas y recuperaron una solución en los controles de 78. Los [límites de seis y cinco colores afectados](proofs/tramos.md#partir-de-listas-con-errores) dependen de la muestra, sin formalización. Seguimos probando si conviene seleccionar primero una fila y si los mejores intentos regresan a componentes conocidas.
