@@ -6,6 +6,7 @@ public import Erdos160.SinUnPunto
 public import Erdos160.Ochenta
 public import Erdos160.Seis
 public import Erdos160.Solitarias
+public import Erdos160.Comparaciones
 public import Erdos160.Hueco
 public import Erdos160.Ausencias
 public import Erdos160.Fronteras

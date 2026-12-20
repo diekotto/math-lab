@@ -30,6 +30,33 @@ Se distinguen sin usar los nombres de los colores. Escribir un uno si las posici
 
 Los ocho resultados son diferentes. Un renombrado conserva las cuatro comparaciones.
 
+## Tres preguntas adaptativas o cuatro fijas
+
+Nos dan la partición de 65 posiciones en uno de los ocho sentidos anteriores. Solo podemos consultar si dos posiciones llevan el mismo color. Se trata de reconocer la partición orientada, sin recuperar los nombres. Cada respuesta da un bit. Dos consultas dan a lo sumo cuatro respuestas completas, así que necesitamos al menos tres. Bastan las siguientes.
+
+1. Comparar 1 con 38.
+2. Si son distintos, comparar 1 con 3 y luego 4 con 8.
+3. Si son iguales, comparar 5 con 65 y luego 11 con 62.
+
+En el orden de antes las respuestas son
+
+```text
+000  100     010  110     011  111     101  001
+```
+
+Para tres consultas fijas necesitaríamos usar exactamente una vez cada cadena de tres bits. Por tanto, en cada consulta tendría que haber cuatro respuestas afirmativas entre las ocho lecturas. El recuento de las $\binom{65}{2}=2080$ comparaciones da solo cuatro patrones de ese tipo, leyendo las respuestas en el orden anterior.
+
+| Respuestas | Parejas |
+|---|---:|
+| 01010110 | 41 |
+| 10010110 | 25 |
+| 01101001 | 25 |
+| 10101001 | 41 |
+
+En todas ellas las posiciones tercera y quinta del patrón coinciden. No hay forma de separar las listas 2 y 3 en sentido directo con tres consultas fijadas de antemano. Las cuatro mostradas en la sección anterior alcanzan el mínimo.
+
+El argumento de las preguntas vale para los ocho ejemplos por sí solos. Para extenderlo a todas las listas máximas con la condición del tramo se utiliza la clasificación. Todas contienen los siete colores. En consecuencia hay $8\cdot7!=40\,320$ listas máximas si importan los nombres y el orden.
+
 ## Cómo se cubren todos los casos
 
 Estudiamos primero el caso en que el color aparece exactamente una vez. Elegimos un tramo que lo atestigüe, orientamos la lista para que la posición de esa aparición en el tramo sea al menos 27 y le damos el nombre 6. En el empate central son admisibles ambos sentidos.
@@ -89,5 +116,7 @@ Esto solo requiere el catálogo de las listas con **una** copia y los controles 
 [Lean](../lean/Erdos160/Solitarias.lean) comprueba las cuatro construcciones, las comparaciones de igualdad, el color solitario especificado en cada una y la imposibilidad de añadir un símbolo por cualquiera de los extremos. Estas comprobaciones son incondicionales.
 
 El teorema `maximo` recibe la premisa externa `Catalogo` de que en longitud 65 están cubiertas todas las listas con **un** uso en el tramo. La deducción formal recorta 65 posiciones alrededor del tramo de 53, identifica una lista del catálogo y usa la imposibilidad de ampliarla. Con la misma premisa, `aparece` trata la ausencia de un color desde 65, `clasificacion` cubre el caso de a lo sumo un uso en 65 y `dosEn53` da las dos apariciones desde 66. La enumeración que justifica `Catalogo` se comprobó fuera de Lean.
+
+[Comparaciones](../lean/Erdos160/Comparaciones.lean) comprueba la estrategia adaptativa, la insuficiencia de dos bits, la coincidencia obligada de las listas 2 y 3 en consultas equilibradas y la imposibilidad de usar solo tres preguntas fijas. Estas pruebas sobre las ocho lecturas no requieren la premisa de exhaustividad.
 
 [Revisión de los cálculos](../review/2026-12-20-solitarias.md) · [Comandos](../experiments/README.md#un-color-solitario-en-cualquier-lugar-del-tramo-de-53)

@@ -106,6 +106,8 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [ ] [Comprobar las cargas con los nuevos ejemplos](hypotheses.md#volver-a-calcular-los-pesos).
 - [ ] **Siguiente jugada** · [Contrastar la anticipación de un segundo cambio](hypotheses.md#anticipar-la-jugada-siguiente). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 - [x] 2026-12-21 · [Deducir la clasificación de 65 sin la hipótesis de las listas de seis colores](review/2026-12-20-solitarias.md#retirar-la-segunda-hipótesis).
+- [x] 2026-12-21 · [Distinguir las ocho lecturas de 65 con tres consultas adaptativas o cuatro fijas](proofs/solitarias.md#tres-preguntas-adaptativas-o-cuatro-fijas). [Verificación en Lean](lean/Erdos160/Comparaciones.lean).
+- [ ] [Comprobar el cierre y las ampliaciones del interior nuevo](hypotheses.md#otros-interiores-de-77).
 - [ ] [Revisar las omisiones en 79 y 80 con los nuevos testigos](hypotheses.md#volver-a-las-omisiones-con-las-listas-nuevas).
 - [x] 2026-12-21 · [Obligar a tres apariciones de cada color en 71](proofs/dos-marcas.md#de-73-a-71). [Dos comprobaciones y deducción en Lean](review/2026-12-20-dos-marcas.md#las-ocho-plantillas-para-71).
 - [x] 2026-12-20 · [Clasificar las 21 parejas en todos los intervalos hasta 79](proofs/complementos.md). [Dieciocho marcas](proofs/dieciocho.md) de 69 a 75 con [prueba completa en Lean](lean/Erdos160/Dieciocho.lean).

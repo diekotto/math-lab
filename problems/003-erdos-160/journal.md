@@ -715,3 +715,9 @@ En cualquier intervalo válido de longitud al menos 66 con siete colores, todos 
 **H74, nivel 1.** ¿Se puede bajar de 73? El resultado de H72 deja 595 parejas posibles, 306 salvo inversión. Las nueve exclusiones anteriores cubren 292 de las 306. Ocho recortes con los bloques iniciales en posiciones distintas en cada programa eliminan las otras 14. [Prueba](proofs/dos-marcas.md#de-73-a-71) y [reproducción](review/2026-12-20-dos-marcas.md#las-ocho-plantillas-para-71). Los recorridos duraron 895,84 y 1528,67 s. [Lean](lean/Erdos160/DosMarcas.lean) comprueba la deducción con los 17 recortes y el catálogo de 65 como premisas. Para el control de 78 el mínimo en 71 es ocho. Queda abierta la cota óptima y el caso libre de 79.
 
 **Siguiente comprobación.** Medir el beneficio de anticipar dos cambios, revisar los interiores recuperados y aprovechar las nuevas listas para buscar un ejemplo de 79.
+
+## 21 de diciembre de 2026 · Preguntas para las cuatro clases
+
+**H81, nivel 1.** Para identificar las ocho particiones de 65 conociendo solo igualdades de posición, ¿bastan tres preguntas? [La estrategia adaptativa y los dos mínimos](proofs/solitarias.md#tres-preguntas-adaptativas-o-cuatro-fijas) se comprobaron en Lean y Python. De 2080 comparaciones solo 132 reparten las ocho listas por mitades. Todas confunden la segunda y la tercera en la orientación dada. Por eso se necesitan cuatro si se eligen antes de ver la primera respuesta. [Controles](review/2026-12-20-solitarias.md#consultas-de-igualdad). Para extenderlo a toda la familia máxima se usa el catálogo de H72. Sin publicación ni revisión especializada.
+
+**Siguiente comprobación.** En paralelo a H78, reunir la prueba de 65, las dos enumeraciones y los controles en un paquete de verificación independiente.

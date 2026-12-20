@@ -443,3 +443,11 @@ En la muestra de 128 bloques con comienzo en 13 se proyectan unos 4330 y 5660 se
 ## Eliminar la premisa de seis colores para las marcas
 
 **H80, nivel 1.** Si un color se ausenta en 53 posiciones, basta deslizar el tramo hacia su primera aparición. Si no está en ninguna posición, se le puede asignar el primer punto. [Esta reducción](proofs/solitarias.md#por-qué-basta-estudiar-una-aparición) quita la premisa externa `Seis.Exhaustiva` para la clasificación de 65 y la doble aparición desde 66. Se conserva la hipótesis `Solitarias.Catalogo` para las listas de 65 con una copia.
+
+## Identificar una lista máxima por comparaciones
+
+**H81, nivel 1.** Para distinguir las ocho orientaciones de H72 sin usar nombres de colores, ¿bastan tres consultas de igualdad? [Sí si se permite que las posteriores dependan de la primera](proofs/solitarias.md#tres-preguntas-adaptativas-o-cuatro-fijas). Si se fijan al inicio el mínimo es cuatro. [Lean y control directo](review/2026-12-20-solitarias.md#consultas-de-igualdad). Para las ocho listas se prescinde de la exhaustividad externa.
+
+## Otros interiores de 77
+
+**H82.** La búsqueda de control de H78 produjo una clase de longitud 77 ajena a las 17 de H21. Comprobar el resultado, tratar de agotar su componente al redistribuir dos grupos de colores y ampliar por cualquier extremo. Si fallan las ampliaciones, probar si sus clases de color o sus bloques de 21 pueden estar en alguna solución de 79. Comparar por otra vía partiendo de todos los intentos con tres fallos o menos y usando cambios de una posición y desplazamientos.
