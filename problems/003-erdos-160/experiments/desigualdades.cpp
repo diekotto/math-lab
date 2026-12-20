@@ -158,6 +158,9 @@ int main(int argc, char **argv) {
     string w;
     int casos=0;
     while (cin>>w) {
+#ifdef MEDIR
+        long long antes=e.nodos;
+#endif
         bool hallado=e.completar(w);
         ++casos;
 #ifdef TEST
@@ -167,6 +170,9 @@ int main(int argc, char **argv) {
             cout<<e.resultado<<endl;
             return 0;
         }
+#ifdef MEDIR
+        cout<<e.nodos-antes<<'\n';
+#endif
 #endif
     }
     assert(cin.eof() && casos>0);

@@ -480,3 +480,16 @@ gtimeout -k 2 1650 python3 -u experiments/cruces.py independiente
 [El controlador](cruces.py) altera las posiciones alternas de la lista publicada de 78 con semilla 23598. Ninguna de sus dos entradas conserva todas las cifras. Debe recuperar la original al combinarlas en sentido directo con la permutación identidad y el color común 0. En el recorrido por extremos queda un guion final para el punto ausente, cuyas filas se omiten.
 
 Después se cargan las ocho [listas de un fallo](casos.json). Los dos motores usan [el mismo generador](cruces.h) con `-DCRUCES`. Se desactiva la reducción por colores aún sin asignar. Si aparece una solución se imprimen la elección y la lista y se verifican directamente todas las filas. De lo contrario el total debe ser 2 540 160. [Cobertura y recuentos](../proofs/un-fallo.md#cruzar-dos-listas).
+
+## Coste de las plantillas centrales
+
+Desde esta carpeta superior, con Python 3.13.18, ejecutar `gtimeout -k 2 275 python3 -u experiments/coste.py`. El [programa](coste.py) estima el coste de intentar **todos** los centros válidos de longitud impar $k$ en 79, identificando cambios de nombres e inversión. Fijado un centro, el [propagador por desigualdades](desigualdades.cpp) intenta completarlo con siete colores. Se detiene si encuentra una lista válida.
+
+En cada muestra se escribe el centro de izquierda a derecha. Cada cifra se elige uniformemente entre las $s_i$ que conservan las filas ya completas. No tener opción da una contribución de cero. Cada palabra válida $w$ tiene probabilidad $1/P(w)$, con $P(w)=\prod_i s_i$. Si usa $r$ nombres, admite $7!/(7-r)!$ renombrados distintos. Hay que duplicar esa cifra salvo si el patrón de igualdades es invariante al invertir. Llamemos $m(w)$ al tamaño resultante de su clase.
+
+- Para contar centros salvo simetrías se suma $P(w)/m(w)$ en cada muestra completa.
+- Para contar nodos se multiplica esa cantidad por los nodos que visita el programa en el representante canónico de $w$.
+
+Se divide por **todos** los intentos, incluidos los que se atascan. Al tomar la esperanza se cancela $P(w)$ y cada clase pesa una vez. No se presupone que los dos sentidos tengan igual probabilidad. El programa utiliza enteros con denominador común $2\cdot7!$ hasta calcular las medias y errores estándar. Con seis posiciones se recorren las $7^6$ palabras, se verifica la validez por fuerza bruta y se coteja la multiplicidad exacta de cada una de las 49 clases mediante las igualdades de los 15 pares.
+
+Los [tiempos extrapolados](../journal.md#20-de-diciembre-de-2026--coste-del-caso-libre) usan segundos por nodo de la muestra. Dependen de la máquina y del orden de ramificación. No incluyen generar todos los representantes ni certificar una exclusión. Las muestras excluyen solo los centros que comprobaron.

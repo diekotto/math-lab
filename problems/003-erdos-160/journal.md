@@ -299,3 +299,16 @@ En 77 se completaron dos cifras a izquierda, una por cada lado o dos a derecha. 
 **H23, nivel 1.** Probamos [combinar dos de las ocho listas](proofs/un-fallo.md#cruzar-dos-listas) posición por posición. El tanteo sin color común agotó 362 880 elecciones y 8 906 932 nodos en 4,47 s. Con un color común opcional de los siete, los dos propagadores descartaron 2 540 160 elecciones. Por desigualdades fueron 519,07 s, por extremos 1150,33 s. Los bucles iniciales generaron las opciones comunes de 0 a 6 y de 6 a 0 respectivamente. Los recuentos finales constan en la prueba. Ninguna de estas dos exclusiones usa Lean.
 
 **Revisión.** Se cotejaron las ocho cadenas de entrada con la prueba y se contó un fallo en cada una. Se comprobó que la pareja A con A recorre 70 560 opciones y 65 012 736 nodos por extremos. Los dos programas recuperaron 78 desde dos listas alteradas. Al reunir la generación en [un archivo](experiments/cruces.h), el primer recorrido con el control positivo reprodujo el mismo total de nodos en 531,79 s. Las [órdenes de reproducción](experiments/README.md#cruces-de-dos-listas) comparten el generador, por lo que un error en la cobertura afectaría a ambas. La reducción a una sola permutación y un solo sentido variable se justifica en la prueba. Siguiente comprobación, completar una paridad de cada lista guardada sin prescribir nada de la otra.
+
+## 20 de diciembre de 2026 · Coste del caso libre
+
+**H25, estimación experimental.** [Muestreo ponderado de centros](experiments/README.md#coste-de-las-plantillas-centrales). Las 117 649 palabras de longitud seis contienen 86 100 válidas en 49 clases. Se verificaron los tamaños de las clases y los 407 509 controles de propagación con sanitizadores. Con `MEDIR` se comprobó también que se descarta la palabra nula de 78 y se completa el prefijo publicado de 62.
+
+| Centro | Semilla | Intentos | Completos | Nodos medidos | Segundos | Clases estimadas | Nodos estimados | Error estándar de nodos | Días a un núcleo |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 19 | 170196 | 12 000 | 8989 | 68 994 373 | 30,339 | 8 563 400 391 | 3,48 × 10¹³ | 8,37 × 10¹¹ | 177 |
+| 21 | 170177 | 100 000 | 71 773 | 40 380 244 | 18,425 | 131 515 196 658 | 3,79 × 10¹³ | 4,26 × 10¹¹ | 200 |
+
+La ejecución completa duró 51,84 s. Ningún centro probado sirvió. La dispersión de los tiempos entre pruebas anteriores de las mismas semillas dio 184 y 213 días. Solo interesa el orden de magnitud. Un ejemplo podría aparecer antes y otros algoritmos podrían costar mucho menos. El ensayo exploratorio de centros de 17 no terminó antes del límite de 266 s de la comparación. Se excluyó de la tabla. Tampoco se utiliza como predicción el muestreo directo de 28 decisiones sobre el árbol libre, donde una sola muestra aportaba más del 13 % del total.
+
+**Decisión.** No acometer ese barrido ni asumir gasto. Estudiar exclusiones de conjuntos enteros de plantillas y la información aportada por las listas con dos o tres fallos. La respuesta para 79 sigue abierta.

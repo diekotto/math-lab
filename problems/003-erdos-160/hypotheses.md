@@ -131,3 +131,5 @@ Adaptamos la [ponderación de codex-1 y Ark Deliev para 78 posiciones](literatur
 **H24.** ¿Aparece una solución libre completando las posiciones pares o las impares de las listas que habían llegado hasta cuatro fallos? Descartar primero los patrones que ya incumplen una fila interior de su paridad. Comparar por inversión y renombrado para evitar repetir trabajo. Si no basta, probar solo un tramo central de esa paridad y comprobar las extensiones a 77 y 78 como controles. En paralelo, conservar tramos consecutivos válidos y ver si redistribuir colores antes de ampliarlos da nuevas listas largas.
 
 **H25.** ¿Qué orden de magnitud tendría agotar el caso libre con el propagador de desigualdades? Muestrear ramas con pesos que compensen sus probabilidades de selección. Contrastar la cuenta con una enumeración pequeña y distinguirla de una demostración de imposibilidad o una predicción de cuándo saldría un ejemplo.
+
+**H25, estimación.** En el [muestreo de centros](journal.md#20-de-diciembre-de-2026--coste-del-caso-libre) de 19 y 21 posiciones se estiman del orden de 35 a 38 billones de nodos con el propagador actual. Esta cifra no es una cota para el problema.
