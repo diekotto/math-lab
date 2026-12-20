@@ -551,3 +551,22 @@ La reducción usa posiciones elegidas, mientras que en la partida principal debe
 ## 20 de diciembre de 2026 · Reproducción de la nota de grafos
 
 **H47 y H54, nivel 1.** Se ha reproducido la [nota de grafos y progresiones](paper/graphs.tex) desde una [extracción limpia](review/2026-12-20-complejidad.md#reproducción-del-paquete) en 9,44 s. [Procedimiento](paper/graphs.md). Además de la prueba escrita y el proyecto Lean incluye un ejemplo con 64 enteros y 108 progresiones. Los dos verificadores aceptaron 4527 declaraciones. Sigue pendiente la evaluación humana de la novedad y de los argumentos de complejidad computacional. Está en curso la prueba H55 con tramos de 53.
+
+## 20 de diciembre de 2026 · Grupos, huecos y costes
+
+**H49, H51 y H53, nivel 1 experimental.** [Programas, controles y parámetros](experiments/README.md#probar-grupos-huecos-y-distintos-costes). En 53 conocemos [las 99 clases](proofs/seis.md). En 79 se detiene el ensayo ante una lista válida. Los resultados detallados corresponden a semillas distintas de las de ajuste. Los tiempos son de reloj en el Mac, un núcleo por proceso.
+
+**Grupos de dos colores.** En 53 hubo 46 aciertos en 4800 inicios, 31 clases en 5,70 s. Con cambios individuales hubo 92 en 7550, 36 clases en 6,46 s. En 79 los grupos dieron cuatro clases de dos fallos en 6350 inicios y 34,33 s. El control dio seis en 9900 inicios y 47,83 s. Ninguna llegó a un fallo. Los grupos no dieron una ventaja clara por tiempo.
+
+**Huecos móviles.** En 53 se completaron cinco listas de clases distintas en 4200 inicios. En 79, con 2100 inicios por variante, los vetos de cero a tres pasos y de uno a tres dejaron seis y tres finales de dos huecos. En los nueve casos el mejor relleno dejó de seis a doce fallos. La validez parcial es demasiado permisiva para inferir cercanía por el número de huecos.
+
+**Recargos por forma del fallo.** El desempate minimiza las parejas iguales. Se usaron 4300 inicios en 53 y 8650 en 79, los mismos en cada columna comparada. Agrupamos por inversión y renombrado.
+
+| Recargos $3+1$, $2+2$ | Aciertos en 53 | Clases en 53 | Media de mínimos en 79 | Clases de dos fallos en 79 | Segundos en 79 |
+|---|---:|---:|---:|---:|---:|
+| 0, 0 | 58 | 33 | 6,0999 | 4 | 53,64 |
+| 1, 0 | 42 | 20 | 5,7288 | 10 | 69,37 |
+| 0, 1 | 36 | 21 | 6,4149 | 1 | 61,60 |
+| 1, 1 | 51 | 21 | 6,0635 | 10 | 53,10 |
+
+Ninguna lista de 79 bajó de dos fallos en este ensayo. Encarecer solo las ternas mejoró la media en 79 y redujo los aciertos en 53. Por sí sola la media no basta para preferir un coste. Se mantienen los ocho ejemplos de un fallo como mejor resultado de la partida. La siguiente comprobación es medir qué se puede alcanzar conservando las posiciones de tres colores dentro de un tramo y permitiendo cambiar todas las demás.

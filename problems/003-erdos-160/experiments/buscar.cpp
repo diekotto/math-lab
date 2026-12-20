@@ -28,6 +28,10 @@ vector<Fila> filas;
 vector<Vecinos> incide[N];
 vector<array<int,3>> comun[N];
 U tabla[K][K][K], cambio[K][K][K][K];
+#ifdef SESGO
+U sesgo[K][K][K], ajuste[K][K][K][K];
+int peso31, peso22;
+#endif
 U semilla;
 int longitud=0, pares=0;
 int plazo=5, intervalo=10;
@@ -88,14 +92,27 @@ void preparar() {
             }
             filas.push_back(f);
         }
-    for (auto &v : incide) assert(v.size()*(1+pesoMaximo) <= mascara);
+    int limite=1+pesoMaximo;
+#ifdef SESGO
+    limite+=max(peso31,peso22);
+#endif
+    for (auto &v : incide) assert(v.size()*limite <= mascara);
     for (int a=0; a<K; ++a) for (int b=0; b<K; ++b) for (int c=0; c<K; ++c)
         for (int x=0; x<K; ++x)
-            if (popcount(unsigned(bit(a)|bit(b)|bit(c)|bit(x))) < 3)
+            if (popcount(unsigned(bit(a)|bit(b)|bit(c)|bit(x))) < 3) {
                 tabla[a][b][c] |= unidad(x);
+#ifdef SESGO
+                bool par=(a==b && c==x)||(a==c && b==x)||(a==x && b==c);
+                sesgo[a][b][c] |= unidad(x)*(par ? peso22 : peso31);
+#endif
+            }
     for (int a=0; a<K; ++a) for (int x=0; x<K; ++x)
-        for (int b=0; b<K; ++b) for (int c=0; c<K; ++c)
+        for (int b=0; b<K; ++b) for (int c=0; c<K; ++c) {
             cambio[a][x][b][c] = tabla[x][b][c] - tabla[a][b][c];
+#ifdef SESGO
+            ajuste[a][x][b][c] = sesgo[x][b][c] - sesgo[a][b][c];
+#endif
+        }
 }
 
 struct Busqueda {
@@ -160,6 +177,9 @@ struct Busqueda {
                 U t = tabla[w[b]][w[c]][w[d]];
                 p += t;
                 e += t*recargo(j);
+#ifdef SESGO
+                e += sesgo[w[b]][w[c]][w[d]];
+#endif
                 if constexpr (contarPares) q+=unidad(w[b])+unidad(w[c])+unidad(w[d]);
             }
             if (fallos) {
@@ -186,6 +206,12 @@ struct Busqueda {
             if (coste(r,x)!=coste(r,a)) rotas[j/64]^=U(1)<<(j%64);
 #endif
             puntos[b] += db; puntos[c] += dc; puntos[d] += dd;
+#ifdef SESGO
+            auto &margen=ajuste[a][x];
+            extra[b]+=margen[w[c]][w[d]];
+            extra[c]+=margen[w[b]][w[d]];
+            extra[d]+=margen[w[b]][w[c]];
+#endif
             if constexpr (contarPares) {
                 U cambioPar=unidad(x)-unidad(a);
                 parejas[b]+=cambioPar; parejas[c]+=cambioPar; parejas[d]+=cambioPar;
@@ -323,6 +349,56 @@ struct Busqueda {
     }
 #endif
 
+#ifdef COMPONENTE
+    int grupo(int raiz, int b, int t, int *orden, int &minimo) {
+        int a=w[raiz], par=a^b;
+        bool visto[N]{};
+        orden[0]=raiz;
+        visto[raiz]=true;
+        int n=1;
+        for (int u=0; u<n; ++u) {
+            int i=orden[u], opuesto=w[i]^par;
+            if (tabu[i][opuesto]>t) return 0;
+            auto incluir=[&](int j) {
+                if (w[j]==opuesto && !visto[j]) {
+                    visto[j]=true;
+                    orden[n++]=j;
+                }
+            };
+            for (auto [x,y,z,f] : incide[i]) {
+                int p=w[x], q=w[y], r=w[z];
+                if (q==r && q!=a && q!=b) incluir(x);
+                if (p==r && p!=a && p!=b) incluir(y);
+                if (p==q && p!=a && p!=b) incluir(z);
+            }
+            if (n>4) return 0;
+        }
+        if (n==1) return 0;
+        // Al sumar los cambios sucesivos se cancelan los estados intermedios de cada fila.
+        int delta=0;
+        for (int u=0; u<n; ++u) {
+            int i=orden[u], opuesto=w[i]^par;
+            for (auto [x,y,z,f] : incide[i]) {
+                U h=tabla[w[x]][w[y]][w[z]];
+                delta+=(coste(h,opuesto)-coste(h,w[i]))*(1+recargo(f));
+            }
+            w[i]=opuesto;
+        }
+#ifdef AUDITAR
+        int diferencia=0;
+        for (int f=0; f<total; ++f) diferencia+=mala(filas[f])*(1+recargo(f));
+#endif
+        for (int u=0; u<n; ++u) w[orden[u]]^=par;
+#ifdef AUDITAR
+        for (int f=0; f<total; ++f) diferencia-=mala(filas[f])*(1+recargo(f));
+        assert(diferencia==delta);
+#endif
+        if (delta>minimo) return 0;
+        minimo=delta;
+        return n;
+    }
+#endif
+
     int reflejado(int i, int j, int x) const {
         int y=permuta(x);
         U q=puntos[j]+extra[j];
@@ -400,7 +476,11 @@ struct Busqueda {
 #else
             if (t%periodo == 0) recalcular(true);
 #endif
+#ifdef AUDITAR
+            recalcular(false);
+#else
             if (t%8192 == 0) recalcular(false);
+#endif
             int opciones[N*K], n=0, minimo=1000, desempate=0;
             for (int i=0; i<N; ++i) {
                 if (i==omitido || ((libre || !columna.empty()) && i%13==0)) continue;
@@ -452,19 +532,35 @@ struct Busqueda {
             }
 #endif
 #endif
+#ifdef COMPONENTE
+            int elegidos[N], ncomp=0, par=w[i]^(m%K);
+            if (minimo>=0 && fallos<=8 && !azar(COMPONENTE))
+                ncomp=grupo(i,m%K,t,elegidos,minimo);
+#endif
 #ifdef IMPULSO
             if (minimo>0) ajustar(true);
 #endif
-            tabu[i][w[i]] = t+plazo+azar(intervalo);
-#ifdef INTERCAMBIO
-            if (j>=0) {
-                int a=w[i];
-                tabu[j][w[j]]=t+plazo+azar(intervalo);
-                cambiar(i,w[j]);
-                cambiar(j,a);
+#ifdef COMPONENTE
+            if (ncomp) {
+                for (int u=0; u<ncomp; ++u) {
+                    int z=elegidos[u];
+                    tabu[z][w[z]]=t+plazo+azar(intervalo);
+                    cambiar(z,w[z]^par);
+                }
             } else
 #endif
-            cambiar(i,m%K);
+            {
+                tabu[i][w[i]] = t+plazo+azar(intervalo);
+#ifdef INTERCAMBIO
+                if (j>=0) {
+                    int a=w[i];
+                    tabu[j][w[j]]=t+plazo+azar(intervalo);
+                    cambiar(i,w[j]);
+                    cambiar(j,a);
+                } else
+#endif
+                cambiar(i,m%K);
+            }
             if (simetria && i!=espejo(i)) cambiar(espejo(i),permuta(m%K));
 #if defined(TRAMOS) || defined(DESLIZAR)
             int anterior=mejor;
@@ -486,6 +582,15 @@ struct Busqueda {
 };
 
 int main(int argc, char **argv) {
+#if (defined(COMPONENTE)+defined(SESGO)+defined(INTERCAMBIO)) > 1
+#error "Elegir una sola variante de movimiento o coste"
+#endif
+#ifdef SESGO
+    assert(argc==12);
+    peso22=stoi(argv[--argc]);
+    peso31=stoi(argv[--argc]);
+    assert(0<=peso22 && peso22<=2 && 0<=peso31 && peso31<=2);
+#endif
 #ifdef IMPULSO
     static_assert(!replica);
     assert(argc<=10);
@@ -526,6 +631,9 @@ int main(int argc, char **argv) {
     semilla = stoull(argv[1]);
     int repeticiones = stoi(argv[2]), pasos = stoi(argv[3]);
     bool global = argc >= 6 && stoi(argv[4]) != 0;
+#if defined(COMPONENTE) || defined(SESGO)
+    assert(!longitud && !libre && columna.empty() && omitido<0 && !global);
+#endif
     int periodo = argc >= 6 ? stoi(argv[5]) : 257;
     assert(periodo > 0);
     assert(semilla && repeticiones > 0 && pasos > 0);

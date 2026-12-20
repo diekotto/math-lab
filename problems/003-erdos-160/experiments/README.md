@@ -780,3 +780,29 @@ Desde la carpeta del problema, `gtimeout -k 2 1350 bash paper/verify-cliques.sh`
 En [complementos.txt](complementos.txt) cada línea da el patrón y una coloración de nueve colores. Se usa `x` en los siete lugares elegidos, `5` y `6` en las marcas y `.` en los demás. El archivo conserva solo los mínimos de marcas que ya no pueden alargarse a izquierda ni derecha sin perder compatibilidad o superar 79. Recortar hasta el primer y último carácter que difiere del punto, invertir o intercambiar 5 y 6 y quitar duplicados da los 24 patrones. Es un catálogo reproducible, no una premisa de exhaustividad.
 
 [Prueba del recuento](../proofs/complementos.md) · [Controles y alcance](../review/2026-12-20-complementos.md) · [Guía del paquete](../paper/cliques.md).
+
+## Probar grupos, huecos y distintos costes
+
+Los tres experimentos usan la secuencia de semillas de `-DCOBERTURA`. Cada línea indica semilla, mínimo de fallos o de huecos y lista. Para reproducir solo una línea se puede usar su semilla y una repetición. Ver [resultados y criterios](../journal.md#20-de-diciembre-de-2026--grupos-huecos-y-costes). Comandos desde la carpeta de la partida.
+
+```bash
+dir=$(mktemp -d)
+for n in 53 79; do
+    c++ -std=c++20 -O3 -DCOBERTURA="$n" -DIMPULSO -DCOMPONENTE=1 experiments/buscar.cpp -o "$dir/grupo$n"
+    c++ -std=c++20 -O3 -DLONGITUD="$n" experiments/parcial.cpp -o "$dir/parcial$n"
+    c++ -std=c++20 -O3 -DCOBERTURA="$n" -DIMPULSO -DPAREJAS -DSESGO experiments/buscar.cpp -o "$dir/peso$n"
+done
+gtimeout -k 2 120 "$dir/grupo53" 821153 4800 2800 0 17 0 0 2 5
+gtimeout -k 2 120 "$dir/grupo79" 821179 6350 12800 0 17 0 0 2 5
+gtimeout -k 2 60 "$dir/parcial53" 575211 4200 12200 0 4
+gtimeout -k 2 60 "$dir/parcial79" 575279 2100 18200 0 4
+gtimeout -k 2 60 "$dir/parcial79" 575279 2100 18200 1 3
+gtimeout -k 2 60 "$dir/peso53" 821353 4300 3200 0 17 0 0 2 5 1 0
+gtimeout -k 2 150 "$dir/peso79" 821379 8650 17600 0 17 0 0 2 5 1 0
+```
+
+- **Grupos.** Para el control quitar `-DCOMPONENTE=1` y cambiar 4800 a 7550 y 6350 a 9900. En empates o subidas, si quedan como máximo ocho fallos, se permite una inversión del grupo de dos a cuatro puntos conectado al cambio elegido por [H49](../hypotheses.md#mover-grupos-de-dos-colores). Una prohibición temporal impide mover todo el grupo. La cuenta sucesiva incluye también las filas con tres o cuatro puntos del grupo.
+- **Parcial.** En [parcial.cpp](parcial.cpp) las dos últimas cifras de la orden son base y anchura del veto temporal a deshacer un borrado si el cambio genera conflictos. Se elige un hueco y color con coste mínimo y se vacía primero una posición que resuelve el mayor número de conflictos. Se borra luego una posición por cada conflicto aún pendiente. En una terna hay que quitar una de las otras dos apariciones. El máximo de filas incidentes es 65 en 79, así que los recuentos caben en un byte.
+- **Costes.** Los dos últimos argumentos son los recargos para una fila con multiplicidades $3+1$ y $2+2$. Una fila monocroma cuenta en el segundo caso. Usamos las cuatro combinaciones de cero y uno. El recargo no influye en el criterio final. Con hasta dos de recargo y tres de peso adaptativo se necesitan como máximo $65(1+2+3)=390$ unidades por campo de nueve bits.
+
+Para revisar las cuentas incrementales después de cada jugada añadir `-DAUDITAR` al buscador o `-DCONTROL` al buscador parcial, y reducir las repeticiones. La revisión de grupos reconstruye además la diferencia de coste sobre todas las filas. Las comparaciones cortas frente a los prototipos usaron `-O2 -fsanitize=undefined -fno-sanitize-recover=all` con Apple clang 21.0.0. Para los finales de 79 con dos huecos se probaron las 49 parejas de colores con [el recuento por extremos](cobertura.py).

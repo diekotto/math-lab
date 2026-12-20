@@ -86,7 +86,8 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Forzar nueve colores mediante 21 progresiones](proofs/siete.md). [Prueba en Lean](lean/Erdos160/Siete.lean) y [comprobación de las 44 listas](review/2026-12-20-siete.md).
 - [x] 2026-12-20 · [Excluir la suma de 30 entre dos de los siete colores](proofs/treinta.md). [Recuentos y contraste del cálculo](review/2026-12-20-treinta.md) y [reducción formal](lean/Erdos160/Ocupacion.lean).
 - [x] 2026-12-20 · [Comparar intercambios y cambios individuales](journal.md#20-de-diciembre-de-2026--intercambiar-dos-posiciones-a-la-vez). Verificada la inversión de A.
-- [ ] **Siguiente jugada** · Probar [cambios conjuntos en los grupos de dos colores](hypotheses.md#mover-grupos-de-dos-colores) y comparar con el control de 53. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-20 · [Comparar grupos, huecos y costes de los dos tipos de fallo en 53 y 79](journal.md#20-de-diciembre-de-2026--grupos-huecos-y-costes). [Reproducción](experiments/README.md#probar-grupos-huecos-y-distintos-costes).
+- [ ] **Siguiente jugada** · [Conservar tres clases de un tramo](hypotheses.md#conservar-tres-clases-de-un-tramo), moverlo y probar las extensiones a 79. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 - [x] 2026-12-20 · [Clasificar las 21 parejas en todos los intervalos hasta 79](proofs/complementos.md). [Dieciocho marcas](proofs/dieciocho.md) de 69 a 75 con [prueba completa en Lean](lean/Erdos160/Dieciocho.lean).
 - [x] 2026-12-20 · [Representar grafos en subconjuntos sin colores prescritos](proofs/complejidad.md). [Controles con 63 grafos](review/2026-12-20-complejidad.md#contrastes-pequeños).
 - [x] 2026-12-20 · [Comprobar formalmente la pieza para cualquier paleta desde tres](review/2026-12-20-complejidad.md#la-pieza-en-lean).

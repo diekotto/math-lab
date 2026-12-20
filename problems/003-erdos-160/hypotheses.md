@@ -286,6 +286,8 @@ Para tres, cuatro y cinco colores partir respectivamente de los intervalos de 13
 
 **H53.** Un fallo de tipo $3+1$ sobrevive a cualquier cambio en el punto de color solitario. En uno de tipo $2+2$ hay cuatro oportunidades de introducir un tercer color. ¿Conviene encarecer las ternas o las parejas durante la búsqueda? Cambiar los pesos sin cambiar la condición de victoria. Comparar ambos sesgos en 53 y 79 desde las mismas semillas. Al evaluar los resultados se contarán siempre las filas fallidas sin pesos.
 
+**H49, H51 y H53, ensayos.** Los [controles y las mediciones](journal.md#20-de-diciembre-de-2026--grupos-huecos-y-costes) dieron cinco aciertos distintos con huecos en 53. En 79 los mejores rellenos de dos huecos dejaron al menos seis fallos. Las inversiones de grupos y los recargos por tipo de fallo llegaron a dos. No se descarta ninguna familia por estos resultados.
+
 ## Colorear un conjunto de enteros sin prescribir nada
 
 **H54, pregunta separada.** Para cada $k\ge3$ fijo, ¿es NP-completo decidir si un conjunto finito de enteros positivos admite $k$ colores con al menos tres colores en toda progresión de cuatro términos que contenga? Intentar que siempre basten $k+1$ y que nunca basten $k-1$, y que la entrada incluya un testigo de la cota superior. El problema es distinto del de un intervalo completo. La hipótesis de que las posiciones se pueden elegir es esencial para el método.
