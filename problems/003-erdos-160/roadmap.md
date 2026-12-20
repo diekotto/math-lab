@@ -93,6 +93,7 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Representar grafos en subconjuntos sin colores prescritos](proofs/complejidad.md). [Controles con 63 grafos](review/2026-12-20-complejidad.md#contrastes-pequeños).
 - [x] 2026-12-20 · [Comprobar formalmente la pieza para cualquier paleta desde tres](review/2026-12-20-complejidad.md#la-pieza-en-lean).
 - [x] 2026-12-20 · [Comprobar formalmente la equivalencia para todo grafo con una arista y la cota de tamaño](review/2026-12-20-complejidad.md#unión-y-proyección). También se ha verificado [el efecto de fijar un único nombre](proofs/grafos.md).
+- [x] 2026-12-20 · [Dar una reducción de tamaño casi lineal](proofs/rutas.md). [Ocho lemas de la codificación y controles](review/2026-12-20-rutas.md).
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.
 

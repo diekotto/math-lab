@@ -15,6 +15,7 @@ public import Erdos160.Veinte
 public import Erdos160.Siete
 public import Erdos160.Dieciocho
 public import Erdos160.Union
+public import Erdos160.Direcciones
 public import Erdos160.Preguntas
 public import Erdos160.Subfamilias
 public import Erdos160.Obstruccion
