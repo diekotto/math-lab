@@ -41,3 +41,14 @@ Se prefijó un bloque de once cifras desde la posición 19 y 20 respectivamente 
 La [nota de cuatro páginas](../paper/holes.tex) se compiló con Tectonic 0.17.0 y se revisó visualmente. El texto extraído del PDF reproduce las 49 entradas de la tabla, el testigo con hueco en 30 y las cinco listas con un color solitario. En el ejemplo de 60 se comprobaron todas las filas que evitan el hueco y el fallo $(26,28,30,32)$ al rellenarlo con 6.
 
 Archivo local `paper/output/holes.zip`, 31 entradas, SHA-256 `f9218081aa5d5e1c90b145abadcb780c407217c262c2838ef060950143c8c7a7`. Las entradas extraídas coincidieron byte por byte con los originales. Con la carpeta de compilación vacía, el [script](../paper/verify-holes.sh) tardó 145,55 s. Pasaron los controles en Python y JavaScript, las 20 tareas de Lean y la verificación de la exportación con el núcleo predeterminado y con `con-ron --verified` para 2411 declaraciones. Este comando parte de los catálogos. La [guía](../paper/holes.md) indica las cuatro ejecuciones que reconstruyen los cálculos externos.
+
+**Recálculo completo del 20 de diciembre.** Se ejecutaron además los cuatro comandos desde la extracción de ese mismo ZIP, conservando la versión de `desigualdades.cpp` incluida en el archivo de `eefd78b`. La prueba más larga tardó 21 min 32 s de reloj. En los cuatro casos terminó el proceso completo antes de su límite.
+
+| Programa | Recorrido | Trabajadores como máximo | Segundos | Comprobación |
+|---|---|---:|---:|---|
+| `fronteras.py` | Desigualdades | 2 | 215,62 | 29 exclusiones y recortes 46 y 50 |
+| `fronteras.py` | Extremos | 2 | 367,18 | Mismos 29 resultados y catálogos |
+| `ausencias.py` | Desigualdades | 3 | 973,40 | Recortes 30, 36, 42, 48 y 54 |
+| `ausencias.py` | Extremos | 3 | 1292,02 | Mismos cinco catálogos |
+
+Los dos recorridos de los siete recortes de seis colores coinciden en los recuentos, las huellas exigidas y las ampliaciones. Se verificaron también desde cero los dos casos que, durante el descubrimiento, se habían deducido de cálculos previos. En el hueco 36 se visitaron 1 100 689 107 y 2 642 288 150 nodos respectivamente. En el hueco 54 fueron 547 364 384 y 1 487 474 173. Así se han vuelto a comprobar las 48 exclusiones que presupone el teorema formal. El certificado de omisiones no depende del estado de las búsquedas posteriores de 79 sin huecos.

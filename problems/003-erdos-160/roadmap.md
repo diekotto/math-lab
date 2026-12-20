@@ -77,6 +77,7 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Determinar los máximos con un hueco o con un color solitario](proofs/ausencias.md). [Controles en las 93 clases de 59 y las diez de 60](review/2026-12-20-ausencias.md).
 - [x] 2026-12-20 · [Determinar el mínimo para las 3160 omisiones individuales hasta 79](proofs/fronteras.md). [Revisión de las 48 exclusiones](review/2026-12-20-fronteras.md).
 - [x] 2026-12-20 · [Comprobar la tabla y reproducir los teoremas de omisiones en dos núcleos desde el ZIP limpio](review/2026-12-20-fronteras.md#reproducción-del-paquete).
+- [x] 2026-12-20 · [Reconstruir las 48 exclusiones de omisiones desde el archivo limpio con los dos recorridos](review/2026-12-20-fronteras.md#reproducción-del-paquete).
 - [x] 2026-12-20 · [Comparar el desplazamiento del intervalo y verificar dos clases más en 76](proofs/paridad76.md#dos-clases-más-al-desplazar-la-lista). [Experimentos](journal.md#20-de-diciembre-de-2026--desplazar-durante-el-recorrido).
 - [x] 2026-12-20 · [Probar centros de 29 con dos cambios libres](journal.md#20-de-diciembre-de-2026--centros-de-29-con-dos-cambios) y [recuperar las 99 clases de control](experiments/README.md#dos-cambios-en-el-centro-de-29).
 - [x] 2026-12-20 · [Comparar los pesos adaptativos y verificar una clase más en 76](journal.md#20-de-diciembre-de-2026--fallos-persistentes). [Reproducción](experiments/README.md#reforzar-las-filas-cuando-no-queda-un-cambio-bueno).
