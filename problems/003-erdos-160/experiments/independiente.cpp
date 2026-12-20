@@ -27,6 +27,7 @@ bool propagar(Estado &s, int nuevo) {
         int i=cola[h];
         unsigned x=s[i];
         for (auto [j,k,l] : filas[i]) {
+            if (!s[j] || !s[k] || !s[l]) continue;
             if (s[j] == x) {
                 if (!quitar(k,x) || !quitar(l,x)) return false;
                 if (has_single_bit(s[k]) && !quitar(l,s[k])) return false;
@@ -53,7 +54,7 @@ bool completar(Estado s, int nuevo = -1) {
         }
     }
     if (pos<0) {
-        for (unsigned x : s) cout << countr_zero(x);
+        for (unsigned x : s) cout << (x ? char('0'+countr_zero(x)) : '-');
         cout << endl;
         return true;
     }
@@ -92,6 +93,10 @@ int main(int argc, char **argv) {
         bool grupos=linea.find_first_of("AB")!=string::npos;
         for (int i=0; i<N; ++i) {
             char c=linea[i];
+            if (c=='-') {
+                inicial[i]=0; // Punto omitido. Sus filas no participan.
+                continue;
+            }
             if (grupos) {
                 assert(c=='A' || c=='B' || (paleta==8 && c=='7'));
                 inicial[i]=c=='A' ? 7u : c=='B' ? 120u : 128u;

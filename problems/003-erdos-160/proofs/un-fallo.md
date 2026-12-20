@@ -4,12 +4,14 @@ Numeramos las posiciones del 1 al 79. Una fila es una progresión aritmética de
 
 ## Cuatro maneras de acertar 1000 de 1001
 
-Estas son las dos [listas del laboratorio](../experiments/casos.json), leídas de izquierda a derecha.
+Estas son las dos [listas encontradas](../experiments/casos.json), leídas de izquierda a derecha.
 
 ```text
 A  3402321521256604035614540113432240552023653561464011303224660252346361440552155
 B  5562241042123304154506023361335251654425205400612620136316154401342640561530225
 ```
+
+**Procedencia de A.** A es la [lista de Canli de 77](../literature.md#resultados-finitos) seguida de `45`, leída al revés y con las etiquetas `0123456` sustituidas por `0526431`, en ese orden. El [control directo](../experiments/omisiones.mjs) comprueba que, de las 49 parejas que se pueden añadir a la derecha de Canli, solo `45` deja a lo sumo un fallo. Es distinto de añadir un extremo por cada lado. El buscador recuperó así una construcción anterior dentro de A.
 
 | Lista | Única fila fallida | Colores | Filas con tres colores | Con cuatro |
 |---|---|---|---:|---:|

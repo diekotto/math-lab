@@ -37,7 +37,9 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-19 · [Determinar el máximo impar bajo reflexión](proofs/reflexion.md) y su consecuencia para dos ventanas consecutivas de 78.
 - [x] 2026-12-19 · [Clasificar los 147 patrones de la columna de los extremos](proofs/columna.md) y localizar los 19 huecos bloqueados entre las finalistas.
 - [x] 2026-12-20 · [Reutilizar los bloqueos y contrastar los descartes](experiments/README.md#exteriores-y-memoria). [Agotar los recorridos con hasta cuatro huecos bloqueados](proofs/columna.md#caminos-en-las-72-posiciones).
-- [ ] **Siguiente jugada** · Buscar exteriores de 72 posiciones desde cero. Medir por separado las 684 filas exteriores y el coste de completar la columna. Verificar los resultados directamente y contrastar el método con la lista de 78. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-20 · [Buscar desde cero y estimar el coste de completar la columna](experiments/README.md#buscar-con-una-columna-libre-o-un-punto-omitido). El mejor resultado en esa prueba fue de dos fallos.
+- [x] 2026-12-20 · [Colorear cualquier selección de 77 posiciones y 73 de las 79 de tamaño 78](proofs/omisiones.md). El [teorema formal](lean/Erdos160/SinUnPunto.lean) cubre los 73 casos con un punto omitido.
+- [ ] **Siguiente jugada** · Conservar tramos interiores durante la búsqueda y [reconstruir los extremos](experiments/README.md#reconstruir-los-extremos) para el intervalo completo y los tres huecos pendientes hasta inversión, 5, 9 y 10. Volver a probar los siete colores al reponer el punto. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.
 

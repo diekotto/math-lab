@@ -145,3 +145,42 @@ El [contraste pequeño](contrastar-huecos.cpp) usa posiciones congruentes con 1 
 | 16 | 4 | 16 777 216 | 1 712 736 | 38 808 | 45 792 |
 
 Los dos recorridos de 79 imprimen el número de línea, los exteriores visitados, la máxima distancia al inicio y el histograma de bloqueos de cero a cuatro. [Alcance de la exclusión y tabla](../proofs/columna.md#caminos-en-las-72-posiciones). Un corte de tiempo no certifica el recorrido interrumpido.
+
+## Buscar con una columna libre o un punto omitido
+
+Dos opciones de [buscar.cpp](buscar.cpp) se añaden después del periodo de ajuste de pesos. Se pueden añadir al final los dos parámetros de duración del veto.
+
+- `libre` cambia una posición exterior y vuelve a elegir los siete puntos de la columna minimizando los cruces con los pesos del recorrido. La búsqueda omite temporalmente las filas internas. Para guardar una mejora usa la cota sin pesos de las filas exteriores más el mínimo de cada hueco. Al explorar las opciones, sustituye ese mínimo por el coste de la opción y suma las filas internas que terminan ahí. Estas correcciones nunca son negativas. Si las filas exteriores ya pasan, [la caché de ternas](huecos.h) calcula los dominios y se prueban las cinco filas internas. Solo la lista completa cuenta para el resultado.
+- `sin t` suprime las filas que tocan la posición `t` de 1 a 79 y conserva las demás en sus coordenadas originales. La columna central de la salida cuenta **solo fallos que evitan t**. Al encontrar cero, el dígito en el hueco sigue siendo arbitrario. Antes de guardar el certificado probamos sus siete valores.
+
+La comprobación de las [omisiones](../proofs/omisiones.md) solo necesita el primer comando y, para la prueba formal, Lake. Los demás son ensayos de búsqueda independientes y opcionales. En Bash desde la carpeta del problema, con GNU timeout, se pueden repetir así.
+
+```bash
+set -euo pipefail
+node experiments/omisiones.mjs
+dir=$(mktemp -d)
+c++ -O3 -std=c++20 -Wall -Wextra experiments/buscar.cpp -o "$dir/buscar"
+c++ -O3 -std=c++20 -Wall -Wextra -DCONTROL_78 experiments/buscar.cpp -o "$dir/menor"
+gtimeout -k 2 65 "$dir/menor" 78681 112 700000 1 1733 libre | node experiments/contraste.mjs 78
+gtimeout -k 2 96 "$dir/buscar" 79701 210 700000 1 8191 libre 6 8 | node experiments/contraste.mjs
+gtimeout -k 2 5 "$dir/buscar" 17200051113540838412 1 700000 1 8191 sin 13
+gtimeout -k 2 5 "$dir/buscar" 476701915476625126 1 700000 1 8191 sin 6
+gtimeout -k 2 5 "$dir/buscar" 5281127765355939527 1 700000 1 8191 sin 9
+```
+
+La tercera semilla de omisiones deja dos fallos que evitan el 9. Ambos contienen el 11. Las tres proceden de buscar `7902000+t` como semilla, hasta 384 recorridos de 700 000 pasos, modo 1, periodo 8191 y `sin t`, en orden 13, 9, 5, 10, 4, 11 y 6. El conjunto consumió 436 s de reloj. Se revisó cada salida contando directamente los fallos que evitaban el punto omitido. El repertorio inicial se obtuvo también probando todas las intersecciones de filas fallidas y reparaciones por conflictos de hasta cinco sustituciones sobre listas anteriores. Los certificados conservan las cifras y se verifican sin repetir la búsqueda.
+
+En modo libre, el control de 78 dejó como mínimo dos fallos en 112 ensayos. La prueba de 79 dio cinco listas con dos fallos, 34 con tres, 121 con cuatro y 50 con cinco. Se comprobaron los 210 resultados de forma independiente. La caché respondió a 30 916 consultas de 72 863. Estas últimas corresponden a 10 409 visitas con las 684 filas exteriores satisfechas y pueden incluir repeticiones.
+
+### Reconstruir los extremos
+
+Para recuperar el certificado del hueco 4 conservamos los 31 colores centrales de una búsqueda que omitía el 6. En [independiente.cpp](independiente.cpp) un punto `.` puede recibir cualquier color y un guion `-` elimina el punto y todas sus filas. Se prueba el resto con [propagación de parejas](../proofs/plantillas.md#comprobación-por-dominios). Con el directorio y el binario del bloque anterior se puede repetir así.
+
+```bash
+c++ -O3 -std=c++20 -Wall -Wextra experiments/independiente.cpp -o "$dir/completar"
+gtimeout -k 2 5 "$dir/buscar" 3610874390936425458 1 700000 1 8191 sin 6 |
+  awk '{print "...-...................." substr($3,25,31) "........................"}' > "$dir/tramo"
+gtimeout -k 2 10 "$dir/completar" "$dir/tramo"
+```
+
+La lista resultante se guardó sustituyendo el guion por 4, una de las elecciones con menos fallos. Fallan únicamente las filas $(3,4,5,6)$, $(4,8,12,16)$ y $(4,10,16,22)$.

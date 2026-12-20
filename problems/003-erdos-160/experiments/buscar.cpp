@@ -1,3 +1,4 @@
+#include "huecos.h"
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -24,6 +25,9 @@ U tabla[K][K][K], cambio[K][K][K][K];
 U semilla;
 int longitud=0, pares=0;
 int plazo=5, intervalo=10;
+int omitido=-1;
+bool libre=false;
+Huecos huecos(N,13,K);
 string columna;
 #ifdef REPLICA
 constexpr bool replica=true;
@@ -48,6 +52,8 @@ void preparar() {
     for (int d = 1; 3*d < N; ++d)
         for (int i = 0; i + 3*d < N; ++i) {
             Fila f{i, i+d, i+2*d, i+3*d};
+            if (find(f.begin(),f.end(),omitido)!=f.end()) continue;
+            if (libre && i%13==0 && d%13==0) continue;
             for (int j = 0; j < 4; ++j) {
                 incide[f[j]].push_back({f[(j+1)%4], f[(j+2)%4], f[(j+3)%4], int(filas.size())});
                 for (int h=j+1; h<4; ++h) if (f[h]==espejo(f[j])) {
@@ -86,7 +92,7 @@ struct Busqueda {
 
     void recalcular(bool penalizar) {
         int suma = 0;
-        for (int j=0; j<total; ++j) {
+        for (int j=0; j<int(filas.size()); ++j) {
             bool fallo = mala(filas[j]);
             suma += fallo;
             if (penalizar) {
@@ -126,6 +132,58 @@ struct Busqueda {
         w[i] = x;
     }
 
+    // Durante esta recursión los costes de cruce solo dependen del exterior.
+    void completar(int h,int cota,const int *minimos) {
+        if (cota>=mejor) return;
+        int i=h*13;
+        if (i>=N) {
+            mejor=cota;
+            lista.clear();
+            for (int c:w) lista+=char('0'+c);
+            return;
+        }
+        int antes=w[i];
+        for (int c=0;c<K;++c) {
+            int m=cota+coste(puntos[i],c)-minimos[h];
+            if (m>=mejor) continue;
+            for (auto [x,y,z]:huecos.fin[h]) m+=coste(tabla[w[x]][w[y]][w[z]],c);
+            w[i]=c;
+            completar(h+1,m,minimos);
+        }
+        w[i]=antes;
+    }
+
+    void optimizarColumna() {
+        int cruces=0, minimos[7], ajuste=0;
+        for (int i=0;i<N;i+=13) {
+            U p=puntos[i]+extra[i];
+            int x=w[i], m=coste(puntos[i],x);
+            for (int j=0;j<K;++j) {
+                if (coste(p,j)<coste(p,x)) x=j;
+                m=min(m,coste(puntos[i],j));
+            }
+            if (x!=w[i]) cambiar(i,x);
+            cruces+=coste(puntos[i],x);
+            minimos[i/13]=m;
+            ajuste+=m-coste(puntos[i],x);
+        }
+        if (fallos==cruces) {
+            string candidata;
+            for (int c:w) candidata+=char('0'+c);
+            unsigned dom[7]{};
+            for (int i=0;i<N;i+=13) {
+                dom[i/13]=huecos.dominio(candidata,i/13);
+                assert(bool(dom[i/13])==!minimos[i/13]);
+            }
+            if (huecos.completar(candidata,dom)) {
+                mejor=0;
+                lista=candidata;
+                return;
+            }
+        }
+        if (fallos+ajuste<mejor) completar(0,fallos+ajuste,minimos);
+    }
+
     // Si todos los fallos tocan un extremo, quitarlo y completar por el otro.
     bool desplazar(int lado) {
         int fuera = lado==1 ? N : -1;
@@ -144,18 +202,19 @@ struct Busqueda {
     }
 
     void extremos() {
-        if (!columna.empty()) {
+        if (libre) return optimizarColumna();
+        if (!columna.empty() || omitido==0 || omitido==N-1) {
             if (fallos>=mejor) return;
             mejor=fallos;
             lista.clear();
             for (int c:w) lista += char('0'+c);
             return;
         }
-        constexpr bool juntos = (N-1)%3==0;
+        bool juntos = (N-1)%3==0 && omitido!=saltos && omitido!=2*saltos;
         int a=w[0], b=w[N-1], u=w[saltos], v=w[2*saltos];
 #ifndef SIN_DESPLAZAR
-        if (fallos && fallos==coste(puntos[0],a) && desplazar(1)) return;
-        if (fallos && fallos==coste(puntos[N-1],b) && desplazar(-1)) return;
+        if (omitido<0 && fallos && fallos==coste(puntos[0],a) && desplazar(1)) return;
+        if (omitido<0 && fallos && fallos==coste(puntos[N-1],b) && desplazar(-1)) return;
 #endif
         U izq = puntos[0], der = puntos[N-1];
         if (juntos) { izq -= tabla[u][v][b]; der -= tabla[a][u][v]; }
@@ -199,7 +258,7 @@ struct Busqueda {
             if (t%8192 == 0) recalcular(false);
             int opciones[N*K], n=0, minimo=1000;
             for (int i=0; i<N; ++i) {
-                if (!columna.empty() && i%13==0) continue;
+                if (i==omitido || ((libre || !columna.empty()) && i%13==0)) continue;
                 int j=simetria ? espejo(i) : i;
                 if (simetria && i<longitud && i>=j) continue;
                 U p = puntos[i] + extra[i];
@@ -234,20 +293,27 @@ struct Busqueda {
 };
 
 int main(int argc, char **argv) {
-    assert(argc == 4 || argc == 6 || argc == 7 || argc == 8 || argc == 10);
-    if (argc==7) {
+    assert(argc==4 || (argc>=6 && argc<=10));
+    if (argc==7 || argc==9) {
+        libre=string(argv[6])=="libre";
+        assert(stoi(argv[4])!=0 && (libre || argc==7));
+    }
+    if (argc==7 && !libre) {
         columna=argv[6];
         assert(N==79 && stoi(argv[4])!=0 && columna.size()==7);
         assert(columna.find_first_not_of("0123456")==string::npos);
     }
-    if (argc >= 8) {
+    if (!libre && argc>=8 && string(argv[6])=="sin") {
+        omitido=stoi(argv[7])-1;
+        assert(N==79 && omitido>=0 && omitido<N);
+    } else if (!libre && argc>=8) {
         longitud=stoi(argv[6]);
         pares=stoi(argv[7]);
         assert(longitud>=0 && longitud<=N && pares>=0 && pares<=3);
     }
-    if (argc == 10) {
-        plazo=stoi(argv[8]);
-        intervalo=stoi(argv[9]);
+    if (argc>=9) {
+        plazo=stoi(argv[argc-2]);
+        intervalo=stoi(argv[argc-1]);
         assert(plazo>0 && intervalo>0);
     }
     preparar();
@@ -256,7 +322,9 @@ int main(int argc, char **argv) {
     bool global = argc >= 6 && stoi(argv[4]) != 0;
     int periodo = argc >= 6 ? stoi(argv[5]) : 257;
     assert(periodo > 0);
-    assert(semilla && repeticiones > 0 && pasos > 0 && filas.size() == total);
+    assert(semilla && repeticiones > 0 && pasos > 0);
+    if (libre) assert(filas.size()==total-(N==79?5:3));
+    else assert(omitido<0 ? filas.size()==total : filas.size()<total);
     for (int r=0; r<repeticiones; ++r) {
         U inicio = semilla;
         Busqueda b;
@@ -265,4 +333,5 @@ int main(int argc, char **argv) {
         cout << inicio << " " << b.mejor << " " << b.lista << endl;
         if (!b.mejor) break;
     }
+    if (libre) cerr << "Memoria " << huecos.aciertos << '/' << huecos.consultas << endl;
 }

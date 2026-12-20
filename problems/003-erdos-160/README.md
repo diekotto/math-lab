@@ -8,6 +8,8 @@
 
 **El caso libre sigue abierto.** Dos [listas de 79 con siete colores](proofs/un-fallo.md) aciertan 1000 de 1001 progresiones. Una solución tendría que cambiar al menos 18 posiciones de cada una. Si se parte de las cuatro variantes de 78 ya publicadas, cualquier inserción exige al menos 13 cambios de las cifras antiguas.
 
+**Subconjuntos del intervalo.** [Siete colores bastan para cualquier selección de 77 posiciones](proofs/omisiones.md), sin cambiar las distancias. Para 78 posiciones tenemos certificados en Lean para 73 de las 79 elecciones.
+
 **Resultado parcial exacto.** Si leer la lista al revés equivale a renombrar los colores, la mayor longitud impar con siete colores es **71**. Hay tres formas de conseguirla. En 79 con esa condición hacen falta **ocho**. [Prueba en español](proofs/reflexion.md) · [Nota en inglés](paper/reflection.tex) · [Cómo reproducirla](paper/README.md).
 
 Desde esta carpeta, `bash paper/verify.sh` reproduce la clasificación mediante dos enumeradores y comprueba la parte formal con Lean y con-ron. La clasificación completa sigue fuera de Lean. Para repetir solo las comprobaciones de las listas simétricas basta `node experiments/reflexion.mjs`.
