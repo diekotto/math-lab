@@ -1,0 +1,147 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{173952}
+\definecolor{accent}{HTML}{076862}
+\definecolor{grey}{HTML}{485764}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdftitle={Six colours on 53 positions. Classification, extensions and equality queries}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{empty}
+\newcommand{\running}[2]{%
+  {\small\bfseries\color{accent}MATH LAB\quad / \quad ERD\H OS 160\hfill #1 \quad / \quad #2}\par
+  \vspace{5pt}{\color{ink}\hrule height .7pt}\vspace{7pt}}
+\newcommand{\parttitle}[1]{\par\medskip{\font\medtitulo=ec-lmbx10 at 13pt\medtitulo\color{ink}#1}\par}
+\begin{document}
+\running{RESEARCH NOTE}{1}
+{\font\bigtitulo=ec-lmbx10 at 21pt\bigtitulo\color{ink}Six colours on 53 positions\par}
+{\large\color{ink}Classification, extensions and equality queries\par}
+{\small\color{grey}20 December 2026 \enspace / \enspace Working draft for human review \enspace / \enspace MSC 05D10, 05C55\par}
+
+A word on $[n]=\{1,\ldots,n\}$ is \emph{valid} if the letters at $a,a+d,a+2d,a+3d$ include at least three colours whenever $a,d\ge1$ and $a+3d\le n$. A \emph{partition} identifies words up to renaming the colours. A \emph{class} also identifies a word with its reversal.
+
+\parttitle{Results}
+\textbf{1. Classification.} There are exactly 198 valid partitions of $[53]$ into at most six colours, in 99 classes. Each uses all six colours, giving $198\cdot 6!=142\,560$ labelled words. None extends to a valid word on $[54]$ with six colours.
+
+\textbf{2. Extension.} A valid seven-colour word containing 53 consecutive positions with at most six colours has length at most 58. There is one class at equality. A representative is
+\begin{center}
+{\ttfamily\color{ink}\textcolor{accent}{01200}34542132526645363115414223635664135311262462356241451}
+\end{center}
+The zeroes are at $1,4,5$. The last 53 letters use the six remaining colours. Of the 532 progressions, 382 see three colours and 150 see four. Consequently every 53-site interval in a valid seven-colour word of length at least 59 must see all seven colours.
+
+\textbf{3. Identification.} Given a partition from Result 1, each query asks whether two chosen positions have the same colour. The optimal worst-case number of queries is eight if queries may depend on previous answers and 22 if all are specified in advance. Here the two reading directions remain distinct.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(360,92)
+\color{accent}\linethickness{.8pt}
+\put(156,76){\line(-3,-1){66}}\put(204,76){\line(3,-1){66}}
+\put(76,38){\line(-2,-1){38}}\put(104,38){\line(2,-1){38}}
+\put(256,38){\line(-2,-1){38}}\put(284,38){\line(2,-1){38}}
+\put(180,81){\makebox(0,0){\bfseries (6,46)}}
+\put(90,46){\makebox(0,0){\bfseries (16,48)}}
+\put(270,46){\makebox(0,0){\bfseries (4,32)}}
+\small\color{grey}
+\put(106,72){\makebox(0,0){yes\ \ 98}}\put(254,72){\makebox(0,0){no\ \ 100}}
+\put(42,33){\makebox(0,0){yes}}\put(138,33){\makebox(0,0){no}}
+\put(222,33){\makebox(0,0){yes}}\put(318,33){\makebox(0,0){no}}
+\color{ink}
+\put(38,10){\makebox(0,0){51 left}}\put(142,10){\makebox(0,0){47 left}}
+\put(218,10){\makebox(0,0){50 left}}\put(322,10){\makebox(0,0){50 left}}
+\end{picture}\par
+{\small\color{grey}The first two equality queries and the number of remaining partitions.}
+\end{center}
+
+\parttitle{Context and scope}
+Erd\H os and Freud asked for the growth of the least number of colours on $[n]$~[1]. The maximum lengths with three to six colours are known to be 12, 22, 35 and 53~[2]. The same work reports the classifications for the first three lengths and a SAT exclusion at 54. We independently recover the six-colour bound by enumerating the partitions at 53. Applied to the open search beyond the seven-colour example at 78~[3], Result 2 constrains all 27 intervals of length 53 in a possible solution at 79. Existence at 79 remains undecided here.
+
+\vfill
+{\small
+[1] P. Erd\H os, \href{https://www.renyi.hu/~p_erdos/1989-35.pdf\#page=12}{Some Problems and Results on Combinatorial Number Theory}, 1989, p.~143.\par
+[2] S. Schluer, project director, \href{https://github.com/scottschluer/erdos160/blob/c5745c8e359e4f0602382c18bc512c0e9559207b/results/erdos160-small-values/README.md}{Erd\H os Problem \#160, first exact small values of $h(N)$}, revision \texttt{c5745c8}, with the accompanying verification report.\par
+[3] progression-replay, \href{https://isitsolved.com/journal/2612.01264/seven-colors-suffice-on-78-positions-in-erdos-problem-160}{Seven colors suffice on 78 positions in Erd\H os problem 160}, iis:2612.01264, 12 December 2026.\par}
+
+\newpage
+\running{CLASSIFICATION AND EXTENSIONS}{2}
+\parttitle{Two enumerations of the same partitions}
+Renumber colours from zero in order of first appearance to obtain a normal word. The smaller of the two normal readings represents its class. In each search we choose an unfilled position using only quantities invariant under a permutation of the colours. We branch on all available used colours and one previously unused colour if any remain. Only used colours can have been excluded. Permuting unused colours maps every omitted choice to the one retained without changing any earlier assignment.
+
+\textbf{I. Fixed centre.} The 11 letters at positions 22 to 32 form a valid word. Generate all such words from left to right, testing each progression at its last position. Up to renaming and reversal there are 41\,218 centres. Reversal of the full word preserves this interval, so we may fix each representative and complete its 21 free positions on each side.
+
+If two letters in a progression coincide, the other two must avoid that colour and differ from one another. We record and propagate these inequalities. This rule detects every invalid completed row, because two uses of each of two colours violate the inequality and three uses of one colour violate the exclusion. Restore both directions after completion.
+
+\textbf{II. Free start.} Generate progressions from endpoints $i<j$ with $3\mid j-i$. In each affected row count distinct assigned colours $c$ and holes $r$. Reject if $c+r<3$. At equality each hole must avoid every assigned colour in the row. Otherwise do nothing. These operations preserve all valid completions, and at a leaf each of the 442 rows has passed.
+
+The resulting sets of normal words coincide. All 198 use six colours and none equals its normalized reversal. Both searches also recover the 1, 3 and 5 classes in the three smaller cases~[2]. At length 12 we check against all $3^{12}$ labelled words.
+
+\parttitle{Extension by either end}
+A longer word containing a specified 53-site interval can be shortened at an end outside that interval. Restriction preserves validity. Reversing this process, try every letter on either side, checking the progressions through the new point. Renaming and reversal preserve the possible classes of extensions. No extension with six colours survives. With seven colours the following table counts classes by the centre of the original 53-site interval. Each surviving word has exactly one such interval using six colours.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Centre & 53 & 54 & 55 & 56 & 57 & 58 & 59\\
+\midrule
+\texttt{00120231145} & 10 & 0 & 0 & 0 & 0 & 0 & 0\\
+\texttt{00123302445} & 3 & 6 & 5 & 2 & 0 & 0 & 0\\
+\texttt{01021134152} & 5 & 5 & 5 & 0 & 0 & 0 & 0\\
+\texttt{01022343052} & 2 & 4 & 4 & 2 & 0 & 0 & 0\\
+\texttt{01023314352} & 5 & 5 & 5 & 0 & 0 & 0 & 0\\
+\texttt{01023341352} & 5 & 5 & 5 & 0 & 0 & 0 & 0\\
+\texttt{01123114553} & 7 & 7 & 0 & 0 & 0 & 0 & 0\\
+\texttt{01123134405} & 62 & 29 & 25 & 2 & 2 & 1 & 0\\
+\midrule
+\textbf{All centres} & \textbf{99} & \textbf{61} & \textbf{49} & \textbf{6} & \textbf{2} & \textbf{1} & \textbf{0}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\running{OPTIMAL EQUALITY QUERIES}{3}
+\parttitle{Eight adaptive queries}
+A binary tree of height seven has at most 128 leaves. To attain eight, store the current set of candidates and the remaining depth $d$. For each split, discard duplicate splits up to exchange of the branches and discard those with more than $2^{d-1}$ candidates in either branch. Try the most balanced splits first. Retain the answer to each subproblem.
+
+The tree in \texttt{Preguntas.lean} starts with positions 6 and 46. Equality leaves 98 possibilities and the next comparison is $(16,48)$. Inequality leaves 100 and the next comparison is $(4,32)$. Direct traversal recovers every input partition, with 58 paths of length seven and 140 of length eight.
+
+\parttitle{Twenty-two fixed queries}
+The following position pairs yield 198 distinct binary vectors when evaluated on the catalogue. Positions run from 1 to 53.
+{\small
+\[
+\begin{gathered}
+(1,5)\enspace (1,47)\enspace (2,13)\enspace (2,48)\enspace (2,52)\enspace (3,9)\enspace (4,9)\enspace (4,40)\\
+(5,41)\enspace (6,46)\enspace (7,39)\enspace (8,31)\enspace (14,50)\enspace (15,28)\enspace (18,53)\\
+(23,42)\enspace (23,49)\enspace (31,39)\enspace (45,50)\enspace (45,51)\enspace (48,52)\enspace (49,53)
+\end{gathered}
+\]}
+To prove optimality, index the 198 normal words from 0 to 197 in lexicographic order. A query \emph{separates} a pair of indices when the two answers differ. It \emph{touches} a group if it separates at least one pair in it. The next 17 pairs of indices each form a separate group. Keep repeated groups with their multiplicities.
+{\small
+\[
+\begin{gathered}
+(69,72)\enspace (86,90)\enspace (45,49)\enspace (7,8)\enspace (47,49)\enspace (55,101)\enspace (147,148)\enspace (148,150)\\
+(150,153)\enspace (2,181)\enspace (15,18)\enspace (33,35)\enspace (33,35)\enspace (64,69)\enspace (64,69)\enspace (92,93)\enspace (32,179)
+\end{gathered}
+\]}
+The next 13 groups have three pairs each, one group per occupied table cell.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+(89,144)\,(143,178)\,(86,177) & (1,7)\,(1,11)\,(7,11) \\
+(190,191)\,(120,122)\,(120,121) & (13,19)\,(15,18)\,(13,16) \\
+(33,54)\,(66,77)\,(83,85) & (66,77)\,(55,74)\,(58,66) \\
+(86,90)\,(86,88)\,(88,90) & (152,153)\,(151,152)\,(151,153) \\
+(118,124)\,(120,123)\,(118,121) & (2,3)\,(69,70)\,(84,85) \\
+(118,124)\,(120,123)\,(118,121) & (33,187)\,(92,133)\,(0,32) \\
+(57,63)\,(7,11)\,(93,94) &  \\
+\bottomrule
+\end{tabular}
+\end{center}
+Checking all $\binom{53}{2}=1378$ queries gives 908 touching no group, 280 touching one and 190 touching two. No query separates three pairs in one group. Thus every identifying list requires at least one touch per singleton and two per triple. A list of $m$ queries satisfies $2m\ge17+2\cdot13=43$, so $m\ge22$.
+
+\parttitle{Verification boundary}
+Run \texttt{bash paper/verify-six.sh} in the archive. Lean verifies the words, separation, query optima on the catalogue and extension certificates. The two C++ enumerations establish catalogue completeness outside Lean. The Lean results for arbitrary inputs take this as an explicit premise. The file \texttt{paper/six.md} identifies the statements and tools.
+
+\vfill
+{\small\color{grey}OpenAI Codex developed the searches, proofs, code and draft under human direction. This working draft awaits human review.}\par
+\end{document}

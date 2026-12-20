@@ -70,7 +70,9 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Clasificar las 99 formas de alcanzar 53 con seis colores](proofs/seis.md) y comprobar independientemente la cota inferior. [Contraste de las enumeraciones](review/2026-12-20-seis.md).
 - [x] 2026-12-20 · [Probar el máximo de 58 con un tramo de 53 de seis colores](lean/Erdos160/Seis.lean) y la unicidad en el máximo bajo la hipótesis de cobertura.
 - [x] 2026-12-20 · [Distinguir las 198 particiones y 99 clases en Lean](lean/Erdos160/Preguntas.lean) y [probar los mínimos de 8 y 22 preguntas](proofs/preguntas.md).
-- [ ] **Siguiente jugada** · Preparar y repetir en limpio la [clasificación de 53](proofs/seis.md) y sus [preguntas](proofs/preguntas.md). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-20 · [Repetir la clasificación de seis colores y las preguntas desde el ZIP limpio](review/2026-12-20-seis.md#reproducción-del-paquete).
+- [ ] **Siguiente jugada** · [Medir la cobertura con el catálogo de 53 antes de buscar en 79](hypotheses.md#medir-la-diversidad-antes-de-volver-a-79). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [ ] [Contrastar la plantilla de 66 para un color solitario](hypotheses.md#un-único-uso-del-séptimo-color).
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.
 
