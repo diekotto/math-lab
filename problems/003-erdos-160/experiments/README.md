@@ -669,3 +669,16 @@ gtimeout -k 2 120 /tmp/erdos160-impulso79 799417 5300 12600 0 17 0 0 2 5
 ```
 
 Para el contraste con el método anterior se retira `-DIMPULSO` y se usa periodo 47. Para el segundo desempate se añade `-DPAREJAS`. La prueba reservada en 53 utiliza `-DCOBERTURA=53`, semillas 711953, 931347, 4195739 y 6731071, 2600 salidas de 2800 pasos y los mismos seis argumentos finales. [Resultados y limitaciones](../journal.md#20-de-diciembre-de-2026--fallos-persistentes).
+
+## Prescribir dos colores
+
+Desde la carpeta del problema. Se necesitan Python 3.9 o posterior y C++20 con soporte para enteros de 128 bits. No desactivar las aserciones. Cada comando se ejecuta por separado. El primero contrasta los dos métodos con fuerza bruta en cinco casos. El segundo comprueba las cuatro construcciones y el análisis de todos los borrados en la segunda, incluidas las ocho exclusiones por ambos métodos. Los dos últimos repiten la [clasificación](../proofs/parejas.md) completa y las exclusiones con siete colores. Se toma también la [cota de un color](#conjuntos-de-un-color).
+
+```bash
+gtimeout -k 2 60 python3 experiments/parejas.py
+gtimeout -k 2 120 python3 experiments/marcas.py
+gtimeout -k 2 1610 python3 experiments/parejas.py parejas
+gtimeout -k 2 1610 python3 experiments/parejas.py contrastar-parejas
+```
+
+[El controlador](parejas.py) genera los ejecutables y las entradas temporales. En el recorrido por cruces, el segundo conjunto pasa por una tubería para evitar guardar varios GB. Las huellas usan una línea de caracteres ASCII por representante con salto LF, sin duplicados y en orden lexicográfico. Las cifras 5 y 6 representan los dos colores prefijados. Los puntos pueden reutilizarlos. [Revisión](../review/2026-12-20-parejas.md).

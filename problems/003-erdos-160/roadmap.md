@@ -81,7 +81,8 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Comparar el desplazamiento del intervalo y verificar dos clases más en 76](proofs/paridad76.md#dos-clases-más-al-desplazar-la-lista). [Experimentos](journal.md#20-de-diciembre-de-2026--desplazar-durante-el-recorrido).
 - [x] 2026-12-20 · [Probar centros de 29 con dos cambios libres](journal.md#20-de-diciembre-de-2026--centros-de-29-con-dos-cambios) y [recuperar las 99 clases de control](experiments/README.md#dos-cambios-en-el-centro-de-29).
 - [x] 2026-12-20 · [Comparar los pesos adaptativos y verificar una clase más en 76](journal.md#20-de-diciembre-de-2026--fallos-persistentes). [Reproducción](experiments/README.md#reforzar-las-filas-cuando-no-queda-un-cambio-bueno).
-- [ ] **Siguiente jugada** · [Estudiar el máximo de dos colores juntos](hypotheses.md#cuánto-pueden-ocupar-dos-colores-juntos) y volver a intentar 79 desde cero con los pesos adaptativos. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-20 · [Clasificar las cuatro parejas de suma 32 y las 4494 de suma 31](proofs/parejas.md). [Exclusiones con siete y ocho](review/2026-12-20-parejas.md).
+- [ ] **Siguiente jugada** · [Intentar rebajar la prescripción publicada de 27 puntos](hypotheses.md#reducir-una-prescripción-que-exige-nueve) y contrastar el nuevo límite con el de 78. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 - [ ] [Buscar el máximo con un color solitario sin fijar su posición](hypotheses.md#longitud-máxima-si-algún-color-se-usa-una-sola-vez).
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.

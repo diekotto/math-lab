@@ -480,3 +480,11 @@ El [control](experiments/cobertura.py) la comprueba por comienzos y pasos y por 
 ## 20 de diciembre de 2026 · Reproducción de las 48 exclusiones
 
 **H39, nivel 1.** Se repitieron desde la extracción de `holes.zip` los cuatro cálculos externos de la [guía](paper/holes.md). Coinciden los 29 descartes de tres a cinco colores, los catálogos de los siete recortes con seis colores y las comprobaciones que de ellos deducen las 19 exclusiones restantes. El [registro](review/2026-12-20-fronteras.md#reproducción-del-paquete) incluye los tiempos, los trabajadores simultáneos y los recuentos que faltaban. El mayor tiempo de reloj de una ejecución fue de 1292,02 s. Sigue pendiente cualquier revisión de terceros. En el caso sin huecos se está estudiando la ocupación de dos colores juntos.
+
+## 20 de diciembre de 2026 · Cuánto ocupan dos colores
+
+**H42, nivel 1.** Dos enumeraciones dan [máximo 32 con cuatro patrones](proofs/parejas.md). El mínimo es ocho en tres y nueve en el segundo. Los dos recorridos confirman el control de 475 patrones de suma 31 en 78 y obtienen en 79 los mismos 4494 representantes de suma 31. Ninguno se completa con siete. La cota de 30 en 79 ya se sigue del [trabajo en 78](literature.md#parejas-de-colores-y-prescripciones). La comprobación aquí es directa. [Recuento, tiempos y alcance formal](review/2026-12-20-parejas.md).
+
+**Borrados.** Al mover una marca de 66 a 64, el mínimo para el primer patrón pasa de ocho a nueve. Al liberar marcas del segundo, hay exactamente 19 subconjuntos que siguen exigiendo nueve. La [reducción formal](lean/Erdos160/Marcas.lean) comprueba 36 listas positivas y reduce todas las negaciones a ocho cálculos por dos procedimientos. En el patrón solo una obstrucción mínima usa 29 marcas. El antecedente ya tiene una de 27 en otra configuración. La siguiente prueba parte de esas 27.
+
+**Ensayo libre de H41.** Tras nueve comparaciones con semilla 417927, 2480 inicios de 9800 pasos por configuración, se probó la variante de recargo al atascarse con periodo 23, sin desplazamiento ni desempate por parejas. Con semilla 41797937, 19 000 inicios de 18 050 pasos y parámetros finales `0 23 0 0 2 5`, se obtuvieron 15 listas distintas de dos fallos, ninguna de cero o uno y media de 5,5959 en 135,65 s. No cambia la mejor marca de un fallo.

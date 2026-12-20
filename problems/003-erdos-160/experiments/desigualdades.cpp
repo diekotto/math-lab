@@ -14,7 +14,7 @@ using M = unsigned char;
 constexpr int MAX = 79;
 
 struct Estado {
-    M dom[MAX], n[MAX]{}, fijos[7]{};
+    M dom[MAX], n[MAX]{}, fijos[8]{};
 };
 
 struct Rellenar {
@@ -22,12 +22,12 @@ struct Rellenar {
     int grado[MAX]{};
     vector<array<M,2>> afecta[MAX][MAX];
     // Cada rama conserva los prefijos de las pilas que recibió de su padre.
-    M distintos[MAX][MAX], miembros[7][MAX];
+    M distintos[MAX][MAX], miembros[8][MAX];
     long long nodos = 0;
     string resultado;
 
     Rellenar(int N, int K): n(N), k(K) {
-        assert(4<=n && n<=MAX && 3<=k && k<=7);
+        assert(4<=n && n<=MAX && 3<=k && k<=8);
         for (int d=1; 3*d<n; ++d) for (int a=0; a+3*d<n; ++a) {
             int t[4]={a,a+d,a+2*d,a+3*d};
 #ifdef OMITIR

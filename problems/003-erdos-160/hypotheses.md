@@ -237,3 +237,13 @@ Para tres, cuatro y cinco colores partir respectivamente de los intervalos de 13
 **H43.** En 78 hay una [cota publicada de 29 para dos de los siete colores](literature.md#clases-de-un-color). En 79 se deduce 30 por restricción a un extremo. Para alcanzar 30, las clases deben contener entre ambas los puntos 1 y 79. ¿Se descarta también esta igualdad? Los tamaños a estudiar serían 16 y 14, o bien 15 y 15. Medir si se puede incluir directamente todo el dominio para eliminar la dependencia del cálculo de 78. Interrumpir cualquier intento que llegue a su límite individual y distinguir una cobertura parcial del teorema buscado.
 
 **H41, evidencia experimental.** El [recorrido con recargos en los atascos](journal.md#20-de-diciembre-de-2026--fallos-persistentes) mejoró los aciertos y la recuperación de clases en el contraste con cuatro semillas de 53. En 76 permitió llegar a una clase que no aparecía en las 180 anteriores. En 79 la primera comparación se quedó a dos fallos.
+
+## Reducir una prescripción que exige nueve
+
+**H44.** La [prescripción de 27 puntos en 78](literature.md#clases-de-un-color) deja de exigir nueve colores al borrar cualquiera de sus marcas. Al pasar a 79, ¿hay algún borrado que siga necesitando nueve? Probar las dos maneras de elegir el extremo añadido, comprobar antes la compatibilidad con las filas nuevas y, si persiste una obstrucción, comprobar también la suficiencia de nueve y reducirla por inclusión. Un ejemplo menor solo acotaría el mínimo global por arriba.
+
+## Permutar dos posiciones en una lista casi válida
+
+**H45.** ¿Ayuda intercambiar dos colores cuando no se puede bajar el número ponderado de fallos con una sola cifra? Dos cambios sucesivos pueden pasar por una lista peor, incluso cuando el intercambio completo mejora. Comparar primero en 53 con seis colores, calculando la variación exacta de las filas compartidas. Probar en 79 con el mismo límite de tiempo que el control. Registrar tanto los aciertos como el coste por cambio.
+
+**H42, nivel 1.** El [máximo de dos colores en 79 sin límite de paleta es 32](proofs/parejas.md). Con siete se descarta 31 por los dos recorridos. La igualdad en 30 se sigue estudiando en H43.
