@@ -31,7 +31,7 @@ int plazo=5, intervalo=10;
 int omitido=-1;
 bool libre=false;
 Huecos huecos(N,13,K);
-string columna;
+string columna, inicial;
 #ifdef TRAMOS
 unordered_set<string> centros;
 #endif
@@ -255,7 +255,8 @@ struct Busqueda {
         U origen=semilla;
         assert(N==79 && !libre && (omitido<26 || omitido>=53));
 #endif
-        for (int &c : w) c = azar(K);
+        for (int i=0; i<N; ++i)
+            w[i]=inicial.empty() || inicial[i]=='.' ? azar(K) : inicial[i]-'0';
         for (size_t j=0; j<columna.size(); ++j) w[13*j]=columna[j]-'0';
         for (int i=0; i<longitud; ++i) {
             if (i==espejo(i)) w[i]=0;
@@ -324,7 +325,10 @@ int main(int argc, char **argv) {
         assert(N==79 && stoi(argv[4])!=0 && columna.size()==7);
         assert(columna.find_first_not_of("0123456")==string::npos);
     }
-    if (!libre && argc>=8 && string(argv[6])=="sin") {
+    if (!libre && argc>=8 && string(argv[6])=="desde") {
+        inicial=argv[7];
+        assert(inicial.size()==N && inicial.find_first_not_of("0123456.")==string::npos);
+    } else if (!libre && argc>=8 && string(argv[6])=="sin") {
         omitido=stoi(argv[7])-1;
         assert(N==79 && omitido>=0 && omitido<N);
     } else if (!libre && argc>=8) {

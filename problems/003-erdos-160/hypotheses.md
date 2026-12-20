@@ -45,4 +45,6 @@
 
 Adaptamos la [ponderación de codex-1 y Ark Deliev para 78 posiciones](literature.md#quitar-posiciones). Bastará una colección explícita de listas con pesos enteros positivos de suma $W$ tal que el peso de las listas que fallan una fila cualquiera sea como máximo $B$ y $qB<W$. Una búsqueda lineal puede orientar la elección de listas. El certificado se comprobará con enteros sin depender de la optimalidad del cálculo. Si una lista no falla en ninguna fila, comprobarla de inmediato para el objetivo principal.
 
+**H9 demostrada.** [384 representantes ponderados y sus inversas](proofs/subfamilias.md) cubren cualquier selección de a lo sumo 451 progresiones. El máximo garantizable sigue sin determinarse.
+
 **H10.** ¿Podemos exigir todas las filas que evitan un punto $t$ y además cualquier fila individual por él? Si se logra para cada $t$, cualquier obstrucción necesitará al menos dos filas incidentes en cada posición. Basta exhibir para cada $t$ listas cuyos fallos estén todos en $t$ y cuya intersección de fallos sea vacía. Otra pregunta es si para cada $t$ podemos concentrar en él a lo sumo dos fallos. Son propiedades distintas.

@@ -42,7 +42,8 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Completar las 79 omisiones y demostrar en Lean el caso de todo subconjunto propio](proofs/omisiones.md). Ninguna de las 553 reposiciones resuelve el caso libre.
 - [x] 2026-12-20 · [Seis filas necesarias](proofs/un-fallo.md), con prueba en Lean y dos cálculos de distancia para la lista C.
 - [x] 2026-12-20 · [Reconstruir centros de 21 cifras sin omitir puntos](experiments/README.md#centros-sin-omitir-puntos) y [pasar de seis a diez filas necesarias](journal.md#20-de-diciembre-de-2026--desplazar-y-reparar).
-- [ ] **Siguiente jugada** · Combinar las listas con pocos fallos para [garantizar cualquier selección de 400 filas y ensayar el requisito por punto](hypotheses.md#subfamilias-de-progresiones). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-20 · [Doce filas necesarias y garantía para cualquier selección de 451](journal.md#20-de-diciembre-de-2026--subfamilias-de-progresiones). Se comprobaron las dos afirmaciones en Lean.
+- [ ] **Siguiente jugada** · [Revisar el certificado](proofs/subfamilias.md) desde una copia limpia y ensayar [H10](hypotheses.md#subfamilias-de-progresiones) en 4, 8 y 9. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.
 

@@ -33,9 +33,9 @@ awk '/histograma/{s+=$1; n++} /Ya cubierta/{m++} END{print n,m,s}' "$dir/compone
 # Recuento alternativo de A y B, unos 40 s en total.
 node --single-threaded experiments/caminos.mjs 5 "$A"
 node --single-threaded experiments/caminos.mjs 5 "$B"
-# Radios completos de A a E. Unos tres minutos de reloj en total.
+# Radios completos de A a F. Unos cuatro minutos de reloj en total.
 for programa in distancia contrastar-distancia; do
-  for clave in casi otra consecutiva desplazada invertida; do
+  for clave in casi otra consecutiva desplazada invertida salto18; do
     lista=$(python3 -c 'import json, sys; print(json.load(open("experiments/casos.json"))[sys.argv[1]])' "$clave")
     "$dir/$programa" 17 "$lista"
   done
@@ -219,3 +219,40 @@ gtimeout -k 2 300 "$dir/completar" "$dir/centros21"
 ```
 
 Los 422 mínimos fueron 13 de dos fallos, 138 de tres, 254 de cuatro y 17 de cinco. Se guardaron 2750 tramos de 27. Después de quitar duplicados quedaron 16 928 plantillas sin solución en 147 682 388 nodos. El ensayo consumió 87 s para construir las listas y 108 s para completar sus centros. Es un resultado experimental sobre las plantillas obtenidas.
+
+## Desplazar una ventana
+
+La opción `desde` de [buscar.cpp](buscar.cpp) empieza en una lista dada y sustituye los puntos por colores aleatorios. Todas las posiciones pueden cambiar durante el recorrido. Este ejemplo reconstruye F a partir de una de las salidas antiguas de tres fallos.
+
+```bash
+set -euo pipefail
+dir=$(mktemp -d)
+c++ -std=c++20 -O3 -Wall -Wextra experiments/buscar.cpp -o "$dir/buscar"
+W=$("$dir/buscar" 2034949123725622617 1 700000 1 4093 | cut -d' ' -f3)
+"$dir/buscar" 9770360251812711025 1 2500 1 523 desde "${W:3}..." | node experiments/contraste.mjs
+```
+
+En la exploración se desplazaron 7200 inicios, de una a seis posiciones en ambos sentidos, con 2500 pasos por intento y periodo 523. Se eligió una lista por patrón central de 53 dígitos, salvo renombrado e inversión. De 86 400 intentos, nueve llegaron a un fallo y ninguno a cero. La reproducción de F solo requiere el recorrido indicado, con la semilla al inicio de ese intento. El conjunto consumió 65,5 s de reloj.
+
+## Cotas por ponderación
+
+Los dos controles del [certificado](../proofs/subfamilias.md) requieren únicamente Node y Python estándar con aserciones. Ambos toman los enteros del mismo [archivo de datos](../lean/Erdos160/Subfamilias.lean). El primero compara también las excepciones. El segundo ignora esas claves y vuelve a generar los fallos por salto y comienzo.
+
+```bash
+node experiments/subfamilias.mjs
+python3 experiments/revisar-pesos.py
+```
+
+**Cómo se buscaron los pesos.** A las salidas de 79 se añadieron listas con un punto omitido al probar sus siete reposiciones, desplazamientos de ventanas, recoloraciones locales y listas intermedias de pocos fallos. Para la búsqueda lineal, un representante y su inversa llevan el mismo peso. Hay 507 clases de filas salvo inversión. Cada fallo en una fila no fija aporta una unidad a su clase. Cada fallo en una fija aporta dos. Las columnas con los mismos coeficientes pueden compartir un representante. Omitir el factor dos en las fijas produjo un cálculo preliminar incorrecto que se descartó al recalcular las 1001 cargas.
+
+El programa lineal maximiza dos veces la suma de pesos no negativos, con carga máxima uno por clase. Los precios del dual orientaron qué filas penalizar más en nuevas búsquedas, como en el [trabajo sobre 78](../literature.md#quitar-posiciones). En el último ensayo se usaron 27 977 centros, cuatro perturbaciones en cada sentido, 2100 pasos, periodo 557 y semilla 512120. Se registraron las visitas con hasta dos fallos y los mínimos de hasta tres. Las 232 954 columnas distintas de los ensayos combinados dieron 388 pesos positivos al truncar en escala $10^9$. Pasar a escala 250 redondeando hacia abajo y quitar los ceros dejó 384 registros. Las cifras se refieren al descubrimiento. El [certificado](../lean/Erdos160/Subfamilias.lean) contiene todo lo necesario para comprobar el resultado sin retener el historial de candidatos.
+
+**Contraste opcional.** [ponderar.py](ponderar.py) acepta una lista por línea y toma el último campo. Para repetir la optimización solo sobre los 384 representantes elegidos con Python 3.13 y SciPy 1.18.1, ejecutar desde esta carpeta de la partida en Bash. El resultado puede variar con el método numérico. La última orden exige con enteros la garantía de 451. En el ensayo local dio $W=451\,997\,385\,574$ y $B=10^9$.
+
+```bash
+set -euo pipefail
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python3 -c 'import re; print("\n".join(x.zfill(79) for x in re.findall(r"⟨\d+, (\d+),", open("lean/Erdos160/Subfamilias.lean").read())))' |
+  ../../.venv/bin/python experiments/ponderar.py |
+  python3 experiments/revisar-pesos.py -
+```

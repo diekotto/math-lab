@@ -90,11 +90,25 @@ theorem diezNecesarias {P : Nat → Nat → Prop} (h : ¬ Admite P) :
     necesaria h invertida (by decide +kernel),
     necesaria h invertida.reverse (by decide +kernel)⟩
 
+def salto18 : List Nat :=
+  [4, 2, 0, 5, 1, 2, 5, 1, 5, 3, 4, 3, 6, 6, 2, 5, 3, 6, 4, 3, 0, 1, 0, 6,
+   6, 4, 2, 1, 0, 1, 2, 5, 5, 0, 1, 2, 5, 5, 3, 2, 3, 4, 2, 1, 4, 4, 3, 0,
+   3, 6, 6, 4, 5, 0, 6, 5, 1, 6, 1, 5, 2, 2, 4, 3, 2, 3, 1, 6, 4, 0, 0, 5,
+   3, 2, 0, 3, 5, 4, 4]
+
+theorem doceNecesarias {P : Nat → Nat → Prop} (h : ¬ Admite P) :
+    P 2 25 ∧ P 3 25 ∧ P 53 2 ∧ P 21 2 ∧ P 61 1 ∧ P 16 1 ∧
+    P 32 1 ∧ P 45 1 ∧ P 46 1 ∧ P 31 1 ∧ P 14 18 ∧ P 12 18 := by
+  obtain ⟨a,b,c,d,e,f,g,i,j,k⟩ := diezNecesarias h
+  exact ⟨a,b,c,d,e,f,g,i,j,k, necesaria h salto18 (by decide +kernel),
+    necesaria h salto18.reverse (by decide +kernel)⟩
+
 #print axioms otraExacta
 #print axioms necesaria
 #print axioms cuatroNecesarias
 #print axioms consecutivaExacta
 #print axioms seisNecesarias
 #print axioms diezNecesarias
+#print axioms doceNecesarias
 
 end Erdos160

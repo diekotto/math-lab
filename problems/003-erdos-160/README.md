@@ -6,9 +6,11 @@
 
 **Partida en curso.** [Hipótesis y controles](hypotheses.md) · [Experimentos](experiments/README.md) · [Revisión interna](review/2026-12-19.md)
 
-**El caso libre sigue abierto.** Cinco [listas de 79 con siete colores](proofs/un-fallo.md) aciertan 1000 de 1001 progresiones. Una solución tendría que cambiar al menos 18 posiciones de cada una. Si se parte de las cuatro variantes de 78 ya publicadas, cualquier inserción exige al menos 13 cambios de las cifras antiguas.
+**El caso libre sigue abierto.** Seis [listas de 79 con siete colores](proofs/un-fallo.md) aciertan 1000 de 1001 progresiones. Una solución tendría que cambiar al menos 18 posiciones de cada una. Si se parte de las cuatro variantes de 78 ya publicadas, cualquier inserción exige al menos 13 cambios de las cifras antiguas.
 
-**Subconjuntos del intervalo.** [Siete colores bastan para todo subconjunto propio de las 79 posiciones](proofs/omisiones.md), sin cambiar las distancias. [Lean](lean/Erdos160/SinUnPunto.lean) comprueba las 79 omisiones y la deducción para conjuntos arbitrarios. Si hubiera una colección de progresiones imposible, tendría que utilizar las 79 posiciones y contener [diez progresiones concretas](proofs/un-fallo.md).
+**Subconjuntos del intervalo.** [Siete colores bastan para todo subconjunto propio de las 79 posiciones](proofs/omisiones.md), sin cambiar las distancias. [Lean](lean/Erdos160/SinUnPunto.lean) comprueba las 79 omisiones y la deducción para conjuntos arbitrarios.
+
+**Selecciones de filas.** [Cualquier selección de 451 de las 1001 progresiones](proofs/subfamilias.md) admite siete colores. Una obstrucción necesitaría al menos 452 filas, utilizar las 79 posiciones y contener [doce progresiones concretas](proofs/un-fallo.md). La lista puede depender de la selección. Los tres resultados están formalizados en Lean.
 
 **Resultado parcial exacto.** Si leer la lista al revés equivale a renombrar los colores, la mayor longitud impar con siete colores es **71**. Hay tres formas de conseguirla. En 79 con esa condición hacen falta **ocho**. [Prueba en español](proofs/reflexion.md) · [Nota en inglés](paper/reflection.tex) · [Cómo reproducirla](paper/README.md).
 
