@@ -411,3 +411,17 @@ gtimeout -k 3 620 ../../.venv/bin/python experiments/dobles.py
 [El primer recorrido](ciclos.py) imprime para cada orden impar de 1 a 23 el número de órbitas afines, las particiones y el desglose por número de colores. De 25 a 79 imprime el umbral de frecuencia, el número de representantes y el de clases en todas sus orientaciones. Las 40 raíces son representantes de clases grandes, no particiones completas.
 
 [El control SAT](contrastar-ciclos.py) reconstruye las restricciones sobre dos copias y busca clases omitidas y extensiones no contempladas. En 21 y 23 comprueba primero las listas de las órbitas conocidas. [El control de extensiones](dobles.py) coteja con [C++](dobles.cpp) las 479 033 particiones de los órdenes pequeños, comprueba los 72 términos y contrasta las 9 321 512 colocaciones hasta el centro. La opción de compilación `-DCONTROL_73` fija en 73 la longitud del segundo enumerador. El primero recibe 79 posiciones con seis guiones finales. El control positivo utiliza el prefijo de 72 cifras de la lista válida de 78 y exige a ambos que lo prolonguen, verificando de nuevo la salida completa. [Prueba y totales](../proofs/ciclos.md).
+
+### El caso de nueve cifras
+
+El [generador](nueve.py) coloca cada bloque de nueve dos veces seguidas, sin nombres nuevos entre copias. Para reproducir la prueba en 73 y sus controles, desde la partida, lanzar por separado las órdenes pertinentes.
+
+```bash
+gtimeout -k 2 65 ../../.venv/bin/python experiments/probar-desigualdades.py
+gtimeout -k 3 870 ../../.venv/bin/python experiments/nueve.py
+gtimeout -k 3 1650 ../../.venv/bin/python experiments/nueve.py --contraste
+```
+
+El [control](probar-desigualdades.py) compila con sanitizadores de memoria y comportamiento indefinido. Enumera las $4^7$ plantillas con tres colores más hueco y las $5^8$ con cuatro colores más hueco. Añade 500 muestras con semilla 1709. Verifica cada respuesta positiva por extremos y prueba todas las sustituciones de cada negativa.
+
+La segunda orden emplea [pilas de desigualdades](desigualdades.cpp). La última usa [filas por extremos](independiente.cpp) con `-DCONTROL_73`, que fija 73 posiciones y desempata por el primer dominio mínimo. Ambas deben prolongar correctamente el prefijo publicado, descartar 12 600 plantillas y visitar 1 570 810 236 nodos. Las dos ejecuciones son contrastes del mismo conjunto. El recuento en 79 es redundante una vez excluido 73. Un corte por tiempo deja el recorrido sin verificar.

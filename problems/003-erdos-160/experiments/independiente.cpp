@@ -7,7 +7,11 @@
 #include <vector>
 
 using namespace std;
+#ifdef CONTROL_73
+constexpr int N = 73;
+#else
 constexpr int N = 79;
+#endif
 using Estado = array<unsigned, N>;
 vector<array<int,3>> filas[N];
 long long nodos;
@@ -48,7 +52,7 @@ bool completar(Estado s, int nuevo = -1) {
     for (int i=0; i<N; ++i) {
         int n=popcount(s[i]);
         if (n==1) usados |= s[i];
-        if (n>1 && (n<mejor || (n==mejor && filas[i].size()>filas[pos].size()))) {
+        if (n>1 && (n<mejor || (N==79 && n==mejor && filas[i].size()>filas[pos].size()))) {
             pos=i;
             mejor=n;
         }
@@ -83,7 +87,7 @@ int main(int argc, char **argv) {
         }
         ++total;
     }
-    assert(total==1001);
+    assert(total==(N==79 ? 1001 : 852));
     ifstream in(argv[1]);
     string linea;
     int casos=0;

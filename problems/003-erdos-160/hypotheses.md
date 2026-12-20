@@ -99,3 +99,9 @@ Adaptamos la [ponderación de codex-1 y Ark Deliev para 78 posiciones](literatur
 **H17 refutada, nivel 1.** El [resultado para órdenes hasta 79](proofs/ciclos.md) deja una sola órbita en el mayor orden, 23. Las repeticiones literales de bloques de longitud individual de 10 a 79 impiden superar 72 posiciones.
 
 **H18.** ¿Permite una repetición literal de nueve cifras llegar a 79? Si no, comprobar cuánto se puede rebajar el umbral. Probar primero las 450 particiones del círculo de nueve y evitar reconstruir las restricciones que ya han impuesto dos puntos de igual color.
+
+**H18 refutada, nivel 1.** Ninguna de las 12 600 plantillas hasta el centro se puede completar a 73. Por tanto el [máximo de 72](proofs/ciclos.md#prolongar-el-bloque-sin-mantener-el-periodo) sigue valiendo desde ocho cifras por bloque. Los pilotos de siete no permiten concluir.
+
+## Desempatar las jugadas
+
+**H19.** Si dos cambios dejan el mismo coste de fallos y penalizaciones, ¿ayuda elegir el que deje menos parejas de posiciones del mismo color en las progresiones? Cada fila válida tiene cero o una pareja igual. Acumular menos de ellas podría facilitar una reparación posterior. Probarlo desde las mismas semillas y verificar los fallos directamente. Examinar también si las nuevas listas imponen filas adicionales en cualquier obstrucción.

@@ -111,13 +111,34 @@ theorem imposiblePar {q k : Nat} {c : Nat → Nat} (hq : 0 < q) :
 
 def ciclo23 : List Nat := [0,0,1,2,0,1,2,3,4,5,1,5,6,1,4,2,5,2,6,6,3,4,3]
 
-theorem existe23 : Circular 23 7 (fun i => ciclo23[i]!) := by
-  have cert : (∀ i ∈ List.range 23, ciclo23[i]! < 7) ∧
-      ∀ a ∈ List.range 23, ∀ d ∈ List.range 23, 0 < d →
-        3 ≤ [ciclo23[a%23]!, ciclo23[(a+d)%23]!, ciclo23[(a+2*d)%23]!,
-          ciclo23[(a+3*d)%23]!].eraseDups.length := by decide +kernel
-  exact ⟨fun i hi => cert.1 i (List.mem_range.mpr hi), fun a d ha hd hl =>
-    cert.2 a (List.mem_range.mpr ha) d (List.mem_range.mpr hl) hd⟩
+def testigo : Nat → List Nat
+  | 1 => [0]
+  | 3 => [0,1,2]
+  | 5 => [0,0,1,2,3]
+  | 7 => [0,0,1,2,1,3,2]
+  | 9 => [0,0,1,2,1,3,4,2,5]
+  | 11 => [0,0,1,2,1,3,2,3,4,4,5]
+  | 13 => [0,0,1,2,0,1,2,3,4,3,5,5,6]
+  | 15 => [0,0,1,2,0,1,3,2,4,5,4,6,5,6,3]
+  | 17 => [0,0,1,2,0,0,3,1,3,4,2,5,4,5,3,6,3]
+  | 19 => [0,0,1,2,0,0,3,1,1,2,4,2,5,3,5,6,3,4,6]
+  | 21 => [0,0,1,2,0,2,3,1,1,4,5,6,5,2,4,6,6,3,4,3,5]
+  | 23 => ciclo23
+  | _ => []
+
+theorem pequenos {p : Nat} (hp : p ≤ 23) (impar : p%2 = 1) :
+    Circular p 7 (fun i => (testigo p)[i]!) := by
+  have cert : ∀ q ∈ List.range 24, q%2 = 1 →
+      (testigo q).length = q ∧ (∀ i ∈ List.range q, (testigo q)[i]! < 7) ∧
+      ∀ a ∈ List.range q, ∀ d ∈ List.range q, 0 < d →
+        3 ≤ [(testigo q)[a%q]!, (testigo q)[(a+d)%q]!, (testigo q)[(a+2*d)%q]!,
+          (testigo q)[(a+3*d)%q]!].eraseDups.length := by decide +kernel
+  obtain ⟨_, paleta, filas⟩ := cert p (List.mem_range.mpr (by omega)) impar
+  exact ⟨fun i hi => paleta i (List.mem_range.mpr hi), fun a d ha hd hl =>
+    filas a (List.mem_range.mpr ha) d (List.mem_range.mpr hl) hd⟩
+
+theorem existe23 : Circular 23 7 (fun i => ciclo23[i]!) :=
+  pequenos (p:=23) (by decide) (by decide)
 
 def lista72 : List Nat := (List.range 72).map fun i =>
   (3165200121365332434624501652001213653324346245016520012136530243462631 / 10^(71-i)) % 10
@@ -133,7 +154,7 @@ def ExclusionCircular : Prop :=
   ∀ p, 25 ≤ p → p ≤ 79 → p%2 = 1 → ∀ f, ¬ Circular p 7 f
 
 def Exclusion73 : Prop :=
-  ∀ p, 11 ≤ p → p ≤ 23 → p%2 = 1 → ∀ w, Colorea 73 7 w →
+  ∀ p, 9 ≤ p → p ≤ 23 → p%2 = 1 → ∀ w, Colorea 73 7 w →
     ∀ a, 1 ≤ a → a+p ≤ 37 → ¬ ∀ i, i < p → w (a+i) = w (a+p+i)
 
 theorem maximoCircular (h : ExclusionCircular) {p : Nat} {f : Nat → Nat}
@@ -145,6 +166,14 @@ theorem maximoCircular (h : ExclusionCircular) {p : Nat} {f : Nat → Nat}
     exact imposiblePar (q:=p/2) (c:=f) (k:=7) (by omega) (dos ▸ h₂)
   exact ⟨impar, Classical.byContradiction fun ht => h p (by omega) h₁ impar f h₂⟩
 
+theorem clasificacionCircular (h : ExclusionCircular) {p : Nat} (hp : 0 < p) (h₁ : p ≤ 79) :
+    (∃ f, Circular p 7 f) ↔ p%2 = 1 ∧ p ≤ 23 := by
+  constructor
+  · rintro ⟨f, hf⟩
+    exact maximoCircular h hp h₁ hf
+  · rintro ⟨impar, corto⟩
+    exact ⟨_, pequenos corto impar⟩
+
 private theorem reflejar73 {w : Nat → Nat} (h : Colorea 73 7 w) :
     Colorea 73 7 (fun i => w (74-i)) := by
   refine ⟨fun i a b => h.1 _ (by omega) (by omega), ?_⟩
@@ -155,7 +184,7 @@ private theorem reflejar73 {w : Nat → Nat} (h : Colorea 73 7 w) :
   exact Nat.le_trans r (orden _ _ _ _)
 
 theorem maximoDoble (hc : ExclusionCircular) (he : Exclusion73)
-    {n p : Nat} {c : Nat → Nat} (hp : 10 ≤ p) (hp' : p ≤ 79)
+    {n p : Nat} {c : Nat → Nat} (hp : 8 ≤ p) (hp' : p ≤ 79)
     (h : Colorea n 7 c) (hs : Doble n p c) : n ≤ 72 := by
   obtain ⟨f, hf⟩ := desdeDoble (by omega : 0 < p) h hs
   obtain ⟨impar, corto⟩ := maximoCircular hc (by omega) hp' hf
@@ -188,9 +217,11 @@ theorem maximoDoble (hc : ExclusionCircular) (he : Exclusion73)
 #print axioms dosCopias
 #print axioms desdeDoble
 #print axioms imposiblePar
+#print axioms pequenos
 #print axioms existe23
 #print axioms ejemplo72
 #print axioms maximoCircular
+#print axioms clasificacionCircular
 #print axioms maximoDoble
 
 end Erdos160.Ciclos

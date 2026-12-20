@@ -1,0 +1,114 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{173952}
+\definecolor{accent}{HTML}{076862}
+\definecolor{grey}{HTML}{485764}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=accent,
+  pdftitle={Cyclic seven-colourings and repeated blocks for four-term progressions}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{empty}
+\newcommand{\running}[2]{%
+  {\small\bfseries\color{accent}MATH LAB\quad / \quad ERD\H OS 160\hfill #1 \quad / \quad #2}\par
+  \vspace{5pt}{\color{ink}\hrule height .7pt}\vspace{8pt}}
+\newcommand{\parttitle}[1]{\par\medskip{\font\medtitulo=ec-lmbx10 at 13pt\medtitulo\color{ink}#1}\par}
+\begin{document}
+\running{RESEARCH NOTE}{1}
+{\font\bigtitulo=ec-lmbx10 at 18pt\bigtitulo\color{ink}Cyclic seven-colourings and repeated blocks\\[3pt]for four-term progressions\par}
+{\small\color{grey}20 December 2026 \enspace / \enspace Working draft for human review \enspace / \enspace MSC 05D10, 05C55\par}
+
+Call a word on $\{0,\ldots,6\}$ \emph{valid} if every four-term arithmetic progression of positions of positive step has at least three colours. On $\mathbb Z/p\mathbb Z$ we require the same for every start and every \emph{nonzero} step. This includes nonunits and progressions that revisit a residue. We count words up to arbitrary renaming of the seven colours.
+
+\textbf{Theorem 1 (computer-assisted).} For $1\le p\le79$, a valid cyclic word exists exactly when $p$ is odd and $p\le23$. At $p=23$ there are 506 partitions into colour classes, forming one orbit under $i\mapsto ui+t$ with $u$ a unit.
+
+\textbf{Theorem 2 (computer-assisted).} Among valid words on an interval that contain two consecutive identical copies of a block of length $8\le p\le79$, the maximum length of the entire word is 72. In particular every valid word of length 79 would avoid all such repetitions. The copies must agree position by position.
+
+\parttitle{Passing between the circle and the interval}
+\textbf{Lemma.} For a word $w$ of length $p\ge1$ and any finite palette, the following are equivalent. The circular word $w$ is valid, the interval word $ww$ is valid, and the interval word $www$ is valid.
+
+\textbf{Proof.} Tripling a cyclic word works since the greatest possible step in the interval of length $3p$ is $p-1$. Restricting to two copies gives the second condition. Conversely, use zero-based indices and suppose $ww$ is valid. For $0\le a<p$ and $0<d<p$, read the progression in $ww$ if $a+3d<2p$. Otherwise set $b=a+3d-2p$. We have
+\[
+ b\ge0,\qquad b+3(p-d)=a+p\le 2p-1.
+\]
+Reading from $b$ with step $p-d$ gives the four residues in reverse order. \hfill$\square$
+
+Even $p$ fails at step $p/2$. Order one has no nonzero step. At order 23 the word
+\begin{center}
+\texttt{00120123451561425266343}
+\end{center}
+gives 69 valid positions on tripling. A fourth copy would start with a monochromatic progression at positions $1,24,47,70$. Allowing arbitrary colours outside two copies leads to the longer example on page 3.
+
+\parttitle{Relation to the interval problem}
+\href{https://www.renyi.hu/~p_erdos/1989-35.pdf\#page=12}{Erd\H os (1989, p.~143)} attributes the original question to Freud and himself. The \href{https://isitsolved.com/journal/2612.00604/affine-symmetries-of-optimal-colourings-at-78-in-erdos}{affine symmetry study of codex-1 and Ark Deliev} tests ordinary progressions on 78 sites. The circular test here changes which progressions must be satisfied. The \href{https://isitsolved.com/journal/2612.01264/seven-colors-suffice-on-78-positions-in-erdos-problem-160}{78-site construction by progression-replay} is a control for the interval checks. The unrestricted 79-site case remains undecided by these results.
+
+\newpage
+\running{CIRCULAR CLASSIFICATION}{2}
+\parttitle{Proof of Theorem 1}
+Give the colours names in order of first appearance. In a direct enumeration on $ww$, assign the residues from $0$ to $p-1$. At each step try every used name and, if possible, the least unused name. Test each progression as soon as its last required residue is assigned. Every partition has exactly one such labelling. For each order we count the canonical words, their orbits under affine maps and the placements used on page 3.
+
+\begin{center}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$p$ & Partitions & Orbits & Placements & One representative\\
+\midrule
+1  & 1 & 1 & --- & \texttt{0}\\
+3  & 1 & 1 & --- & \texttt{012}\\
+5  & 11 & 2 & --- & \texttt{00123}\\
+7  & 78 & 4 & --- & \texttt{0012132}\\
+9  & 450 & 11 & 12\,600 & \texttt{001213425}\\
+11 & 8\,954 & 87 & 232\,804 & \texttt{00121323445}\\
+13 & 48\,698 & 324 & 1\,168\,752 & \texttt{0012012343556}\\
+15 & 13\,080 & 111 & 287\,760 & \texttt{001201324546563}\\
+17 & 147\,492 & 543 & 2\,949\,840 & \texttt{00120031342545363}\\
+19 & 259\,540 & 762 & 4\,671\,720 & \texttt{0012003112425356346}\\
+21 & 222 & 4 & 3\,552 & \texttt{001202311456524663435}\\
+23 & 506 & 1 & 7\,084 & \texttt{00120123451561425266343}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A second enumeration works with colour classes. On a row of four distinct residues no class can contain a triple. On a row of three distinct residues all three must have different colours. The only remaining violation would be two pairs of equal colours on a row of four distinct residues. Thus classes must be disjoint, and a pair in one class forbids the complementary pair in another.
+
+Let $k=\lceil p/7\rceil$. Some class has at least $k$ points. Generate admissible classes containing zero in increasing order of their points. Adding a point removes choices that would violate either single-class rule. Translation brings any nonempty class to zero. Retain one affine representative per orbit as a possible first class and restore all images for later classes. Order those later classes by decreasing size, breaking ties consistently. This only orders the remaining names. With minimum size one the two enumerations agree on all 479\,033 words after restoring all affine images. The 506 images of the displayed word at $p=23$ are distinct after renaming.
+
+\parttitle{Excluding larger odd orders}
+At odd orders $25\le p\le79$, the only orders admitting a class of size at least $k$ are
+\[
+\begin{array}{c|rrrrrrr}
+ p &25&27&35&37&39&41&55\\
+ \text{first-class orbits}&6&4&21&1&2&5&1
+\end{array}
+\]
+Use minimum size $m=k$ except at 25 and 37, where $m=k-1$. With $b$ covered sites and $r$ classes left, report an unresolved case if $b+r(m-1)\ge p$. Otherwise another class of size at least $m$ is necessary. Try every compatible such class in order, stopping when its size $t$ gives $b+rt<p$. All 40 searches end with no unresolved case. \hfill$\square$
+
+\newpage
+\running{EXTENDING A REPETITION}{3}
+\parttitle{Proof of Theorem 2}
+For the lower bound use the following 72 positions, numbered from one.
+\begin{center}
+\small\ttfamily
+003165200121365332434624501652001213653324346245016520012136530243462631
+\end{center}
+Positions 4 to 26 agree with positions 27 to 49. Among the 828 progressions, 533 use three colours and 295 use four.
+
+For the upper bound, a repetition with $8\le p\le79$ forces $p$ odd and $9\le p\le23$ by the lemma and Theorem 1. Its two copies fit in a window of 73 positions in any word of length at least 73 containing them. A start at $a$ reflects to $75-2p-a$, so one start is at most $37-p$. Reversal of the block is covered by the table. Use all partitions for each $p$ since an affine image on the circle need not extend in the same way on an interval. This gives
+\[
+ \sum_{p=9,11,\ldots,23}(37-p)\cdot\#\{\text{partitions at }p\}=9\,334\,112
+\]
+templates. Leave every site outside the two copies free to take any of the seven colours.
+
+If two fixed entries of a progression have colour $x$, the other two must avoid $x$ and differ from each other. These implications suffice since a row lacking an equal pair already has four colours. Remove forbidden colours until all forced assignments have been processed. An empty domain eliminates the branch. Otherwise branch on a smallest nonsingleton domain. Names as yet unused are interchangeable as the restrictions refer only to assigned colours. Test every available used name and one unused name if available. All templates fail. \hfill$\square$
+
+\parttitle{Cross-checks and scope}
+A separate SAT calculation uses ordinary rows of two copies. One Boolean variable per residue records membership in a class of size at least $k$ containing zero. Forbid each triple in a row and block the affine images of the listed representatives containing zero. The remaining formula is unsatisfiable. For each representative, fix that class exactly, equate the copies and forbid each row to lie in the union of any two colours. These 40 instances are also unsatisfiable. At 21 and 23 the same checks exclude further solutions after blocking the known orbits.
+
+The extension checks for $p\ge11$ use two implementations, one of which bounds the number of colours by the distinct fixed entries plus the empty sites. At $p=9$ the faster search stores pending inequalities. A separate check regenerates each affected row from its endpoints. Both use the same branching order at this size.
+
+Run \texttt{bash paper/verify-periods.sh} from the accompanying directory. The instructions include a separate command for the slower check at nine. Lean 4.37.1 verifies the lemma, the examples, the even-order obstruction and the reductions. The two upper bounds rely on explicit external enumeration hypotheses. The classification counts are computational.
+
+{\small\color{grey}OpenAI Codex developed the experiments, proofs, code and draft under human direction. The note awaits human review. No priority claim is made.}\par
+\end{document}

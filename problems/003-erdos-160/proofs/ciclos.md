@@ -9,7 +9,7 @@ usen al menos tres colores para todo $a$ y todo $d\not\equiv0\bmod p$, si y solo
 Para las listas ordinarias de longitud a lo sumo 79 se deducen dos resultados.
 
 - El mayor bloque que puede aparecer dos veces seguidas tiene longitud 23. Hay 506 particiones posibles en ese caso, todas equivalentes bajo transformaciones afines del círculo.
-- **72 es la longitud máxima de una lista que contiene dos copias contiguas idénticas de un bloque de longitud al menos 10.** En particular una solución de 79 tendría que evitar todas esas repeticiones.
+- **72 es la longitud máxima de una lista que contiene dos copias contiguas idénticas de un bloque de longitud al menos 8.** En particular una solución de 79 tendría que evitar todas esas repeticiones.
 
 En esta nota las dos copias tienen exactamente los mismos colores. Permitir renombrar la segunda de manera independiente sería otra pregunta.
 
@@ -93,10 +93,11 @@ Para la cota inferior de 72 sirve la siguiente lista. Las posiciones 4 a 26 y 27
 003165200121365332434624501652001213653324346245016520012136530243462631
 ~~~
 
-Si una lista de longitud entre 73 y 79 contuviera un bloque doble de longitud individual $p\ge10$, el teorema circular dejaría $p\in\{11,13,15,17,19,21,23\}$. Cada bloque doble cabe dentro de alguna ventana de 73 que lo contiene entero. Basta probar las $37-p$ posiciones iniciales hasta el centro, pues invertir la ventana cambia el bloque por otro de la misma clasificación. Se prueban **todas** las particiones de la tabla, sin identificar aquí imágenes afines que podrían comportarse de forma distinta al extender.
+Si una lista de longitud entre 73 y 79 contuviera un bloque doble de longitud individual $p\ge8$, el teorema circular dejaría $p\in\{9,11,13,15,17,19,21,23\}$. Cada bloque doble cabe dentro de alguna ventana de 73 que lo contiene entero. Basta probar las $37-p$ posiciones iniciales hasta el centro, pues invertir la ventana cambia el bloque por otro de la misma clasificación. Se prueban **todas** las particiones de la tabla, sin identificar aquí imágenes afines que podrían comportarse de forma distinta al extender.
 
 | $p$ | Colocaciones probadas | Completaciones a 73 |
 |---:|---:|---:|
+| 9 | 12 600 | 0 |
 | 11 | 232 804 | 0 |
 | 13 | 1 168 752 | 0 |
 | 15 | 287 760 | 0 |
@@ -105,12 +106,22 @@ Si una lista de longitud entre 73 y 79 contuviera un bloque doble de longitud in
 | 21 | 3552 | 0 |
 | 23 | 7084 | 0 |
 
-El [control](../experiments/dobles.py) prueba las 9 321 512 colocaciones con los dos [métodos de completación](plantillas.md). Uno recorre 73 puntos y el otro omite las seis posiciones finales de 79. Se permite elegir libremente todos los colores exteriores.
+El [control para 11 a 23](../experiments/dobles.py) prueba las 9 321 512 colocaciones con los dos [métodos de completación](plantillas.md). Uno recorre 73 puntos y el otro omite las seis posiciones finales de 79. Para [nueve cifras](../experiments/nueve.py) hay 450 particiones y 28 posiciones iniciales. En las **9 334 112** plantillas se permite elegir libremente todos los colores exteriores.
 
-**Límite.** El teorema circular se ha comprobado solo hasta orden 79. La cota de 72 se refiere a bloques repetidos de longitud individual al menos 10. Por sí sola no responde si hay una lista de siete colores para todo el intervalo de 79. [Reproducción](../experiments/README.md#círculos-y-bloques-dobles) · [Antecedentes](../literature.md#ventanas-y-periodos).
+### Desigualdades que impone una pareja
+
+En cada progresión, si dos cifras valen $x$, las otras dos deben ser distintas entre sí y distintas de $x$. Basta exigir esta regla a todas las parejas iguales. Si las cuatro cifras son distintas se cumple el objetivo directamente. Si hay una pareja igual, su regla proporciona al menos tres colores.
+
+El [programa para nueve cifras](../experiments/desigualdades.cpp) guarda las posiciones ya fijadas de cada color. Al fijar una nueva posición de color $x$ visita las filas que comparte con una posición anterior de ese color. En cada pareja complementaria elimina $x$. Si una de las dos cifras queda fijada, elimina su valor del dominio de la otra. Si ambas siguen libres, recuerda la desigualdad hasta que se fije una. La cola procesa cada posición una sola vez por rama. Un dominio vacío prueba una contradicción en esa rama.
+
+Cada fila puede guardar a lo sumo una desigualdad en una rama. Para guardarla tiene que haber exactamente dos posiciones fijas en la fila. Al fijar otra ya no se cumple ese requisito. De ahí que baste una pila por posición de longitud igual a su número de filas incidentes. Las pilas son compartidas por los descendientes, que solo escriben después del prefijo recibido. Al retroceder basta recuperar las longitudes y los dominios del padre.
+
+Se ramifica en el primer dominio de tamaño mínimo mayor que uno. Los nombres todavía sin usar son intercambiables, porque todas las posiciones libres partían de la misma paleta y las únicas prohibiciones individuales proceden de colores ya fijados. Se prueban todos los nombres usados disponibles y uno nuevo si cabe. El [contraste por extremos](../experiments/independiente.cpp) recorre las filas incidentes sin guardar las desigualdades.
+
+**Límite.** El teorema circular se ha comprobado solo hasta orden 79. La cota de 72 se refiere a bloques repetidos de longitud individual al menos 8. No se afirma que 8 sea el menor umbral posible. Por sí sola no responde si hay una lista de siete colores para todo el intervalo de 79. [Reproducción](../experiments/README.md#círculos-y-bloques-dobles) · [Antecedentes](../literature.md#ventanas-y-periodos).
 
 ## Parte formal
 
-En [Ciclos.lean](../lean/Erdos160/Ciclos.lean), `dosCopias` prueba la equivalencia para todo periodo positivo y todo tamaño de paleta. `tresCopias` da la construcción de tres copias. `desdeDoble` extrae el círculo de cualquier aparición en una lista ordinaria. `imposiblePar` excluye los periodos pares. `existe23` y `ejemplo72` son comprobaciones incondicionales de las dos listas.
+En [Ciclos.lean](../lean/Erdos160/Ciclos.lean), `dosCopias` prueba la equivalencia para todo periodo positivo y todo tamaño de paleta. `tresCopias` da la construcción de tres copias. `desdeDoble` extrae el círculo de cualquier aparición en una lista ordinaria. `imposiblePar` excluye los periodos pares. `pequenos` verifica un ejemplo por cada uno de los doce órdenes posibles, incluido el caso de `existe23`. La prueba de `ejemplo72` también es incondicional.
 
-`maximoCircular` utiliza la hipótesis `ExclusionCircular` para los órdenes impares de 25 a 79. `maximoDoble` usa además `Exclusion73`, con los siete tamaños impares de 11 a 23 y los comienzos hasta el centro. Lean justifica el recorte de la lista y la inversión que permite comprobar solo esos comienzos. La segunda conclusión vale de hecho para cualquier longitud si se especifica $10\le p\le79$. Ambas premisas dependen de la [comprobación externa](../review/2026-12-20-ciclos.md).
+`maximoCircular` y `clasificacionCircular` utilizan la hipótesis `ExclusionCircular` para los órdenes impares de 25 a 79. `maximoDoble` usa además `Exclusion73`, con los ocho tamaños impares de 9 a 23 y los comienzos hasta el centro. Lean justifica el recorte de la lista y la inversión que permite comprobar solo esos comienzos. La última conclusión vale de hecho para cualquier longitud si se especifica $8\le p\le79$. Ambas premisas dependen de la [comprobación externa](../review/2026-12-20-ciclos.md).
