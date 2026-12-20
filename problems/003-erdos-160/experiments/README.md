@@ -256,3 +256,28 @@ python3 -c 'import re; print("\n".join(x.zfill(79) for x in re.findall(r"⟨\d+,
   ../../.venv/bin/python experiments/ponderar.py |
   python3 experiments/revisar-pesos.py -
 ```
+
+## Reparar ventanas de 78
+
+Las [183 entradas guardadas](ventanas78.txt) llevan la semilla al inicio del intento y la palabra inicial de 78 posiciones. Un punto representa un color elegido por el generador. Se conservan las entradas que reproducen las 183 listas distintas de un fallo utilizadas en [la prueba](../proofs/plantillas.md#ventanas-de-78-con-un-fallo). Las repeticiones de la exploración no intervienen.
+
+```bash
+set -euo pipefail
+dir=$(mktemp -d)
+c++ -std=c++20 -O3 -Wall -Wextra -DCONTROL_78 experiments/buscar.cpp -o "$dir/b78"
+while read -r semilla inicio; do
+  "$dir/b78" "$semilla" 1 2800 1 673 desde "$inicio"
+done < experiments/ventanas78.txt > "$dir/listas"
+node experiments/ventanas78.mjs 78 < "$dir/listas" > "$dir/cortas"
+node experiments/ventanas78.mjs 79 < "$dir/listas" > "$dir/largas"
+
+c++ -std=c++20 -O3 -Wall -Wextra experiments/independiente.cpp -o "$dir/completar"
+gtimeout -k 2 300 "$dir/completar" "$dir/cortas"
+sed 's/constexpr int N = 79;/constexpr int N = 78;/' experiments/auditar.cpp > "$dir/a78.cpp"
+c++ -std=c++20 -O3 -Wall -Wextra "$dir/a78.cpp" -o "$dir/a78"
+cut -c1-78 "$dir/cortas" | gtimeout -k 2 300 "$dir/a78"
+c++ -std=c++20 -O3 -Wall -Wextra experiments/auditar.cpp -o "$dir/a79"
+gtimeout -k 2 600 "$dir/a79" < "$dir/largas"
+```
+
+[El generador](ventanas78.mjs) verifica directamente cada fallo, normaliza los nombres de izquierda a derecha y elimina duplicados. Para 78 posiciones se omite la última en el primer programa y se cambia únicamente la longitud en el segundo. Para 79 se permite cualquier color en la última posición. Se esperan 2278 plantillas sin solución en las dos primeras enumeraciones y 4556 en la última. Una interrupción deja la enumeración pendiente.

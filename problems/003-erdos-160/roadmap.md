@@ -44,7 +44,8 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Reconstruir centros de 21 cifras sin omitir puntos](experiments/README.md#centros-sin-omitir-puntos) y [pasar de seis a diez filas necesarias](journal.md#20-de-diciembre-de-2026--desplazar-y-reparar).
 - [x] 2026-12-20 · [Doce filas necesarias y garantía para cualquier selección de 451](journal.md#20-de-diciembre-de-2026--subfamilias-de-progresiones). Se comprobaron las dos afirmaciones en Lean.
 - [x] 2026-12-20 · [Certificar por separado cuántas filas son necesarias en cada posición](proofs/incidencias.md). La cota es al menos dos en 73 posiciones y llega a 15 en 28 y 52.
-- [ ] **Siguiente jugada** · Buscar nuevas ventanas de 78 para [H6](hypotheses.md#resultados-y-objetivo-de-reflexión) y comprobar sus posibles extensiones. Ensayar [H10](hypotheses.md#subfamilias-de-progresiones) en 4, 8 y 9 si no aparece una solución. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-20 · [Buscar ventanas de 78 y comprobar cuánto hay que cambiar en 183 listas de un fallo](proofs/plantillas.md#ventanas-de-78-con-un-fallo). Las 118 salidas válidas pertenecen a cuatro variantes conocidas. [H6](hypotheses.md#resultados-y-objetivo-de-reflexión) sigue abierta.
+- [ ] **Siguiente jugada** · Para [H10](hypotheses.md#subfamilias-de-progresiones), reconstruir los extremos evitando la terna común de 4, 8 y 9. Verificar todas las reposiciones si aparece un candidato. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.
 

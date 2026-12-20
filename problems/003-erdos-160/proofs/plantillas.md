@@ -47,3 +47,13 @@ Hay 54 comienzos posibles del tramo de origen y 54 de destino. Reflejar toda la 
 En el último ensayo se eligen tres colores de la palabra original de 35 formas. En el destino siempre se pueden renombrar los grupos como $\{0,1,2\}$ y $\{3,4,5,6\}$. Los 79 colores individuales pueden cambiar simultáneamente. Cada dominio inicial queda dentro de un solo grupo. El argumento de simetría solo intercambia etiquetas aún libres **del mismo grupo**. La prueba parte de un único reparto de posiciones, como en la [recoloración de Canli](../literature.md#antecedentes-de-las-búsquedas-restringidas), aquí aplicado a A y B.
 
 Sumando las 103 plantillas de los siete interiores, ambos algoritmos descartan las mismas 6047 entradas. Un ensayo adicional que permite una excepción a la pertenencia de grupo en A alcanzó 92 segundos sin completar el lote. No se contabiliza ninguna exclusión de ese ensayo.
+
+## Ventanas de 78 con un fallo
+
+**Resultado local.** Para cada una de las [183 listas ensayadas](../experiments/README.md#reparar-ventanas-de-78), corregir el único fallo entre las 975 progresiones de longitud 78 exige cambiar alguna posición de al menos seis de los siete colores originales. Lo mismo vale si además se quiere añadir un punto en cualquiera de los extremos.
+
+Se eligieron dos colores distintos y se conservaron todas sus posiciones. Las demás posiciones pueden tomar cualquier color, incluidos los dos fijados. Renombrar lo conservado por orden de aparición y tener en cuenta la inversión reduce las $183\binom72=3843$ elecciones a 2278 plantillas. El [primer enumerador](../experiments/independiente.cpp) no encontró ninguna solución en 99 274 329 nodos. La [segunda enumeración](../experiments/auditar.cpp) lo comprobó generando las progresiones por salto y comienzo.
+
+Si se añade un punto basta restringir una hipotética solución a la ventana original para llegar a una contradicción. Como control adicional se dejaron libres las posiciones restantes y el punto nuevo a la derecha, esta vez usando las dos orientaciones de cada ventana. El segundo programa descartó las 4556 plantillas de longitud 79.
+
+El resultado solo trata las posiciones de las dos clases conservadas. No excluye trabajar desde una de estas listas si se tocan seis o siete clases. Tampoco clasifica todas las listas de un fallo ni todas las soluciones de longitud 78.
