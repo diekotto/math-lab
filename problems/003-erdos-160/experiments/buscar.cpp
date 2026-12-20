@@ -215,6 +215,54 @@ struct Busqueda {
         fallos = suma;
     }
 
+#ifdef ALTERNATIVAS
+    int opcionesTras(int i,int x) const {
+        static_assert(ALTERNATIVAS==1 || ALTERNATIVAS==2);
+        U p[N];
+        copy_n(puntos,N,p);
+        auto &delta=cambio[w[i]][x];
+        for(auto [b,c,d,j] : incide[i]) {
+            p[b]+=delta[w[c]][w[d]];
+            p[c]+=delta[w[b]][w[d]];
+            p[d]+=delta[w[b]][w[c]];
+        }
+        // Contar otros colores con menos de ALTERNATIVAS fallos locales.
+        constexpr U unos=((U(1)<<(bits*K))-1)/mascara, altos=unos<<(bits-1);
+        int n=0;
+        for(int j=0;j<N;++j) {
+            U libres=~((p[j]|altos)-unos*ALTERNATIVAS)&altos;
+            n+=popcount(libres & ~(unidad(j==i ? x : w[j])<<(bits-1)));
+        }
+#ifdef AUDITAR
+        int directo=0;
+        for(int j=0;j<N;++j) {
+            auto leer=[&](int v){return v==i ? x : w[v];};
+            for(int y=0;y<K;++y) if(y!=leer(j)) {
+                int q=0;
+                for(auto [a,b,c,h]:incide[j])
+                    q+=popcount(unsigned(bit(y)|bit(leer(a))|bit(leer(b))|bit(leer(c))))<3;
+                directo+=q<ALTERNATIVAS;
+            }
+        }
+        assert(directo==n);
+#endif
+        return n;
+    }
+
+    int elegir(const int *ops,int n) const {
+        if(n==1) return ops[0];
+        int mejorO=-1, nMejor=0, m=0;
+        for(int u=0;u<n;++u) {
+            int v=ops[u];
+            int puntosO=opcionesTras(v/K,v%K);
+            if(puntosO<mejorO) continue;
+            if(puntosO>mejorO) { mejorO=puntosO; nMejor=0; }
+            if(!azar(++nMejor)) m=v;
+        }
+        return m;
+    }
+#endif
+
     void cambiar(int i, int x) {
         int a = w[i];
         fallos += coste(puntos[i],x) - coste(puntos[i],a);
@@ -559,7 +607,11 @@ struct Busqueda {
                 }
             }
             assert(n);
+#ifdef ALTERNATIVAS
+            int m=elegir(opciones,n), i=m/K;
+#else
             int m = opciones[azar(n)], i = m/K;
+#endif
 #ifdef INTERCAMBIO
             assert(!simetria && !libre && columna.empty() && omitido<0 && !global);
             int j=minimo>=0 && !azar(INTERCAMBIO) ? intercambio(i,t,minimo) : -1;
@@ -686,7 +738,7 @@ int main(int argc, char **argv) {
     semilla = stoull(argv[1]);
     int repeticiones = stoi(argv[2]), pasos = stoi(argv[3]);
     bool global = argc >= 6 && stoi(argv[4]) != 0;
-#if defined(COMPONENTE) || defined(SESGO) || defined(FOCO) || defined(ASPIRACION)
+#if defined(COMPONENTE) || defined(SESGO) || defined(FOCO) || defined(ASPIRACION) || defined(ALTERNATIVAS)
     assert(!longitud && !libre && columna.empty() && omitido<0 && !global);
 #endif
     int periodo = argc >= 6 ? stoi(argv[5]) : 257;

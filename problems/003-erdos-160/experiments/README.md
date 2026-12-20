@@ -954,7 +954,7 @@ LEAN_NUM_THREADS=1 gtimeout -k 2 450 lake build Erdos160.DosMarcas
 
 ## Dos familias de pasos 4 y 11
 
-[Las dos listas](saltos.txt) se regeneran a partir de dos semillas con el método de referencia. El [control de doce formas](saltos.py) comprueba los fallos, las sustituciones de una cifra y los desplazamientos unitarios. Los dos recorridos con cinco fallos como máximo se contrastan con los de corrección de 17 cifras sin limitar los fallos intermedios. [Resultados y tiempos](../review/2026-12-20-saltos.md).
+[Las dos primeras listas](saltos.txt) se regeneran a partir de dos semillas con el método de referencia. El [control de doce formas](saltos.py) comprueba los fallos, las sustituciones de una cifra y los desplazamientos unitarios. Los dos recorridos con cinco fallos como máximo se contrastan con los de corrección de 17 cifras sin limitar los fallos intermedios. [Resultados y tiempos](../review/2026-12-20-saltos.md).
 
 ```bash
 gtimeout -k 2 35 python3 saltos.py
@@ -1073,3 +1073,74 @@ assert all(valida(w) for w in grupos[-1])
 print(n, t, len(origen), n+len(grupos)-1, len(grupos[-1]))
 PY
 ```
+
+## Contar alternativas al desempatar
+
+Desde esta carpeta con Python 3.13.18, Apple Clang 21.0.0 y C++20. La referencia usa el mismo criterio de H66, con semillas nuevas. Añadir `-DALTERNATIVAS=1` para maximizar el número de colores alternativos sin fallo local o `-DALTERNATIVAS=2` para permitir uno. En ambos casos se trata únicamente de elegir entre cambios empatados en el coste habitual. El 6 no está reservado en la búsqueda de 79.
+
+```bash
+set -euo pipefail
+tmp="$(mktemp -d)"
+for n in 53 79; do
+    for modo in 0 1 2; do
+        opcion=-UALTERNATIVAS
+        if [[ "$modo" != 0 ]]; then opcion="-DALTERNATIVAS=$modo"; fi
+        c++ -std=c++20 -O3 -Wall -Wextra -DIMPULSO -DFOCO=5 "-DCOBERTURA=$n" "$opcion" buscar.cpp -o "$tmp/buscar"
+        if [[ "$n" = 53 ]]; then
+            gtimeout -k 2 80 "$tmp/buscar" 758914 8200 3200 0 17 0 0 2 5 > "$tmp/${n}_$modo"
+        else
+            gtimeout -k 2 420 "$tmp/buscar" 758940 12400 18200 0 17 0 0 2 5 > "$tmp/${n}_$modo"
+            if grep ' 0 ' "$tmp/${n}_$modo"; then break; fi
+        fi
+    done
+done
+```
+
+Cada fichero contiene una semilla, un número de progresiones fallidas y una palabra por línea. Para comprobar los cálculos incrementales, añadir `-DAUDITAR -fsanitize=address,undefined -fno-sanitize-recover=all` en la compilación, cambiar `-O3` por `-O2` y usar los argumentos `756605 2 202 0 17 0 0 2 5`. El cálculo directo prueba todos los demás colores para cada posición y vuelve a formar las filas que la contienen.
+
+```bash
+python3 - "$tmp" <<'PY'
+from pathlib import Path
+import sys
+from collections import Counter
+from seis import canon
+from vecinas import errores
+
+tmp = Path(sys.argv[1])
+for n, m in [(53, 8200), (79, 12400)]:
+    niveles = [set() for _ in range(5)]
+    for modo in range(3):
+        filas = (tmp/f'{n}_{modo}').read_text().splitlines()
+        assert len(filas) == m
+        cuenta = Counter()
+        for i, fila in enumerate(filas):
+            semilla, k, w = fila.split()
+            assert int(semilla) == (758861+n+i*0x9E3779B97F4A7C15) % 2**64
+            assert len(w) == n and set(w) <= set('012345' if n == 53 else '0123456')
+            k = int(k)
+            assert k == len(errores(w))
+            cuenta[k] += 1
+            if k <= 4:
+                niveles[k].add(canon(w))
+        print(n, modo, [cuenta[j] for j in range(5)], sum(a*b for a,b in cuenta.items())/m)
+    print(n, list(map(len,niveles)))
+(tmp/'entrada').write_text(''.join(w+'\n' for w in sorted(set.union(*niveles))))
+PY
+c++ -std=c++20 -O3 -Wall -Wextra -Werror desplazar.cpp -o "$tmp/desplazar"
+gtimeout -k 2 185 "$tmp/desplazar" uno 4 4 < "$tmp/entrada" > "$tmp/alcanzadas"
+```
+
+Las comprobaciones de las [dos listas anteriores](#dos-familias-de-pasos-4-y-11) se mantienen. La tercera línea de [saltos.txt](saltos.txt) contiene K. Para reproducir la trayectoria exacta desde la semilla y comprobar las 22 lecturas, la componente con hasta cinco fallos y el radio 17 sin limitar los fallos intermedios, usar
+
+```bash
+gtimeout -k 2 45 python3 saltos.py
+gtimeout -k 2 40 node --single-threaded extremos.mjs
+gtimeout -k 2 60 python3 -c 'from saltos import k, capas; print(list(capas([k])))'
+gtimeout -k 2 60 python3 -c 'from saltos import k, caminos; print(list(caminos([k])))'
+gtimeout -k 2 380 python3 -c 'from saltos import k, distancia; distancia([k], "distancia")'
+gtimeout -k 2 380 python3 -c 'from saltos import k, distancia; distancia([k], "contrastar-distancia")'
+cd ../lean
+LEAN_NUM_THREADS=1 gtimeout -k 2 1210 lake build Erdos160.Obstruccion
+```
+
+[Resultados y tiempos](../review/2026-12-20-alternativas.md). El límite de compilación permite reconstruir la prueba de las 518 filas si procede.

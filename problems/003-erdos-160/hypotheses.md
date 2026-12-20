@@ -419,3 +419,17 @@ En la muestra de 128 bloques con comienzo en 13 se proyectan unos 4330 y 5660 se
 **Selección para H74.** Una plantilla con 39 opciones para la segunda marca no terminó ni los once bloques de muestra en 120 s. Dividir por la posición de la primera marca y medir el coste de cada recorte mejoró la estimación. Se encontró una cobertura geométrica para 66, pero el cálculo estimado supera el límite con estos programas. Para 70 la muestra de 75 bloques de once elegidos con la semilla 743619 de Python proyecta 24 949 y 59 607 millones de nodos. Para 71 proyecta 15 982 y 40 928 millones. Se elige 71, con siete y ocho procesos respectivamente, tope de 1700 s para cada programa y parada si aparece una lista que contradiga una exclusión. Las muestras solo estiman el trabajo. Las conclusiones requieren terminar la enumeración.
 
 **H71 y H72, nivel 1.** Tras [siete posiciones de control](review/2026-12-20-solitarias.md#las-siete-posiciones-de-h71), los recorridos completos de 53 coinciden. El [máximo de 65](proofs/solitarias.md) se alcanza de cuatro maneras. Con una aparición de un color en 53 todas las demás frecuencias en ese tramo son al menos cuatro. Para el caso libre de 79 se deduce que en cada tramo de 53 todos los colores tendrían que aparecer al menos dos veces.
+
+## Comprobar todas las filas de un paso a la vez
+
+**H76.** ¿Podemos reducir el tiempo de revisión de los certificados de 2486 reglas y 518 filas sin fiarnos de un cálculo fuera del núcleo? Escribir los tres bits de cada color en tres enteros de 79 bits. Los desplazamientos y comparaciones indican qué ternas de una misma fila son de tres colores. Solo para los saltos con alguna fila pendiente se recurre al verificador original fila a fila. Hay que demostrar en Lean que un bit encendido basta, probar certificados alterados y volver a verificar los teoremas originales sin cambiar los datos. En el ensayo sobre las primeras 42 listas, el tiempo de Lean pasó de 6,08 a 2,14 s incluyendo la prueba del método. La ganancia en toda la revisión está por medir.
+
+**H75, nivel 1.** Con los dos desempates aumentan los aciertos en 53 y las salidas de 79 con tres fallos o menos a igualdad de intentos. El tiempo por intento sube más. [La lista K](review/2026-12-20-alternativas.md) aporta las filas de paso 10. Ahora hay 61 clases y 22 filas imprescindibles.
+
+## Volver a calcular los pesos
+
+**H77.** ¿Pueden las 2 460 763 listas examinadas en H75 elevar las garantías de 518 filas y de 2486 condiciones elementales? Mantener por cada conjunto de fallos un testigo, eliminar los conjuntos que contengan a otro y ensayar las cargas con sus reflejos. El resultado tiene que poder verificarse mediante sumas enteras, sin acceder a los detalles de la optimización. Evaluar por separado las dos mejoras y los ejemplos que fuerzan una sola condición.
+
+## Anticipar la jugada siguiente
+
+**H78.** La cuenta de alternativas de H75 incluye muchas posiciones ajenas al mejor cambio inmediato. ¿Mejora el coste por acierto estimar el mejor segundo cambio solo en las posiciones de las filas que seguirían fallando? Evitar la vuelta inmediata y comprobar la estimación contra el recuento directo. Comparar trayectorias emparejadas, tiempo y diversidad, recuperar los mejores interiores de 77 a 79 y detenerse si se encuentra una solución de 79.

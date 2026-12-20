@@ -1,10 +1,10 @@
-# Veinte restricciones necesarias y diez listas con un fallo
+# Veintidós restricciones necesarias y once listas con un fallo
 
 Numeramos las posiciones del 1 al 79. Una fila es una progresión aritmética de cuatro términos con salto positivo. Falla si sus cuatro términos usan menos de tres colores.
 
-## Veinte maneras de acertar 1000 de 1001
+## Veintidós maneras de acertar 1000 de 1001
 
-Estas son las [ocho listas iniciales](../experiments/casos.json) y las [dos de saltos 4 y 11](../experiments/saltos.txt), leídas de izquierda a derecha.
+Estas son las [ocho listas iniciales](../experiments/casos.json), las [dos de saltos 4 y 11 y la de salto 10](../experiments/saltos.txt), leídas de izquierda a derecha.
 
 ```text
 A  3402321521256604035614540113432240552023653561464011303224660252346361440552155
@@ -17,6 +17,7 @@ G  46250664213362055303664145145002563132136326601024451440252331510536620312415
 H  5526164223543650141663200341310445205521664262310335110252151464032026601456035
 I  2054164023656314021526053230210446544131553260611200422363441525105406532365110
 J  5461142551353200166242642010463413155326550206324321410034016554651326605032542
+K  0102341225150146315540636406241223621015534406405663213002115052321164353446054
 ```
 
 **Procedencia de A.** A es la [lista de Canli de 77](../literature.md#resultados-finitos) seguida de `45`, leída al revés y con las etiquetas `0123456` sustituidas por `0526431`, en ese orden. El [control directo](../experiments/omisiones.mjs) comprueba que, de las 49 parejas que se pueden añadir a la derecha de Canli, solo `45` deja a lo sumo un fallo. Es distinto de añadir un extremo por cada lado. El buscador recuperó así una construcción anterior dentro de A.
@@ -43,10 +44,12 @@ J  54611425513532001662426420104634131553265502063243214100340165546513266050325
 | I invertida | 56, 60, 64, 68 | 5, 5, 4, 5 | 656 | 344 |
 | J | 8, 19, 30, 41 | 5, 6, 6, 5 | 677 | 323 |
 | J invertida | 39, 50, 61, 72 | 5, 6, 6, 5 | 677 | 323 |
+| K | 10, 20, 30, 40 | 5, 5, 4, 5 | 679 | 321 |
+| K invertida | 40, 50, 60, 70 | 5, 4, 5, 5 | 679 | 321 |
 
-**Proposición.** Toda colección de filas de este intervalo que impida una coloración válida con siete colores debe contener las veinte filas de la tabla.
+**Proposición.** Toda colección de filas de este intervalo que impida una coloración válida con siete colores debe contener las veintidós filas de la tabla.
 
-**Prueba.** Si falta alguna, su lista correspondiente sirve para toda la colección. Para verificar cada lista se recorren los comienzos $1\le a\le79-3d$ para $1\le d\le26$, contando los colores distintos en los cuatro términos. Invertir las posiciones mediante $i\mapsto80-i$ conserva el salto y cambia el comienzo a $80-a-3d$. El [control independiente](../experiments/extremos.mjs) comprueba las veinte lecturas y el teorema [`veinteNecesarias`](../lean/Erdos160/Obstruccion.lean) verifica la proposición en Lean.
+**Prueba.** Si falta alguna, su lista correspondiente sirve para toda la colección. Para verificar cada lista se recorren los comienzos $1\le a\le79-3d$ para $1\le d\le26$, contando los colores distintos en los cuatro términos. Invertir las posiciones mediante $i\mapsto80-i$ conserva el salto y cambia el comienzo a $80-a-3d$. El [control independiente](../experiments/extremos.mjs) comprueba las veintidós lecturas y el teorema [`veintidosNecesarias`](../lean/Erdos160/Obstruccion.lean) verifica la proposición en Lean.
 
 **Alcance.** El mínimo número de fallos es cero o uno. Si se quita cualquiera de esas veinte filas, el mínimo baja o se mantiene en cero. Aún podría existir una lista que satisfaga todas las filas. Las diez listas son inequivalentes incluso renombrando colores e invirtiendo el intervalo. Ninguna de sus filas fallidas coincide con la de otra lista en ninguno de los dos sentidos.
 
@@ -59,6 +62,12 @@ J  54611425513532001662426420104634131553265502063243214100340165546513266050325
 **Procedencia de G y H.** Las dos salieron al [desempatar por parejas iguales](../experiments/README.md#desempate-por-parejas). En G se empezó con todas las posiciones al azar. En H se desplazó una lista y se penalizaron más los fallos en filas de precio dual alto. Las comprobaciones solo necesitan las cifras finales.
 
 **Procedencia de I y J.** En el [ensayo de desempates](../review/2026-12-20-saltos.md) el método de referencia encontró I y una lista con tres fallos. Quitar a esta última las dos cifras finales y anteponer `54` da J.
+
+## La lista de paso diez
+
+**Procedencia de K.** Al [preferir opciones de continuación](../review/2026-12-20-alternativas.md#de-tres-fallos-a-uno-nuevo) apareció una lista con tres fallos. Desplazar una posición y cambiar tres cifras permite alcanzar K. El [control de la trayectoria](../experiments/saltos.py) comprueba cada operación.
+
+El [doble recuento](../review/2026-12-20-alternativas.md#cuánto-hay-que-cambiar-para-reparar-k) descarta tanto la corrección en 17 posiciones como los cambios unitarios sucesivos con hasta cinco fallos. No hay otra lista con un fallo en esta componente. El paso diez distingue a K de las 60 anteriores incluso salvo renombrado e inversión.
 
 ## Doce variantes adicionales
 

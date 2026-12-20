@@ -1,4 +1,4 @@
-"""Reproducir las listas I y J y comprobar sus doce variantes de un fallo."""
+"""Reproducir las listas I, J y K y comprobar sus variantes de un fallo."""
 
 import sys
 from itertools import product
@@ -9,7 +9,7 @@ from seis import canon
 from variantes import capas, caminos
 from vecinas import distancia, errores
 
-i, j = (base/'saltos.txt').read_text().split()
+i, j, k = (base/'saltos.txt').read_text().split()
 
 
 def sustituir(w, puntos, cifras):
@@ -38,7 +38,15 @@ def reproducir():
         assert buscar('6496998892583089315') == i
         inicio = buscar('15299064888196106308')
         assert len(errores(inicio)) == 3 and '54'+inicio[:-2] == j
-        print('I y J reproducidas')
+        exe = compilar(carpeta, 'buscar', '-DCOBERTURA=79', '-DIMPULSO', '-DFOCO=5', '-DALTERNATIVAS=2')
+        v = buscar('4056691803051417797')
+        assert len(errores(v)) == 3
+        w = '0'+v[::-1].translate(str.maketrans('0123456', '1654203'))[:-1]
+        for punto, cifra in zip((2, 20, 8), '152', strict=True):
+            assert len(errores(w)) == 2
+            w = sustituir(w, [punto], [cifra])
+        assert w == k == canon(w)
+        print('I, J y K reproducidas')
 
 
 def comprobar(formas, fallo):
@@ -67,8 +75,9 @@ if __name__ == '__main__':
         reproducir()
         assert comprobar(una, (12, 4, '0100')) == 2
         assert comprobar(otra, (8, 11, '0110')) == 15
+        assert comprobar({k}, (10, 10, '0010')) == 0
         previas = set((base/'variantes79.txt').read_text().split())
-        assert len(previas | set(map(canon, una | otra))) == 60
+        assert len(previas | set(map(canon, una | otra | {k}))) == 61
     elif sys.argv[1] in ('cpp', 'js'):
         recorrer = capas if sys.argv[1] == 'cpp' else caminos
         registros = list(recorrer([canon(i), canon(j)]))

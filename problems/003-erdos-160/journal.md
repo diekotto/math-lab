@@ -691,3 +691,11 @@ Se deja [una nota](paper/conditions.md) para revisión. Sigue pendiente reproduc
 **H71 y H72, nivel 1.** Se repuso un color en siete recortes donde antes había un hueco. Los máximos de esas familias van de 58 a 65. Para un tramo de 53 con un color solitario en cualquier posición, ambos recorridos dieron las mismas 1 195 625 listas. [Controles y huella](review/2026-12-20-solitarias.md). Al admitir prolongaciones con los siete colores aparecen [cuatro clases máximas en 65](proofs/solitarias.md), tres ya conocidas y una con la marca en la posición relativa 28. [Lean](lean/Erdos160/Solitarias.lean) comprueba las cuatro directamente y la cota superior con la exhaustividad como premisa.
 
 En cualquier intervalo válido de longitud al menos 66 con siete colores, todos aparecen por lo menos dos veces en cada tramo de 53. Sigue abierta la pregunta de las 79 posiciones. La comprobación siguiente mide el nuevo criterio de desempate en esa longitud. También se ensayan los ocho recortes elegidos para 71.
+
+## 20 de diciembre de 2026 · La lista K
+
+**H75.** En 8200 semillas reservadas por método, preferir una sustitución que deje más alternativas mejoró de 97 a 153 o 159 aciertos en 53. En 12 400 semillas por método para 79 salieron 251, 330 y 385 listas de hasta tres fallos. Más intentos prometedores por semilla, a costa de más CPU. [Semillas, comprobaciones y tiempos](review/2026-12-20-alternativas.md).
+
+**Nivel 1.** Al recorrer 2 460 763 clases a partir de las 6874 con cuatro fallos o menos apareció [K](proofs/un-fallo.md#la-lista-de-paso-diez). Solo falla en 10, 20, 30, 40. [Lean](lean/Erdos160/Obstruccion.lean) incorporó las dos lecturas para las 22 filas necesarias junto con las otras condiciones. Con dos programas se excluyeron las reparaciones a distancia 17 y las trayectorias con a lo sumo cinco fallos. Son ya 61 clases a un fallo. Ninguna solución de 79. Sin envío.
+
+**Siguiente comprobación.** Las ocho plantillas de 71 y, en paralelo, las sumas de pesos para las nuevas listas. En la búsqueda directa interesa saber si anticipar la jugada siguiente mejora el coste por acierto.
