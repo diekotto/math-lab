@@ -191,3 +191,13 @@ Adaptamos la [ponderación de codex-1 y Ark Deliev para 78 posiciones](literatur
 **H35.** En el recorrido inicial de H33 quedaron cinco clases de longitud 59 con algún color solitario. ¿Cuál es la longitud máxima sin fijar el lugar de esa aparición? Para evitar repetir una búsqueda por posición, permitir a un séptimo color ocupar cualquiera de las posiciones de la mitad derecha, incluida la central. La primera vez que se use, prohibirlo en todas las demás. No intercambiar el nombre reservado con los seis ordinarios. Estimar con centros y con recorridos parciales si se puede completar la clasificación a longitud 59 dentro del límite por ejecución. Contrastar la reducción en intervalos pequeños. Si se cubre 59, ampliar por ambos lados sin repetir la marca.
 
 **H33, nivel 1.** Dos recorridos coinciden en [57 682 particiones y tres clases máximas en 65](proofs/marca.md). El límite exacto se refiere al tramo con marca en 18 o 36. En toda solución de 79 cada color tendría que aparecer dos veces como mínimo en cada uno de los diez tramos de 70. [Qué queda fuera de Lean](review/2026-12-20-marca.md#parte-formal).
+
+## Longitud máxima si quitamos una posición cualquiera
+
+**H36.** ¿Admite seis colores algún intervalo de 61 posiciones con un solo hueco? Ya hay ejemplos de 60. Al igual que en H35, se puede reservar el último símbolo y permitirlo una sola vez en la segunda mitad, incluida la posición central si existe. En una fila con dos colores iguales, si el hueco sigue disponible para uno de los otros dos puntos, sería incorrecto impedir que el otro tome ese color. Verificar las implicaciones por enumeración directa antes de estimar el coste. Una clasificación en 59 con un hueco libre serviría también para H35, filtrando por las filas incidentes. Aumentar de longitud mientras quede algún caso, manteniendo el mismo hueco.
+
+**H34, nivel 1.** El [mínimo es siete](proofs/hueco.md) para todas las omisiones individuales de un punto de 71 a 79. Se verificaron los dos conjuntos completos en 53 y todas las ampliaciones con el tramo exigido. Falta aún decidir el mínimo en 79 sin omitir puntos.
+
+## Transportar una progresión al centro de 79
+
+**H37.** ¿Se puede obtener una solución de 79 tomando como tramo consecutivo una progresión válida de salto dos o tres de una lista con pocos fallos? Extraer las palabras, descartar las que ya contienen una fila fallida, memorizar una sola vez cada partición hasta inversión y probar su terminación exacta dejando libres las demás posiciones. Comprobar también la dirección inversa, fijando un tramo consecutivo como progresión. La propiedad de las filas interiores se conserva en ambos sentidos. Esto no implica que se conserven las filas que salen del patrón. Cotejar con el catálogo de 76 a 78.

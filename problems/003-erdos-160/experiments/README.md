@@ -552,3 +552,14 @@ gtimeout -k 2 1450 python3 experiments/marca.py auditar marca
 ```
 
 El [controlador](marca.py) usa primero tres colores y un cuarto reservado para la posición 7 de un intervalo de diez. Después usa seis colores y un séptimo reservado para la posición 36 de 53. `MARCA` limita el último color a su único lugar. El primer enumerador lee plantillas y el segundo recibe el número de colores y la posición contada desde 1. Tras verificar la huella y las filas se permiten los siete nombres para las ampliaciones. El control compara el recorrido por capas con el que añade primero los puntos de la izquierda y después los de la derecha. [Prueba](../proofs/marca.md) · [Resultados y tiempos](../review/2026-12-20-marca.md).
+
+## Un hueco en 36
+
+Para retirar la posición 36, conservando las demás coordenadas, repetir con el mismo [controlador](marca.py) en modo `hueco`.
+
+```bash
+gtimeout -k 2 900 python3 experiments/marca.py desigualdades hueco
+gtimeout -k 2 1530 python3 experiments/marca.py auditar hueco
+```
+
+La opción de compilación `OMITIR=36` elimina las filas que tocan ese punto. El controlador cambia la cifra reservada por un punto antes de verificar las filas. Las ampliaciones solo admiten seis colores y siempre se omiten las filas con el punto. La ejecución vuelve a verificar el caso con marca a partir del mismo catálogo aplicando las 41 restricciones suprimidas y ampliando entonces con siete colores. Se compara cada huella sobre texto ASCII con una lista por línea, orden lexicográfico y salto LF final. [Demostración](../proofs/hueco.md) · [Controles y alcance](../review/2026-12-20-hueco.md).

@@ -10,6 +10,7 @@ from interiores77 import canon
 from seis import centros, normal
 
 huella_marca = 'd945e8fef5534ff3a42194262757e51abefde5fb020888bfc6150b2db52831c2'
+huella_hueco = 'ff84e2bbf9a2022eae3f6f6bc71ab082a7690f6be7f19ea5da2676c01705b85f'
 
 
 def huella(palabras):
@@ -107,24 +108,30 @@ def comprobar(inicial, hueco):
     ps = filas(53, 35 if hueco else None)
     assert all(valida(w, ps) for w in inicial)
     print(len(inicial), 'particiones en', len(ps), 'filas', flush=True)
-    print(huella(inicial), flush=True)
+    identificador = huella(inicial)
+    print(identificador, flush=True)
     if hueco:
+        assert len(inicial) == 680274 and identificador == huella_hueco
         incidentes = [f for f in filas(53) if 35 in f]
         marcadas = {w.replace('.', '6') for w in inicial if valida(w, incidentes)}
-        assert huella(marcadas) == huella_marca
     else:
-        assert huella(inicial) == huella_marca
+        assert len(inicial) == 57682 and identificador == huella_marca
     paleta = '012345' if hueco else '0123456'
     sucesion = list(capas(inicial, paleta))
     totales = list(map(len, sucesion))
     print('Clases por longitud', totales, flush=True)
-    if not hueco:
+    if hueco:
+        assert totales == [680274, 294710, 68689, 12807, 2726, 405, 40, 3]
+    else:
         assert totales == [57682, 82807, 69052, 33978, 21282, 7800, 2600, 1003, 185, 58, 28, 21, 3]
-    print(sorted(sucesion[-1])[:5], flush=True)
+    print(sorted(sucesion[-1]), flush=True)
     assert set.union(*sucesion) == extremos(inicial, paleta)
     for w in sucesion[-1]:
         assert valida(w, filas(len(w), w.index('.') if hueco else None))
     print('Coinciden las dos enumeraciones de ampliaciones.', flush=True)
+    if hueco:
+        print('Al reponer las filas incidentes con un color exclusivo', flush=True)
+        comprobar(marcadas, False)
 
 
 if __name__ == '__main__':

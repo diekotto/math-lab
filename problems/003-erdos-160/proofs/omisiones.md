@@ -6,6 +6,8 @@ Los índices son los originales. Por ejemplo, al quitar 4 se mantiene la fila $(
 
 ## Un punto
 
+Al retirar un solo punto, [los siete colores son necesarios](hueco.md) en las 79 elecciones posibles. La cota inferior usa una búsqueda de seis colores. La construcción que sigue es independiente de esa búsqueda.
+
 Para una lista $w$ de 79 cifras, sea $F(w)$ el conjunto de sus filas fallidas. Si todas las filas de $F(w)$ contienen $t$, la restricción de $w$ a cualquier conjunto que evite $t$ es válida. El valor de $w(t)$ no interviene. La inversión $i\mapsto80-i$ transforma un certificado para $t$ en uno para $80-t$, ya que lleva la fila de comienzo $a$ y salto $d$ a la de comienzo $80-a-3d$ y salto $d$.
 
 Los [datos en Lean](../lean/Erdos160/SinUnPunto.lean) dan un certificado por representante hasta 40. Se leen como enteros decimales de 79 cifras, completando ceros a la izquierda. La primera lista usa la [construcción de 78](../literature.md#resultados-finitos). Otras reutilizan las [listas de un fallo](un-fallo.md), incluida la extensión de Canli.

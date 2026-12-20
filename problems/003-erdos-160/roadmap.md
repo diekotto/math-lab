@@ -73,7 +73,8 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Repetir la clasificación de seis colores y las preguntas desde el ZIP limpio](review/2026-12-20-seis.md#reproducción-del-paquete).
 - [x] 2026-12-20 · [Medir la cobertura en 53 y volver a 79](journal.md#20-de-diciembre-de-2026--aprender-de-las-99-clases). [33 clases adicionales en 76](proofs/paridad76.md#otro-centro-de-76).
 - [x] 2026-12-20 · [Excluir un único uso en 70 mediante un tramo de 53](proofs/marca.md). [Tres clases en 65](review/2026-12-20-marca.md).
-- [ ] **Siguiente jugada** · [Decidir si los siete colores son necesarios en las 79 omisiones individuales](hypotheses.md#cuántos-colores-hacen-falta-si-quitamos-un-punto). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-20 · [Determinar el mínimo en las 79 omisiones individuales](proofs/hueco.md). [Controles en las 675 omisiones de 71 a 79](review/2026-12-20-hueco.md).
+- [ ] **Siguiente jugada** · [Estudiar el máximo con un hueco libre](hypotheses.md#longitud-máxima-si-quitamos-una-posición-cualquiera) y comparar con [un único uso de un color](hypotheses.md#longitud-máxima-si-algún-color-se-usa-una-sola-vez). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 - [ ] [Buscar el máximo con un color solitario sin fijar su posición](hypotheses.md#longitud-máxima-si-algún-color-se-usa-una-sola-vez).
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.
