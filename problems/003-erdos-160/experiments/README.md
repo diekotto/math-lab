@@ -370,7 +370,9 @@ node experiments/ternas.mjs
 python3 experiments/revisar-ternas.py
 ```
 
-Deben dar demanda 470 246 302 y carga máxima 1 000 000. [Argumento](../proofs/ternas.md). Como controles negativos, se aumentó el primer peso en mil, se convirtió la primera línea en una terna con tres copias de la misma palabra, se introdujo una cifra 8, se truncó una palabra y se cambió un peso a −1. Ambos verificadores rechazaron los cinco casos. Un aumento de una unidad del primer peso sí conserva la desigualdad estricta y es admisible.
+Deben dar demanda 470 246 302 y carga máxima 1 000 000. [Argumento](../proofs/ternas.md). Sin argumentos, Python reconstruye además los datos de [Lean](../lean/Erdos160/Ternas.lean) y exige igualdad textual. Usa el código $100d+a$ para la fila de comienzo $a$ y paso $d$. Al pasarle un archivo de prueba omite solo el cotejo con Lean.
+
+Como controles negativos, se aumentó el primer peso en mil, se convirtió la primera línea en una terna con tres copias de la misma palabra, se introdujo una cifra 8, se truncó una palabra y se cambió un peso a −1. Ambos verificadores rechazaron los cinco casos. Un aumento de una unidad del primer peso sí conserva la desigualdad estricta y es admisible.
 
 **Procedencia.** Se añadió la colección de redistribuciones a los ensayos de ponderación. Se conservaron conjuntos de fallos de hasta cuatro filas y se eliminaron los que contenían otro completo. Se buscaron tres conjuntos que se cortasen dos a dos sin intersección común. Cada par debía compartir un testigo distinto, lo que permite enumerar triángulos entre filas y elegir después los conjuntos que contienen sus lados. El generador favoreció grupos cuya unión sumaba menos de dos a precios duales de la ronda anterior. No se afirma que se usaran todos.
 

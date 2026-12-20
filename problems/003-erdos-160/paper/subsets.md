@@ -1,6 +1,6 @@
 # Seven colours on proper subsets of the 79-point interval
 
-Working draft for human review, 20 December 2026. The [note](subsets.tex) studies the finite version of Erdős problem 160. It gives a colouring for every proper subset in the original coordinates and a possibly different colouring for every selection of up to 451 progressions. It also identifies twelve progressions required by any obstruction. It leaves the entire set of 1001 progressions undecided.
+Working draft for human review, 20 December 2026. The [note](subsets.tex) studies the finite version of Erdős problem 160. It gives a colouring for every proper subset in the original coordinates and a possibly different colouring for every selection of up to 470 progressions. It also identifies twelve progressions required by any obstruction. It leaves the entire set of 1001 progressions undecided.
 
 ## Reproduce the checks
 
@@ -16,11 +16,15 @@ Use Bash, Node.js 24.17.0, Python 3.9 or later with assertions enabled and the p
 |---|---|---|
 | Every proper subset | [40 decimal words](../lean/Erdos160/SinUnPunto.lean) | [Read both directions and test 79 deletions](../experiments/omisiones.mjs) |
 | Twelve necessary progressions | [Six words](../experiments/casos.json) | [Test both orientations](../experiments/extremos.mjs) |
-| Any 451 progressions | [384 weighted words](../lean/Erdos160/Subfamilias.lean) | [Enumerate by endpoints](../experiments/subfamilias.mjs) and [by common difference](../experiments/revisar-pesos.py) |
+| Any 470 progressions | [270 single words and 186 triples](../experiments/ternas.txt) | [Enumerate by endpoints](../experiments/ternas.mjs) and [by common difference](../experiments/revisar-ternas.py) |
 
-For a quick check run the four commands before `cd lean` in the [script](verify-subsets.sh). For each word, restore leading zeroes to reach 79 digits. The first check also tests seven possible replacements at every missing point. Each of the 553 attempts leaves at least one failure. In the weighted test, expect total weight 112760 and maximum load 250. Reflection-fixed rows receive the weight twice when they fail. The Python check reads the weights and words alone.
+For a quick check run the four commands before `cd lean` in the [script](verify-subsets.sh). For decimal integers in Lean, restore leading zeroes to reach 79 digits. The first check tests the seven replacements for each missing point. Each of the 553 attempts leaves at least one failure.
 
-The Lean proofs target `Erdos160.subconjuntoPropio`, `Erdos160.sinUnPunto`, `Erdos160.doceNecesarias` and `Erdos160.Pesos.subfamilias`. The [weight argument](../lean/Erdos160/Pesos.lean) uses integer arithmetic. The data are checked by kernel reduction. Inspect the printed axioms and the two independent replays of the same proof export. These statements have no hypothesis about the outcome of an external search. A separate reflection study is imported in the project and is outside the claims of this note.
+The weighted certificate uses one group per line. The first field is the weight, followed by one word or three. For every triple the intersection of its three failure sets is empty. The two programs check total demand 470246302 and maximum load 1000000. Within a group a failed row receives the weight once, even if it occurs in two words. A reflected copy of each group is added independently. For a row fixed under reversal the two contributions add to twice the weight. The Python check reconstructs the [Lean data](../lean/Erdos160/Ternas.lean), using the code $100d+a$ for a row of start $a$ and step $d$.
+
+The [combined theorem](../lean/Erdos160/Obstruccion.lean) is `Erdos160.obstruccion`. The statement uses only natural numbers, lists and their standard operations. Any obstruction has at least 471 distinct rows after duplicate removal, meets every position in the interval and contains twelve specified rows. It makes no claim that an obstruction exists.
+
+The component proofs are `Erdos160.subconjuntoPropio`, `Erdos160.sinUnPunto`, `Erdos160.doceNecesarias` and `Erdos160.Grupos.subfamilias`. The [group argument](../lean/Erdos160/Grupos.lean) combines the [individual bounds](../lean/Erdos160/Pesos.lean) with the empty intersection test. The data are checked by kernel reduction. Inspect the printed axioms and the two independent replays of the same proof export. These statements have no hypothesis about an external search. The script builds only the modules needed by the note.
 
 To typeset the note, run `mkdir -p paper/output/pdf` and `tectonic --outdir paper/output/pdf paper/subsets.tex`. The PDF is supplied for convenience.
 

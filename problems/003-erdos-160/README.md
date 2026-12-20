@@ -4,13 +4,13 @@
 
 19 de diciembre de 2026 · [Hoja de ruta](roadmap.md) · [Diario](journal.md) · [Fuentes](literature.md) · [Ficha de Erdős 160](../../research/erdos/problems/0160.md#valoración)
 
-**Partida en curso.** [Hipótesis y controles](hypotheses.md) · [Experimentos](experiments/README.md) · [Revisión de los certificados](review/2026-12-20.md)
+**Partida en curso.** [Hipótesis y controles](hypotheses.md) · [Experimentos](experiments/README.md) · [Revisión de los certificados](review/2026-12-20-ternas.md)
 
 **El caso libre sigue abierto.** Seis [listas de 79 con siete colores](proofs/un-fallo.md) aciertan 1000 de 1001 progresiones. Una solución tendría que cambiar al menos 18 posiciones de cada una. Si se parte de las cuatro variantes de 78 ya publicadas, cualquier inserción exige al menos 13 cambios de las cifras antiguas.
 
 **Subconjuntos del intervalo.** [Siete colores bastan para todo subconjunto propio de las 79 posiciones](proofs/omisiones.md), sin cambiar las distancias. [Lean](lean/Erdos160/SinUnPunto.lean) comprueba las 79 omisiones y la deducción para conjuntos arbitrarios.
 
-**Selecciones de filas.** [Cualquier selección de 470 de las 1001 progresiones](proofs/ternas.md) admite siete colores. Una obstrucción necesitaría al menos 471 filas, utilizar las 79 posiciones y contener [doce progresiones concretas](proofs/un-fallo.md). La lista puede depender de la selección. Dos verificadores contrastan la cota de 470. Lean comprueba la [cota anterior de 451](proofs/subfamilias.md), las omisiones y las doce filas.
+**Selecciones de filas.** [Cualquier selección de 470 de las 1001 progresiones](proofs/ternas.md) admite siete colores. Una obstrucción necesitaría al menos 471 filas distintas, utilizar las 79 posiciones y contener [doce progresiones concretas](proofs/un-fallo.md). La lista puede depender de la selección. El [teorema conjunto en Lean](lean/Erdos160/Obstruccion.lean) demuestra las tres condiciones sin presuponer que exista una obstrucción.
 
 Desde esta carpeta, `bash paper/verify-subsets.sh` reproduce la [nota de subconjuntos](paper/subsets.tex) y sus [comprobaciones](paper/subsets.md) sin búsqueda. En una copia limpia, los dos núcleos aceptaron la prueba exportada. La revisión externa sigue pendiente.
 

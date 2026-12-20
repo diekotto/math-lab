@@ -60,18 +60,12 @@ theorem cabe (n : Nat) (l : List Nat) (h : n ∈ l) : n ≤ l.sum := by
       omega
 
 /-- Si la familia es imposible, debe excluir ambos sentidos de lectura. -/
-theorem gasto {m : Muestra} (hm : Correcta m) (rs : List Fila)
+theorem encuentros {m : Muestra} (hm : Correcta m) (rs : List Fila)
     (h : ¬ Admite (fun a d => (a,d) ∈ rs)) :
-    2*m.peso ≤ (rs.map (coste m)).sum := by
+    (∃ r ∈ rs, numero r ∈ m.excepciones) ∧ (∃ r ∈ rs, numero (reflejo r) ∈ m.excepciones) := by
   have hc (i : Nat) (hi : 1 ≤ i) (hl : i ≤ 79) : color m i < 7 := by
     have r := hm.1 (i-1) (List.mem_range.mpr (by omega))
     rwa [show i-1+1 = i by omega] at r
-  have alcanza (g : Fila → Fila) (f : ∃ r ∈ rs, numero (g r) ∈ m.excepciones) :
-      m.peso ≤ (rs.map (fun r => parte m (g r))).sum := by
-    obtain ⟨r, hr, he⟩ := f
-    have hp : m.peso ∈ rs.map (fun i => parte m (g i)) :=
-      List.mem_map.mpr ⟨r,hr,by simp [parte,he]⟩
-    exact cabe _ _ hp
   have uno : ∃ r ∈ rs, numero r ∈ m.excepciones := by
     apply Classical.byContradiction
     intro no
@@ -96,6 +90,18 @@ theorem gasto {m : Muestra} (hm : Correcta m) (rs : List Fila)
         show 80-(a+2*d) = b+d by unfold b; omega]
     exact invertir _ (hcol _ (by omega) (by omega)) _ (hcol _ (by omega) (by omega))
       _ (hcol _ (by omega) (by omega)) _ (hcol _ (by omega) (by omega)) ok
+  exact ⟨uno,dos⟩
+
+theorem gasto {m : Muestra} (hm : Correcta m) (rs : List Fila)
+    (h : ¬ Admite (fun a d => (a,d) ∈ rs)) :
+    2*m.peso ≤ (rs.map (coste m)).sum := by
+  have alcanza (g : Fila → Fila) (f : ∃ r ∈ rs, numero (g r) ∈ m.excepciones) :
+      m.peso ≤ (rs.map (fun r => parte m (g r))).sum := by
+    obtain ⟨r, hr, he⟩ := f
+    have hp : m.peso ∈ rs.map (fun i => parte m (g i)) :=
+      List.mem_map.mpr ⟨r,hr,by simp [parte,he]⟩
+    exact cabe _ _ hp
+  obtain ⟨uno,dos⟩ := encuentros hm rs h
   have u := alcanza id uno
   have v := alcanza reflejo dos
   change m.peso ≤ (rs.map (parte m)).sum at u
@@ -119,13 +125,8 @@ abbrev Acotada (ms : List Muestra) (b : Nat) :=
   ∀ d ∈ List.range 27, d > 0 →
     (List.range (79-3*d)).all (fun i => decide (carga ms (i+1,d) ≤ b)) = true
 
-theorem garantia {ms : List Muestra} {b q : Nat}
-    (hc : ∀ m ∈ ms, Correcta m) (hb : Acotada ms b)
-    (hs : q*b < 2*(ms.map Muestra.peso).sum)
-    (rs : List Fila) (hl : rs.length ≤ q)
-    (hr : ∀ r ∈ rs, 1 ≤ r.1 ∧ 1 ≤ r.2 ∧ r.1+3*r.2 ≤ 79) :
-    Admite (fun a d => (a,d) ∈ rs) := by
-  have cota (l : List Fila) (hv : ∀ r ∈ l, 1 ≤ r.1 ∧ 1 ≤ r.2 ∧ r.1+3*r.2 ≤ 79) :
+theorem cota {ms : List Muestra} {b : Nat} (hb : Acotada ms b)
+    (l : List Fila) (hv : ∀ r ∈ l, 1 ≤ r.1 ∧ 1 ≤ r.2 ∧ r.1+3*r.2 ≤ 79) :
       (l.map (carga ms)).sum ≤ l.length*b := by
     induction l with
     | nil => simp
@@ -139,10 +140,17 @@ theorem garantia {ms : List Muestra} {b q : Nat}
       have hi := ih hv.2
       rw [List.map_cons,List.sum_cons,List.length_cons,Nat.succ_mul]
       omega
+
+theorem garantia {ms : List Muestra} {b q : Nat}
+    (hc : ∀ m ∈ ms, Correcta m) (hb : Acotada ms b)
+    (hs : q*b < 2*(ms.map Muestra.peso).sum)
+    (rs : List Fila) (hl : rs.length ≤ q)
+    (hr : ∀ r ∈ rs, 1 ≤ r.1 ∧ 1 ≤ r.2 ∧ r.1+3*r.2 ≤ 79) :
+    Admite (fun a d => (a,d) ∈ rs) := by
   apply Classical.byContradiction
   intro h
   have h₁ := necesaria ms rs hc h
-  have h₂ := cota rs hr
+  have h₂ := cota hb rs hr
   have h₃ := Nat.mul_le_mul_right b hl
   omega
 

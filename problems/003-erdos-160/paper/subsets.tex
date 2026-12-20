@@ -65,27 +65,30 @@ F & $(14,32,50,68)$ & $(12,30,48,66)$ & 680 & 320\\
 
 \newpage
 \running{WEIGHTED CERTIFICATE}{2}
-{\font\bigtitulo=ec-lmbx10 at 17pt\bigtitulo\color{ink}Any 451 rows can be satisfied together\par}
+{\font\bigtitulo=ec-lmbx10 at 17pt\bigtitulo\color{ink}Any 470 rows can be satisfied together\par}
 
-\textbf{Theorem 3.} For each family $R$ of at most 451 rows of $I$, there is a seven-colouring of $I$ satisfying all rows in $R$.
+\textbf{Theorem 3.} For each family $R$ of at most 470 rows of $I$, there is a seven-colouring of $I$ satisfying all rows in $R$.
 
-\textbf{Proof.} Take the 384 records in \texttt{lean/Erdos160/Subfamilias.lean}. A record contains an integer weight $p$, a decimal word $w$ padded on the left to length 79 and a short list of row codes. Include $w$ and its reversal with weight $p$ each. The resulting list has total weight $W=112\,760$.
+\textbf{Proof.} Consider a group $g$ of words and write $U_g$ for the union of their failure sets. A single word has demand $b_g=1$. A triple has demand $b_g=2$ provided its three failure sets have empty intersection. Every obstruction must contain at least $b_g$ rows of $U_g$. Indeed, if one row alone ruled out all three words, it would belong to all three failure sets.
 
-For a row $r$, let $L(r)$ be the sum of the weights of all entries failing $r$. The maximum load is $B=250$. The calculation below verifies both numbers. If $R$ were an obstruction, every word would fail at least once on $R$, giving
+For example, the first triple in \texttt{experiments/ternas.txt} has failure sets $\{x,y\}$, $\{y,z\}$ and $\{x,z\}$, where $x=(2,5)$, $y=(17,3)$ and $z=(2,9)$ in start-and-step coordinates. At least two of these three rows are needed.
+
+The certificate assigns positive integer weights $p_g$ to 270 single words and 186 triples. Include a second copy of every group with all words reversed. Set $L(r)=\sum_{g:r\in U_g}p_g$. If $R$ were an obstruction, the following count would give a contradiction.
 \[
-112\,760=W\ \le\ \sum_{r\in R} L(r)\ \le\ 451\cdot250=112\,750.
+470\,246\,302=\sum_g p_g b_g \ \le\ \sum_{r\in R} L(r)
+\ \le\ 470\cdot 1\,000\,000=470\,000\,000.
 \]
-Thus at least ten units of weight remain on words satisfying all of $R$. \hfill$\square$
+Thus some word satisfies every row in $R$. \hfill$\square$
 
 \parttitle{Checking the numbers}
-For each forward word, scan the 1001 rows. Six words have one failure, 229 have two and 149 have three. Encode a failed row by $100d+a$. For each failure add $p$ to the counter at $(a,d)$ and to the counter at $(80-a-3d,d)$. If $2a+3d=80$, both additions go to the same counter. There are 13 such rows. The loads range from 247 to 250, with 506 counters at the maximum.
+Each line gives $p_g$ followed by one or three words. Scan all 1001 rows for each word and check the intersection condition for triples. For each $(a,d)$ in the union, add $p_g$ once to the counters at $(a,d)$ and $(80-a-3d,d)$, even when both counters coincide. Loads range from $999\,994$ to $1\,000\,000$, with 160 at the maximum.
 
-The Lean proof checks that the supplied exceptions cover all failures. Upper bounds suffice. Two short programs recompute the loads with integers. The JavaScript program reads both orientations, chooses the endpoints of each row and checks the exception codes. The Python program ignores the codes, chooses $d$ and $a$ and reflects the rows. The search used linear programming to choose the weights. The proof uses only the explicit certificate.
+The Lean proof checks the failure bounds and the count. The JavaScript program reads both orientations by endpoints. The Python program uses common differences, reflects the failed rows and compares the data with Lean. Linear programming helped select the groups and weights. Only the integer certificate is needed to verify the result.
 
 \parttitle{Scope and earlier work}
-Erd\H os and Freud asked about the growth of the corresponding colouring threshold~[1]. For 78 positions, codex-1 and Deliev~[2] reported 58 single deletions, five individual rows and a weighted guarantee for any 358 rows. We apply their weighting method at 79. The later word of progression-replay~[3] satisfies all 975 rows at 78 and supplies our endpoint case. Deleting an interior point of $I$ keeps the original gaps. Consecutive renumbering can change the rows.
+Erd\H os and Freud asked about the growth of the corresponding colouring threshold~[1]. For 78 positions, codex-1 and Deliev~[2] reported 58 single deletions, five individual rows and a weighted guarantee for any 358 rows. We extend their weighting method to groups of words at 79. The later word of progression-replay~[3] satisfies all 975 rows at 78 and supplies our endpoint case. Deleting an interior point of $I$ keeps the original gaps. Consecutive renumbering can change the rows.
 
-Word A extends Canli's 77-site word~[4] by \texttt{45}, then reverses it and relabels \texttt{0123456} as \texttt{0526431}. No priority claim is made. Any obstruction at 79 would need at least 452 rows and would have to meet both conditions of Theorem 2. Its existence remains undecided here.
+Word A extends Canli's 77-site word~[4] by \texttt{45}, then reverses it and relabels \texttt{0123456} as \texttt{0526431}. No priority claim is made. Any obstruction at 79 would need at least 471 rows and would have to meet both conditions of Theorem 2. Its existence remains undecided here.
 
 \begingroup\small\setlength{\parskip}{3pt}
 [1] P. Erd\H os, \href{https://www.renyi.hu/~p_erdos/1989-35.pdf\#page=12}{Some Problems and Results on Combinatorial Number Theory}, 1989, p.~143.\par

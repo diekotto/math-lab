@@ -84,4 +84,8 @@ Adaptamos la [ponderación de codex-1 y Ark Deliev para 78 posiciones](literatur
 
 **H15.** ¿Se puede mejorar la cota de 451 de H9 agrupando las listas en ternas? Si los tres conjuntos de fallos no tienen una fila común, toda obstrucción tiene que tomar al menos dos filas de su unión. Buscar pesos positivos para listas y ternas y volver a verificar cada fila con aritmética entera. La cota no depende de la optimalidad de los pesos.
 
-**H15 demostrada, nivel 1.** El [certificado](proofs/ternas.md) garantiza cualquier selección de 470 filas en 79.
+**H15 demostrada, nivel 1.** El [certificado](proofs/ternas.md) garantiza cualquier selección de 470 filas en 79. [Lean](lean/Erdos160/Obstruccion.lean) comprueba además el enunciado conjunto.
+
+## Ventanas solapadas
+
+**H16.** Si se resolviera el intervalo de 79 con siete colores, ¿serían mutuamente inequivalentes las ocho ventanas consecutivas de longitud 72, incluso con inversión y cambio de nombres? La inversión relaciona este objetivo con [las clasificaciones bajo reflexión](proofs/reflexion.md). Para el mismo sentido, estudiar las órbitas de la permutación y contrastar el argumento con una enumeración de prefijos. Si funciona, rebajar la longitud sin presuponer simetría en los puntos de fuera.

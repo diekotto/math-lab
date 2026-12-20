@@ -32,3 +32,9 @@ Los dos valores numéricos se comprueban directamente. Para $|R|\le470$ se llega
 ## Auditoría
 
 Desde la carpeta del problema ejecutar `node experiments/ternas.mjs` y `python3 experiments/revisar-ternas.py`. El [primer verificador](../experiments/ternas.mjs) invierte las listas y forma las filas por extremos. El [segundo](../experiments/revisar-ternas.py) usa comienzo y paso y refleja los índices de los fallos. Los dos recalculan los fallos con independencia de cómo se eligieron las listas y comprueban el umbral estricto. [Selección y controles](../experiments/README.md#grupos-de-una-o-tres-listas).
+
+## Prueba en Lean
+
+[Grupos.garantia](../lean/Erdos160/Grupos.lean) sirve para cualquier colección ponderada de grupos no vacíos. Dentro de un grupo múltiple cada fila de la unión declarada debe faltar en alguna lista de excepciones. En la prueba se elige una primera fila que descarta la primera palabra y después una palabra que esa fila no descarta. La segunda necesita otra fila. El lema vale también para las imágenes por reflexión.
+
+[Grupos.subfamilias](../lean/Erdos160/Ternas.lean) aplica esa cuenta a las 456 entradas. Se comprueba por reducción en el núcleo que las excepciones cubren todos los fallos, que las uniones bastan, que no hay excepción común en los grupos múltiples y que se cumple la desigualdad estricta. [Obstruccion.lean](../lean/Erdos160/Obstruccion.lean) elimina repeticiones antes de aplicar la cota y reúne las tres condiciones necesarias. El enunciado solo emplea números naturales y operaciones de listas. [Reproducción](../paper/subsets.md) · [Revisión interna](../review/2026-12-20-ternas.md).

@@ -205,3 +205,15 @@ Ninguno de los 113 exteriores admite solución al cambiar solo la columna. Los 1
 **H13 refutada, nivel 1.** Los 59 representantes de 17 posiciones de un mismo color no se pueden completar con siete colores en el intervalo de 79. [Los dos programas](experiments/README.md#extensiones-de-las-clases-de-17) terminaron en 869,46 y 504,47 s. Se comprobó que la entrada de la primera búsqueda coincidiese byte a byte con la emitida por los dos clasificadores. Como control, al permitir ocho colores en el primer conjunto ambos obtuvieron listas que pasaron la comprobación por extremos. Los 59 testigos de ocho ya estaban verificados en la [clasificación](proofs/clases.md).
 
 **Alcance.** La [cota de 16](proofs/clases.md#con-siete-colores) se refiere a cualquier hipotética solución de siete colores en 79. La enumeración de los 60 conjuntos que contienen ambos extremos impide trasladar indebidamente el teorema de 78. Los cálculos están fuera de Lean. No acreditan la existencia de ninguna solución de siete ni afirman que 16 sea alcanzable.
+
+## 20 de diciembre de 2026 · Otras redistribuciones
+
+**H14 y H15, exploración.** Se permitieron también inicios con tres fallos para buscar enlaces a repartos con dos o menos. La colección de 17 854 inicios de tres fallos dio 3964 repartos de a lo sumo dos. Sumando las parejas disponibles se prepararon 771 inicios de dos fallos. Una ronda con cuatro colores libres resolvió 23 306 plantillas en 552 116 651 nodos y 156,27 s. Se encontraron 39 repartos de un fallo y 3672 de dos. Al exigir solo un fallo y repetir desde las 40 listas de un fallo disponibles se volvió a las mismas 40 tras 906 plantillas y 4 543 851 nodos.
+
+**Resultado.** Tras invertir, las filas aisladas siguieron siendo las doce conocidas. Se pasó de 1322 a 1348 parejas sin fila aislada. El certificado tentativo con las 26 adicionales dio demanda 470 783 856 para carga máxima 1 000 000. Garantiza las mismas 470 filas, así que conservamos la [versión comprobada](proofs/ternas.md). Estos tanteos no prueban agotamiento fuera de las plantillas ensayadas.
+
+## 20 de diciembre de 2026 · La prueba conjunta
+
+**H15, verificación formal, nivel 1.** [Grupos.garantia](lean/Erdos160/Grupos.lean) prueba la desigualdad para grupos de cualquier tamaño con la condición de intersección vacía en los múltiples. [Ternas.lean](lean/Erdos160/Ternas.lean) comprueba las 456 entradas y la carga. [Erdos160.obstruccion](lean/Erdos160/Obstruccion.lean) exige 471 filas distintas, las 79 posiciones y las doce filas especificadas. La implicación no presupone que exista ninguna familia imposible.
+
+**Comprobación.** Las 27 tareas del proyecto pasaron. Se actualizó la [nota](paper/subsets.tex) y se comprobó el paquete completo desde una carpeta vacía. La [reproducción de 1275,13 s](review/2026-12-20-ternas.md) incluye ambos núcleos, con 2925 declaraciones aceptadas por el segundo. La versión anterior de 451 queda identificada por separado. Sin publicación ni aceptación externa. La siguiente comprobación estudia [ventanas solapadas](hypotheses.md#ventanas-solapadas) y conserva la pregunta de las 1001 filas.

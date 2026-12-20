@@ -54,7 +54,8 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Recorrer redistribuciones simultáneas de tres colores](journal.md#20-de-diciembre-de-2026--cambiar-una-paleta-a-la-vez) y recuperar 38 parejas de fallos adicionales.
 - [x] 2026-12-20 · [Subir a 470 la garantía para selecciones arbitrarias](proofs/ternas.md) mediante grupos de tres listas y dos verificadores enteros.
 - [x] 2026-12-20 · [Excluir con siete colores las 118 clases de tamaño 17](proofs/clases.md#con-siete-colores). Coinciden los dos programas de extensión.
-- [ ] **Siguiente jugada** · [Formalizar la cuenta por grupos de listas](proofs/ternas.md) y contrastar el certificado con los dos núcleos. Seguir buscando listas para todas las filas. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-20 · [Formalizar la cuenta de 470](proofs/ternas.md#prueba-en-lean) y [reunir las condiciones necesarias](lean/Erdos160/Obstruccion.lean) en un teorema sobre listas de pares.
+- [ ] **Siguiente jugada** · [Distinguir más ventanas dentro de una solución](hypotheses.md#ventanas-solapadas) y contrastar la cobertura de los desplazamientos y las inversiones. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.
 
@@ -64,6 +65,7 @@ Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una famil
 - [x] 2026-12-19 · [Nota, revisión y reproducción desde el ZIP limpio](review/2026-12-19.md). La [prueba formal de reflexión](lean/Erdos160/Reflexion.lean) presupone la clasificación finita que se comprobó en C++.
 - [x] 2026-12-20 · [Nota de subconjuntos y reproducción desde una copia limpia](review/2026-12-20.md). Dos núcleos aceptaron las omisiones, las doce filas necesarias y las subfamilias de hasta 451.
 - [x] 2026-12-20 · [Verificación de las dos paridades en limpio](review/2026-12-20-reflexion.md). Las dos comprobaciones de Lean aceptaron la prueba con las premisas de clasificación explícitas. Se reprodujeron ambas enumeraciones.
+- [x] 2026-12-20 · [Verificación limpia del resultado conjunto de 470](review/2026-12-20-ternas.md). Los dos núcleos aceptaron la exportación sin supuestos externos de búsqueda.
 - [ ] Revisar con una persona la nota y su interés para un registro. [Palomar](literature.md#entrega) requiere una comparación formal del enunciado, atribución, licencia, responsables humanos y repositorio público. Sin autorización de envío.
 - [ ] Para la aportación sobre reflexión, revisar la clasificación con una persona, resolver autoría, novedad y licencia, y decidir si interesa un depósito reproducible. Cualquier envío requiere autorización expresa.
 
