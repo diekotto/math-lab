@@ -112,6 +112,7 @@ Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una famil
 - [x] 2026-12-20 · [Repetir la verificación de las dos tablas y las 44 listas en limpio](review/2026-12-20-siete.md#reproducción-del-paquete). Ambos núcleos aceptaron los teoremas sin premisas externas de búsqueda.
 - [x] 2026-12-20 · [Reproducir la nota de las 21 parejas desde el ZIP limpio](review/2026-12-20-complementos.md#reproducción-del-paquete). Pasaron los dos núcleos y las cuatro enumeraciones.
 - [x] 2026-12-20 · [Repetir la verificación de la nota de grafos desde una copia limpia](review/2026-12-20-complejidad.md#reproducción-del-paquete). Ambos núcleos y los ejemplos.
+- [x] 2026-12-20 · [Incorporar las rutas y reproducir los tres teoremas con su alcance formal](review/2026-12-20-rutas.md#reproducción-del-paquete). 35 inspecciones de axiomas y seis pruebas de las direcciones.
 - [ ] Revisar con una persona la nota y su interés para un registro. [Palomar](literature.md#entrega) requiere una comparación formal del enunciado, atribución, licencia, responsables humanos y repositorio público. Sin autorización de envío.
 - [ ] Para la aportación sobre reflexión, revisar la clasificación con una persona, resolver autoría, novedad y licencia, y decidir si interesa un depósito reproducible. Cualquier envío requiere autorización expresa.
 

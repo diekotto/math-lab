@@ -52,7 +52,7 @@ Take the four integers $12,23,265,2806$. Between each pair insert ten equally sp
 
 For arbitrary $k$ the construction on pp.~2--3 uses finite Ramsey theory. Its proof is independent of the twelve-point example.
 
-\foot{A separate result on p.~5 describes what happens when one colour may be prescribed in advance. The last page lists the verification files and the scope of the formal results.}
+\foot{Page 5 treats a prescribed colour. Theorem 3 on pp.~6--8 gives a near-linear integer range. Pages 9--10 describe verification, sources and limitations.}
 
 \newpage
 \running{WORDS AND PROGRESSIONS}{2}
@@ -125,7 +125,7 @@ Its contact points $x,y$ give the two vertex vectors. Every other point has exac
 \running{THE REDUCTION}{4}
 \head{No accidental progressions}
 
-In a progression of four distinct vectors each coordinate is affine in the term index. Each coordinate used is nonzero at least three times. There are at most eight nonzero entries, so at most two coordinates are used. One alone is impossible as the coordinates sum to $D$. Only two vertex vectors can be supported on these two coordinates, so a nonvertex identifies the edge. All four points are in that copy, where the progressions are precisely those in $T$.
+In a progression of four distinct vectors each coordinate is affine in the term index. Each coordinate used is nonzero at least three times. There are at most eight nonzero entries, so at most two coordinates are used. One alone would force all four points to equal the same vertex vector, since the coordinates sum to $D$. Only two vertex vectors can be supported on these two coordinates, so a nonvertex identifies the edge. All four points are in that copy, where the progressions are precisely those in $T$.
 
 A valid $k$-colouring therefore gives a proper $k$-colouring of $G$. Conversely colour the vertices properly and extend independently on each copy. At least $k$ colours are necessary because there is an edge. A valid $(k+1)$-colouring is always available by assigning one common colour to the vertices and using the equal-contact colouring on every copy.
 
@@ -178,8 +178,95 @@ For $q=3$, the same conditions give a direct test. Remove the prescribed colour 
 \foot{This example uses binary encoding. The quadratic projection on p.~4 concerns the unprescribed decision problem of Theorem 1.}
 
 \newpage
-\running{EVIDENCE AND SOURCES}{6}
-\head{What is checked}
+\running{SHORTER INTERVALS}{6}
+\head{Changing one digit at a time}
+
+\claim{Theorem 3.} Fix $k\ge3$. Given a simple graph with $r\ge1$ edges and no isolated vertices, the reduction in Theorem~1 can be carried out in polynomial time with
+\[
+ |S|=O_k(r\sqrt{\log(r+2)}),\qquad
+ \max S\le r\exp\!\big(O_k(\sqrt{\log(r+2)})\big).
+\]
+For each fixed $\delta>0$ one may instead require $|S|=O_{k,\delta}(r)$ and $\max S=O_{k,\delta}(r^{1+\delta})$. In either case every point belongs to between one and a constant number of progressions. A valid $(k+1)$-colouring is supplied as before.
+
+\textit{Proof.} Delete isolated points from $T$. Neither contact can be isolated, since it could then be recoloured to agree with the other one. Use the bounded-degree construction on p.~4. Give its $n=O_k(r)$ vertices distinct addresses in $\{0,\ldots,b-1\}^d$, where $b^d\ge n$.
+
+Orient the edges and split them into a bounded number of groups with distinct sources and distinct targets in each group. Number the outgoing and incoming edges at each vertex separately and group by the pair of numbers. Within a group the partial bijection between addresses extends to a permutation.
+
+\parttitle{Routing a permutation}
+We recall the Bene\v{s} network argument [6, Theorem 3]. In $2d-1$ stages only the following digits may change, one per stage, with all addresses distinct at each layer.
+\[
+   1,2,\ldots,d-1,d,d-1,\ldots,2,1
+\]
+For $d=1$ use the permutation itself. Otherwise form a bipartite multigraph on two copies of the address suffixes of length $d-1$. Each requested path joins its source and target suffixes. The graph is $b$-regular, so Hall's theorem splits the edges into $b$ perfect matchings. Indeed any set of $j$ left vertices has at least $j$ neighbours by counting edges. Remove one matching at a time. Write the matching index in the first digit. Route the suffix permutation within each matching by induction. Finally set the first digit to its target. Discard paths added only to complete the permutation.
+
+\parttitle{A graph with local changes}
+For each directed edge $u\to v$ follow its route from $p_0=u$. At stage $i$ create a new vertex $p_i$ with the new address. Force $p_{i-1}$ and $p_i$ to agree by joining both to a fresh $(k-1)$-clique at the old address, as on p.~4. Join the last new vertex to $v$ by one ordinary edge. The resulting graph $H$ has bounded degree, $O_k(rd)$ edges and the same answer to the proper $k$-colouring question.
+
+\foot{The final edge joins distinct vertices at the same address. The graph construction retains only paths for actual edges. All matching computations take polynomial time in $b^d$ and $d$.}
+
+\newpage
+\running{SHORTER INTERVALS}{7}
+\head{Recovering an edge from its type}
+
+A vertex has a \emph{role}. The original vertices share one role. Each new vertex has a role given by its group, stage and position, either $p_i$ or a numbered member of the new clique. Role and address identify the vertex, since addresses are distinct within a layer of each group. Adjacent vertices have different roles.
+
+For a role $s$, let $J_s$ record the digits that change along any edge incident with that role. There are at most two such digits, since a role sees at most two consecutive stages. Original vertices see only the first digit or no change. Record the following type for a vertex at address $a$.
+\[
+  \tau=\left(s,\sum_{j=1}^d a_j^2,(a_j)_{j\in J_s}\right).
+\]
+There are $R=O_k(d^2b^4)$ types. Indeed, there are $O_k(d)$ roles, at most $1+d(b-1)^2$ possible squared norms and at most $b^2$ choices for the recorded digits. Order them and orient each edge by increasing type. Fix adjacent types $\tau,\nu$ with roles $s,t$ and put $I=J_s\cap J_t$. On each edge of these types the addresses agree outside $I$. Inside $I$ both addresses are specified by their types. Subtract the squares of the specified digits from the recorded sums. The two remaining sums agree, since there is at least one such edge. They are the same for every vertex of either type.
+
+\parttitle{Two sets of coordinates}
+For an edge at addresses $a,c$ of types $\tau<\nu$ represent its copy at parameter $z\in T$ by
+\[
+  \big((y-z)e_\tau+(z-x)e_\nu,\quad (y-z)a+(z-x)c\big).
+\]
+The first part represents a point of the simple graph on the types, as on p.~3. A contact determines its type and address. A noncontact determines the type pair and $z$. Outside $I$ its second part gives $D$ times the common address digits. The digits in $I$ are specified, recovering the actual edge. Hence distinct sites remain distinct.
+
+\parttitle{Why different edges do not mix}
+A progression projects in the first part to a constant or to four distinct terms. A constant contact would give four addresses of fixed squared norm in progression. They must coincide. For a constant noncontact apply the same argument outside $I$. The remaining digits are fixed, again impossible. We use the observation behind Behrend's construction [7]. If $a+c=2b$ and the squared norms agree, then $\sum_j(a_j-c_j)^2=0$.
+
+In the nonconstant case the support argument on p.~4 gives one edge of types. Its four exterior address vectors form a progression after dividing by $D$. Their norms agree even at contacts. They coincide, and the two types supply the remaining digits. A noncontact among the four terms identifies a real edge. All four sites must lie on its copy.
+
+\foot{This covers contacts shared by several edges. A parameter outside $[x,y]$ still determines the type pair whenever it is different from $x$ and $y$.}
+
+\newpage
+\running{SHORTER INTERVALS}{8}
+\head{Size and running time}
+
+Put $M=\max T-\min T$. Project the first part to an integer $h$ by the rule on p.~4, applied only to the simple graph of types. It has $O_k(R^2)$ sites. There are $O_k(R^6)$ triples in total, so weights and projected values have absolute value $O_k(R^6)$ even without a degree bound for this graph.
+
+Let $v_1,\ldots,v_d$ be the second part and $B=8Mb$. Use the integer
+\[
+ h B^d+\sum_{j=1}^d v_j B^{d-j}.
+\]
+Although digits can be negative, $|v_j|\le 2M(b-1)$. Every digit difference in a midpoint equality has absolute value less than $B$. Reduction modulo $B$ makes that difference zero. Dividing by $B$ and repeating recovers every equality. The same reasoning gives injectivity. Translate the least value to one.
+
+\parttitle{Two choices of dimension}
+Take $d=\lceil\sqrt{\log_2 n}\rceil$, $b=2^d$. Then $b^d<n\,2^{2d}$, and the largest integer is at most
+\[
+ O_k(R^6 B^d)=O_k(d^{12}b^{24}(8M)^d b^d)
+      = n\exp\!\big(O_k(\sqrt{\log n})\big).
+\]
+Alternatively fix $d\ge24/\delta$ and take $b=\lceil n^{1/d}\rceil$. The same bound is $O_{k,\delta}(n^{1+\delta})$. Each edge of $H$ contributes a fixed copy and every vertex lies in a bounded number of copies. Their colourings combine as on p.~4. This proves Theorem 3. \hfill$\square$
+
+\parttitle{Conditional consequence}
+Assume the Exponential Time Hypothesis for 3-SAT. Even with the supplied colouring there is no deterministic algorithm of time $2^{O(U^{1-\varepsilon})}$ for any fixed $0<\varepsilon<1$, where $U=\max S$ and the set may be given by a presence vector. Also, for each fixed $\delta>0$ there is no $2^{o(|S|)}$ algorithm restricted to $U=O_{k,\delta}(|S|^{1+\delta})$.
+
+Indeed either algorithm would decide graph $k$-colourability in time $2^{o(r)}$, using respectively the first or second bound of Theorem 3. In the second case $r\le |S|$, since every original edge leaves at least one edge in $H$ and every copy has a noncontact. For the first bound $U^{1-\varepsilon}=o(r)$. For the second, the number of sites is linear in $r$. A subexponential algorithm in $r$ contradicts the sparse reduction recalled on p.~9.
+
+\foot{The time hypothesis enters only this consequence. No conditional or unconditional time lower bound for complete intervals follows here.}
+
+\newpage
+\running{EVIDENCE}{9}
+\head{The sparse reduction and verification}
+
+\parttitle{Counting edges in the starting problem}
+By sparsification [8, Corollary 1], for each $\eta>0$ a 3-SAT instance with $n$ variables can be expressed as a disjunction of at most $2^{\eta n}$ instances with $O_\eta(n)$ clauses each, in time $2^{\eta n}$ times a polynomial. A subexponential algorithm for each such sparse family would contradict a positive lower bound on the exponent of 3-SAT.
+
+For clarity, a linear reduction to three colours uses a triangle naming the colours $F,V,B$. Represent each variable and its negation by adjacent vertices both joined to $B$. Three Boolean values are not all equal precisely when a fresh triangle, its three vertices joined respectively to the three value vertices, can be coloured. If two different values occur, use $V$ next to $F$, $F$ next to $V$ and $B$ at the remaining triangle vertex.
+
+For a clause $a\lor b\lor c$ require that neither $(a,b,u)$ nor $(\neg u,c,F)$ be constant, using a fresh variable $u$. If $a=b=F$, one must take $u=V$ and then $c=V$. Otherwise $u=F$ works. Repeat literals for short nonempty clauses and handle an empty clause immediately. Adding $k-3$ universal vertices forming a clique gives the result for $k$ colours, with linearly many edges.
 
 \parttitle{Formal verification}
 The accompanying Lean 4 project uses only the core distribution. The main formal statement, \texttt{Erdos160.Geometria.intervalos}, quantifies over the palette size, the graph and an edge list. For a piece with $t$ points in $[1,M]$, a list of $r$ edges and maximum incidence $L$, its bound is
@@ -196,10 +283,31 @@ Source in \texttt{lean/Erdos160} & Mathematical content \\ \midrule
 \texttt{Iguales}, \texttt{Pieza} & A forced equality, the two extra points and their colours \\
 \texttt{Proyeccion}, \texttt{Copias} & Size control and confinement of rows to single copies \\
 \texttt{Union} & Both implications, palette bounds and positive steps \\
-\texttt{Grafo} & Prescribed interiors and the complete graph family \\ \bottomrule
+\texttt{Grafo} & Prescribed interiors and the complete graph family \\
+\texttt{Direcciones} & Signed digits, spheres and recovery of an edge \\ \bottomrule
 \end{tabular}
 \end{center}
-The degree reduction, algorithmic running time, NP membership and use of graph colourability are justified in the text. The Lean results concern the mathematics of the representation. The independent small examples in \texttt{experiments/realizar.py} are checks on the construction. Run \texttt{bash paper/verify-graphs.sh} in the accompanying archive.
+The proofs of the routing, type count, complexity and conditional lower bounds are on paper. In Theorem~3 the formal code covers the signed digits, the sphere argument and recovery of the addresses given a compatible pair of types. It does not certify the full strengthened reduction.
+
+\foot{Run \texttt{bash paper/verify-graphs.sh} in the accompanying archive. The script checks the mathematics of the representation and separate finite examples.}
+
+\newpage
+\running{SOURCES AND DISCLOSURES}{10}
+\head{Scope and reproducibility}
+
+\parttitle{Independent small checks}
+The Python programs test all 63 nonempty labelled subgraphs of $K_4$ for the first projection. For the second, they test 40,746 permutations, including all $8!$ permutations of the binary triples. In three graphs they recover the following sets of progressions by iterating over all endpoint pairs, without assuming that any two terms lie in the same copy.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Input & Vertices of $H$ & Types & Sites & Progressions \\ \midrule
+$K_4$ & 58 & 54 & 1018 & 1728\\
+Four edges, base two & 68 & 49 & 1108 & 1872\\
+Four edges, base three & 44 & 42 & 684 & 1152\\ \bottomrule
+\end{tabular}
+\end{center}
+These counts use $T=[1,12]$. An auxiliary interval with contacts strictly inside it tests negative coefficients. For the small checks, type $i$ has weight $\sum_{j=0}^5 (iA)^j$ with $A=8MR^5+1$. A midpoint form has at most six indices and sum of absolute coefficients at most $8M$. Reducing modulo $A$ repeatedly shows that vanishing would force the first six moments to vanish. The Vandermonde matrix on the distinct indices then forces all coefficients to vanish. The proof on p.~8 uses smaller weights.
 
 \parttitle{Related work}
 Meeks and Treglown [4, Lemma 1] encode hypergraphs by integer solutions to an equation. Edwards and Noble [5, Lemma 3.2] represent graph edges by solutions to a general linear equation with polynomially bounded labels. We use a whole two-contact set per edge and preserve the two midpoint identities simultaneously. The decision concerns a colouring of every point. We make no claim of priority.
@@ -211,7 +319,10 @@ Meeks and Treglown [4, Lemma 1] encode hypergraphs by integer solutions to an eq
 [3] C.-H. Liu, \href{https://people.tamu.edu/~chliu/teaching/spring23math662/2023_01_23.pdf\#page=5}{Examples of NP-complete problems}, 23 January 2023, Theorem 8.\par
 [4] K. Meeks and A. Treglown, \href{https://doi.org/10.1016/j.dam.2018.02.008}{On the complexity of finding and counting solution-free sets of integers}, Discrete Applied Mathematics, 2018.\par
 [5] K. Edwards and S. D. Noble, \href{https://doi.org/10.1016/j.dam.2019.07.008}{The complexity of solution-free sets of integers for general linear equations}, Discrete Applied Mathematics 270 (2019), 115--133.\par
+[6] S. Burckel, E. Gioan and E. Thom\'e, \href{https://doi.org/10.46298/dmtcs.638}{Computation with No Memory, and Rearrangeable Multicast Networks}, DMTCS 16 (2014), Theorem 3.\par
+[7] F. A. Behrend, \href{https://doi.org/10.1073/pnas.32.12.331}{On sets of integers which contain no three terms in arithmetical progression}, Proc. Natl. Acad. Sci. USA 32 (1946), 331--332.\par
+[8] R. Impagliazzo, R. Paturi and F. Zane, \href{https://doi.org/10.1006/jcss.2001.1774}{Which Problems Have Strongly Exponential Complexity?}, J. Comput. System Sci. 63 (2001), 512--530.\par
 \endgroup
 
-\foot{Prepared by OpenAI Codex under human direction. Authorship, release and external review are pending.}
+\foot{OpenAI Codex developed the arguments, code, Lean proofs and draft under human direction. The verification sources are in the accompanying archive. Human review, authorship, licensing and release are pending.}
 \end{document}
