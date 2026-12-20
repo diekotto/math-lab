@@ -116,3 +116,7 @@ Buscamos combinaciones de `Recolouring the 77-site construction`, `109`, `Erdős
 ## Combinaciones de dos listas
 
 20 de diciembre. Repetimos la búsqueda con `Erdős problem 160`, `79`, `78`, `one violation`, `recolouring`, `crossovers` y `seven colours`, también en Is It Solved y GitHub. El [trabajo de redistribución en 77](#redistribuciones-en-77) permite volver a pintar cada grupo de posiciones con su paleta. En [el cruce](proofs/un-fallo.md#cruzar-dos-listas) la paleta se calcula posición por posición a partir de dos cadenas concretas de longitud 79 y un color común. Es una exclusión de una estrategia interna. No encontramos una solución general para 79 en esta consulta. Pueden existir resultados con otras palabras clave.
+
+## Patrones alternos en 76
+
+20 de diciembre. Repetimos consultas por `Erdős problem 160`, `76`, `79`, `145`, `common segment`, `even odd positions`, `arithmetic progressions` y `seven colours`. El antecedente de [redistribución en 77](#redistribuciones-en-77) compara segmentos consecutivos. La [comprobación en 76](proofs/paridad76.md) prescribe solo una progresión de paso dos, identifica todos los resultados en ese intervalo bajo la hipótesis correspondiente y luego prueba las extensiones. No encontramos la misma cuenta en esas consultas. No basta para establecer prioridad.

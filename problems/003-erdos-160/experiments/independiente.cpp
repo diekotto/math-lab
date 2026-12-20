@@ -14,6 +14,8 @@ using namespace std;
 constexpr int N = 73;
 #elif defined(REPARTOS_77)
 constexpr int N = 77;
+#elif defined(PARIDAD_76)
+constexpr int N = 76;
 #else
 constexpr int N = 79;
 #endif
@@ -65,7 +67,7 @@ bool completar(Estado s, int nuevo = -1) {
     if (pos<0) {
         for (unsigned x : s) cout << (x ? char('0'+countr_zero(x)) : '-');
         cout << endl;
-        return N!=77;
+        return N!=77 && N!=76;
     }
     // Los colores nuevos del mismo dominio inicial son intercambiables.
 #ifdef CRUCES
@@ -97,7 +99,7 @@ int main(int argc, char **argv) {
         }
         ++total;
     }
-    assert(total==(N==79 ? 1001 : N==77 ? 950 : 852));
+    assert(total==(N==79 ? 1001 : N==77 ? 950 : N==76 ? 925 : 852));
     ifstream in(argv[1]);
 #ifdef CRUCES
     return cruzar(in,argc==3 ? stoi(argv[2]) : 79,nodos,[](Estado s){ return completar(s); });
@@ -135,7 +137,7 @@ int main(int argc, char **argv) {
         ++casos;
     }
     assert(in.eof() && casos);
-    if (N==77) cerr << casos << " plantillas, " << nodos << " nodos" << endl;
+    if (N==77 || N==76) cerr << casos << " plantillas, " << nodos << " nodos" << endl;
     else cout << casos << " plantillas sin solución, " << nodos << " nodos" << endl;
 #endif
 }

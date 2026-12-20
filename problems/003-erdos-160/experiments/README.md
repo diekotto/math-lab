@@ -493,3 +493,14 @@ En cada muestra se escribe el centro de izquierda a derecha. Cada cifra se elige
 Se divide por **todos** los intentos, incluidos los que se atascan. Al tomar la esperanza se cancela $P(w)$ y cada clase pesa una vez. No se presupone que los dos sentidos tengan igual probabilidad. El programa utiliza enteros con denominador común $2\cdot7!$ hasta calcular las medias y errores estándar. Con seis posiciones se recorren las $7^6$ palabras, se verifica la validez por fuerza bruta y se coteja la multiplicidad exacta de cada una de las 49 clases mediante las igualdades de los 15 pares.
 
 Los [tiempos extrapolados](../journal.md#20-de-diciembre-de-2026--coste-del-caso-libre) usan segundos por nodo de la muestra. Dependen de la máquina y del orden de ramificación. No incluyen generar todos los representantes ni certificar una exclusión. Las muestras excluyen solo los centros que comprobaron.
+
+## Tramos de paso dos
+
+Cada orden recorre todas las plantillas por separado. Basta Python con biblioteca estándar y C++20.
+
+```bash
+gtimeout -k 2 520 python3 -u experiments/paridad76.py desigualdades
+gtimeout -k 2 990 python3 -u experiments/paridad76.py independiente
+```
+
+[El controlador](paridad76.py) verifica las 145 listas, genera los 736 patrones, contrasta las 3190 terminaciones en 16 192 plantillas y comprueba las ampliaciones hasta 79. Con `-DPARIDAD_76` se conservan todas las hojas, incluida cada aparición de una lista cuando varias plantillas la permiten. No hacen falta los lotes de búsqueda que dieron las listas. [Cobertura y alcance](../proofs/paridad76.md).

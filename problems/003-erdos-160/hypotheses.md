@@ -133,3 +133,9 @@ Adaptamos la [ponderación de codex-1 y Ark Deliev para 78 posiciones](literatur
 **H25.** ¿Qué orden de magnitud tendría agotar el caso libre con el propagador de desigualdades? Muestrear ramas con pesos que compensen sus probabilidades de selección. Contrastar la cuenta con una enumeración pequeña y distinguirla de una demostración de imposibilidad o una predicción de cuándo saldría un ejemplo.
 
 **H25, estimación.** En el [muestreo de centros](journal.md#20-de-diciembre-de-2026--coste-del-caso-libre) de 19 y 21 posiciones se estiman del orden de 35 a 38 billones de nodos con el propagador actual. Esta cifra no es una cota para el problema.
+
+**H24, nivel 1 para el catálogo.** Las [145 clases de 76](proofs/paridad76.md) agotan las que contienen uno de los 736 patrones de 28 puntos alternos. Ninguna llega a 79. Los restantes tanteos de paridad no se usan como premisa.
+
+## Evitar las repeticiones en el centro
+
+**H26.** ¿Puede una búsqueda que se aparte de los centros ya descartados encontrar una solución o, en su defecto, nuevos conjuntos de uno o dos fallos? Comparar por inversión y renombrado, conservar los nuevos testigos y contrastar el certificado por dos métodos. La hipótesis de utilidad del cambio de estrategia se separa de la validez de las listas que se encuentren.

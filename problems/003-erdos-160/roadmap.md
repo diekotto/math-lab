@@ -63,7 +63,8 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Formalizar la cuenta de 502 y las dieciséis restricciones](review/2026-12-20-grupos.md#compilación) con reducción en el núcleo de Lean.
 - [x] 2026-12-20 · [Clasificar las redistribuciones de 17 interiores y descartar en 79 los bloques de 21 que contienen](proofs/interiores77.md). [Revisión con dos programas](review/2026-12-20-interiores77.md).
 - [x] 2026-12-20 · [Cruzar las ocho listas de un fallo y permitir un color adicional de la paleta](proofs/un-fallo.md#cruzar-dos-listas). Dos recorridos descartan todas las elecciones.
-- [ ] **Siguiente jugada** · [Probar si se puede completar una sola paridad de las listas cercanas y estimar el coste del caso libre](hypotheses.md#ampliar-desde-una-sola-paridad). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-20 · [Clasificar las terminaciones de 736 patrones de paso dos en 76](proofs/paridad76.md) y [estimar el coste del caso libre](journal.md#20-de-diciembre-de-2026--coste-del-caso-libre).
+- [ ] **Siguiente jugada** · [Evitar los centros repetidos y buscar restricciones nuevas](hypotheses.md#evitar-las-repeticiones-en-el-centro). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.
 
