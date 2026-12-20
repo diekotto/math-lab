@@ -83,8 +83,9 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Comparar los pesos adaptativos y verificar una clase más en 76](journal.md#20-de-diciembre-de-2026--fallos-persistentes). [Reproducción](experiments/README.md#reforzar-las-filas-cuando-no-queda-un-cambio-bueno).
 - [x] 2026-12-20 · [Clasificar las cuatro parejas de suma 32 y las 4494 de suma 31](proofs/parejas.md). [Exclusiones con siete y ocho](review/2026-12-20-parejas.md).
 - [x] 2026-12-20 · [Forzar nueve colores con veinte marcas en 78 y 79](proofs/veinte.md). [Dos certificados LRAT, 22 construcciones y prueba de la reducción](review/2026-12-20-veinte.md).
+- [x] 2026-12-20 · [Forzar nueve colores mediante 21 progresiones](proofs/siete.md). [Prueba en Lean](lean/Erdos160/Siete.lean) y [comprobación de las 44 listas](review/2026-12-20-siete.md).
 - [ ] **Siguiente jugada** · [Decidir la igualdad de 30 posiciones entre dos colores de una posible solución de siete](hypotheses.md#cuánto-pueden-ocupar-dos-colores-juntos). En el caso libre comparar los [intercambios](hypotheses.md#permutar-dos-posiciones-en-una-lista-casi-válida) con los cambios individuales. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
-- [ ] [Buscar el máximo con un color solitario sin fijar su posición](hypotheses.md#longitud-máxima-si-algún-color-se-usa-una-sola-vez).
+- [ ] [Determinar la menor cantidad de marcas que fuerza las 21 parejas en 79](hypotheses.md#forzar-colores-por-parejas-de-lugares-libres) y separar esa pregunta del mínimo general.
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.
 
@@ -100,6 +101,7 @@ Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una famil
 - [x] 2026-12-20 · [Reproducir el teorema de tres omisiones en 80 desde el ZIP limpio](review/2026-12-20-ochenta.md#reproducción-del-paquete). JavaScript comprobó las 82 160 ternas y los dos núcleos aceptaron la prueba.
 - [x] 2026-12-20 · [Reproducir la nota de 506 desde una extracción limpia](review/2026-12-20-506.md#reproducción-del-paquete). Ambos núcleos aceptaron la prueba.
 - [x] 2026-12-20 · [Reproducir la nota de veinte marcas desde una copia limpia](review/2026-12-20-veinte.md#reproducción-del-paquete). Pasaron ambos certificados y las dos comprobaciones del núcleo.
+- [x] 2026-12-20 · [Repetir la verificación de las dos tablas y las 44 listas en limpio](review/2026-12-20-siete.md#reproducción-del-paquete). Ambos núcleos aceptaron los teoremas sin premisas externas de búsqueda.
 - [ ] Revisar con una persona la nota y su interés para un registro. [Palomar](literature.md#entrega) requiere una comparación formal del enunciado, atribución, licencia, responsables humanos y repositorio público. Sin autorización de envío.
 - [ ] Para la aportación sobre reflexión, revisar la clasificación con una persona, resolver autoría, novedad y licencia, y decidir si interesa un depósito reproducible. Cualquier envío requiere autorización expresa.
 

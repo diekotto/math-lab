@@ -711,3 +711,9 @@ gtimeout -k 2 60 "$dir/b" "$dir/b78" 8
 ```
 
 Deben terminar los cuatro recorridos, sin solución en las 20, 20, 1 y 1 plantillas respectivamente. [Revisión de los resultados](../review/2026-12-20-veinte.md).
+
+## Prueba por siete puntos libres
+
+Desde la carpeta del problema ejecutar `node --single-threaded experiments/siete.mjs` para comprobar los dos ejemplos de la [prueba a mano](../proofs/siete.md) por extremos. Deben verificarse 21 parejas en cada tabla, 23 listas para el caso de 63 y 21 para el de 71. Cada lista tiene 79 cifras. Las marcas se liberan de una en una sobre ese mismo intervalo.
+
+Para la comprobación formal completa ejecutar `gtimeout -k 2 490 bash paper/verify-seven.sh`. El [guion](../paper/verify-seven.sh) compila y exporta los teoremas de [Siete.lean](../lean/Erdos160/Siete.lean) y los somete a dos núcleos. La [guía](../paper/seven.md) documenta las versiones. La prueba se puede repetir directamente desde esas tablas, sin el buscador.

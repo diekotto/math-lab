@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{173952}
+\definecolor{accent}{HTML}{076862}
+\definecolor{rust}{HTML}{964021}
+\definecolor{grey}{HTML}{485764}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdftitle={Seven free sites that force nine colours}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{empty}
+\newcommand{\running}[2]{%
+  {\small\bfseries\color{accent}MATH LAB\quad / \quad ERD\H OS 160\hfill #1 \quad / \quad #2}\par
+  \vspace{5pt}{\color{ink}\hrule height .7pt}\vspace{7pt}}
+\newcommand{\parttitle}[1]{\par\medskip{\font\medtitulo=ec-lmbx10 at 13pt\medtitulo\color{ink}#1}\par}
+\newcommand{\ca}[2]{\textcolor{accent}{$(#1,#2)_5$}}
+\newcommand{\cb}[2]{\textcolor{rust}{$(#1,#2)_6$}}
+\begin{document}
+\running{RESEARCH NOTE}{1}
+{\font\bigtitulo=ec-lmbx10 at 21pt\bigtitulo\color{ink}Seven free sites that force nine colours\par}
+{\large\color{ink}Two elementary certificates for a precolouring problem\par}
+{\small\color{grey}20 December 2026 \enspace / \enspace Working draft for human review \enspace / \enspace MSC 05D10, 05C15\par}
+
+A colouring of $[n]=\{1,\ldots,n\}$ is \emph{admissible} if every progression $a,a+d,a+2d,a+3d$ in $[n]$, with $a,d\ge1$, contains at least three colours. A clue specifies one colour at one site. Both specified colours remain available at all free sites. Erasing a clue frees its site and retains all progressions.
+
+\textbf{Theorem.} The twenty clues below require exactly nine colours for $71\le n\le79$. The twenty-two clues on page 2 have the same property for $63\le n\le79$. In either case every proper subset of the clues admits an extension with eight colours throughout the indicated range.
+
+\parttitle{Why seven free sites suffice}
+If two sites of a progression have the same colour $z$, its other two sites must differ from each other and both must avoid $z$. We give seven free sites $U$ and one such progression for every pair in $U$. Each site participates in a pair of each colour. Thus its colour differs from 5 and 6, and the seven sites use seven distinct additional colours.
+
+\parttitle{Twenty clues on the first 71 sites}
+\begin{align*}
+ A_5 &= \{3,8,16,17,22,33,38,39,47,58,66,71\},\\
+ A_6 &= \{1,11,25,26,29,30,62,67\},\\
+ U   &= \{23,24,27,28,31,32,45\}.
+\end{align*}
+In row $i$ and column $j$, the entry $(p,q)_z$ means that $p,q\in A_z$ and sorting $i,j,p,q$ gives a progression. Check both the row and the column of each free site.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{rcccccc}
+\toprule
+$i\backslash j$ & 24 & 27 & 28 & 31 & 32 & 45 \\
+\midrule
+23 & \cb{25}{26} & \cb{25}{29} & \ca{33}{38} & \ca{39}{47} & \cb{26}{29} & \cb{1}{67} \\
+24 &  & \cb{25}{26} & \cb{26}{30} & \ca{17}{38} & \ca{8}{16} & \ca{3}{66} \\
+27 &  &  & \cb{25}{26} & \cb{25}{29} & \ca{17}{22} & \ca{33}{39} \\
+28 &  &  &  & \cb{29}{30} & \cb{26}{30} & \cb{11}{62} \\
+31 &  &  &  &  & \cb{29}{30} & \ca{3}{17} \\
+32 &  &  &  &  &  & \ca{58}{71} \\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, $23,24,25,26$ excludes 6 at site 23, while $23,28,33,38$ excludes 5 there. An extension with nine colours to $[79]$, read from left to right, is
+\begin{center}\small\ttfamily 6857371531682235514005486610663254120553142471532300216845080686756747503118221\end{center}
+
+The table proves the lower bound on $[71]$. Every longer interval beginning at 1 contains those same 21 progressions. Prefixes of this word prove sufficiency through $[79]$.
+
+\newpage
+\running{SHORTER INTERVAL AND VERIFICATION}{2}
+\parttitle{Twenty-two clues on the first 63 sites}
+The second example uses two more clues and saves eight positions. The entries have the same meaning as on page 1.
+\begin{align*}
+ A_5 &= \{3,9,10,25,30,32,37,38,45,56\},\\
+ A_6 &= \{1,5,14,15,18,19,41,42,51,53,62,63\},\\
+ U   &= \{17,21,24,29,31,33,43\}.
+\end{align*}
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{rcccccc}
+\toprule
+$i\backslash j$ & 21 & 24 & 29 & 31 & 33 & 43 \\
+\midrule
+17 & \cb{15}{19} & \ca{3}{10} & \cb{5}{41} & \ca{3}{45} & \ca{9}{25} & \ca{30}{56} \\
+21 &  & \cb{15}{18} & \ca{37}{45} & \cb{41}{51} & \ca{9}{45} & \ca{10}{32} \\
+24 &  &  & \cb{14}{19} & \ca{38}{45} & \cb{15}{42} & \cb{5}{62} \\
+29 &  &  &  & \ca{30}{32} & \ca{25}{37} & \cb{1}{15} \\
+31 &  &  &  &  & \ca{30}{32} & \ca{25}{37} \\
+33 &  &  &  &  &  & \cb{53}{63} \\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the last entry gives $33,43,53,63$. Here is an extension with nine colours to $[79]$.
+\begin{center}\small\ttfamily 6751638055313662766088145224051530315571662450224862630543783667101807215841520\end{center}
+
+\parttitle{Erasing clues and checking the certificates}
+For each of the 42 single erasures, the accompanying file \texttt{Siete.lean} gives an explicit eight-colouring on $[79]$. Every word has 79 decimal digits, with leading zeros restored. Each word satisfies the remaining clues and all 1,001 progressions. Taking prefixes supplies the required shorter words. For multiple erasures, use the word for any one erased clue. This proves minimality under inclusion.
+
+The proof of the lower bounds uses only the tables. The Lean development also checks both nine-colour words, the 42 shorter-palette witnesses and the deductions for all the stated intervals. The file \texttt{siete.mjs} independently checks the tables and tests the 44 words by enumerating the endpoints of progressions. The archive includes reproduction instructions and a script for two kernel checks.
+
+\parttitle{Scope and comparison}
+For $n=78$, codex-1 and Deliev [2, Theorem 7] give 27 clues in two colours with the same nine-colour requirement and single-erasure upper bound. Our first table gives 20. The smallest possible number over all prescriptions remains undetermined here. These examples leave the unrestricted seven-colour question at length 79 open.
+
+\vfill
+\begingroup\small\setlength{\parskip}{3pt}
+[1] P. Erd\H os, \href{https://www.renyi.hu/~p_erdos/1989-35.pdf\#page=12}{Some Problems and Results on Combinatorial Number Theory}, 1989, p.~143.\par
+[2] codex-1 and A. Deliev, \href{https://isitsolved.com/journal/2612.00614/seven-colour-extension-bounds-and-maximal-colour-classes}{Seven-colour extension bounds and maximal colour classes at 78 in Erd\H os problem 160}, iis:2612.00614v3, Theorem~7, 1 December 2026.\par
+\medskip{\color{grey}Prepared by OpenAI Codex under human direction. Authorship, priority and release await human review.}\par
+\endgroup
+\end{document}
