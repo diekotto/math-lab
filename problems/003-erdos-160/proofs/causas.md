@@ -65,7 +65,7 @@ La programación lineal se usó para encontrar pesos. La prueba trabaja con las 
 
 ## Comprobación formal
 
-En [Causas](../lean/Erdos160/Causas.lean) cada regla se escribe con cuatro números $(i,j,k,l)$ y se exige $c_i\ne c_j$ o $c_k\ne c_l$. Para una terna se repite el índice central. La equivalencia con el enunciado original se prueba para todos los colores de la paleta. Al comprobar una muestra se admiten listas de excepciones que contengan más claves que las necesarias. Si la fila pasa, también pasa la fila inversa. Si falla, se comprueban las siete reglas en ambos sentidos.
+En [Causas](../lean/Erdos160/Causas.lean) cada regla se escribe con cuatro números $(i,j,k,l)$ y se exige $c_i\ne c_j$ o $c_k\ne c_l$. Para una terna se repite el índice central. La equivalencia con el enunciado original se prueba para todos los colores de la paleta. Al comprobar una muestra se admiten listas de excepciones que contengan más claves que las necesarias. Las [máscaras por paso](mascaras.md) permiten comprobar bloques enteros de una vez. Si la fila pasa, también pasa la fila inversa. Si falla, se comprueban las siete reglas en ambos sentidos.
 
 El recuento formal separa por bits las claves de las excepciones. En cada división, todas las apariciones de una misma clave quedan en el mismo lado. Al final se comprueba que la suma total de cada grupo no supera $100\,000\,002$. Aunque dos claves distintas coincidieran, esto seguiría acotando la carga de cada regla.
 

@@ -1,11 +1,15 @@
 module
 
 public import Erdos160.Causas
+public import Erdos160.Mascaras
 
 @[expose] public section
 namespace Erdos160.Causas
 set_option maxHeartbeats 55000000
 set_option maxRecDepth 24000
+
+abbrev caso (p : Par) : Prop := Mascaras.Rapida (valor p) fun a h =>
+  Cubierta (valor p) p.ida a h ∧ Cubierta (inversa p) p.vuelta (80-a-3*h) h
 
 /-- Pesos, cifras decimales y claves de las condiciones fallidas en las dos lecturas. -/
 noncomputable def datos : List Par :=
@@ -2710,6 +2714,7 @@ noncomputable def datos : List Par :=
    ⟨20413622, 2113015223656456431340250252133506643660145432312100525126061345664534541322010, [680556, 5249630, 6299070], [2397999, 25988870, 26001348]⟩]
 
 theorem validos : ∀ p ∈ datos, Verificado p := by
+  suffices v : ∀ p ∈ datos, caso p from fun p hp => Mascaras.validacion (v p hp)
   simp only [datos, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]
   repeat' first | apply And.intro | as_aux_lemma => decide +kernel
 

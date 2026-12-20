@@ -699,3 +699,9 @@ En cualquier intervalo válido de longitud al menos 66 con siete colores, todos 
 **Nivel 1.** Al recorrer 2 460 763 clases a partir de las 6874 con cuatro fallos o menos apareció [K](proofs/un-fallo.md#la-lista-de-paso-diez). Solo falla en 10, 20, 30, 40. [Lean](lean/Erdos160/Obstruccion.lean) incorporó las dos lecturas para las 22 filas necesarias junto con las otras condiciones. Con dos programas se excluyeron las reparaciones a distancia 17 y las trayectorias con a lo sumo cinco fallos. Son ya 61 clases a un fallo. Ninguna solución de 79. Sin envío.
 
 **Siguiente comprobación.** Las ocho plantillas de 71 y, en paralelo, las sumas de pesos para las nuevas listas. En la búsqueda directa interesa saber si anticipar la jugada siguiente mejora el coste por acierto.
+
+## 20 de diciembre de 2026 · Comprobación por pasos
+
+**H76, nivel 1.** Se demostró en Lean que [tres máscaras de bits](proofs/mascaras.md) bastan para comprobar un paso completo cuando se encienden todos los bits pertinentes. Se conserva la prueba individual en los demás casos. La reproducción inicial con el método anterior llegó al corte de 1700 s. Con la misma tabla, las máscaras, un control positivo y cuatro negativos, la [reproducción de las 2486 condiciones](review/2026-12-20-2486.md#reproducción-del-paquete) ya cabe en 775,94 s. Se verificaron 9603 declaraciones con el segundo núcleo. Esto mejora la posibilidad de revisión en otra máquina. La cota es la de H73. Sin publicación ni evaluación externa.
+
+**Siguiente comprobación.** Aplicar las máscaras a los nuevos pesos de H77 para progresiones y condiciones sin modificar los enunciados de validez. Continúa aparte el segundo recuento en 71.

@@ -102,7 +102,7 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Subir a 2486 las condiciones y comprobar las 32 necesarias](review/2026-12-20-2486.md#alcance-formal). [Lean verifica las diez parejas disjuntas](lean/Erdos160/Universo.lean).
 - [x] 2026-12-20 · [Clasificar los cuatro máximos de 65 con un color solitario en un tramo de 53](proofs/solitarias.md). [Recuentos y alcance formal](review/2026-12-20-solitarias.md).
 - [x] 2026-12-20 · [Comparar tres desempates y comprobar la lista K](review/2026-12-20-alternativas.md). [Veintidós progresiones necesarias](lean/Erdos160/Obstruccion.lean).
-- [ ] [Repetir la verificación de las condiciones con máscaras](hypotheses.md#comprobar-todas-las-filas-de-un-paso-a-la-vez).
+- [x] 2026-12-20 · [Verificar las 2486 condiciones en limpio con máscaras](review/2026-12-20-2486.md#reproducción-del-paquete). Pasaron los dos núcleos en 775,94 s.
 - [ ] [Comprobar las cargas con los nuevos ejemplos](hypotheses.md#volver-a-calcular-los-pesos).
 - [ ] [Contrastar la anticipación de un segundo cambio](hypotheses.md#anticipar-la-jugada-siguiente).
 - [ ] **Siguiente jugada** · [Intentar obligar a tres apariciones de cada color en 71](hypotheses.md#tres-apariciones-en-menos-de-73). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
