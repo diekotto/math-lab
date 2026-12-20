@@ -18,6 +18,7 @@
 \newcommand{\parttitle}[1]{\par\medskip{\font\medtitulo=ec-lmbx10 at 13pt\medtitulo\color{ink}#1}\par}
 \newcommand{\rowword}[2]{\textcolor{accent}{#1}\enspace #2\par}
 \begin{document}
+\begingroup\setlength{\parskip}{4pt}
 \running{RESEARCH NOTE}{1}
 {\font\bigtitulo=ec-lmbx10 at 18pt\bigtitulo\color{ink}Seven colours on proper subsets\\[3pt]of the 79-point interval\par}
 {\small\color{grey}20 December 2026 \enspace / \enspace Working draft for human review \enspace / \enspace MSC 05D10, 05C55\par}
@@ -34,10 +35,11 @@ For example, the word for $t=9$ fails exactly
 \]
 Removing 9 removes all four failures. Each of the 79 deletions is allowed its own word. These witnesses leave open whether a single word works for the entire interval.
 
-\parttitle{Sixteen individual rows}
-\textbf{Theorem 2.} Every obstruction uses all 79 positions and contains each of the following sixteen rows. The last two columns count rows using three and four colours in the forward word.
+\parttitle{Twenty individual rows}
+\textbf{Theorem 2.} Every obstruction uses all 79 positions and contains each of the following twenty rows. The last two columns count rows using three and four colours in the forward word.
 
 \begin{center}
+\small
 \begin{tabular}{@{}cllrr@{}}
 \toprule
 Word & Sole failure & Sole failure after reversal & Three & Four\\
@@ -50,13 +52,15 @@ E & $(46,47,48,49)$ & $(31,32,33,34)$ & 682 & 318\\
 F & $(14,32,50,68)$ & $(12,30,48,66)$ & 680 & 320\\
 G & $(14,31,48,65)$ & $(15,32,49,66)$ & 657 & 343\\
 H & $(40,47,54,61)$ & $(19,26,33,40)$ & 668 & 332\\
+I & $(12,16,20,24)$ & $(56,60,64,68)$ & 656 & 344\\
+J & $(8,19,30,41)$ & $(39,50,61,72)$ & 677 & 323\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\textbf{Proof.} A family missing a position is satisfied by Theorem 1. For each of the eight words below and its reversal, counting distinct entries over all rows gives just the indicated failure. A family omitting that row is satisfied by the corresponding word. \hfill$\square$
+\textbf{Proof.} A family missing a position is satisfied by Theorem 1. For each of the ten words below and its reversal, counting distinct entries over all rows gives just the indicated failure. A family omitting that row is satisfied by the corresponding word. \hfill$\square$
 
-\begingroup\setlength{\parskip}{0pt}\fontsize{9.5}{12.15}\selectfont\ttfamily
+\begingroup\setlength{\parskip}{0pt}\fontsize{9.5}{11.6}\selectfont\ttfamily
 \rowword{A}{3402321521256604035614540113432240552023653561464011303224660252346361440552155}
 \rowword{B}{5562241042123304154506023361335251654425205400612620136316154401342640561530225}
 \rowword{C}{6324556321401553425231006210360644355145561223130664042063235155614212041053310}
@@ -65,38 +69,41 @@ H & $(40,47,54,61)$ & $(19,26,33,40)$ & 668 & 332\\
 \rowword{F}{4205125153436625364301066421012550125532342144303664506516152243231640053203544}
 \rowword{G}{4625066421336205530366414514500256313213632660102445144025233151053662031241560}
 \rowword{H}{5526164223543650141663200341310445205521664262310335110252151464032026601456035}
+\rowword{I}{2054164023656314021526053230210446544131553260611200422363441525105406532365110}
+\rowword{J}{5461142551353200166242642010463413155326550206324321410034016554651326605032542}
+\endgroup
 \endgroup
 
 \newpage
 \running{WEIGHTED CERTIFICATE}{2}
-{\font\bigtitulo=ec-lmbx10 at 17pt\bigtitulo\color{ink}Any 514 rows can be satisfied together\par}
+{\font\bigtitulo=ec-lmbx10 at 17pt\bigtitulo\color{ink}Any 518 rows can be satisfied together\par}
 
-\textbf{Theorem 3.} For each family $R$ of at most 514 rows of $I$, there is a seven-colouring of $I$ satisfying all rows in $R$.
+\textbf{Theorem 3.} For each family $R$ of at most 518 rows of $I$, there is a seven-colouring of $I$ satisfying all rows in $R$.
 
 \textbf{Proof.} Consider a group $g$ of $m$ words such that each row fails in at most two of them. Write $U_g$ for the union of their failure sets. Every obstruction must rule out all $m$ words. A row outside $U_g$ rules out none, and a row inside rules out at most two. Thus the obstruction contains at least $b_g=\lceil m/2\rceil$ distinct rows of $U_g$.
 
-For example, line 143 of \texttt{experiments/ternas.txt} has failure sets $\{a,b\}$, $\{b,c\}$, $\{c,d\}$, $\{d,e\}$ and $\{e,a\}$ in that order. In start-and-step coordinates the five rows are
+For example, line 140 of \texttt{experiments/ternas.txt} has failure sets $\{a,b\}$, $\{b,c\}$, $\{c,d\}$, $\{d,e\}$ and $\{e,a\}$ in that order. In start-and-step coordinates the five rows are
 \[
   a=(4,11),\quad b=(10,5),\quad c=(4,2),\quad d=(5,10),\quad e=(17,2).
 \]
 Two rows can rule out at most four words. At least three rows are necessary.
 
-The certificate assigns positive integer weights $p_g$ to 473 groups. Include a second copy of every group with all words reversed. Set $L(r)=\sum_{g:r\in U_g}p_g$. If $R$ were an obstruction, the following count would give a contradiction.
+The certificate assigns positive integer weights $p_g$ to 476 groups. Include a second copy of every group with all words reversed. Set $L(r)=\sum_{g:r\in U_g}p_g$. If $R$ were an obstruction, the following count would give a contradiction.
 \[
-514\,026\,430=\sum_g p_g b_g \ \le\ \sum_{r\in R} L(r)
-\ \le\ 514\cdot 1\,000\,000=514\,000\,000.
+518\,429\,900=\sum_g p_g b_g \ \le\ \sum_{r\in R} L(r)
+\ \le\ 518\cdot 1\,000\,000=518\,000\,000.
 \]
 Thus some listed word or its reversal satisfies every row in $R$. \hfill$\square$
 
 \parttitle{Checking the numbers}
-Each line gives $p_g$ followed by $m$ words. For $m=1,3,5,7,9,11$ there are respectively $104,101,158,83,22,5$ groups. Scan all 1001 rows per word and check the multiplicity bound. For each $(a,d)$ in the union, add $p_g$ once to the counters at $(a,d)$ and $(80-a-3d,d)$, even when they coincide. Loads range from $999\,992$ to $1\,000\,000$, with 79 at the maximum.
+Each line gives $p_g$ followed by $m$ words. For $m=1,3,5,7,9,11,13$ there are respectively $105,111,147,80,24,8,1$ groups. Scan all 1001 rows per word and check the multiplicity bound. For each $(a,d)$ in the union, add $p_g$ once to the counters at $(a,d)$ and $(80-a-3d,d)$, even when they coincide. Loads range from $999\,993$ to $1\,000\,000$, with 70 at the maximum.
 
 Lean checks the failure bounds and the count. JavaScript reads both orientations by endpoints. Python enumerates by common difference and checks the Lean data. Linear programming helped select groups and weights. Verification uses only integers.
 
 \parttitle{Scope and earlier work}
 Erd\H os and Freud asked about the growth of the corresponding colouring threshold~[1]. For 78 positions, codex-1 and Deliev~[2] reported 58 single deletions, five individual rows and a weighted guarantee for any 358 rows. We extend their weighting method to groups of words at 79. The later word of progression-replay~[3] satisfies all 975 rows at 78 and supplies our endpoint case. Deleting an interior point of $I$ keeps the original gaps. Consecutive renumbering can change the rows.
 
-Word A extends Canli's 77-site word~[4] by \texttt{45}, then reverses it and relabels \texttt{0123456} as \texttt{0526431}. No priority claim is made. Any obstruction at 79 would need at least 515 rows and would have to meet both conditions of Theorem 2. Its existence remains undecided here.
+Word A extends Canli's 77-site word~[4] by \texttt{45}, then reverses it and relabels \texttt{0123456} as \texttt{0526431}. No priority claim is made. Any obstruction at 79 would need at least 519 rows and would have to meet both conditions of Theorem 2. Its existence remains undecided here.
 
 \begingroup\small\setlength{\parskip}{3pt}
 [1] P. Erd\H os, \href{https://www.renyi.hu/~p_erdos/1989-35.pdf\#page=12}{Some Problems and Results on Combinatorial Number Theory}, 1989, p.~143.\par
@@ -111,7 +118,7 @@ Word A extends Canli's 77-site word~[4] by \texttt{45}, then reverses it and rel
 
 The left column is the position $t$ to ignore. Each word contains 79 digits, including a placeholder at $t$. For $41\le t\le79$ take line $80-t$ and read it backwards. Check that the digits lie in $0$ to $6$. For $d=1,\ldots,26$ and $a=1,\ldots,79-3d$, skip the row if it contains $t$. Otherwise count the distinct digits at $a,a+d,a+2d,a+3d$ and require at least three.\par\vspace{4pt}
 
-\begingroup\setlength{\parskip}{0pt}\fontsize{9.5}{12.15}\selectfont\ttfamily
+\begingroup\setlength{\parskip}{0pt}\fontsize{9.5}{11.6}\selectfont\ttfamily
 \rowword{01}{1012021344506046621254653305016331264412264605405653312330554112532240161464230}
 \rowword{02}{3402321521256604035614540113432240552023653561464011303224660252346361440552155}
 \rowword{03}{5512550441636432520664223031104641653563202550422343110454165304066521251232043}

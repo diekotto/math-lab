@@ -377,3 +377,15 @@ Para tres, cuatro y cinco colores partir respectivamente de los intervalos de 13
 ## Recuperar desplazamientos de varios lugares
 
 **H68.** La lista que produjo J tenía dos de sus tres fallos en las dos últimas posiciones. Recortar varias posiciones de una vez y reconstruir los extremos puede cruzar una lista intermedia con más fallos de los que queremos conservar. Guardar una única copia de cada tramo salvo inversión y renombrado. Comparar primero con los controles de 53 y con la lista de J. Intentar corregir todas las filas en 79 y medir cuántas nuevas clases se rescatan permitiendo un único fallo. Aprovechar también los testigos para las garantías ponderadas.
+
+## Guardar también los estados intermedios
+
+**H69.** La lista que se conserva al final de cada arranque puede haber perdido un tramo útil de un paso anterior. En recorridos de 79, guardar también todas las listas que alcanzan cinco fallos o menos. Comparar qué se obtiene al completar sus tramos con lo que se obtiene al completar los de los récords de los mismos recorridos. Probar también en longitudes intermedias si el número de tramos distintos por segundo lo permite. Controlar la normalización por inversión y renombrado, parar ante una lista válida de 79 y verificar por separado cualquier lista de un fallo.
+
+## Tramos de 75 rescatados desde 79
+
+**H70.** En el control de 75 aparecieron 31 clases ajenas al catálogo de 1141. Ninguna permite añadir una cifra. ¿Se llega a otras listas de 75, quizá ampliables, al redistribuir los colores que quedan fuera de tres clases de cada tramo de 53? Comprobar si se trata de la misma componente y ampliar todos los resultados en ambos sentidos. Contrastar el cierre con las dos representaciones de H55.
+
+## Prolongar las listas de un hueco con la marca repuesta
+
+**H71.** ¿En qué longitud se vuelven imposibles las posiciones solitarias estudiadas en H36 y H39, aunque se permita repetir el color fuera del tramo? Volver a poner el séptimo color en los siete catálogos con un hueco ya enumerados, descartar las listas que rompen una fila al hacerlo y calcular el máximo prolongando en ambos sentidos con los siete colores. Ensayar una cobertura más corta de ventanas con dos apariciones. Distinguir las posiciones demostradas de las que quedan entre las plantillas.

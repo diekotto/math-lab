@@ -657,3 +657,9 @@ Sigue el [contraste de los tramos de 73](hypotheses.md#tramos-donde-se-alcanzan-
 ## 20 de diciembre de 2026 · Reproducción independiente del entorno de 514
 
 **Nivel 1.** [Repetición desde el archivo limpio](review/2026-12-20-514.md#reproducción-del-paquete) en 1285,63 s. Los dos núcleos aceptaron la prueba con dieciséis progresiones concretas de `ca3c0f5`. El [nuevo teorema con veinte](lean/Erdos160/Obstruccion.lean) se comprobó aparte. Se conserva la versión exacta probada mientras se investiga si las nuevas listas permiten subir la garantía de subfamilias.
+
+## 20 de diciembre de 2026 · La garantía alcanza 518 progresiones
+
+**H67, nivel 1.** Al incorporar nuevas listas la demanda sube a 518 429 900 y la carga máxima se mantiene en 1 000 000. [Las dos lecturas independientes y los controles negativos](review/2026-12-20-518.md) respaldan la cuenta. [Lean](lean/Erdos160/Obstruccion.lean) comprueba sin premisas de búsqueda que toda obstrucción necesitaría 519 progresiones distintas como mínimo, incluidas las veinte señaladas, y utilizaría todas las posiciones de $[79]$.
+
+Hemos actualizado la [nota](paper/subsets.tex) y sus [instrucciones](paper/subsets.md). Falta reproducir el paquete limpio. Sigue el análisis de los tramos de H68 a H71 y el caso general de 79 sigue sin decidir.

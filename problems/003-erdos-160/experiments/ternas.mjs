@@ -28,4 +28,4 @@ for (const linea of readFileSync(archivo, 'utf8').trim().split('\n')) {
 const maxima = [...cargas.values()].reduce((a, b) => a > b ? a : b)
 const cota = (demanda - 1n) / maxima
 console.log({ grupos, demanda, maxima, cota })
-assert(cota >= 514n)
+assert(cota >= 518n)

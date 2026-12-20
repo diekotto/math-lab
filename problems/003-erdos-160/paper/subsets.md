@@ -1,6 +1,6 @@
 # Seven colours on proper subsets of the 79-point interval
 
-Working draft for human review, 20 December 2026. The [note](subsets.tex) studies the finite version of Erdős problem 160. It gives a colouring for every proper subset in the original coordinates and a possibly different colouring for every selection of up to 514 progressions. It also identifies sixteen progressions required by any obstruction. It leaves the entire set of 1001 progressions undecided.
+Working draft for human review, 20 December 2026. The [note](subsets.tex) studies the finite version of Erdős problem 160. It gives a colouring for every proper subset in the original coordinates and a possibly different colouring for every selection of up to 518 progressions. It also identifies twenty progressions required by any obstruction. It leaves the entire set of 1001 progressions undecided.
 
 ## Reproduce the checks
 
@@ -15,16 +15,16 @@ Use Bash, Node.js 24.17.0, Python 3.9 or later with assertions enabled and the p
 | Statement | Certificate | Independent check |
 |---|---|---|
 | Every proper subset | [40 decimal words](../lean/Erdos160/SinUnPunto.lean) | [Read both directions and test 79 deletions](../experiments/omisiones.mjs) |
-| Sixteen necessary progressions | [Eight words](../experiments/casos.json) | [Test both orientations](../experiments/extremos.mjs) |
-| Any 514 progressions | [473 weighted groups](../experiments/ternas.txt) | [Enumerate by endpoints](../experiments/ternas.mjs) and [by common difference](../experiments/revisar-ternas.py) |
+| Twenty necessary progressions | [First eight words](../experiments/casos.json) and [two more](../experiments/saltos.txt) | [Test both orientations](../experiments/extremos.mjs) |
+| Any 518 progressions | [476 weighted groups](../experiments/ternas.txt) | [Enumerate by endpoints](../experiments/ternas.mjs) and [by common difference](../experiments/revisar-ternas.py) |
 
 For a quick check run the four commands before `cd lean` in the [script](verify-subsets.sh). For decimal integers in Lean, restore leading zeroes to reach 79 digits. The first check tests the seven replacements for each missing point. Each of the 553 attempts leaves at least one failure.
 
-The weighted certificate uses one group per line. The first field is the weight, followed by an odd number $m$ of words from 1 to 11. A row may fail in at most two words in each group. Thus at least $(m+1)/2$ distinct rows in its union are needed to rule out the whole group. The two programs check total demand 514026430 and maximum load 1000000. Within a group a failed row receives the weight once, even if it occurs in two words. A reflected copy of each group is added independently. For a row fixed under reversal the two contributions add to twice the weight. The Python check reconstructs the [Lean data](../lean/Erdos160/Ternas.lean), using the code $100d+a$ for a row of start $a$ and step $d$.
+The weighted certificate uses one group per line. The first field is the weight, followed by an odd number $m$ of words from 1 to 13. A row may fail in at most two words in each group. Thus at least $(m+1)/2$ distinct rows in its union are needed to rule out the whole group. The two programs check total demand 518429900 and maximum load 1000000. Within a group a failed row receives the weight once, even if it occurs in two words. A reflected copy of each group is added independently. For a row fixed under reversal the two contributions add to twice the weight. The Python check reconstructs the [Lean data](../lean/Erdos160/Ternas.lean), using the code $100d+a$ for a row of start $a$ and step $d$.
 
-The [combined theorem](../lean/Erdos160/Obstruccion.lean) is `Erdos160.obstruccion`. The statement uses only natural numbers, lists and their standard operations. Any obstruction has at least 515 distinct rows after duplicate removal, meets every position in the interval and contains sixteen specified rows. It makes no claim that an obstruction exists.
+The [combined theorem](../lean/Erdos160/Obstruccion.lean) is `Erdos160.obstruccion`. The statement uses only natural numbers, lists and their standard operations. Any obstruction has at least 519 distinct rows after duplicate removal, meets every position in the interval and contains twenty specified rows. It makes no claim that an obstruction exists.
 
-The component proofs are `Erdos160.subconjuntoPropio`, `Erdos160.sinUnPunto`, `Erdos160.dieciseisNecesarias` and `Erdos160.Grupos.subfamilias`. The [group argument](../lean/Erdos160/Grupos.lean) combines the [individual bounds](../lean/Erdos160/Pesos.lean) with this multiplicity bound. The data are checked by kernel reduction. Inspect the printed axioms and the two independent replays of the same proof export. These statements have no hypothesis about an external search. The script builds only the modules needed by the note. In the review archive, the file `lean/Erdos160.lean` imports only `Erdos160.Obstruccion`. This also allows the default `lake build` to work without the other research projects.
+The component proofs are `Erdos160.subconjuntoPropio`, `Erdos160.sinUnPunto`, `Erdos160.veinteNecesarias` and `Erdos160.Grupos.subfamilias`. The [group argument](../lean/Erdos160/Grupos.lean) combines the [individual bounds](../lean/Erdos160/Pesos.lean) with this multiplicity bound. The data are checked by kernel reduction. Inspect the printed axioms and the two independent replays of the same proof export. These statements have no hypothesis about an external search. The script builds only the modules needed by the note. In the review archive, the file `lean/Erdos160.lean` imports only `Erdos160.Obstruccion`. This also allows the default `lake build` to work without the other research projects.
 
 To typeset the note, run `mkdir -p paper/output/pdf` and `tectonic --outdir paper/output/pdf paper/subsets.tex`. The PDF is supplied for convenience.
 
