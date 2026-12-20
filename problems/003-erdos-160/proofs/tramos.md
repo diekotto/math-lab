@@ -1,0 +1,51 @@
+# Tres colores en un tramo de 53
+
+Sea $C$ el [catálogo de 1141 particiones de 75 posiciones](../experiments/tramos75.txt.gz) con siete colores. Se toma una lista por clase salvo inversión y cambio de nombres. Un **tramo** es un intervalo de posiciones consecutivas, con paso uno.
+
+**Resultado asistido por ordenador.** Una solución en 79 no puede conservar las posiciones de tres colores cualesquiera de un tramo de 53 de $C$ en ningún tramo de 53 de la solución. Puede cambiar el sentido del tramo, renombrar los colores y usar los tres colores en otros puntos además de los exigidos.
+
+**Consecuencia.** Al comparar cualquier tramo de 53 de una solución con uno de los 4931 tramos de 53 del catálogo, hay al menos cinco diferencias, incluso después de invertir o renombrar. En efecto, cuatro diferencias afectan a lo sumo a cuatro de los siete colores del tramo original. Los otros tres se conservan. Se ha comprobado que todas las ventanas de 53 del catálogo usan los siete.
+
+La cuantificación sobre los tramos del catálogo importa. No conocemos todas las listas válidas de 75. Un tramo de 53 ajeno al catálogo podría ser válido y admitir extensión.
+
+## Cierre en 75
+
+Fijamos $w\in C$, uno de sus 23 tramos de 53 y tres de sus siete colores. Marcamos las posiciones de esos colores en el tramo. En otra lista de 75 podemos colocar las marcas en cualquiera de los 23 tramos, permitiendo ambas orientaciones. Las posiciones restantes, incluidas las del tramo que no se hayan marcado, admiten cualquiera de los siete colores.
+
+**Hecho calculado.** Al tomar todas las listas válidas de 75 que se consiguen así, incluso cambiando el orden de los nombres, se obtiene exactamente $C$ salvo las dos simetrías. La inclusión de $C$ es inmediata al repetir la lista de partida. Para la otra inclusión se han realizado dos enumeraciones.
+
+1. [Tramos](../experiments/tramos.py) elige una orientación por tramo antes de seleccionar tres clases. La inversión de la lista de destino cambia la orientación y transforma un comienzo $i$ en el comienzo $24-i$, también visitado. Se renombran los colores de las marcas por orden de aparición. Los nombres no marcados se introducen de uno en uno. Al elegir el primer nombre aún libre se representa toda su órbita, pues solo los colores ya fijados pueden haber sufrido restricciones. [El primer enumerador](../experiments/desigualdades.cpp) deduce desigualdades entre los dos puntos complementarios de una pareja igual. Los dos deben ser distintos entre sí y de la pareja. Esta condición es necesaria y detecta cualquier fila completa con menos de tres colores.
+2. [El contraste](../experiments/contrastar-tramos.py) empieza directamente con las 1141 particiones. Cada color del tramo se representa por un entero de 53 bits con un uno en cada posición que ocupa. Se identifican ternas de estos enteros por ordenación e inversión simultánea. Se asignan los nombres 4, 5 y 6 a las tres marcas, y se prueban los 23 desplazamientos. Se obtienen 139 828 ternas y 2 388 121 plantillas completas distintas. [El segundo enumerador](../experiments/auditar.cpp) forma las progresiones por sus extremos. Tras fijar una posición, el número de colores distintos ya presentes en cada fila más sus huecos debe ser al menos tres. Si es exactamente tres, en cada hueco se prohíben todos los colores ya presentes. El programa comprueba cada rama hasta contradicción o lista completa, eligiendo como primer nombre libre el mayor.
+
+Ambos métodos verifican las 1141 listas contra las progresiones de 75 y comparan los conjuntos de particiones completas. Las cantidades de plantillas pueden diferir. El primero elige orientación antes de borrar cuatro colores y el segundo después. Si se completara una plantilla omitida por inversión o cambio de nombres, su imagen completaría la representante conservada.
+
+## De 75 a 79
+
+Al añadir una cifra solo hay que comprobar las progresiones que la tocan. En cada longitud probamos los siete colores por ambos lados. Si se identifica una lista intermedia con su inversa también se intercambian los lados. Las operaciones de normalización conservan todas las extensiones posibles.
+
+| Longitud | 75 | 76 | 77 | 78 | 79 |
+|---|---:|---:|---:|---:|---:|
+| Clases alcanzadas | 1141 | 181 | 17 | 4 | 0 |
+
+Las 17 clases y las cuatro de 78 coinciden con las del [estudio de interiores](interiores77.md). Las dos versiones del cálculo de extremos usan respectivamente el paso y la distancia entre extremos.
+
+Si hubiera una solución de 79 con uno de los patrones marcados, el tramo de 53 empezaría en algún $i\in[1,27]$. Está contenido en el intervalo de 75 con comienzo $\min(i,5)$. Su restricción pertenecería a $C$ por el cierre. La solución entera se obtendría añadiendo por los extremos las cuatro cifras exteriores, en contradicción con la última columna.
+
+## Cómo se obtuvo el catálogo
+
+La historia de la búsqueda no es una premisa del resultado anterior.
+
+- Se partió de [3175 centros de 22](../experiments/centros22.txt.gz), elegidos de listas válidas vistas en la búsqueda. Se completaron de todas las formas posibles, añadiendo 24 posiciones por cada lado. Las 732 937 salidas dieron 732 830 clases de 70.
+- Para cada lectura de esas listas se conservaron tres clases completas en las últimas 70 posiciones de 75. De las $732830\cdot2\cdot35$ elecciones quedaron 18 696 272 plantillas. La [clave de memoria](../experiments/tres.h) tiene dos bits por posición. Cero representa una posición libre, y 1, 2 y 3 los nombres en orden de aparición. Se compara toda la clave, incluso si se repite el valor de la función de dispersión. Los 16 grupos se separan por la ocupación de los primeros cuatro lugares del tramo. Se obtuvieron 1137 clases de 75. El catálogo inicial del laboratorio contenía 952 de ellas.
+- Las ventanas de 70 en 79 pueden empezar en 1 a 10. Tras una posible inversión, su comienzo está entre 6 y 10 y son las últimas 70 posiciones de una ventana de 75. Las 1137 clases no llegan a 79. Esto excluye también conservar tres colores de cualquiera de aquellas 732 830 clases de 70 a cualquier desplazamiento.
+- A continuación se repitió la operación en 75, ahora con cualquier tramo de longitud $n$ del origen y del destino. Cada nueva clase se vuelve a explorar hasta no encontrar más tramos. En cada ensayo se parte de las mismas 1137 clases. La columna de plantillas suma las procesadas por ronda, sin eliminar coincidencias entre rondas.
+
+| $n$ | Tramos distintos | Plantillas por ronda | Nuevas clases por ronda | Total |
+|---|---:|---|---|---:|
+| 65 | 3900 | 943 200 | 0 | 1137 |
+| 59 | 4484 | 1 734 074, 8696, 5117 | 1, 3, 0 | 1141 |
+| 53 | 4931 | 2 654 205, 21 069 | 4, 0 | 1141 |
+
+Las cuatro adicionales son las líneas 296, 297, 509 y 510 del catálogo ordenado, contando desde uno. Que ambos últimos ensayos den las mismas clases no predice qué ocurriría con ventanas más cortas.
+
+[Reproducción](../experiments/README.md#tres-colores-de-un-tramo) · [Controles y alcance](../review/2026-12-20-tramos.md)

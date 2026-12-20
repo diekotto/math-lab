@@ -299,3 +299,15 @@ Para tres, cuatro y cinco colores partir respectivamente de los intervalos de 13
 ## Cambios sucesivos de tres clases
 
 **H55.** ¿Se puede escapar de las 1137 listas de 75 obtenidas desde los tramos de H52 si solo se conservan tres clases de un tramo más corto, repetidamente, desplazándolo a cualquier parte de la nueva lista? Un salto admite cambiar cada cifra fuera de las tres clases, incluso para volver a usar los tres colores. Volver a probar las extensiones a 79 tras cada ampliación del conjunto. Un cierre finito solo descarta esa familia de movimientos.
+
+**H52 y H55, resultado restringido, nivel 1.** El [catálogo de 1141 clases](proofs/tramos.md) queda cerrado al conservar tres colores de cualquier tramo de 53, con ambos sentidos y todos los desplazamientos. Ninguna clase llega a 79. La [doble comprobación](review/2026-12-20-tramos.md) descarta así esos tramos y también los que difieran de ellos en cuatro o menos posiciones.
+
+## Conservar colores de listas casi válidas
+
+**H56.** Una lista de 79 con a lo sumo tres fallos no tiene por qué contener una lista válida de 75. ¿Puede servir de origen una de estas listas al conservar únicamente dos clases en los 79 puntos o tres clases de las posiciones 14 a 66? La plantilla conserva solo los colores elegidos en ese tramo, con reutilización permitida fuera de las posiciones fijadas. El resto de colores puede cambiar por completo. Eliminar coincidencias por inversión y renombrado, medir dos muestras y comprobar antes que el procedimiento reconstruye una lista válida de 78. Si una plantilla de 79 se completa hay que comprobar las 1001 progresiones originales. Agotar esas plantillas no excluye el resto.
+
+## Representar grafos en intervalos mucho más cortos
+
+**H57, pregunta separada.** ¿Se puede pasar de un grafo de $r$ aristas sin aislados a la instancia de [H54](proofs/complejidad.md) con $O_k(r\sqrt{\log(r+2)})$ posiciones activas y entero mayor a lo sumo $r\exp(O_k(\sqrt{\log(r+2)}))$? El objetivo mide el tamaño frente al grafo original para que no baste añadir posiciones de relleno.
+
+**Estrategia.** Usar una red de Beneš para que cada arista de un grafo equivalente cambie una sola cifra de dirección. Etiquetar los vértices por nivel, función, cifras que pueden cambiar y suma de cuadrados. Representar el grafo pequeño de etiquetas por H54 y guardar las direcciones como cifras inferiores. Si cuatro posiciones forman una progresión, las cifras ajenas a las que cambian deben pertenecer a una esfera común. Comprobar el caso de cuatro etiquetas iguales, las repeticiones de una misma arista de etiquetas, la proyección sin llevadas y las coincidencias de contactos. Ensayar permutaciones pequeñas, un grafo que necesite cuatro colores y una pieza con parámetros exteriores al intervalo de los contactos. Esta pregunta no sustituye a H1.

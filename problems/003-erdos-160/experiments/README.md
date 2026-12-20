@@ -806,3 +806,24 @@ gtimeout -k 2 150 "$dir/peso79" 821379 8650 17600 0 17 0 0 2 5 1 0
 - **Costes.** Los dos últimos argumentos son los recargos para una fila con multiplicidades $3+1$ y $2+2$. Una fila monocroma cuenta en el segundo caso. Usamos las cuatro combinaciones de cero y uno. El recargo no influye en el criterio final. Con hasta dos de recargo y tres de peso adaptativo se necesitan como máximo $65(1+2+3)=390$ unidades por campo de nueve bits.
 
 Para revisar las cuentas incrementales después de cada jugada añadir `-DAUDITAR` al buscador o `-DCONTROL` al buscador parcial, y reducir las repeticiones. La revisión de grupos reconstruye además la diferencia de coste sobre todas las filas. Las comparaciones cortas frente a los prototipos usaron `-O2 -fsanitize=undefined -fno-sanitize-recover=all` con Apple clang 21.0.0. Para los finales de 79 con dos huecos se probaron las 49 parejas de colores con [el recuento por extremos](cobertura.py).
+
+## Tres colores de un tramo
+
+El [resultado y la reducción](../proofs/tramos.md) se pueden comprobar con el [catálogo de 75](tramos75.txt.gz) como única entrada de datos. Cada línea del archivo descomprimido tiene 75 cifras. El primer programa genera los tramos según aparecen en las palabras y propaga desigualdades. El segundo genera soportes de posiciones y recorre las filas por extremos. Usan Python 3.13 y C++20. Las órdenes se ejecutan desde la carpeta de la partida. Cada una tiene su propio límite de reloj.
+
+```bash
+gtimeout -k 2 1200 ../../.venv/bin/python experiments/tramos.py 53
+gtimeout -k 2 1650 ../../.venv/bin/python experiments/contrastar-tramos.py
+```
+
+[El contraste](contrastar-tramos.py) parte de todo el catálogo. [El primer programa](tramos.py) comienza sin las cuatro líneas que se obtuvieron al acortar el tramo de 65 a 59. Vuelve a probar todas las clases nuevas hasta que se cierra el conjunto. Si se empieza con tres colores distintos fijos, los otros cuatro se pueden permutar. Al acabar, los dos procedimientos comparan conjuntos completos de particiones con los de la entrada, y en cada longitud vuelven a ensayar los colores de ambos extremos.
+
+Para reconstruir el catálogo de partida desde los [centros de 22](centros22.txt.gz) usar la primera orden de este segundo bloque. Las otras dos reproducen los ensayos intermedios. El caso 70 instala los 35 subconjuntos de tres colores en el extremo derecho de la lista de 75, con ambas lecturas del origen. En 65 y en 59 se permite cualquier desplazamiento del tramo y se sigue hasta el cierre.
+
+```bash
+gtimeout -k 2 1200 ../../.venv/bin/python experiments/tramos.py 70
+gtimeout -k 2 240 ../../.venv/bin/python experiments/tramos.py 65
+gtimeout -k 2 600 ../../.venv/bin/python experiments/tramos.py 59
+```
+
+Los [recuentos y controles](../review/2026-12-20-tramos.md) distinguen el origen del catálogo de la verificación de su cierre. Cada orden comprueba por sí misma las extensiones a 79.

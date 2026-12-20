@@ -8,6 +8,8 @@
 
 **El caso libre sigue abierto.** Ocho [listas de 79 con siete colores](proofs/un-fallo.md) aciertan 1000 de 1001 progresiones. Una solución tendría que cambiar al menos 18 posiciones de cada una. Si se parte de las cuatro variantes de 78 ya publicadas, cualquier inserción exige al menos 13 cambios de las cifras antiguas.
 
+Cada uno de los 27 tramos de 53 de una solución de 79 [tendría que diferir en al menos cinco posiciones de cualquiera de los 4931 tramos del catálogo](proofs/tramos.md), incluso por inversión y renombrado. [Dos comprobaciones independientes](review/2026-12-20-tramos.md).
+
 **Prueba a mano.** [Estas dos tablas de 21 progresiones](proofs/siete.md) fuerzan nueve colores entre 71 y 79 con veinte marcas y entre 63 y 79 con veintidós. Cada patrón admite ocho si se libera una sola marca. [Lean](lean/Erdos160/Siete.lean) comprueba todo el enunciado sin hipótesis de búsqueda. [Nota](paper/seven.tex) · [Guía](paper/seven.md) · [Revisión](review/2026-12-20-siete.md).
 
 **Cuántas marcas hacen falta para las 21 parejas.** La [clasificación por ordenador](proofs/complementos.md) da 22 marcas en 63 a 68, 18 en 69 a 75 y 20 en 76 a 79. Antes de 63 el método no funciona. Para las 1 417 018 prescripciones compatibles de esta familia se necesitan y bastan nueve colores. El [ejemplo de 18](proofs/dieciocho.md) tiene [prueba completa en Lean](lean/Erdos160/Dieciocho.lean), incluida la imposibilidad de ampliar más de tres lugares por cada lado. [Nota](paper/cliques.tex) · [Guía](paper/cliques.md) · [Revisión y alcance](review/2026-12-20-complementos.md).

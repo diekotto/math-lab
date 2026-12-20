@@ -8,6 +8,9 @@
 #ifdef CRUCES
 #include "cruces.h"
 #endif
+#ifdef TRES_CLASES
+#include "tres.h"
+#endif
 
 using namespace std;
 #ifdef NUEVE
@@ -163,7 +166,9 @@ struct Rellenar {
 int main(int argc, char **argv) {
     assert(argc==3);
     Rellenar e(stoi(argv[1]),stoi(argv[2]));
-#ifdef CRUCES
+#ifdef TRES_CLASES
+    return tresClases(e);
+#elif defined(CRUCES)
     assert(e.k==7);
     return cruzar(cin,e.n,e.nodos,[&](const auto &dom){
         Estado s{};

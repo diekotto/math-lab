@@ -570,3 +570,11 @@ La reducción usa posiciones elegidas, mientras que en la partida principal debe
 | 1, 1 | 51 | 21 | 6,0635 | 10 | 53,10 |
 
 Ninguna lista de 79 bajó de dos fallos en este ensayo. Encarecer solo las ternas mejoró la media en 79 y redujo los aciertos en 53. Por sí sola la media no basta para preferir un coste. Se mantienen los ocho ejemplos de un fallo como mejor resultado de la partida. La siguiente comprobación es medir qué se puede alcanzar conservando las posiciones de tres colores dentro de un tramo y permitiendo cambiar todas las demás.
+
+## 20 de diciembre de 2026 · Tres colores en cualquier tramo de 53
+
+**H52 y H55, nivel 1.** A partir de 3175 centros de 22 se enumeraron 732 830 clases de listas de 70. Conservar tres de sus colores y completar el resto a 75 dio 1137 clases, 185 más que las 952 del punto de partida. La memoria redujo 51 298 100 elecciones a 18 696 272 plantillas. El cierre con tramos de 65 no creció. Con tramos de 59 aparecieron cuatro listas, una primero y tres al repetir. Con 53 aparecieron las cuatro ya en la primera ronda. Los dos últimos catálogos coinciden elemento por elemento.
+
+**Resultado para 79.** [Cada tramo de 53 de una solución debe diferir en al menos cinco lugares de cualquiera de los 4931 del catálogo](proofs/tramos.md), incluso cambiando los nombres y el sentido. Dos recorridos independientes desde las 1141 clases de 75 verificaron el cierre y las ampliaciones. Dieron 181 clases de 76, 17 de 77, cuatro de 78 y ninguna de 79. [Órdenes](experiments/README.md#tres-colores-de-un-tramo) y [control de supuestos, tiempos y alcance](review/2026-12-20-tramos.md). No se afirma que el catálogo incluya toda lista de 75.
+
+El ensayo auxiliar de H52 sobre las [excepciones de los puntos 4, 8 y 9](proofs/incidencias.md) quedó en un fallo aun exigiendo solo la fila especial además de las filas ajenas al punto. No elimina las seis excepciones. En el caso libre sigue faltando un testigo de 79 o una prueba completa de imposibilidad. Siguiente comprobación con clases de listas que ya tienen algún fallo, incluidas las que carecen de un tramo válido de 75.

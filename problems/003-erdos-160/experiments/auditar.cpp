@@ -92,7 +92,9 @@ int main(int argc, char **argv) {
     int k=argc>=2 ? stoi(argv[1]) : 7;
 #ifdef ENUMERAR
     int centro=N;
-#ifdef MARCA
+#ifdef PLANTILLAS
+    assert(argc==2 && 3<=k && k<=7);
+#elif defined(MARCA)
     assert(argc==3 && 3<=k && k<=7);
     int marca=stoi(argv[2])-1;
     assert(marca>=0 && marca<N);
@@ -114,7 +116,30 @@ int main(int argc, char **argv) {
         for (int j : fila) toca[j].push_back(fila);
     }
     Opciones libres;
-#ifdef MARCA
+#ifdef PLANTILLAS
+    string w;
+    int cantidad=0;
+    while (cin>>w) {
+        assert(w.size()==N);
+        fill_n(color,N,0);
+        unsigned usados=0;
+        libres.fill((1<<k)-1);
+        bool posible=true;
+        for (int i=N-1; i>=0; --i) if (w[i]!='.') {
+            assert('0'<=w[i] && w[i]<'0'+k);
+            unsigned x=1u<<(w[i]-'0');
+            usados|=x;
+            if (!(libres[i]&x) || !poner(i,x,libres)) {
+                posible=false;
+                break;
+            }
+        }
+        if (posible) completar(libres,usados);
+        ++cantidad;
+    }
+    assert(cin.eof() && cantidad);
+    cerr<<cantidad<<" entradas, ";
+#elif defined(MARCA)
     unsigned unico=1u<<(k-1);
     libres.fill(unico-1);
     if (poner(marca,unico,libres)) completar(libres,unico);
