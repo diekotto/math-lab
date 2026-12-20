@@ -35,3 +35,9 @@ Se prefijó un bloque de once cifras desde la posición 19 y 20 respectivamente 
 `testigos`, `construir` y `suficiente` prueban la parte positiva sin hipótesis de cómputo. El criterio `criterio` decide cualquier longitud para una paleta de hasta seis y `clasificar` da la equivalencia para todo tamaño de paleta si la longitud es a lo sumo 79. Ambos requieren `Exclusiones`, formulada sobre las 48 parejas. Lean comprueba que los ejemplos y la reducción cumplen el enunciado matemático. La ausencia de soluciones en esas 48 parejas se justifica fuera de Lean. Los axiomas impresos pertenecen a la lista de `propext`, `Classical.choice` y `Quot.sound`.
 
 **Nivel 1.** Resultado asistido por ordenador. El [cotejo bibliográfico](../literature.md#mínimos-con-un-punto-omitido) es parcial. El baremo de éxito editorial y la pregunta en 79 sin huecos siguen pendientes.
+
+## Reproducción del paquete
+
+La [nota de cuatro páginas](../paper/holes.tex) se compiló con Tectonic 0.17.0 y se revisó visualmente. El texto extraído del PDF reproduce las 49 entradas de la tabla, el testigo con hueco en 30 y las cinco listas con un color solitario. En el ejemplo de 60 se comprobaron todas las filas que evitan el hueco y el fallo $(26,28,30,32)$ al rellenarlo con 6.
+
+Archivo local `paper/output/holes.zip`, 31 entradas, SHA-256 `f9218081aa5d5e1c90b145abadcb780c407217c262c2838ef060950143c8c7a7`. Las entradas extraídas coincidieron byte por byte con los originales. Con la carpeta de compilación vacía, el [script](../paper/verify-holes.sh) tardó 145,55 s. Pasaron los controles en Python y JavaScript, las 20 tareas de Lean y la verificación de la exportación con el núcleo predeterminado y con `con-ron --verified` para 2411 declaraciones. Este comando parte de los catálogos. La [guía](../paper/holes.md) indica las cuatro ejecuciones que reconstruyen los cálculos externos.

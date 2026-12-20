@@ -76,6 +76,7 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Determinar el mínimo en las 79 omisiones individuales](proofs/hueco.md). [Controles en las 675 omisiones de 71 a 79](review/2026-12-20-hueco.md).
 - [x] 2026-12-20 · [Determinar los máximos con un hueco o con un color solitario](proofs/ausencias.md). [Controles en las 93 clases de 59 y las diez de 60](review/2026-12-20-ausencias.md).
 - [x] 2026-12-20 · [Determinar el mínimo para las 3160 omisiones individuales hasta 79](proofs/fronteras.md). [Revisión de las 48 exclusiones](review/2026-12-20-fronteras.md).
+- [x] 2026-12-20 · [Comprobar la tabla y reproducir los teoremas de omisiones en dos núcleos desde el ZIP limpio](review/2026-12-20-fronteras.md#reproducción-del-paquete).
 - [ ] **Siguiente jugada** · [Permitir dos cambios en un centro y dejar libre el exterior de 79](hypotheses.md#permitir-errores-dentro-de-un-centro). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 - [ ] [Buscar el máximo con un color solitario sin fijar su posición](hypotheses.md#longitud-máxima-si-algún-color-se-usa-una-sola-vez).
 

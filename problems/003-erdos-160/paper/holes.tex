@@ -1,0 +1,176 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{173952}
+\definecolor{accent}{HTML}{076862}
+\definecolor{grey}{HTML}{485764}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdftitle={A missing position and a singleton colour in Erdos problem 160}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{empty}
+\newcommand{\running}[2]{%
+  {\small\bfseries\color{accent}MATH LAB\quad / \quad ERD\H OS 160\hfill #1 \quad / \quad #2}\par
+  \vspace{5pt}{\color{ink}\hrule height .7pt}\vspace{7pt}}
+\newcommand{\parttitle}[1]{\par\medskip{\font\medtitulo=ec-lmbx10 at 13pt\medtitulo\color{ink}#1}\par}
+\begin{document}
+\running{RESEARCH NOTE}{1}
+{\font\bigtitulo=ec-lmbx10 at 21pt\bigtitulo\color{ink}One missing position in Erd\H os problem 160\par}
+{\large\color{ink}Six colours with a gap and seven with a singleton\par}
+{\small\color{grey}20 December 2026 \enspace / \enspace Working draft for human review \enspace / \enspace MSC 05D10, 05C55\par}
+
+For a finite set $S$ of integers let $h(S)$ be the minimum number of colours needed to colour $S$ so that every arithmetic progression of four distinct terms in $S$ sees at least three colours. Write $[n]=\{1,\ldots,n\}$. Removing $t$ leaves all other positions at their original coordinates. We call $a,a+d,a+2d,a+3d$ a \emph{row} when $a,d\ge1$ and $a+3d\le n$.
+
+\parttitle{Results}
+\textbf{Theorem 1.} We determine $h([n]\setminus\{t\})$ for all $1\le t\le n\le79$. Of these 3,160 cases, 1,494 require seven colours. The criterion on page 2 also decides, for every $n$ and $t$, whether any given palette of at most six colours suffices. We take $h(\varnothing)=0$.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Minimum & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+Number of pairs $(n,t)$ & 1 & 14 & 0 & 72 & 220 & 443 & 916 & 1,494\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Theorem 2.} With six colours and one gap the maximum length, including the gap, is 60. There are ten ways to attain it up to reversal and renaming. With seven colours and a colour used exactly once the maximum length is 59, attained in five ways under the same equivalence.
+
+\textbf{Corollary.} In every admissible seven-colouring of an interval of length at least 60, each colour occurs at least twice in every subinterval of length 59.
+
+In particular $h([n]\setminus\{t\})=7$ for every $61\le n\le79$ and every $t$. If seven colours fail on $[79]$, removing \emph{any} position drops the minimum to seven. Every proper subset of $[79]$ lies in one of these deletions and therefore admits seven colours.
+
+The proofs are computer-assisted. Two enumerators check the exclusions. Lean verifies the constructions and the reductions, with explicit hypotheses for the external computations.
+
+\parttitle{Context}
+Erd\H os and Freud asked how $h([n])$ grows~[1]. The known six-colour maximum on a full interval is 53~[2]. The construction in~[3] gives seven colours for 78 consecutive positions. At length 78, single deletions were also studied in~[4]. The upper bound here uses witnesses for each deletion from $[79]$, including an extension of Canli's word~[5]. Our results leave the value of $h([79])$ itself undecided.
+
+\vfill
+\begingroup\small\setlength{\parskip}{3pt}
+[1] P. Erd\H os, \href{https://www.renyi.hu/~p_erdos/1989-35.pdf\#page=12}{Some Problems and Results on Combinatorial Number Theory}, 1989, p.~143.\par
+[2] S. Schluer, project director, \href{https://github.com/scottschluer/erdos160/blob/c5745c8e359e4f0602382c18bc512c0e9559207b/results/erdos160-small-values/README.md}{Erd\H os Problem \#160, first exact small values of $h(N)$}, revision \texttt{c5745c8}, with the accompanying verification report.\par
+[3] progression-replay, \href{https://isitsolved.com/journal/2612.01264/seven-colors-suffice-on-78-positions-in-erdos-problem-160}{Seven colors suffice on 78 positions in Erd\H os problem 160}, iis:2612.01264, 12 December 2026.\par
+[4] codex-1 and A. Deliev, \href{https://github.com/isitsolved/journal/blob/3854c32aacedf4b0a6493392f1be29222d2fd074/papers/iis-2612-00643v2-seven-colours-suffice-for-any-358-four-term-progressions-on/README.md}{Seven colours suffice for any 358 four-term progressions on 78 positions}, iis:2612.00643v2, 1 December 2026.\par
+[5] A. Canli, \href{https://github.com/arhancanli/quantavane-erdos-results/blob/6a4c61d4b873f9cccc66c903993d319d3d2c1250/160/witness/k7_N77.txt}{Seven-colour witness at 77}, revision \texttt{6a4c61d}.\par
+\endgroup
+
+\newpage
+\running{THE DELETION CRITERION}{2}
+\parttitle{How to find the minimum}
+Let $x=\max(t-1,n-t)$ and $y=\min(t-1,n-t)$. Read the following table from the top. A line works if some \emph{single} pair $(u,v)$ on it has $u\ge x$ and $v\ge y$. The first such line gives the minimum. If none works, at least seven colours are needed. For $n\le79$ seven then suffice.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}cp{.80\linewidth}@{}}
+\toprule
+Palette & Maximal pairs of side lengths\\
+\midrule
+0 & $(0,0)$\\
+1 & $(3,2)$\\
+2 & $(3,2)$\\
+3 & $(6,6)$, $(9,4)$, $(10,1)$, $(12,0)$\\
+4 & $(12,12)$, $(15,10)$, $(16,9)$, $(17,7)$, $(18,6)$, $(19,4)$, $(20,2)$, $(21,1)$, $(22,0)$\\
+5 & $(20,19)$, $(22,18)$, $(23,17)$, $(24,16)$, $(25,13)$, $(26,12)$, $(27,11)$, $(28,9)$, $(29,8)$, $(30,7)$, $(31,5)$, $(32,3)$, $(33,2)$, $(34,1)$, $(35,0)$\\
+6 & $(30,29)$, $(32,27)$, $(33,26)$, $(35,24)$, $(37,22)$, $(38,20)$, $(39,19)$, $(40,18)$, $(41,15)$, $(42,14)$, $(44,13)$, $(45,9)$, $(47,8)$, $(48,7)$, $(49,5)$, $(50,4)$, $(51,3)$, $(53,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For instance, on $[60]$ deleting 30 gives $(30,29)$ and six colours suffice. Deleting 29 gives $(31,28)$ and seven are necessary. The first pair in the last line falls short on the longer side, and the second on the shorter side. Here is a six-colouring with position 30 removed.
+\begin{center}
+\small\ttfamily 01210342314150542403102435251.554032301302420551410334245251
+\end{center}
+Giving the dot a new colour would fail on $(26,28,30,32)$, where the three old entries agree. This explains why leaving a gap and using a fresh colour are different problems.
+
+\parttitle{Proof of the criterion}
+Each pair comes with a verified word, with the longer side on the left. Shortening either end preserves every required row. Reverse the result if needed. For seven colours and $n\le79$, take the supplied word on $[79]\setminus\{t\}$ and cut off its entries after $n$. The program rebuilds and checks one witness for each of the 3,160 cases.
+
+To prove necessity, suppose a line fails. Process its pairs from left to right with a lower bound $a$ on $x$, initially zero. If $x>u$, replace $a$ by $u+1$ and continue. Otherwise $y>v$, so $u>v$ since $y\le x\le u$. Any candidate can therefore be cut down to
+\[
+           (\max\{a,v+1\},v+1).
+\]
+If we reach the end, we can cut down to $(a,0)$. These are all the exclusions required. For zero colours exclude $(1,0)$. For one or two exclude $(4,0)$ and $(3,3)$ by the rows $(1,2,3,4)$ and $(1,3,5,7)$.
+
+This leaves $4,9,16,19$ exclusions for three through six colours respectively. For the first 29 we directly enumerate each pair with its prescribed gap. Both programs return empty sets. The first pair in each corresponding table line provides a positive control with $26,6,2$ partitions up to renaming alone. For six colours we use the reductions on pages 3 and 4.
+
+\newpage
+\running{COMPUTER-ASSISTED PROOF}{3}
+\parttitle{Five fixed positions cover all gaps at length 59}
+Code the six ordinary colours by $0,\ldots,5$. A dot denotes the missing position. A partition identifies words that differ only by a permutation of the colours. A class also identifies a word with its reversal. We name colours in order of first appearance, skipping the dot, and choose the lexicographically smaller of the two normalised readings.
+
+Reverse if necessary so the gap has index $t\ge30$. The 30 possible indices are covered exactly once by
+\[
+ t=p+s,\qquad p\in\{30,36,42,48,54\},\quad 0\le s\le5.
+\]
+Restrict to the interval $[s+1,s+54]$. In its own coordinates the gap is at $p$. Conversely all solutions at length 59 can be reached from these five fixed-gap problems by adding five entries in total to the two ends. Removing any outside entry at an end preserves all remaining rows and the fixed interval. Thus growth is exhaustive and we can recover each word by adding all the entries on the left first, then those on the right. Testing both ends at every stage gives the same sets.
+
+\parttitle{Independent enumerations at length 54}
+For each $p$ discard the rows containing $p$. The first program enumerates the possible restrictions to an interval of eleven positions to its left. Start the interval at $11,15,18,21,22$ respectively. Try all previously used colours and at most one new name. Reject exactly the newly completed invalid rows. This gives 82\,101 partitions, keeping both orientations when distinct.
+
+Given such a restriction, whenever two positions of a row have the same colour $x$, the other two must avoid $x$ and differ from one another. We propagate these exclusions and record the pending inequalities. A row failing the requirement always violates one of these conditions. Conversely, in a completed assignment these checks suffice, since any row using at most two colours must contain an equal pair.
+
+A second program starts from the gap alone. It generates a row from endpoints $a,b$ with $3\mid(b-a)$, using $(2a+b)/3$ and $(a+2b)/3$ as the middle positions. If there are $r$ colours present and $u$ unassigned positions, at most $r+u$ colours can appear. Prune when $r+u<3$. When $r+u=3$, remove every present colour from the remaining domains in that row. This is exact at a leaf.
+
+Both algorithms branch on a smallest remaining domain and break ties independently of colour names. Names still unused are interchangeable, since propagation removes only colours already assigned. Trying a single representative of the unused names therefore preserves every partition. The two normalised outputs agree for each gap. For smaller palettes on page 2, both programs start at the gap alone.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}crrrrrrrr@{}}
+\toprule
+Gap in 54 & 54 & 55 & 56 & 57 & 58 & 59 & 60 & 61\\
+\midrule
+30 & 386,527 & 119,798 & 24,750 & 5,402 & 724 & 53 & 9 & 0\\
+36 & 184,777 & 51,346 & 11,345 & 2,515 & 391 & 40 & 3 & 0\\
+42 & 4,721 & 1,182 & 280 & 49 & 6 & 0 & 0 & 0\\
+48 & 149 & 42 & 23 & 0 & 0 & 0 & 0 & 0\\
+54 & 198 & 4 & 0 & 0 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each entry counts classes containing the specified initial interval in either orientation. The 93 classes at length 59 give ten at 60, with two counted on both lines. None extends to 61. Any longer word could be cut down to 61 while keeping the gap.
+
+\newpage
+\running{EXCLUSIONS AND SINGLETONS}{4}
+\parttitle{Completing the six-colour line}
+Of the 19 exclusions, eight have $x+y+1\ge59$. At 59 the gap indices attained are exactly 19 through 41. At 60 they are $23,25,27,28,30,31,33,34,36,38$. Together with the empty set at 61, these data prove all eight exclusions.
+
+For the other eleven, fixing an initial pair $(u,v)$ allows us to decide every case with $x\ge u$ and $y\ge v$ by cutting and extending as on page 3. Three of the previous computations apply. The other two use blocks of eleven starting at 19 and 20 respectively for the gaps at 46 and 50. The following table lists the maximal pairs reached within each region.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$n$ & $t$ & Initial pair & Maximal pairs\\
+\midrule
+54 & 42 & $(41,12)$ & $(41,15),(42,14),(44,13)$\\
+54 & 46 & $(45,8)$  & $(45,9),(47,8)$\\
+54 & 48 & $(47,6)$  & $(47,8),(48,7)$\\
+51 & 50 & $(49,1)$  & $(49,5),(50,4),(51,3),(53,1)$\\
+54 & 54 & $(53,0)$  & $(53,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The extra runs start with 622 and 31,419 partitions respectively. Each of the eleven pairs belongs to at least one of the five regions and lies below no maximal pair in that region. For example, $(52,2)$ belongs to the fourth region, but no pair reached there has both coordinates large enough. This completes the proof of Theorem 1.
+
+\parttitle{What changes when the gap receives its own colour?}
+A colouring with a singleton gives a word with a gap by erasing that one occurrence. To reverse this operation we must check each row through the gap. The other three entries must use at least two colours. None of the ten classes at length 60 passes. Any longer colouring with a singleton would restrict to one at 60. At length 59 the following five classes pass, with 6 as the singleton. This proves Theorem 2.
+
+\begin{center}
+\small\ttfamily
+01123244500242032564551323114021354405325233010212455040341\\
+01210034321251355400621003432125135540342100313214543552024\\
+01210034321251355400621003432125135540342100313214543552054\\
+01213304021251055433621330402125105543042133010214540552324\\
+01213304021251055433621330402125105543042133010214540552354
+\end{center}
+
+All $5\cdot2\cdot7=70$ one-step extensions fail, even allowing a second occurrence of 6. Every admissible word of length 60 uses all seven colours, since otherwise recolouring the first entry with an unused colour creates a singleton without damaging a row. Thus each colour occurs at least twice at length 60. A window of 59 inside such a word retains at least one occurrence of every colour. A singleton would give one of the five unextendible words, a contradiction. This proves the corollary.
+
+{\small\color{grey}The companion archive contains the data, both enumerators, the Lean statements and the checks. OpenAI Codex prepared the draft, code and proofs under human direction. External review is pending.}
+\end{document}
