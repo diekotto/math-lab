@@ -861,3 +861,25 @@ gtimeout -k 2 220 "$dir/f2" 5716879 8200 18200 0 17 0 0 2 5 > "$dir/libre"
 ```
 
 La primera columna es la semilla, la segunda el mínimo y la tercera la lista. Para los aciertos en 53 se cuentan las filas con cero en la segunda columna. Para las clases se agrupan las listas por `canon` de [seis.py](seis.py). En 79 se detiene el programa al encontrar una solución. [Decisión y recuentos](../journal.md#20-de-diciembre-de-2026--escoger-primero-una-fila).
+
+## Variantes de un fallo
+
+Desde la carpeta de la partida. El [archivo de 48](variantes79.txt) tiene SHA-256 `8d80f26f96604bf5218bec7d0421689de885ce53bd81154e902997c35f89b4e5`. El control rápido de listas, movimientos directos y extensiones tarda unos 3 s. Las otras órdenes son comprobaciones independientes y cada una tiene su propio límite de reloj. Node 24.17.0, Python 3.13, Clang con C++20.
+
+```bash
+../../.venv/bin/python experiments/vecinas.py
+dir=$(mktemp -d)
+gtimeout -k 2 460 ../../.venv/bin/python experiments/variantes.py cpp > "$dir/capas"
+gtimeout -k 2 1640 ../../.venv/bin/python experiments/variantes.py js > "$dir/listas"
+cmp "$dir/capas" "$dir/listas"
+shasum -a 256 "$dir/capas"
+```
+
+[El controlador](variantes.py) calcula los 889 inicios. En cada recorrido agotado imprime el inicio, la mayor distancia de Hamming y las seis cantidades de visitas. Después se listan los casos de un fallo y al final el total. La salida completa de 486 líneas tiene SHA-256 `3887be886e19bedcc72fbba9b43d4730360f269613313637f60f94d5027a7ff5`. Las listas de uno y dos fallos se usan para reconocer inicios ya cubiertos. Si una búsqueda se corta no se certifica el resto. El primer programa limita las capas en memoria a 1 500 000 listas. El segundo conserva hasta 2 200 000 por componente en modo `registro`.
+
+Para [las 40 formas adicionales](vecinas.py) se prueban las correcciones simultáneas. A a H tienen [su cálculo anterior](#recorridos-exactos). Se espera que ambos ejecutables agoten las 40, sin testigo. [Justificación y totales](../proofs/variantes.md).
+
+```bash
+gtimeout -k 2 1520 ../../.venv/bin/python experiments/vecinas.py distancia
+gtimeout -k 2 1520 ../../.venv/bin/python experiments/vecinas.py contrastar-distancia
+```

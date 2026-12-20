@@ -6,7 +6,7 @@
 
 **Partida en curso.** [Hipótesis y controles](hypotheses.md) · [Experimentos](experiments/README.md) · [Revisión de los certificados](review/2026-12-20-506.md)
 
-**El caso libre sigue abierto.** Ocho [listas de 79 con siete colores](proofs/un-fallo.md) aciertan 1000 de 1001 progresiones. Una solución tendría que cambiar al menos 18 posiciones de cada una. Si se parte de las cuatro variantes de 78 ya publicadas, cualquier inserción exige al menos 13 cambios de las cifras antiguas.
+**El caso libre sigue abierto.** Hay [48 formas de acertar 1000 de 1001 progresiones](proofs/variantes.md) en las componentes estudiadas. Representan las mismas [ocho filas fallidas salvo inversión](proofs/un-fallo.md). Una solución tendría que cambiar al menos 18 posiciones de cada una de las 48. Si se parte de las cuatro variantes de 78 ya publicadas, cualquier inserción exige al menos 13 cambios de las cifras antiguas.
 
 Cada uno de los 27 tramos de 53 de una solución de 79 [tendría que diferir en al menos cinco posiciones de cualquiera de los 4931 tramos del catálogo](proofs/tramos.md), incluso por inversión y renombrado. [Dos comprobaciones independientes](review/2026-12-20-tramos.md).
 

@@ -4,6 +4,7 @@ import { verificar } from './verificar.mjs'
 
 const inicio = process.argv[3] ?? casos.casi
 const limite = Number(process.argv[2])
+const registro = process.argv[4] === 'registro'
 const n = inicio.length
 const filas = Array.from({ length: n }, () => [])
 for (let d = 1; 3 * d < n; d++) {
@@ -21,7 +22,7 @@ const vistas = new Map([[inicio, inicial]])
 const histograma = Array(limite + 1).fill(0)
 let distancia = 0
 for (const [lista, fallos] of vistas) {
-  if (vistas.size > 1500000) throw Error('Componente sin agotar, más de 1500000 listas')
+  if (vistas.size > (registro ? 2200000 : 1500000)) throw Error('Componente sin agotar')
   if (fallos === 0) {
     assert.deepEqual(verificar(lista, n).fallos, [])
     console.log(lista)
@@ -54,4 +55,11 @@ for (const [lista, fallos] of vistas) {
   }
   distancia = Math.max(distancia, cambios)
 }
-console.log({ listas: vistas.size, histograma, distancia })
+if (registro) {
+  const una = [], dos = []
+  for (const [w, k] of vistas) {
+    if (k === 1) una.push(w)
+    if (k === 2) dos.push(w)
+  }
+  console.log(JSON.stringify({ una, dos, histograma, distancia }))
+} else console.log({ listas: vistas.size, histograma, distancia })

@@ -325,3 +325,13 @@ Para tres, cuatro y cinco colores partir respectivamente de los intervalos de 13
 ## Variantes al cambiar una posición
 
 **H59.** ¿Cuántas particiones con un solo fallo están en las componentes que ya tocamos? Partir de las [113 finalistas](experiments/finalistas.txt) con las 878 [con a lo sumo dos fallos](proofs/tramos.md#partir-de-listas-con-errores) y las ocho representantes A a H. Permitir a lo sumo cinco fallos en cada paso, comparar todos los histogramas y las clases halladas en dos recorridos, comprobar qué filas fallan y si las listas próximas exigen tantas correcciones como las ocho representantes. La equivalencia por renombrado e inversión y la igualdad de filas fallidas son condiciones distintas.
+
+**H59, nivel 1.** En los [435 recorridos](proofs/variantes.md) se encontraron 48 particiones salvo inversión y renombrado, todas a distancia al menos 18 de una solución. No se infiere que el catálogo incluya toda partición con un fallo.
+
+## Separar los fallos de cada progresión
+
+**H60.** En una progresión que usa menos de tres colores hay una terna monocroma o dos parejas disjuntas, cada una de un color. Distinguimos las cuatro ternas y las tres particiones en dos parejas. Identificar las ternas idénticas que aparecen en dos progresiones. ¿Cuántas de esas restricciones distintas hacen falta como mínimo para que no baste una paleta de siete? Buscar listas con conjuntos disjuntos de infracciones, incluidos fallos distintos en una misma fila. Comprobar el certificado contra las posiciones originales. Probar si penalizar solo la causa de cada fallo mejora la búsqueda directa. Sigue pendiente decidir el intervalo completo.
+
+## Cerrar a la vez los cambios y los desplazamientos
+
+**H61.** Probar las 32 856 listas de hasta tres fallos junto con las ocho representantes y las 113 finalistas. Conservar todas las listas alcanzables que no superen tres fallos, sea al cambiar una posición, sea al quitar una cifra por un extremo y añadir otra en el extremo opuesto. Visitar una sola vez cada clase por inversión y cambio de nombres. Comprobar si aparece una solución, un fallo en otra progresión o grupos de fallos que permitan reforzar la [garantía para 506](proofs/ternas.md). Si es pequeño, medir el efecto de admitir un cuarto fallo. Verificar los resultados usados en cualquier certificado sin confiar en el recorrido.

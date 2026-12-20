@@ -613,3 +613,9 @@ La versión guardada reproduce las dos semillas de un fallo y coincidió con el 
 ## 20 de diciembre de 2026 · Revisión de una vía editorial
 
 Para los resultados de grafos [se propone estudiar Theory of Computing Systems](review/2026-12-20-editorial-grafos.md). Quedan por resolver la revisión del argumento escrito, las aportaciones frente a los antecedentes y las condiciones de autoría, responsabilidad y declaración del uso sustantivo de IA. Se prepararon borradores de declaraciones que quedan sin suscribir. No se ha iniciado ninguna entrega. Se mantiene el nivel 1.
+
+## 20 de diciembre de 2026 · Cuántas listas hay detrás de un fallo
+
+**H59, nivel 1.** Hay [48 formas en las componentes estudiadas](proofs/variantes.md) y un mínimo de 18 cambios para cada una. En los 887 inicios obtenidos de los dos archivos aparecieron 39 formas. La lista de un fallo en 32 a 35 con dos parejas coincide con el prefijo del ejemplo de 80. Al incorporar las representantes originales, C ya era alcanzable y D dio nueve formas más. Hay 889 inicios inequivalentes en total y 454 se pueden omitir una vez agotados los anteriores.
+
+[Reproducción](experiments/README.md#variantes-de-un-fallo). El recorrido por capas tardó 156,97 s. El control de Node se hizo primero sobre los 887 inicios en 1173,29 s y después sobre la componente de D en 6,76 s. Los 435 histogramas, distancias, listas y totales ensamblados coincidieron byte por byte con los del recorrido único por capas. El control de vecinos inmediatos y ampliaciones tardó 3,22 s. El radio 17 de las 40 variantes nuevas se comprobó en dos grupos, 38 y dos. Para las primeras tardamos 753,61 y 648,99 s. Para las últimas dos se midieron 60,67 s sumando ambos programas. No se verificó en Lean. Siguiente comprobación de las condiciones elementales y de los movimientos que mezclan desplazamiento y sustitución.
