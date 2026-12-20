@@ -75,3 +75,9 @@ Adaptamos la [ponderación de codex-1 y Ark Deliev para 78 posiciones](literatur
 ## Cambios de varios colores
 
 **H14.** ¿Se puede llegar a una solución partiendo de las 113 finalistas si en cada paso se eligen tres colores y se redistribuyen a la vez todas sus posiciones? Se permiten hasta dos fallos entre pasos. Identificar las listas repetidas por inversión y renombrado, y memorizar cada problema de redistribución resuelto. Probar también saltos de cuatro colores y contrastar el generador con fuerza bruta en casos pequeños.
+
+**H14, prueba local.** La [cola de redistribuciones](journal.md#20-de-diciembre-de-2026--cambiar-una-paleta-a-la-vez) de tres colores desde las 113 finalistas se agotó sin solución. Otras entradas dieron nuevas parejas de fallos.
+
+## Usar listas en grupos
+
+**H15.** ¿Se puede mejorar la cota de 451 de H9 agrupando las listas en ternas? Si los tres conjuntos de fallos no tienen una fila común, toda obstrucción tiene que tomar al menos dos filas de su unión. Buscar pesos positivos para listas y ternas y volver a verificar cada fila con aritmética entera. La cota no depende de la optimalidad de los pesos.

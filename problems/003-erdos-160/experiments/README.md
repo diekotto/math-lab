@@ -339,3 +339,24 @@ wc -l "$dir/grandes"
 El [controlador](soportes.py) contrasta también con fuerza bruta en cinco casos pequeños y verifica que todo punto externo está bloqueado por una pareja elegida. Exige 44 y 118 conjuntos, respectivamente, y escribe los 59 representantes en orden lexicográfico. Cada línea fija 17 posiciones del color 6 y deja puntos en las demás casillas.
 
 Para reconstruir los testigos de ocho se compiló [independiente.cpp](independiente.cpp) y se pasó por separado cada línea al programa con argumento final 8. Para una sola línea se puede guardar en un archivo `caso` y ejecutar `"$dir/independiente" caso 8` una vez compilado el binario en ese directorio.
+
+## Redistribuir una paleta
+
+Desde `experiments/`. Se examinan todas las redistribuciones de tres colores, con hasta dos filas fallidas entre pasos. El tercer argumento limita las listas procesadas en la cola. Si se alcanza el tope con trabajo pendiente, el programa devuelve código 2. Si el primer número de una línea es cero, comprobar la lista con `verificar.mjs` y detener la búsqueda.
+
+```bash
+set -euo pipefail
+dir=$(mktemp -d)
+c++ -O3 -std=c++20 -Wall -Wextra paletas.cpp -o "$dir/mover"
+python3 -c 'from fases import entradas; print(*entradas(), sep="\n")' > "$dir/entradas"
+for fuente in finalistas.txt "$dir/entradas"; do
+  gtimeout -k 2 120 "$dir/mover" 3 2 6000 < "$fuente" > "$dir/salidas"
+  node revisar-paletas.mjs < "$dir/salidas"
+done
+```
+
+[El buscador](paletas.cpp) filtra las entradas por el límite de fallos. Guarda cada reparto una vez salvo inversión y renombrado. Para cada terna de etiquetas sustituye sus posiciones por puntos y normaliza los nombres restantes. Si esa plantilla se ha procesado antes se reutiliza el hecho de que todas sus salidas se han añadido ya a la cola. Se usan cadenas completas como claves, sin descartar por coincidencia de una huella.
+
+En una fila parcial hacen falta $3-v$ colores nuevos si los puntos fijos tienen $v$ colores. Si hay menos huecos, el fallo es inevitable. Si basta uno y hay al menos un hueco, la fila se cumple porque la paleta libre es disjunta. Quedan restricciones que exigen dos colores en dos o tres puntos, o tres colores en cuatro. Al quedar un solo hueco en una de ellas se carga a cada opción de ese punto el coste de la fila. Así se cuenta una sola vez. La suma de los costes mínimos por punto da una cota inferior. La elección del próximo hueco solo afecta al orden. Se prueba un único color nuevo por rama porque son intercambiables los nombres que aún no se han usado.
+
+El [recuento por extremos](revisar-paletas.mjs) examina cada salida y cuenta los conjuntos de fallos al incluir las inversiones. En las dos ejecuciones se obtienen respectivamente 1499 y 2973 repartos. El control de las salidas no acredita la exhaustividad del recorrido.

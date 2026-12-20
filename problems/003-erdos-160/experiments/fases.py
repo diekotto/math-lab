@@ -29,12 +29,16 @@ def generar(palabras, salto, margen):
     return sorted(plantillas)
 
 
-if __name__ == '__main__':
-    salto, margen = map(int, sys.argv[1:])
-    assert salto in (2, 3) and 0 <= margen <= 10
+def entradas():
     base = Path(__file__).parent
     palabras = (base/'finalistas.txt').read_text().splitlines()
     palabras += [r.split()[1] for r in (base/'incidencias.txt').read_text().splitlines()]
     palabras += [w for w in json.loads((base/'casos.json').read_text()).values() if len(w) == 79]
-    for plantilla in generar(palabras, salto, margen):
+    return palabras
+
+
+if __name__ == '__main__':
+    salto, margen = map(int, sys.argv[1:])
+    assert salto in (2, 3) and 0 <= margen <= 10
+    for plantilla in generar(entradas(), salto, margen):
         print(plantilla)
