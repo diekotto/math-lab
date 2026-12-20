@@ -12,7 +12,7 @@
 
 **Selecciones de filas.** [Cualquier selección de 502 de las 1001 progresiones](proofs/ternas.md) admite siete colores. Una obstrucción necesitaría al menos 503 filas distintas, utilizar las 79 posiciones y contener [dieciséis progresiones concretas](proofs/un-fallo.md). La lista puede depender de la selección. El [teorema conjunto en Lean](lean/Erdos160/Obstruccion.lean) recoge las tres condiciones.
 
-Desde esta carpeta, `bash paper/verify-subsets.sh` reproduce la [nota de subconjuntos](paper/subsets.tex) y sus [comprobaciones](paper/subsets.md) sin búsqueda. La [reproducción anterior](review/2026-12-20-ternas.md) corresponde a la cota de 470. Falta repetir el control completo de la versión de 502 y obtener revisión externa.
+Desde esta carpeta, `bash paper/verify-subsets.sh` reproduce la [nota de subconjuntos](paper/subsets.tex) y sus [comprobaciones](paper/subsets.md) sin búsqueda. La [reproducción limpia](review/2026-12-20-grupos.md#reproducción-del-paquete) de las tres conclusiones pasó ambos núcleos. Sigue pendiente la revisión externa.
 
 **Resultado parcial exacto.** Si leer la lista al revés equivale a renombrar los colores, la mayor longitud con siete colores es **74**, con 32 formas. Para longitudes impares el máximo es **71**, con tres formas. Las 35 quedan bloqueadas por ambos extremos. En 78 y 79 con esa condición hacen falta **ocho**. [Prueba en español](proofs/reflexion.md) · [Nota en inglés](paper/reflection.tex) · [Cómo reproducirla](paper/README.md).
 

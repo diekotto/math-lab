@@ -74,6 +74,7 @@ Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una famil
 - [x] 2026-12-20 · [Verificación de las dos paridades en limpio](review/2026-12-20-reflexion.md). Las dos comprobaciones de Lean aceptaron la prueba con las premisas de clasificación explícitas. Se reprodujeron ambas enumeraciones.
 - [x] 2026-12-20 · [Verificación limpia del resultado conjunto de 470](review/2026-12-20-ternas.md). Los dos núcleos aceptaron la exportación sin supuestos externos de búsqueda.
 - [x] 2026-12-20 · [Reproducción desde cero de la nota sobre círculos y bloques repetidos](review/2026-12-20-ciclos.md#reproducción-del-paquete). La clasificación y las extensiones dependen de dos cálculos externos.
+- [x] 2026-12-20 · [Reproducir el paquete de 502 desde una extracción limpia](review/2026-12-20-grupos.md#reproducción-del-paquete). Los dos núcleos aceptaron la exportación.
 - [ ] Revisar con una persona la nota y su interés para un registro. [Palomar](literature.md#entrega) requiere una comparación formal del enunciado, atribución, licencia, responsables humanos y repositorio público. Sin autorización de envío.
 - [ ] Para la aportación sobre reflexión, revisar la clasificación con una persona, resolver autoría, novedad y licencia, y decidir si interesa un depósito reproducible. Cualquier envío requiere autorización expresa.
 
