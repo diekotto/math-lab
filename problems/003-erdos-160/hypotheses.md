@@ -391,3 +391,13 @@ Para tres, cuatro y cinco colores partir respectivamente de los intervalos de 13
 **H71.** ¿En qué longitud se vuelven imposibles las posiciones solitarias estudiadas en H36 y H39, aunque se permita repetir el color fuera del tramo? Volver a poner el séptimo color en los siete catálogos con un hueco ya enumerados, descartar las listas que rompen una fila al hacerlo y calcular el máximo prolongando en ambos sentidos con los siete colores. Ensayar una cobertura más corta de ventanas con dos apariciones. Distinguir las posiciones demostradas de las que quedan entre las plantillas.
 
 **H65, nivel 1.** Se probaron las cinco exclusiones en [dos enumeraciones](review/2026-12-20-dos-marcas.md#los-cinco-recortes-adicionales-para-73). [Tres apariciones en cada tramo de 73](proofs/dos-marcas.md#de-79-a-73) es consecuencia de estas y de las cuatro iniciales. Falta saber la menor longitud que lo exige.
+
+## El tramo crítico de seis colores dentro de una lista de siete
+
+**H72.** ¿Cuál es la longitud máxima de una lista válida de siete colores que contenga en alguna parte un tramo de 53 donde algún color aparezca a lo sumo una vez? Con cero usos, H28 da máximo 58. Con un uso, H33 da 65 para una posición concreta. H71 trata varios recortes y deja algunas posiciones sin estudiar. Cubrir todas las posiciones de la marca eligiéndola durante la búsqueda y orientándola hacia la segunda mitad. Comparar dos programas sobre los 82 101 bloques iniciales y ampliar por ambos lados sin restringir más la paleta. Contrastar las listas máximas, el primer nivel vacío y la correspondencia con el enunciado original.
+
+En la muestra de 128 bloques con comienzo en 13 se proyectan unos 4330 y 5660 segundos de CPU para las dos enumeraciones, sin extrapolar el resultado matemático. Se usarán seis procesos y un tope de 1700 segundos de reloj por ejecución. Se compararán las tablas tras normalizar los seis nombres ordinarios.
+
+**H68 y H69, nivel 1 experimental.** [Al completar tramos conservados](review/2026-12-20-recortes.md) se recuperan las 99 clases válidas de 53 desde entradas que solo contienen 48. En 79 se pasa de cuatro clases de un fallo a 24, todas conocidas. Aprovechar los estados intermedios mejora la cobertura en el ensayo emparejado, sin resolver 79.
+
+**H70, nivel 1.** Las 31 listas de 75 dan lugar a [68 clases adicionales y 418 tramos de 53](proofs/tramos.md#otras-68-clases-y-418-tramos). Se conserva la exclusión de las diferencias de hasta cuatro lugares para las 1209 clases en conjunto. La enumeración no pretende clasificar todas las listas válidas de 75.

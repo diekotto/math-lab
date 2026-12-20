@@ -1,5 +1,6 @@
 """Contraste por extremos del cierre de 75 al conservar tres colores de 53."""
 
+import sys
 from gzip import open as descomprimir
 from itertools import combinations
 from pathlib import Path
@@ -53,11 +54,15 @@ def bordes(n, izquierda):
         yield (0, j//3, 2*j//3, j) if izquierda else (n-1-j, n-1-2*j//3, n-1-j//3, n-1)
 
 
-def revisar():
+def revisar(recortes):
     with descomprimir(Path(__file__).with_name('tramos75.txt.gz'), 'rt') as f:
         palabras = f.read().split()
+    if recortes:
+        previas = set(map(clave, palabras))
+        palabras = Path(__file__).with_name('recortes75.txt').read_text().split()
+        assert previas.isdisjoint(map(clave, palabras))
     catalogo = set(map(clave, palabras))
-    assert len(palabras) == len(catalogo) == 1141
+    assert len(palabras) == len(catalogo) == (68 if recortes else 1141)
     for w in palabras:
         assert len(w) == 75 and set(w) == set('0123456')
         assert all(len({w[a], w[(2*a+b)//3], w[(a+2*b)//3], w[b]}) >= 3
@@ -73,7 +78,8 @@ def revisar():
     assert all(len(w) == 75 and set(w) == set('0123456') for w in unicas)
     assert set(map(clave, unicas)) == catalogo
     print(len(salida), 'salidas,', len(catalogo), 'particiones')
-    for n, esperado in enumerate([181, 17, 4, 0], 76):
+    cantidades = [0]*4 if recortes else [181, 17, 4, 0]
+    for n, esperado in enumerate(cantidades, 76):
         palabras = ampliar(palabras)
         print(n, len(palabras))
         if n == 79 and palabras:
@@ -82,6 +88,6 @@ def revisar():
 
 
 if __name__ == '__main__':
-    if not __debug__:
-        raise SystemExit('Ejecutar con aserciones habilitadas.')
-    revisar()
+    if not __debug__ or sys.argv[1:] not in ([], ['recortes']):
+        raise SystemExit('Ejecutar con aserciones. Se admite la opción recortes.')
+    revisar(len(sys.argv) == 2)

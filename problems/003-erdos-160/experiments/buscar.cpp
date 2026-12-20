@@ -610,6 +610,14 @@ struct Busqueda {
             int anterior=mejor;
 #endif
             extremos();
+#ifdef RESCATAR
+            if (fallos<=RESCATAR) {
+                char p[N+1];
+                for (int h=0; h<N; ++h) p[h]='0'+w[h];
+                p[N]='\n';
+                clog.write(p,N+1);
+            }
+#endif
 #ifdef DESLIZAR
             if (mejor<anterior) ultimo=t;
 #endif

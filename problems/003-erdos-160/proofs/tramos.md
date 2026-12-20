@@ -71,3 +71,11 @@ De las 878 listas, 839 carecen de tramo válido de 75. En las 32 856 hay 16 077 
 [Primera generación](../experiments/clases.py) por orden de aparición y cifras libres, [segunda](../experiments/contrastar-clases.py) por conjuntos de posiciones codificados como enteros y ordenados antes de renombrar. La reversión preserva exactamente los dos intervalos elegidos. Las dos enumeraciones aplican las podas justificadas en el [cierre en 75](#cierre-en-75). No hay extensiones. En el control de 78 ambas encuentran extensiones para cada uno de los dos tipos de ensayo.
 
 [Reproducción](../experiments/README.md#clases-de-listas-con-errores). El cálculo depende de estos programas y de la muestra indicada. No está certificado en Lean y no excluye que siete colores basten.
+
+## Otras 68 clases y 418 tramos
+
+A las primeras 1141 clases se añaden [68 disjuntas](../experiments/recortes75.txt), también cerradas en 75 al conservar tres colores de cualquier tramo de 53. Ninguna de las 68 se amplía a 76 por ninguno de sus extremos. Para la unión de los dos catálogos se obtiene el mismo resultado de cinco diferencias como mínimo al comparar con una solución de 79. Ahora se aplica a **5349 tramos de 53** procedentes de **1209 clases de 75**.
+
+La justificación es que cualquier plantilla de la unión parte de una sola lista de uno de los dos grupos. Las enumeraciones de ese grupo ya probaron todas las posibilidades de completar la plantilla, incluso si una de ellas hubiera coincidido con una lista del otro. El paso de 75 a 79 por los extremos es el mismo de arriba.
+
+Para reproducir el catálogo adicional, las semillas `4686866156755958981` y `3486998609965252829` dan listas con tres fallos en 79. Se toman sus 37 tramos válidos de 46 y se completan en 75 de todas las formas. Eso da 31 clases. La primera iteración por tres colores aporta 37 clases más. En la segunda no se añade ninguna. Se verifican por separado las 68 completas, su cierre, el uso de los siete colores en todos los tramos y la ausencia de prolongaciones. [Controles y recuentos](../review/2026-12-20-recortes.md#el-cierre-de-las-68) · [Comandos](../experiments/README.md#reconstruir-los-extremos).

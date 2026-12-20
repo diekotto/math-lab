@@ -983,3 +983,51 @@ gtimeout -k 2 1700 python3 dos-marcas.py desigualdades 73 "$tmp"
 gtimeout -k 2 1700 python3 dos-marcas.py auditar 73 "$tmp"
 gtimeout -k 2 35 python3 dos-marcas.py liberar 73 "$tmp"
 ```
+
+## Reconstruir los extremos
+
+[Recortes](recortes.cpp) recibe longitud final, número de colores, longitud que se conserva y tope de fallos. Lee listas de cifras, una por línea. Prueba cada tramo admisible en todas sus posiciones posibles y devuelve una lista por clase junto con su número de fallos. Al detectar una solución en 79 con siete colores la imprime y se detiene. [Cuentas, razones de las podas y límites](../review/2026-12-20-recortes.md).
+
+Para reproducir el control por fuerza bruta, las dos semillas que aportaron 31 clases de 75, el cierre hasta 68 y su contraste por otro método, ejecutar cada control por separado.
+
+```bash
+gtimeout -k 2 35 python3 recortes.py
+gtimeout -k 2 480 python3 recortes.py 75
+gtimeout -k 2 480 python3 contrastar-tramos.py recortes
+```
+
+Para el contraste con las semillas reservadas de [H66](#dos-familias-de-pasos-4-y-11), guardar la salida de referencia y la de aspiración en dos archivos por longitud. Las etiquetas 36, 40 y 46 son los tamaños de los tramos que se conservan.
+
+```bash
+tmp="$(mktemp -d)"
+for n in 53 79; do
+  for modo in referencia aspiracion; do
+    opciones=()
+    if [[ "$modo" = aspiracion ]]; then opciones=(-DASPIRACION); fi
+    c++ -std=c++20 -O3 -Wall -Wextra "-DCOBERTURA=$n" -DIMPULSO -DFOCO=5 "${opciones[@]}" buscar.cpp -o "$tmp/buscar"
+    if [[ "$n" = 53 ]]; then
+      gtimeout -k 2 60 "$tmp/buscar" 668274 6100 3200 0 17 0 0 2 5 > "$tmp/$n-$modo"
+    else
+      gtimeout -k 2 240 "$tmp/buscar" 668300 9100 18200 0 17 0 0 2 5 > "$tmp/$n-$modo"
+    fi
+  done
+  awk '{print $3}' "$tmp/$n-referencia" "$tmp/$n-aspiracion" > "$tmp/listas$n"
+done
+gtimeout -k 2 35 python3 recortes.py "$tmp/listas53" 36
+gtimeout -k 2 390 python3 recortes.py "$tmp/listas79" 40
+gtimeout -k 2 390 python3 recortes.py "$tmp/listas79" 46
+```
+
+Para guardar los estados intermedios que tienen a lo sumo cinco fallos, se activa `RESCATAR`. El registro sale por el canal de diagnóstico. El resultado habitual del buscador se mantiene en la salida estándar.
+
+```bash
+c++ -std=c++20 -O3 -Wall -Wextra -DCOBERTURA=79 -DIMPULSO -DFOCO=5 -DRESCATAR=5 buscar.cpp -o "$tmp/guardar"
+c++ -std=c++20 -O3 -Wall -Wextra recortes.cpp -o "$tmp/recortes"
+gtimeout -k 2 185 "$tmp/guardar" 691999 4500 17000 0 17 0 0 2 5 > "$tmp/final" 2> "$tmp/pasos"
+awk '{print $3}' "$tmp/final" > "$tmp/records"
+gtimeout -k 2 240 "$tmp/recortes" 79 7 49 1 < "$tmp/records"
+gtimeout -k 2 240 "$tmp/recortes" 79 7 49 1 < "$tmp/pasos"
+gtimeout -k 2 128 "$tmp/recortes" 75 7 46 0 < "$tmp/records"
+gtimeout -k 2 128 "$tmp/recortes" 75 7 46 0 < "$tmp/pasos"
+gtimeout -k 2 128 "$tmp/recortes" 75 7 46 0 < "$tmp/listas79"
+```

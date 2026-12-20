@@ -14,7 +14,7 @@
 
 [Cambios y desplazamientos](proofs/capas.md) también dieron 22 formas en que fallan dos progresiones por la misma terna de posiciones. [Controles de los recorridos](review/2026-12-20-capas.md).
 
-Cada uno de los 27 tramos de 53 de una solución de 79 [tendría que diferir en al menos cinco posiciones de cualquiera de los 4931 tramos del catálogo](proofs/tramos.md), incluso por inversión y renombrado. [Dos comprobaciones independientes](review/2026-12-20-tramos.md).
+Cada uno de los 27 tramos de 53 de una solución de 79 [tendría que diferir en al menos cinco posiciones de cualquiera de los 5349 tramos del catálogo](proofs/tramos.md#otras-68-clases-y-418-tramos), incluso por inversión y renombrado. [Primer grupo](review/2026-12-20-tramos.md) · [Segundo grupo](review/2026-12-20-recortes.md#el-cierre-de-las-68).
 
 **Prueba a mano.** [Estas dos tablas de 21 progresiones](proofs/siete.md) fuerzan nueve colores entre 71 y 79 con veinte marcas y entre 63 y 79 con veintidós. Cada patrón admite ocho si se libera una sola marca. [Lean](lean/Erdos160/Siete.lean) comprueba todo el enunciado sin hipótesis de búsqueda. [Nota](paper/seven.tex) · [Guía](paper/seven.md) · [Revisión](review/2026-12-20-siete.md).
 
@@ -30,7 +30,7 @@ Cada uno de los 27 tramos de 53 de una solución de 79 [tendría que diferir en 
 
 **Selecciones de filas.** [Cualquier selección de 518 de las 1001 progresiones](proofs/ternas.md) admite siete colores. Una obstrucción necesitaría al menos 519 filas distintas, utilizar las 79 posiciones y contener [veinte progresiones concretas](proofs/un-fallo.md). La lista puede depender de la selección. El [teorema conjunto en Lean](lean/Erdos160/Obstruccion.lean) recoge las tres condiciones.
 
-Desde esta carpeta, `bash paper/verify-subsets.sh` reproduce la [nota de subconjuntos](paper/subsets.tex) y sus [comprobaciones](paper/subsets.md) sin búsqueda. [Lean ya comprueba la prueba de 518](review/2026-12-20-518.md#prueba-formal). Sigue pendiente la revisión externa.
+Desde esta carpeta, `bash paper/verify-subsets.sh` reproduce la [nota de subconjuntos](paper/subsets.tex) y sus [comprobaciones](paper/subsets.md) sin búsqueda. [La reproducción en limpio](review/2026-12-20-518.md#reproducción-del-paquete) pasó los dos verificadores de la prueba de 518. Sigue pendiente la revisión externa.
 
 **Resultado parcial exacto.** Si leer la lista al revés equivale a renombrar los colores, la mayor longitud con siete colores es **74**, con 32 formas. Para longitudes impares el máximo es **71**, con tres formas. Las 35 quedan bloqueadas por ambos extremos. En 78 y 79 con esa condición hacen falta **ocho**. [Prueba en español](proofs/reflexion.md) · [Nota en inglés](paper/reflection.tex) · [Cómo reproducirla](paper/README.md).
 

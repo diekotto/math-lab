@@ -669,3 +669,13 @@ Hemos actualizado la [nota](paper/subsets.tex) y sus [instrucciones](paper/subse
 **H65, nivel 1.** [Los nueve recortes](proofs/dos-marcas.md#de-79-a-73) fuerzan tres apariciones por color en cada tramo de 73. [Dos recorridos independientes](review/2026-12-20-dos-marcas.md#los-cinco-recortes-adicionales-para-73) cubren también los cinco casos nuevos. Lean verifica la deducción con los recuentos como premisas. Hay listas válidas de longitud 78, así que el resultado tiene contenido aunque no se alcance 79. Se desconoce la longitud mínima con esta propiedad.
 
 En el caso libre sigue el [contraste de los desplazamientos](hypotheses.md#recuperar-desplazamientos-de-varios-lugares). Se estudia también si dentro de listas largas puede aparecer un tramo menor con una única aparición de un color.
+
+## 20 de diciembre de 2026 · Cambiar ambos extremos de una vez
+
+**H68 a H70, nivel 1.** Se completaron los tramos admisibles de las semillas reservadas de H66 y de otros 4500 recorridos. Al admitir también los estados intermedios, de 14 213 779 tramos admisibles hubo que explorar 407 561 distintos. [Comparación completa y controles](review/2026-12-20-recortes.md). Se alcanzó el catálogo de 53 en el control pequeño. En 79 el mínimo observado sigue en un fallo.
+
+En 75 dos semillas proporcionan 31 clases nuevas. Al conservar tres clases de colores de un tramo de 53 se alcanzaron [68 listas adicionales](proofs/tramos.md#otras-68-clases-y-418-tramos). Ninguna admite crecer a 76. Los dos métodos coinciden y la garantía de cinco diferencias se extiende a 5349 tramos. El siguiente experimento [estudia todos los tramos de 53 donde un color se usa una sola vez](hypotheses.md#el-tramo-crítico-de-seis-colores-dentro-de-una-lista-de-siete).
+
+## 20 de diciembre de 2026 · Reproducción de la garantía de 518
+
+**H67, nivel 1.** [Repetición desde el paquete](review/2026-12-20-518.md#reproducción-del-paquete) en 1570,31 s. Los dos verificadores del certificado y los dos del fichero de prueba aceptaron la deducción. La validación sigue siendo local. Continúa la comprobación de la frecuencia de los colores en tramos de 53.
