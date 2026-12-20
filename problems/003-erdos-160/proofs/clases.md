@@ -1,6 +1,6 @@
 # Cuántas veces puede aparecer un color en 79 posiciones
 
-**Pregunta.** Si un color aparece 17 veces, ¿se pueden completar las demás posiciones con seis colores más? El caso de [78 posiciones](../literature.md#clases-de-un-color) deja fuera, entre otros, el caso en que el mismo color ocupe ambos extremos de 79.
+**Resultado asistido por ordenador.** Si un color aparece 17 veces en una coloración válida de 79, se necesitan al menos ocho colores. Ocho bastan con cualquiera de las 118 distribuciones posibles de ese color. En una solución de siete colores, si existe, la clase más numerosa tendría entre 12 y 16 posiciones. El caso de [78 posiciones](../literature.md#clases-de-un-color) deja fuera, entre otros, el caso en que el mismo color ocupe ambos extremos de 79.
 
 ## La restricción sobre un único color
 
@@ -36,3 +36,11 @@ Para cada uno de los 59 representantes en 79 hay [una lista de ocho colores](../
 ```
 
 Cada lista se comprueba directamente contra las 1001 progresiones. Invertirla comprueba el conjunto reflejado. Así se alcanza 17 con ocho colores en cada caso. [Reproducción](../experiments/README.md#conjuntos-de-un-color).
+
+## Con siete colores
+
+En cada representante fijamos el nombre 6 en las 17 posiciones. En las otras 62 se permite cualquiera de los siete colores, incluido el 6. El nombre del color prescrito se puede elegir sin pérdida por renombrado. Permitir que vuelva a aparecer nunca descarta una solución. Basta probar 59 representantes porque invertir el intervalo preserva las 1001 progresiones como conjunto.
+
+[Los dos recorridos de plantillas](plantillas.md#segunda-enumeración-para-dos-colores-fijos) rechazan los 59 representantes. El primer programa, que propaga igualdades de colores dentro de cada fila, visitó 1 175 189 652 nodos. El segundo acota los colores distintos por los ya visibles más las casillas libres y recorre las opciones en el sentido opuesto. Ambos utilizan la intercambiabilidad de los seis nombres no asignados al inicio. En una rama solo se identifican nombres que aún no se han usado. Cada permutación de ellos preserva los colores fijados y las restricciones.
+
+Esto excluye toda clase de al menos 17 posiciones en una solución de siete colores, porque cualquier elección de 17 de ellas estaría en la clasificación anterior. Algún color ocupa por lo menos 12 puntos, ya que $7\cdot11=77<79$. No se afirma que exista una solución de siete colores, ni que pueda alcanzarse 16. Las dos clasificaciones y las comprobaciones de extensión quedan fuera de Lean.

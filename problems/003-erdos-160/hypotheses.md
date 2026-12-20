@@ -72,6 +72,8 @@ Adaptamos la [ponderación de codex-1 y Ark Deliev para 78 posiciones](literatur
 
 **H13, clasificación.** Los [118 conjuntos](proofs/clases.md) se realizan todos con ocho colores. Ninguno admite un punto adicional del mismo color.
 
+**H13 refutada.** Los [dos programas de extensión](proofs/clases.md#con-siete-colores) descartan las 118 clases con siete colores. En el caso libre sigue abierta H1.
+
 ## Cambios de varios colores
 
 **H14.** ¿Se puede llegar a una solución partiendo de las 113 finalistas si en cada paso se eligen tres colores y se redistribuyen a la vez todas sus posiciones? Se permiten hasta dos fallos entre pasos. Identificar las listas repetidas por inversión y renombrado, y memorizar cada problema de redistribución resuelto. Probar también saltos de cuatro colores y contrastar el generador con fuerza bruta en casos pequeños.

@@ -375,3 +375,16 @@ Deben dar demanda 470 246 302 y carga máxima 1 000 000. [Argumento](../proofs/t
 **Procedencia.** Se añadió la colección de redistribuciones a los ensayos de ponderación. Se conservaron conjuntos de fallos de hasta cuatro filas y se eliminaron los que contenían otro completo. Se buscaron tres conjuntos que se cortasen dos a dos sin intersección común. Cada par debía compartir un testigo distinto, lo que permite enumerar triángulos entre filas y elegir después los conjuntos que contienen sus lados. El generador favoreció grupos cuya unión sumaba menos de dos a precios duales de la ronda anterior. No se afirma que se usaran todos.
 
 En la [ponderación](ponderar.py) original cada columna aportaba dos unidades de demanda por unidad de peso al contar ambas orientaciones. En el ensayo nuevo una terna aporta cuatro y su columna se forma sobre la unión de sus fallos. Se usó programación lineal en SciPy con `highs-ds`, se multiplicaron los pesos positivos por un millón y se redondearon hacia abajo. La prueba utiliza únicamente el archivo final y las cuentas enteras. Para volver a comprobar el teorema no hace falta reproducir la selección heurística ni confiar en la optimalidad del programa lineal.
+
+## Extensiones de las clases de 17
+
+Usar el archivo de 59 representantes de [la clasificación](#conjuntos-de-un-color). Ejecutar cada buscador por separado. Ambos deben indicar 59 plantillas sin solución. Una interrupción deja pendiente esa comprobación.
+
+```bash
+c++ -O3 -std=c++20 experiments/independiente.cpp -o "$dir/independiente"
+c++ -O3 -std=c++20 experiments/auditar.cpp -o "$dir/auditar"
+gtimeout -k 2 1380 "$dir/independiente" "$dir/grandes"
+gtimeout -k 2 1450 "$dir/auditar" < "$dir/grandes"
+```
+
+[Prueba de cobertura](../proofs/clases.md#con-siete-colores). Ambos permiten también el color 6 fuera de sus 17 posiciones declaradas. Con 8 como último argumento, los dos devolvieron una solución válida con la primera plantilla.
