@@ -320,3 +320,22 @@ done
 ```
 
 Como control positivo se puede tomar la palabra `7` seguida de la lista publicada de 78, conservar solo los índices de uno de los conjuntos y pasar 8 como último argumento a ambos programas. Se debe obtener una palabra válida con ocho colores. Con el `7` al final y fijando todos los impares, la fila $(7,31,55,79)$ ya impide completar la plantilla.
+
+## Conjuntos de un color
+
+Desde la carpeta del problema. El primer paso calcula las dos [clasificaciones](../proofs/clases.md), las compara y comprueba los 59 testigos de ocho colores. No necesita resolver de nuevo sus extensiones. Los comandos presuponen Python 3.9 o posterior y C++20 con enteros sin signo de 128 bits.
+
+```bash
+set -euo pipefail
+dir=$(mktemp -d)
+for programa in soportes contrastar-soportes; do
+  c++ -std=c++20 -Wall -Wextra -O3 "experiments/$programa.cpp" -o "$dir/$programa"
+done
+gtimeout -k 2 300 python3 experiments/soportes.py "$dir/soportes" "$dir/contrastar-soportes" \
+  experiments/soportes8.txt > "$dir/grandes"
+wc -l "$dir/grandes"
+```
+
+El [controlador](soportes.py) contrasta también con fuerza bruta en cinco casos pequeños y verifica que todo punto externo está bloqueado por una pareja elegida. Exige 44 y 118 conjuntos, respectivamente, y escribe los 59 representantes en orden lexicográfico. Cada línea fija 17 posiciones del color 6 y deja puntos en las demás casillas.
+
+Para reconstruir los testigos de ocho se compiló [independiente.cpp](independiente.cpp) y se pasó por separado cada línea al programa con argumento final 8. Para una sola línea se puede guardar en un archivo `caso` y ejecutar `"$dir/independiente" caso 8` una vez compilado el binario en ese directorio.

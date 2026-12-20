@@ -69,3 +69,9 @@ Adaptamos la [ponderación de codex-1 y Ark Deliev para 78 posiciones](literatur
 ## Colores frecuentes
 
 **H13.** ¿Puede haber una solución en la que algún color ocupe al menos 17 posiciones? Una clase solo puede tocar cada fila en dos puntos. Hay que clasificar los conjuntos de 17 que cumplan esa condición e intentar completar los demás puntos. El [resultado previo para 78](literature.md#clases-de-un-color) deja en particular la posibilidad de una clase de 17 con ambos extremos del intervalo de 79. Se comprobará primero el recuento en 78. Si no existen soluciones, distinguir la cota puramente combinatoria sobre una clase de la cota al exigir siete colores.
+
+**H13, clasificación.** Los [118 conjuntos](proofs/clases.md) se realizan todos con ocho colores. Ninguno admite un punto adicional del mismo color.
+
+## Cambios de varios colores
+
+**H14.** ¿Se puede llegar a una solución partiendo de las 113 finalistas si en cada paso se eligen tres colores y se redistribuyen a la vez todas sus posiciones? Se permiten hasta dos fallos entre pasos. Identificar las listas repetidas por inversión y renombrado, y memorizar cada problema de redistribución resuelto. Probar también saltos de cuatro colores y contrastar el generador con fuerza bruta en casos pequeños.

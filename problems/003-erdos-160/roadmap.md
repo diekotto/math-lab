@@ -50,7 +50,8 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Excluir las simetrías afines no triviales en 79 con siete colores](proofs/afines.md). Ambos programas coinciden en los 25 controles pequeños y las 280 instancias grandes.
 - [x] 2026-12-20 · [Conservar tres filas incidentes cualesquiera en 73 posiciones](proofs/incidencias.md#conservar-tres-filas-incidentes). Queda una fila sin garantía en cada una de las otras seis posiciones.
 - [x] 2026-12-20 · [Excluir cinco coincidencias por lista en 445 entradas](proofs/plantillas.md#conservar-un-residuo) mediante dos enumeradores.
-- [ ] **Siguiente jugada** · [Buscar un color que aparezca 17 veces](hypotheses.md#colores-frecuentes). Reproducir el recuento en 78 y contrastar el caso de 79, sin presuponer la posición de los extremos. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-20 · [Clasificar los 118 conjuntos admisibles de 17 posiciones del mismo color](proofs/clases.md). Con ocho colores se pueden realizar todos.
+- [ ] **Siguiente jugada** · [Intentar completar los 59 representantes con siete colores](hypotheses.md#colores-frecuentes). Contrastar el resultado con una segunda búsqueda. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.
 
