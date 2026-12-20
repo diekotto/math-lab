@@ -20,6 +20,8 @@ Desde esta carpeta, `bash paper/verify.sh` reproduce la clasificación mediante 
 
 **Simetrías afines.** El mínimo en 79 sigue siendo ocho si se exige que **alguna** aplicación afín no trivial de las posiciones módulo 79 equivalga a renombrar los colores. La [prueba asistida por ordenador](proofs/afines.md) conserva las progresiones ordinarias. Se ha comprobado por separado, fuera de Lean y de las dos notas.
 
+**Ventanas.** Las [20 ventanas consecutivas de 60](proofs/ventanas60.md) de cualquier solución de 79 serían todas distintas, incluso al invertir y renombrar. La misma conclusión vale para los intervalos de 75 a 78 con su número correspondiente de ventanas. En 74 ya puede fallar.
+
 **Frecuencia.** Si hay una solución de siete colores, [el color más frecuente aparece entre 12 y 16 veces](proofs/clases.md). Las 118 distribuciones admisibles de 17 posiciones de un color requieren exactamente ocho colores. Dos programas comprueban la clasificación y otros dos la imposibilidad de completar con siete.
 
 ## Cómo se juega

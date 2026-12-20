@@ -390,3 +390,9 @@ gtimeout -k 2 1450 "$dir/auditar" < "$dir/grandes"
 ```
 
 [Prueba de cobertura](../proofs/clases.md#con-siete-colores). Ambos permiten también el color 6 fuera de sus 17 posiciones declaradas. Con 8 como último argumento, los dos devolvieron una solución válida con la primera plantilla.
+
+## Ventanas de 60
+
+Desde la carpeta del problema ejecutar `gtimeout -k 2 335 node --single-threaded experiments/ventanas60.mjs`. Necesita Node 24, un compilador C++20 y espacio temporal para los binarios. Los dos programas de reflexión se llaman por separado para cada par de longitud y número de intercambios. Se comparan conjuntos completos, tras normalizar cada partición. No se guardan las listas generadas.
+
+El [controlador](ventanas60.mjs) reproduce el máximo de 22 con cuatro colores y comprueba las ventanas de las tres listas conocidas de 76 a 78. El [recorrido directo](desplazamientos.cpp) imprime un testigo por tipo de permutación que admita alguno. Solo hay una salida positiva en los 285 casos. Para la inversión se verifican cada fila y la simetría de cada palabra del primer enumerador y se comprueba que usa los siete colores. Se recorre cada prolongación de cada representante, añadiendo primero por la derecha y luego por la izquierda. Los totales esperados figuran en la [prueba](../proofs/ventanas60.md).

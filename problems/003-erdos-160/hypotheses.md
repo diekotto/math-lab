@@ -89,3 +89,9 @@ Adaptamos la [ponderación de codex-1 y Ark Deliev para 78 posiciones](literatur
 ## Ventanas solapadas
 
 **H16.** Si se resolviera el intervalo de 79 con siete colores, ¿serían mutuamente inequivalentes las ocho ventanas consecutivas de longitud 72, incluso con inversión y cambio de nombres? La inversión relaciona este objetivo con [las clasificaciones bajo reflexión](proofs/reflexion.md). Para el mismo sentido, estudiar las órbitas de la permutación y contrastar el argumento con una enumeración de prefijos. Si funciona, rebajar la longitud sin presuponer simetría en los puntos de fuera.
+
+**H16 demostrada y reforzada, nivel 1.** [Las 20 ventanas de 60](proofs/ventanas60.md) de una solución de 79 serían todas distintas en ese sentido. Las de 72 se deducen por recorte.
+
+## Bloques consecutivos iguales
+
+**H17.** ¿Puede una lista válida de 79 tener dos copias contiguas idénticas de un bloque de 24 o más cifras? Comprobar la equivalencia entre validar dos copias y exigir todas las progresiones de paso no nulo en el grupo cíclico del tamaño del bloque. Si hay un ejemplo de tamaño entre 27 y 79, tres copias darían directamente una lista válida de 79 por recorte. Para excluirlo, clasificar los posibles conjuntos del color más frecuente y contrastar las extensiones con otra codificación.

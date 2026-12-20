@@ -96,3 +96,7 @@ Si una clase de 17 en 79 omite el 1 o el 79, queda entera en un intervalo de 78.
 ## Garantía por grupos
 
 El 20 de diciembre buscamos de nuevo `Erdős problem 160` combinado con `470`, `469`, `451`, `79 positions`, `seven colours`, `1001`, `hitting sets`, `subfamilies` y expresiones con `GitHub` y `arXiv`. El [antecedente de ponderación en 78](#quitar-posiciones) y la lista completa de 78 siguen siendo las referencias más próximas localizadas. El [argumento nuevo en esta partida](proofs/ternas.md) asigna una demanda de dos a una unión de tres conjuntos de fallos cuando su intersección es vacía. Esto es una desigualdad elemental de cobertura. No encontramos la misma cota para 79 y no reivindicamos prioridad ni novedad de la técnica.
+
+## Ventanas y periodos
+
+El 20 de diciembre buscamos `Erdős 160`, `79 positions`, `overlapping windows`, `reversal`, `periodic`, `cyclic`, `translation symmetry`, `69` y `23` en distintas combinaciones, incluida la revista Is It Solved. Los antecedentes localizados más cercanos son las [simetrías de todo el intervalo de 78](#acciones-afines-en-79) y la [búsqueda por inserción](https://isitsolved.com/journal/2612.00651/recolouring-the-77-site-construction-for-erdos-problem-160). No hallamos el mismo enunciado sobre las [ventanas de 60](proofs/ventanas60.md). Esto no excluye resultados anteriores sobre palabras o coloraciones de grupos con otra terminología.
