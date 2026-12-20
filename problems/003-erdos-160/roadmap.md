@@ -48,7 +48,8 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Ensayar otros extremos para 4, 8 y 9](journal.md#20-de-diciembre-de-2026--la-terna-común). La pregunta de las seis posiciones sigue abierta.
 - [x] 2026-12-20 · [Clasificar las 32 particiones de 74 bajo reflexión, probar el máximo absoluto con simetría y distinguir las cuatro ventanas de 76](proofs/reflexion.md#longitud-par).
 - [x] 2026-12-20 · [Excluir las simetrías afines no triviales en 79 con siete colores](proofs/afines.md). Ambos programas coinciden en los 25 controles pequeños y las 280 instancias grandes.
-- [ ] **Siguiente jugada** · Probar [H12](hypotheses.md#reutilizar-subprogresiones) y la variante de H10 con un octavo color que aparezca una sola vez. Comprobar cada reposición y detenerse ante una solución de H1. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-20 · [Conservar tres filas incidentes cualesquiera en 73 posiciones](proofs/incidencias.md#conservar-tres-filas-incidentes). Queda una fila sin garantía en cada una de las otras seis posiciones.
+- [ ] **Siguiente jugada** · Contrastar [H12](hypotheses.md#reutilizar-subprogresiones) con dos enumeradores. Probar también el octavo color único en los casos pendientes. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.
 
