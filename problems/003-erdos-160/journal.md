@@ -451,3 +451,28 @@ En 79, desde semilla 793801, se hicieron 12 100 arranques de 14 800 pasos, perio
 En [59 386 entradas](experiments/centros29.txt.gz) se generaron 24 110 716 plantillas. Tras quitar 537 805 duplicados se probaron 23 572 911 en 1 290 325 279 nodos y 568,84 s. Ninguna dio una lista de 79. El [control de 53](experiments/README.md#dos-cambios-en-el-centro-de-29) recuperó las 99 clases. El prototipo y el programa conservado dieron exactamente la misma huella SHA-256 para el flujo de plantillas de 79, `d827780327cae7ae628b0d6e5349f048ac84b53588e280532efab2513b74affe`.
 
 La búsqueda de 79 usó un único propagador. Es un resultado experimental limitado a esos centros. La colección de origen incluye búsquedas dirigidas desde controles anteriores. La recuperación de patrones de 76 a 78 con esa misma colección no da una estimación imparcial de la probabilidad de encontrar una solución. La siguiente prueba cambia la reponderación de fallos para buscar centros distintos.
+
+## 20 de diciembre de 2026 · Fallos persistentes
+
+**H41.** Se añadió una variante que [incrementa el peso de los fallos al quedarse sin una mejora ni empate](experiments/README.md#reforzar-las-filas-cuando-no-queda-un-cambio-bueno). La prueba de 53 partió de la semilla 411907, 1200 arranques de 2800 pasos por configuración, con y sin desempate por parejas. Elegir solo una fila fallida al azar empeoró la media sin desempate desde 2,96 hasta 4,52 fallos. La reponderación en los atascos, con enfriamiento cada 17 pasos, dio 2,60. Se descartó la elección de una única fila. Una comparación adicional con semilla 1155041 ensayó periodos 5, 9, 13, 17, 23, 31 y 43, con 1240 inicios de 2600 pasos.
+
+**Comprobación reservada de 53.** Cuatro semillas adicionales, 2600 arranques de 2800 pasos por semilla y variante. La penúltima columna suma el número de clases directas distintas dentro de cada semilla y la última suma las recuperables por sus centros de 21 con hasta dos fallos en la lista de origen. Se puede contar la misma clase en varias semillas. El máximo de cada columna de clases es 396.
+
+| Reponderación | Desempate por parejas | Tiempo del buscador en s | Aciertos directos | Clases directas | Por centros |
+|---|---|---:|---:|---:|---:|
+| Fija, periodo 47 | No | 10,65 | 72 | 55 | 359 |
+| En atasco, periodo 17 | No | 9,27 | 105 | 68 | 384 |
+| Fija, periodo 47 | Sí | 11,69 | 94 | 67 | 388 |
+| En atasco, periodo 17 | Sí | 9,74 | 104 | 70 | 393 |
+
+**76, nivel 1 para la construcción.** Con semilla 760041, 1900 inicios de 8800 pasos y sin el desempate secundario, la media bajó de 4,85 a 4,16 fallos. El recorrido de periodo 17 produjo la siguiente lista en el inicio individual 14767970566248983534.
+
+```text
+0123243516015133546625231644036005105212454654633262400150361315253120463621
+```
+
+El [control](experiments/cobertura.py) la comprueba por comienzos y pasos y por extremos, verifica que pasa las 925 filas y que no coincide con ninguna de las [180 clases anteriores](proofs/paridad76.md#dos-clases-más-al-desplazar-la-lista). No admite añadir un color por ninguno de sus extremos. El total local es al menos 181.
+
+**79, búsqueda experimental.** Con semilla 799417 y 5300 arranques de 12 600 pasos, el periodo fijo de 47 sin desempate dio una lista de dos fallos y media 7,01. El peso en atascos con periodo 17 dio cuatro de dos y media 5,91. Con el desempate se obtuvieron tres de dos y media 6,33. Ninguna llegó a un solo fallo en esta muestra. El cambio afecta al modo de reponderación y al periodo. La comparación no separa esas dos causas.
+
+**Control de implementación.** En el prototipo se guardaban los fallos en un vector y se acumulaban costes en ocho bits. El nuevo tope de cuatro por fila no garantiza que el coste combinado quepa siempre en ocho bits para 79. Se pasó a nueve en el modo nuevo y a conjuntos de bits para las filas. Las cuentas finales se habían comprobado también de forma directa. La versión conservada reprodujo literalmente 160 inicios de 9050 pasos por longitud 53, 76 y 79 y por tipo de desempate con semilla 17201147. Se contrastaron además en 79 las variantes con desplazamiento contra la validación directa. Se usaron los sanitizadores de direcciones y comportamiento indefinido en 92 inicios adicionales con cinco configuraciones, incluidas las versiones habituales.

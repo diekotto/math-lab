@@ -88,6 +88,15 @@ def desplazar(carpeta, exacto, previas):
     assert all(len(u) == 76 and not fallos(u) for u in grupo) and not ampliar(grupo, 7)
     print(centro, 'dos clases más en 76 sin ampliación directa a 77')
     print(*sorted(grupo), sep='\n')
+    return grupo | previas
+
+
+def impulso(carpeta, previas):
+    exe = compilar(carpeta, 'buscar', '-DCOBERTURA=76', '-DIMPULSO')
+    _, b, w = ejecutar(exe, '14767970566248983534', '1', '8800', '0', '17', '0', '0', '2', '5').split()
+    assert len(w) == 76 and set(w) == set('0123456') and b == '0'
+    assert valida(w) and not fallos(w) and canon(w) not in previas and not ampliar({w}, 7)
+    print(canon(w), 'clase adicional en 76')
 
 
 if __name__ == '__main__':
@@ -102,4 +111,5 @@ if __name__ == '__main__':
         for semilla, valores in datos.items():
             assert medir(buscador, exacto, semilla, referencia) == valores
         previas = nuevas76(carpeta, exacto)
-        desplazar(carpeta, exacto, previas)
+        previas = desplazar(carpeta, exacto, previas)
+        impulso(carpeta, previas)

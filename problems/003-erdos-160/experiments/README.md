@@ -651,3 +651,21 @@ gtimeout -k 2 1320 bash -c 'set -euo pipefail
 El [generador](radio.cpp) libera cada una de las 406 parejas de posiciones del centro. Esto incluye cambiar una o ninguna porque se pueden reponer los colores anteriores. Las otras 50 posiciones del intervalo largo están libres. Se guardan tres bits por posición en un entero sin signo de 128 bits. El cero queda reservado al punto libre, los otros siete valores son los colores ya renombrados. No hay colisiones entre patrones canónicos diferentes. Se puede invertir el centro porque la posición en el intervalo de 79 es simétrica. Si falta algún nombre, el renombrado parcial se extiende a una permutación de toda la paleta.
 
 El control cambia la cuarta y la vigésima primera cifra del centro de 29 de cada clase de 53, sumando uno módulo seis. Así quedan 42 entradas alteradas. Ninguna reproduce un centro del catálogo, ni por inversión ni por renombrado. Las 14 561 plantillas obtenidas coinciden con la comparación directa en Python y recuperan las 99 clases en 14 916 nodos. El [diario](../journal.md#20-de-diciembre-de-2026--centros-de-29-con-dos-cambios) separa esta comprobación del alcance del ensayo de 79.
+
+## Reforzar las filas cuando no queda un cambio bueno
+
+Se compila el [buscador](buscar.cpp) con `-DIMPULSO`. Si el coste mínimo de los cambios permitidos por el recorrido es positivo, se incrementa en uno el recargo de cada fila incumplida, hasta tres. El movimiento de ese paso ya está elegido. Cada periodo se resta uno a todos los recargos positivos. El periodo por tanto mide la duración de la penalización. El control habitual repondera en instantes fijos.
+
+Se guardan dos conjuntos de filas, las que fallan y las de recargo positivo. Al cambiar una cifra se actualizan las pertenencias que cambian. Al ajustar un peso solo cambian las cuatro tablas de costes de las posiciones de su fila. Cada campo de color ocupa nueve bits, lo que evita arrastres aunque una fila llegue a pesar cuatro. Antes de empezar se verifica que cuatro veces el número de filas incidentes en cualquier posición cabe en ese campo. La solución se juzga siempre por el número real de fallos.
+
+Desde la carpeta del problema ejecutar las órdenes siguientes para el acierto en 76, su control independiente y el recorrido de prueba en 79.
+
+```bash
+c++ -std=c++20 -O3 -DCOBERTURA=76 -DIMPULSO experiments/buscar.cpp -o /tmp/erdos160-impulso76
+/tmp/erdos160-impulso76 14767970566248983534 1 8800 0 17 0 0 2 5
+gtimeout -k 2 80 python3 experiments/cobertura.py
+c++ -std=c++20 -O3 -DCOBERTURA=79 -DIMPULSO experiments/buscar.cpp -o /tmp/erdos160-impulso79
+gtimeout -k 2 120 /tmp/erdos160-impulso79 799417 5300 12600 0 17 0 0 2 5
+```
+
+Para el contraste con el método anterior se retira `-DIMPULSO` y se usa periodo 47. Para el segundo desempate se añade `-DPAREJAS`. La prueba reservada en 53 utiliza `-DCOBERTURA=53`, semillas 711953, 931347, 4195739 y 6731071, 2600 salidas de 2800 pasos y los mismos seis argumentos finales. [Resultados y limitaciones](../journal.md#20-de-diciembre-de-2026--fallos-persistentes).

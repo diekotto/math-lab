@@ -60,8 +60,15 @@ int azar(int n) {
     return (replica ? semilla : semilla >> 16) % n;
 }
 
-int coste(U v, int c) { return (v >> (8*c)) & 255; }
-U unidad(int c) { return U(1) << (8*c); }
+#ifdef IMPULSO
+constexpr int bits=9, pesoMaximo=3;
+#else
+constexpr int bits=8, pesoMaximo=2;
+#endif
+constexpr U mascara=(U(1)<<bits)-1;
+static_assert(bits*K<64);
+int coste(U v, int c) { return (v >> (bits*c)) & mascara; }
+U unidad(int c) { return U(1) << (bits*c); }
 int bit(int x) { return 1 << x; }
 
 void preparar() {
@@ -81,12 +88,11 @@ void preparar() {
             }
             filas.push_back(f);
         }
-    // Un byte por color. Cada posición interviene en menos de 85 filas.
-    for (auto &v : incide) assert(v.size()*3 < 256);
+    for (auto &v : incide) assert(v.size()*(1+pesoMaximo) <= mascara);
     for (int a=0; a<K; ++a) for (int b=0; b<K; ++b) for (int c=0; c<K; ++c)
         for (int x=0; x<K; ++x)
             if (popcount(unsigned(bit(a)|bit(b)|bit(c)|bit(x))) < 3)
-                tabla[a][b][c] |= U(1) << (8*x);
+                tabla[a][b][c] |= unidad(x);
     for (int a=0; a<K; ++a) for (int x=0; x<K; ++x)
         for (int b=0; b<K; ++b) for (int c=0; c<K; ++c)
             cambio[a][x][b][c] = tabla[x][b][c] - tabla[a][b][c];
@@ -97,6 +103,32 @@ struct Busqueda {
     U puntos[N]{}, extra[N]{}, parejas[N]{};
     int peso[total]{};
     string lista;
+
+#ifdef IMPULSO
+    using Marcas = array<U,(total+63)/64>;
+    Marcas rotas{}, cargadas{};
+
+    void ajustar(bool subir) {
+        const auto &conjunto=subir ? rotas : cargadas;
+        for (size_t p=0; p<conjunto.size(); ++p) {
+            for (U v=conjunto[p]; v; v&=v-1) {
+                int j=64*p+countr_zero(v);
+                if (subir && peso[j]==pesoMaximo) continue;
+                int delta=subir ? 1 : -1;
+                peso[j]+=delta;
+                assert(peso[j]>=0);
+                U marca=U(1)<<(j%64);
+                if (peso[j]) cargadas[p]|=marca;
+                else cargadas[p]&=~marca;
+                auto [a,b,c,d]=filas[j];
+                extra[a]+=tabla[w[b]][w[c]][w[d]]*delta;
+                extra[b]+=tabla[w[a]][w[c]][w[d]]*delta;
+                extra[c]+=tabla[w[a]][w[b]][w[d]]*delta;
+                extra[d]+=tabla[w[a]][w[b]][w[c]]*delta;
+            }
+        }
+    }
+#endif
 
     int recargo(int j) const { return replica ? int(peso[j]>0) : peso[j]; }
 
@@ -111,6 +143,12 @@ struct Busqueda {
         for (int j=0; j<int(filas.size()); ++j) {
             bool fallo = mala(filas[j]);
             suma += fallo;
+#ifdef IMPULSO
+            U marca=U(1)<<(j%64);
+            if (fallos) assert(bool(rotas[j/64]&marca)==fallo);
+            if (fallo) rotas[j/64]|=marca;
+            else rotas[j/64]&=~marca;
+#endif
             if (penalizar) {
                 if (replica && peso[j]==2) peso[j]=1;
                 else peso[j] = fallo ? 2 : max(basePeso[j], peso[j]-1);
@@ -143,6 +181,10 @@ struct Busqueda {
         auto &delta = cambio[a][x];
         for (auto [b,c,d,j] : incide[i]) {
             U db = delta[w[c]][w[d]], dc = delta[w[b]][w[d]], dd = delta[w[b]][w[c]];
+#ifdef IMPULSO
+            U r=tabla[w[b]][w[c]][w[d]];
+            if (coste(r,x)!=coste(r,a)) rotas[j/64]^=U(1)<<(j%64);
+#endif
             puntos[b] += db; puntos[c] += dc; puntos[d] += dd;
             if constexpr (contarPares) {
                 U cambioPar=unidad(x)-unidad(a);
@@ -290,6 +332,9 @@ struct Busqueda {
         }
         for (auto &v : tabu) fill_n(v,K,0);
         copy_n(basePeso,total,peso);
+#ifdef IMPULSO
+        cargadas.fill(0);
+#endif
         fallos=0;
         recalcular(false);
         extremos();
@@ -324,7 +369,11 @@ struct Busqueda {
                 ultimo=t;
             }
 #endif
+#ifdef IMPULSO
+            if (t%periodo == 0) ajustar(false);
+#else
             if (t%periodo == 0) recalcular(true);
+#endif
             if (t%8192 == 0) recalcular(false);
             int opciones[N*K], n=0, minimo=1000, desempate=0;
             for (int i=0; i<N; ++i) {
@@ -334,16 +383,16 @@ struct Busqueda {
                 U p = puntos[i] + extra[i];
                 int antes = coste(p,w[i]);
                 if (!global && antes == 0 && (i==j || !coste(puntos[j],w[j]))) continue;
-                // El bit alto de cada byte marca los costes que aún pueden empatar.
-                constexpr U altos=0x0080808080808080ULL & ((U(1)<<(8*K))-1), unos=altos>>7;
+                // El bit alto de cada campo marca los costes que aún pueden empatar.
+                constexpr U unos=((U(1)<<(bits*K))-1)/mascara, altos=unos<<(bits-1);
                 U candidatos=altos;
-                if (!simetria && antes+minimo < 127) {
+                if (!simetria && antes+minimo < int(mascara/2)) {
                     if (antes+minimo < 0) continue;
                     candidatos = ~((p|altos) - unos*(antes+minimo+1)) & ~p & altos;
                 }
-                candidatos &= ~(U(128) << (8*w[i]));
+                candidatos &= ~(unidad(w[i]) << (bits-1));
                 while (candidatos) {
-                    int c=countr_zero(candidatos)/8;
+                    int c=countr_zero(candidatos)/bits;
                     candidatos &= candidatos-1;
                     int delta = coste(p,c) - antes + (tabu[i][c] > t ? 500 : 0);
                     if (simetria && i!=j) delta += reflejado(i,j,c);
@@ -360,6 +409,9 @@ struct Busqueda {
                 }
             }
             assert(n);
+#ifdef IMPULSO
+            if (minimo>0) ajustar(true);
+#endif
             int m = opciones[azar(n)], i = m/K;
             tabu[i][w[i]] = t+plazo+azar(intervalo);
             cambiar(i,m%K);
@@ -384,6 +436,10 @@ struct Busqueda {
 };
 
 int main(int argc, char **argv) {
+#ifdef IMPULSO
+    static_assert(!replica);
+    assert(argc<=10);
+#endif
     if (contarPares && argc==11) {
         string precios=argv[--argc];
         assert(precios.size()==total && precios.find_first_not_of("012")==string::npos);

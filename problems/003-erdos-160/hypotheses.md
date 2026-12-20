@@ -229,3 +229,11 @@ Para tres, cuatro y cinco colores partir respectivamente de los intervalos de 13
 ## Dar prioridad a los fallos que se resisten
 
 **H41.** ¿Se recuperan más familias válidas si se incrementa el peso de las filas fallidas justo cuando deja de haber una mejora disponible? El método actual las repondera en instantes fijos. Medir también qué ocurre al elegir una fila pendiente al azar y permitir cambios solo en sus cuatro puntos. Comparar por tiempo y por número de cambios con el método anterior. Probar primero en 53 con seis colores, reconstruir los fallos directamente y reservar otras semillas para medir fuera del ensayo inicial. En 79 la señal que interesa es un testigo completo, o en su defecto nuevos centros válidos y nuevas filas aisladas.
+
+## Cuánto pueden ocupar dos colores juntos
+
+**H42.** ¿Se puede mejorar en 79 la cota trivial de 32 puntos entre dos de los siete colores? Por [la exclusión de 17](proofs/clases.md), para sumar al menos 31 basta poder fijar conjuntos disjuntos de tamaños 16 y 15 en dos colores. Cada conjunto debe tocar cada fila en dos puntos como máximo, y ninguna fila puede quedar cubierta por ambos. Comprobar primero qué parejas de suma 31 y 32 son posibles sin límite en la paleta. Reproducir el caso previo de 78 por dos recorridos, contar las parejas en 79 y tratar de completar con siete y ocho colores. Si se alcanza 32, comprobar aparte la posibilidad de 33.
+
+**H43.** En 78 hay una [cota publicada de 29 para dos de los siete colores](literature.md#clases-de-un-color). En 79 se deduce 30 por restricción a un extremo. Para alcanzar 30, las clases deben contener entre ambas los puntos 1 y 79. ¿Se descarta también esta igualdad? Los tamaños a estudiar serían 16 y 14, o bien 15 y 15. Medir si se puede incluir directamente todo el dominio para eliminar la dependencia del cálculo de 78. Interrumpir cualquier intento que llegue a su límite individual y distinguir una cobertura parcial del teorema buscado.
+
+**H41, evidencia experimental.** El [recorrido con recargos en los atascos](journal.md#20-de-diciembre-de-2026--fallos-persistentes) mejoró los aciertos y la recuperación de clases en el contraste con cuatro semillas de 53. En 76 permitió llegar a una clase que no aparecía en las 180 anteriores. En 79 la primera comparación se quedó a dos fallos.
