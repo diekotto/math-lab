@@ -423,3 +423,11 @@ Los prototipos se midieron con semilla 3117531 y muestras de 95 y 115 bloques de
 **H35 y H36, nivel 1.** Tras [el cotejo de las tres enumeraciones nuevas](review/2026-12-20-ausencias.md) en 956,33 y 1267,29 s, se recuperaron todos los casos sin fijar el hueco. En [59 posiciones](experiments/huecos59.txt) hay 93 clases, en 60 hay diez y en 61 ninguna. En 59 se pueden rellenar con un color exclusivo cinco de las 93. En 60 ninguna. Las cinco de 59 fallan en las 70 ampliaciones, aun permitiendo repetir el color. Por tanto, en toda lista de siete colores de longitud al menos 60 cada tramo de 59 necesita dos usos de cada color. La [deducción en Lean](lean/Erdos160/Ausencias.lean) explicita las hipótesis de cobertura.
 
 Al quitar un punto de 59, el mínimo es seis si se quita uno de los índices 19 a 41, y siete en los demás casos. Para 60 quedan diez índices con mínimo seis. De 61 a 79 el mínimo es siempre siete, para las 1330 parejas de longitud y hueco. Se va a reconstruir la frontera por número de colores para los tamaños anteriores. El caso libre de 79 sigue pendiente.
+
+## 20 de diciembre de 2026 · Todos los mínimos con un hueco hasta 79
+
+**H39, nivel 1.** ¿Cambia el mínimo al mover la posición retirada? Sí. Al retirar 30 de 60 se pueden usar seis colores y al retirar 29 hacen falta siete. La [tabla de pares](proofs/fronteras.md) permite obtener el mínimo de las 3160 instancias hasta 79. Se necesitan siete en 1494 de ellas. También se decide si bastan hasta seis colores para cualquier longitud.
+
+Se enumeraron los recortes de 54 con hueco en 46 y de 51 con hueco en 50. Los [dos programas](review/2026-12-20-fronteras.md) coincidieron en 622 y 31 419 particiones y en todas las ampliaciones. Las pruebas consecutivas duraron 383,57 y 667,99 s respectivamente por método. Se cotejaron las longitudes cortas de dos maneras, reconstruyendo la frontera y probando directamente sus 29 exclusiones. Lean comprueba todos los testigos, la deducción por recorte y la lista de 48 premisas externas para la parte negativa. JavaScript comprobó las 3160 listas directamente.
+
+**Siguiente comprobación.** Reproducir la nota desde una carpeta limpia. En el caso libre de 79 se están dejando dos cambios en un centro de 29 y las otras 50 posiciones sin fijar.

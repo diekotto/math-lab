@@ -28,9 +28,9 @@ def enumerar(carpeta, programa, n, k, t, hueco):
         exe = compilar(carpeta, programa, '-DENUMERAR', '-DGRADO', *opciones)
         patron = '.'*(t-1)+str(k)+'.'*(n-t)
         patrones = [patron]
-        if n in (53, 54):
+        if n in (53, 54) or (n, t) == (51, 50):
             bloques = {u for w in centros() for u in (w, normal(w[::-1]))}
-            i = {30: 10, 36: 14, 42: 17, 48: 20, 54: 21}[t]
+            i = {30: 10, 36: 14, 42: 17, 46: 18, 48: 20, 50: 19, 54: 21}[t]
             assert len(bloques) == 82101 and i+11 < t
             patrones = [patron[:i]+u+patron[i+11:] for u in sorted(bloques)]
         salida = ejecutar(exe, str(n), str(k+1), entrada='\n'.join(patrones)+'\n')

@@ -75,7 +75,8 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Excluir un único uso en 70 mediante un tramo de 53](proofs/marca.md). [Tres clases en 65](review/2026-12-20-marca.md).
 - [x] 2026-12-20 · [Determinar el mínimo en las 79 omisiones individuales](proofs/hueco.md). [Controles en las 675 omisiones de 71 a 79](review/2026-12-20-hueco.md).
 - [x] 2026-12-20 · [Determinar los máximos con un hueco o con un color solitario](proofs/ausencias.md). [Controles en las 93 clases de 59 y las diez de 60](review/2026-12-20-ausencias.md).
-- [ ] **Siguiente jugada** · [Determinar el mínimo para todas las omisiones individuales hasta 79](hypotheses.md#el-mínimo-al-quitar-un-punto-de-cualquier-intervalo-hasta-79). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-20 · [Determinar el mínimo para las 3160 omisiones individuales hasta 79](proofs/fronteras.md). [Revisión de las 48 exclusiones](review/2026-12-20-fronteras.md).
+- [ ] **Siguiente jugada** · [Permitir dos cambios en un centro y dejar libre el exterior de 79](hypotheses.md#permitir-errores-dentro-de-un-centro). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 - [ ] [Buscar el máximo con un color solitario sin fijar su posición](hypotheses.md#longitud-máxima-si-algún-color-se-usa-una-sola-vez).
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.

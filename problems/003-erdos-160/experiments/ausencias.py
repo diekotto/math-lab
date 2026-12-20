@@ -19,6 +19,17 @@ firmas = {
     48: '6cf58aae48aeda1cf4a3854313fb93d905d391b3779f7ae2c577027732d92d99',
     54: 'b98b23d3fd2e3cdb2f4c79ebe8df7e80f929b3cbf5361c231c0df1c783d5bef0',
 }
+maximos = {
+    42: {(41, 15), (42, 14), (44, 13)},
+    48: {(47, 8), (48, 7)},
+    54: {(53, 1)},
+}
+
+
+def frontera(grupos):
+    lados = {tuple(sorted((w.index('.'), len(w)-1-w.index('.')), reverse=True))
+             for grupo in grupos for w in grupo}
+    return {(x, y) for x, y in lados if not any(a >= x and b >= y for a, b in lados-{(x, y)})}
 
 
 def posiciones(n, m):
@@ -37,6 +48,8 @@ def recorte(programa, t, n=59, m=54, k=6):
     assert all(valida(w, ps) for w in inicial)
     sucesion = list(capas(inicial, paleta[:k]))
     assert set.union(*sucesion) == extremos(inicial, paleta[:k])
+    if n == 59 and t in maximos:
+        assert frontera(sucesion) == maximos[t]
     print(t, list(map(len, sucesion)), flush=True)
     return sucesion[n-m] if len(sucesion) > n-m else set()
 

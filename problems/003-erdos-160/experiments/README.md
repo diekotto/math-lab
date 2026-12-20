@@ -596,3 +596,21 @@ gtimeout -k 2 1730 python3 experiments/ausencias.py auditar
 ```
 
 [Reducción y resultados](../proofs/ausencias.md) · [Controles y alcance](../review/2026-12-20-ausencias.md) · [Verificación de las implicaciones en Lean](../paper/verify-holes.sh).
+
+## Tabla de mínimos para cada omisión
+
+Desde la carpeta del problema ejecutar los controles sobre la [tabla en Lean](../lean/Erdos160/Fronteras.lean).
+
+```bash
+python3 experiments/fronteras.py
+node --single-threaded experiments/fronteras.mjs
+```
+
+[Python](fronteras.py) verifica los testigos, la cobertura de los pares posibles y descartados y el reparto de las 19 exclusiones de seis colores. [JavaScript](fronteras.mjs) reconstruye y comprueba por extremos las 3160 coloraciones para hasta 79 posiciones. Las exclusiones nuevas se reproducen con los dos comandos siguientes, uno por ejecución. Se necesitan también las dos enumeraciones de [huecos libres](#hueco-libre-y-color-solitario) para los recortes compartidos.
+
+```bash
+gtimeout -k 2 900 python3 experiments/fronteras.py desigualdades
+gtimeout -k 2 900 python3 experiments/fronteras.py auditar
+```
+
+En cada recorrido se comprueban tres casos positivos y 29 negativos con tres, cuatro y cinco colores. A continuación se resuelven dos casos con seis colores, cada uno en un trabajador independiente. [Prueba](../proofs/fronteras.md) · [Auditoría](../review/2026-12-20-fronteras.md).

@@ -217,3 +217,9 @@ Para seis colores, a partir de longitud 59 sirven las [listas con hueco libre](p
 Para tres, cuatro y cinco colores partir respectivamente de los intervalos de 13, 23 y 36 con un hueco. Estudiar todas las posiciones de la mitad derecha, incluida la central. Los intervalos más cortos se obtienen por restricción de las [construcciones completas](proofs/seis.md). Cero colores basta para el conjunto vacío. Uno o dos colores sirven exactamente en ausencia de progresiones. Siete bastan en cualquier caso de hasta 79 por la [prueba de las omisiones](proofs/omisiones.md).
 
 **H35 y H36, nivel 1.** [Con hueco se llega a 60 y con marca a 59](proofs/ausencias.md). Ninguna de las cinco listas solitarias de 59 se puede ampliar, incluso permitiendo repetir la marca. Se descarta así un único uso en cualquier tramo de 59 de una lista mayor. [Revisión y alcance de Lean](review/2026-12-20-ausencias.md).
+
+## Permitir errores dentro de un centro
+
+**H40.** ¿Se nos escapa una lista de 79 por haber exigido el patrón central exacto? En los recorridos con hasta cuatro fallos se repiten centros casi iguales. Medir a qué distancia central quedan los controles conocidos de 76 a 78 cuando se retiran los aciertos exactos. Reunir por inversión y renombrado los centros de longitud impar, permitir uno o dos cambios y resolver de nuevo todas las posiciones de fuera. Eliminar solo centros que ya incumplan una fila interna o que ya se hayan probado en esa posición con esa longitud y paleta. Probar primero en 53 con seis colores y con los 79 del caso libre. Detenerse ante una solución de 79.
+
+**H39 comprobada, nivel 1.** Los [pares máximos](proofs/fronteras.md) dan todos los mínimos. [Lean](lean/Erdos160/Fronteras.lean) comprueba las construcciones y la reducción a 48 exclusiones [verificadas por dos métodos](review/2026-12-20-fronteras.md).

@@ -30,8 +30,8 @@ theorem recortar {n k t p u s : Nat} {c : Nat → Nat}
 theorem vuelta : ∀ a ∈ List.range 6, ∀ b ∈ List.range 6, ∀ c ∈ List.range 6, ∀ d ∈ List.range 6,
     3 ≤ [a,b,c,d].eraseDups.length → 3 ≤ [d,c,b,a].eraseDups.length := by decide +kernel
 
-theorem invertir {n t : Nat} {c : Nat → Nat} (h : Admite n 6 t c) (ht : t ≤ n) :
-    Admite n 6 (n+1-t) (fun i => c (n+1-i)) := by
+theorem invertirHasta {n t k : Nat} {c : Nat → Nat} (hk : k ≤ 6) (h : Admite n k t c) (ht : t ≤ n) :
+    Admite n k (n+1-t) (fun i => c (n+1-i)) := by
   refine ⟨fun i a b ne => h.1 _ (by omega) (by omega) (by omega), ?_⟩
   intro i d hi hd hb h0 h1 h2 h3
   have r := h.2 (n+1-(i+3*d)) d (by omega) hd (by omega)
@@ -39,9 +39,13 @@ theorem invertir {n t : Nat} {c : Nat → Nat} (h : Admite n 6 t c) (ht : t ≤ 
   rw [show n+1-(i+3*d)+d = n+1-(i+2*d) by omega,
       show n+1-(i+3*d)+2*d = n+1-(i+d) by omega, show n+1-(i+3*d)+3*d = n+1-i by omega] at r
   have ok (j : Nat) (a : 1 ≤ j) (b : j ≤ n) (g : j ≠ n+1-t) :
-      c (n+1-j) ∈ List.range 6 := List.mem_range.mpr (h.1 _ (by omega) (by omega) (by omega))
+      c (n+1-j) ∈ List.range 6 :=
+    List.mem_range.mpr (Nat.lt_of_lt_of_le (h.1 _ (by omega) (by omega) (by omega)) hk)
   exact vuelta _ (ok _ (by omega) hb h3) _ (ok _ (by omega) (by omega) h2)
     _ (ok _ (by omega) (by omega) h1) _ (ok i hi (by omega) h0) r
+
+theorem invertir {n t : Nat} {c : Nat → Nat} (h : Admite n 6 t c) (ht : t ≤ n) :
+    Admite n 6 (n+1-t) (fun i => c (n+1-i)) := invertirHasta (by decide) h ht
 
 theorem lados {n t : Nat} {c : Nat → Nat} (hc : Exhaustiva datos)
     (h : Admite n 6 t c) (ht : 1 ≤ t) (ht' : t ≤ n) :
