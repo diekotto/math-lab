@@ -679,3 +679,9 @@ En 75 dos semillas proporcionan 31 clases nuevas. Al conservar tres clases de co
 ## 20 de diciembre de 2026 · Reproducción de la garantía de 518
 
 **H67, nivel 1.** [Repetición desde el paquete](review/2026-12-20-518.md#reproducción-del-paquete) en 1570,31 s. Los dos verificadores del certificado y los dos del fichero de prueba aceptaron la deducción. La validación sigue siendo local. Continúa la comprobación de la frecuencia de los colores en tramos de 53.
+
+## 20 de diciembre de 2026 · Reglas que pueden cubrir dos filas
+
+**H73, nivel 1.** Se supera la garantía anterior para [selecciones de hasta 2486 condiciones](proofs/causas.md). Hay 32 condiciones que una obstrucción tendría que incluir. De ahí se extraen, además de las veinte progresiones fijas, diez parejas disjuntas de las que habría que elegir una o ambas. [Lean verifica el recuento y la deducción](review/2026-12-20-2486.md#alcance-formal) sin premisas de búsqueda. Dos programas coinciden y rechazan las tres manipulaciones.
+
+Se deja [una nota](paper/conditions.md) para revisión. Sigue pendiente reproducir la prueba desde su paquete. La comprobación de las posiciones solitarias continúa por separado.

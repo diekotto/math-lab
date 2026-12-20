@@ -36,14 +36,18 @@ for (const linea of lineas) {
     suma += peso
   }
 }
-const compartidas = [...necesarias].filter(i => {
-  const [a,b,c,d] = pruebas[i]
-  return !d && b-a === c-b && a > b-a && c+(c-b) <= 79
-})
+const filas = []
+for (let h = 1; h <= 26; h++) {
+  for (let a = 1; a + 3*h <= 79; a++) filas.push([a,a+h,a+2*h,a+3*h])
+}
+const familias = [...necesarias].map(i => filas.filter(f => pruebas[i].every(x => f.includes(x))))
+const compartidas = familias.filter(f => f.length === 2)
 const dobles = [...necesarias].filter(i => pruebas[i].length === 4)
 const maxima = cargas.reduce((x, y) => x > y ? x : y)
 console.log(lineas.length, suma, maxima, (suma - 1n) / maxima, necesarias.size)
-assert(suma > 2468n * maxima)
-assert.equal(necesarias.size, 28)
+assert(suma > 2486n * maxima)
+assert.equal(necesarias.size, 32)
 assert.equal(compartidas.length, 10)
-assert.equal(dobles.length, 4)
+assert.equal(dobles.length, 6)
+assert.equal(new Set(familias.filter(f => f.length === 1).flat()).size, 20)
+assert.equal(new Set(familias.flat()).size, 40)

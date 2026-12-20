@@ -55,12 +55,16 @@ def comprobar(archivo):
         pesos.append(f'⟨{p}, {int(w)}, {ids[0]}, {ids[1]}⟩')
     limite = max(carga.values())
     print(len(lineas), suma, limite, (suma-1)//limite, len(fijas))
-    assert suma > 2468*limite and len(fijas) == 28
-    assert sum(isinstance(x, tuple) for x in fijas) == 4
-    repeticiones = Counter()
+    assert suma > 2486*limite and len(fijas) == 32
+    assert sum(isinstance(x, tuple) for x in fijas) == 6
+    familias = {x: set() for x in fijas}
     for f in filas:
-        repeticiones.update(set(conflictos(f, '0'*79)))
-    assert Counter(repeticiones[x] for x in fijas) == {1: 18, 2: 10}
+        for x in conflictos(f, '0'*79):
+            if x in familias:
+                familias[x].add(f)
+    assert Counter(map(len, familias.values())) == {1: 22, 2: 10}
+    assert len(set.union(*(s for s in familias.values() if len(s) == 1))) == 20
+    assert len(set.union(*familias.values())) == 40
     casos = [f'({regla(x)}, {int(fijas[x])})' for x in sorted(fijas, key=regla)]
     return tabla(pesos), tabla(casos)
 

@@ -10,7 +10,7 @@
 
 **Frecuencia mínima.** [Cada tramo de 73 tiene que usar cada color al menos tres veces](proofs/dos-marcas.md#de-79-a-73). [Dos programas](review/2026-12-20-dos-marcas.md#los-cinco-recortes-adicionales-para-73) comprueban nueve recortes que cubren las 990 parejas posibles tras aplicar la restricción de 59. [Lean](lean/Erdos160/DosMarcas.lean) deduce la conclusión con supuestos explícitos de cobertura.
 
-**Condiciones elementales.** Cada progresión se puede descomponer en siete condiciones. [Cualquier selección de 2468 de las 6266 distintas](proofs/causas.md) admite siete colores. Una obstrucción necesitaría al menos 2469 e incluiría 28 condiciones concretas. [Prueba en Lean](lean/Erdos160/Condiciones.lean) · [Verificadores](review/2026-12-20-causas.md).
+**Condiciones elementales.** Cada progresión se puede descomponer en siete condiciones. [Cualquier selección de 2486 de las 6266 distintas](proofs/causas.md) admite siete colores. Una obstrucción necesitaría al menos 2487 e incluiría 32 condiciones concretas. Si usamos filas completas, además de las veinte obligatorias hay que incluir al menos una fila de cada una de diez parejas disjuntas. [Prueba en Lean](lean/Erdos160/Universo.lean) · [Verificadores](review/2026-12-20-2486.md) · [Nota](paper/conditions.md).
 
 [Cambios y desplazamientos](proofs/capas.md) también dieron 22 formas en que fallan dos progresiones por la misma terna de posiciones. [Controles de los recorridos](review/2026-12-20-capas.md).
 

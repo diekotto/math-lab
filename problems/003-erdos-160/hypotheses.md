@@ -401,3 +401,9 @@ En la muestra de 128 bloques con comienzo en 13 se proyectan unos 4330 y 5660 se
 **H68 y H69, nivel 1 experimental.** [Al completar tramos conservados](review/2026-12-20-recortes.md) se recuperan las 99 clases válidas de 53 desde entradas que solo contienen 48. En 79 se pasa de cuatro clases de un fallo a 24, todas conocidas. Aprovechar los estados intermedios mejora la cobertura en el ensayo emparejado, sin resolver 79.
 
 **H70, nivel 1.** Las 31 listas de 75 dan lugar a [68 clases adicionales y 418 tramos de 53](proofs/tramos.md#otras-68-clases-y-418-tramos). Se conserva la exclusión de las diferencias de hasta cuatro lugares para las 1209 clases en conjunto. La enumeración no pretende clasificar todas las listas válidas de 75.
+
+## Contar las dos formas de romper una fila
+
+**H73.** Al añadir los resultados de H66, ¿se superan las 2468 condiciones de H60? Si una infracción ocurre en dos filas a la vez, ¿puede obligar a elegir una de las dos sin solaparse con las veinte filas conocidas?
+
+**Resultado, nivel 1.** Se alcanzan [2486 condiciones y 32 testigos de necesidad](proofs/causas.md). [Lean comprueba](lean/Erdos160/Universo.lean) que hay diez parejas disjuntas fuera de las veinte. [Controles y límites](review/2026-12-20-2486.md). Una obstrucción necesitaría al menos 2487 reglas distintas. Sigue sin conocerse ninguna familia incompatible de filas en 79.

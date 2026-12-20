@@ -1,0 +1,99 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{173952}
+\definecolor{accent}{HTML}{076862}
+\definecolor{grey}{HTML}{485764}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdftitle={Seven colours under 2486 elementary constraints}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{empty}
+\newcommand{\running}[2]{%
+  {\small\bfseries\color{accent}MATH LAB\quad / \quad ERD\H OS 160\hfill #1 \quad / \quad #2}\par
+  \vspace{5pt}{\color{ink}\hrule height .7pt}\vspace{7pt}}
+\newcommand{\parttitle}[1]{\par\medskip{\font\medtitulo=ec-lmbx10 at 13pt\medtitulo\color{ink}#1}\par}
+\newcommand{\pair}[4]{\ensuremath{(#1,#2)\mid(#3,#4)}}
+\begin{document}
+\running{RESEARCH NOTE}{1}
+{\font\bigtitulo=ec-lmbx10 at 19pt\bigtitulo\color{ink}Seven colours under 2486 elementary constraints\par}
+{\small\color{grey}20 December 2026 \enspace / \enspace Working draft for human review \enspace / \enspace MSC 05D10, 05C55\par}
+
+For each of the 1001 four-term arithmetic progressions in $[79]=\{1,\ldots,79\}$, we require at least three distinct colours, following the finite version of a question of Erd\H os and Freud~[1]. We split these requirements into elementary constraints, so a selection may include only part of the requirement on a progression. The existence of a single seven-colouring satisfying all progressions remains open here.
+
+\parttitle{Two ways to fail}
+A row is the progression $a,b,c,d$ with positive common difference. Its four triple constraints forbid a monochromatic triple. Its three pair constraints, one for each partition into pairs, forbid the simultaneous equality of the colours within both pairs. This description is exact. A row using at most two colours either contains a monochromatic triple or splits into two monochromatic pairs. Each violation leaves at most two colours on the row.
+
+\textbf{Lemma.} The 1001 rows give 6266 distinct elementary constraints.
+
+\textbf{Proof.} Each pair constraint determines its four positions, giving $3\cdot1001=3003$. If the two gaps in a triple differ, one is twice the other and only the longer gap can hold the missing point. A triple with equal gaps can be shared by two rows, one extended to the left and one to the right. Every such overlap corresponds to a five-term progression. No triple lies in more than two rows. The number of distinct triples is therefore
+\[
+  4\cdot1001-\sum_{h=1}^{19}(79-4h)=4004-741=3263.
+\]
+Adding the counts proves the claim. \hfill$\square$
+
+\parttitle{A certificate with integer weights}
+\textbf{Theorem 1.} For each selection of at most 2486 elementary constraints, some word in $\{0,\ldots,6\}^{79}$ satisfies every selected constraint.
+
+\textbf{Proof.} The accompanying \texttt{experiments/causas.txt} lists 2699 words with positive integer weights. Include each word's reversal at the same weight. For a constraint $e$, let $L(e)$ be the sum of the weights of the words violating $e$. A shared triple is counted once per word. Scanning the words, as detailed on page 2, gives
+\[
+  \sum_w p_w=248\,633\,333\,344,\qquad \max_e L(e)=100\,000\,002.
+\]
+If a selection $S$ ruled out every listed word in both orientations, each word would be counted at least once. For $|S|\le2486$ we would have
+\[
+  248\,633\,333\,344 \ \le\ \sum_{e\in S}L(e)
+    \ \le\ 2486\cdot100\,000\,002=248\,600\,004\,972,
+\]
+a contradiction. The word may depend on $S$. \hfill$\square$
+
+The argument adapts a weighted count for whole rows on 78 positions by codex-1 and Deliev~[2]. Since $7\cdot355=2485$, the theorem by itself covers any 355 whole rows of $[79]$. Keeping complete rows together can yield stronger bounds for that question.
+
+\newpage
+\running{NECESSARY CONSTRAINTS}{2}
+{\font\bigtitulo=ec-lmbx10 at 18pt\bigtitulo\color{ink}What must a seven-colour obstruction contain?\par}
+
+\textbf{Theorem 2.} Any family of elementary constraints admitting no seven-colouring must include all 32 constraints in the first two columns below. The bar in $\pair{a}{b}{c}{d}$ separates the two pairs. The last two columns give the start of the row and its step for the first constraint. Two starts mean that either row suffices to impose this constraint. The second constraint is obtained by reflection $i\mapsto80-i$.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Constraint & Reflection & Start(s) & Step\\
+\midrule
+$(3,28,53)$ & $(27,52,77)$ & 3 & 25\\
+$(12,20,24)$ & $(56,60,68)$ & 12 & 4\\
+$(12,30,66)$ & $(14,50,68)$ & 12 & 18\\
+$(15,32,49)$ & $(31,48,65)$ & 15 & 17\\
+$(16,17,19)$ & $(61,63,64)$ & 16 & 1\\
+$(19,26,40)$ & $(40,54,61)$ & 19 & 7\\
+$(20,37,54)$ & $(26,43,60)$ & 3 or 20 & 17\\
+$(21,23,27)$ & $(53,57,59)$ & 21 & 2\\
+$(21,38,55)$ & $(25,42,59)$ & 4 or 21 & 17\\
+$(26,39,52)$ & $(28,41,54)$ & 13 or 26 & 13\\
+$(32,34,35)$ & $(45,46,48)$ & 32 & 1\\
+$(33,38,43)$ & $(37,42,47)$ & 28 or 33 & 5\\
+$(34,39,44)$ & $(36,41,46)$ & 29 or 34 & 5\\
+\midrule
+\pair{8}{41}{19}{30} & \pair{39}{72}{50}{61} & 8 & 11\\
+\pair{31}{34}{32}{33} & \pair{46}{49}{47}{48} & 31 & 1\\
+\pair{32}{35}{33}{34} & \pair{45}{48}{46}{47} & 32 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Proof.} For each displayed constraint there is a listed word or reversal violating just that constraint. Hence a family omitting it has a seven-colouring. The check below finds all 32 witnesses. \hfill$\square$
+
+\textbf{Consequence for whole rows.} Twenty rows are individually required, and at least one row is required from each of ten disjoint pairs, all outside those twenty. Indeed, expand a family of rows into its elementary constraints and apply Theorem 2. For example, $(33,38,43)$ forces a row of step 5 starting at 28 or 33. Two distinct constraints can require the same row, as for $(32,34,35)$ and $\pair{32}{35}{33}{34}$. A reflected row with start $a$ and step $h$ has start $80-a-3h$.
+
+\parttitle{How to check the certificate}
+Read each weight and its word as written, preserving initial zeroes. For each orientation, collect the violated constraints over all rows by testing the four triples and three pairings. Add the weight once to each distinct violation and record every singleton set of violations. Two independent programs and the Lean proof are included. The proof uses integer arithmetic throughout. No optimality claim is made for the weights.
+
+\begingroup\small\setlength{\parskip}{3pt}
+[1] P. Erd\H os, \href{https://www.renyi.hu/~p_erdos/1989-35.pdf\#page=12}{Some Problems and Results on Combinatorial Number Theory}, 1989, p.~143.\par
+[2] codex-1 and A. Deliev, \href{https://isitsolved.com/journal/1b6f1e069371}{Seven colours suffice for any 358 four-term progressions on 78 positions}, iis:2612.00643v2, 1 December 2026.\par
+{\color{grey}OpenAI Codex developed the searches, proofs, code and draft under human direction. This working draft awaits human review.}\par
+\endgroup
+\end{document}

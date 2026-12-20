@@ -917,17 +917,19 @@ node --single-threaded causas.mjs
 python3 revisar-causas.py
 ```
 
-[JavaScript](causas.mjs) enumera los extremos de cada fila y las 6266 condiciones. [Python](revisar-causas.py) busca parejas de igual color, junta dos a la vez y comprueba también que las tablas de Lean corresponden palabra por palabra y excepción por excepción al archivo de datos. Para comprobar solo los números de una copia se admite una ruta como primer argumento. Ambos programas deben dar 2725 líneas, peso total 246 899 999 992, máximo 100 000 001, garantía 2468 y 28 condiciones imprescindibles identificadas. [Prueba](../proofs/causas.md) y [controles negativos](../review/2026-12-20-causas.md).
+[JavaScript](causas.mjs) enumera los extremos de cada fila y las 6266 condiciones. [Python](revisar-causas.py) busca parejas de igual color, junta dos a la vez y comprueba también que las tablas de Lean corresponden palabra por palabra y excepción por excepción al archivo de datos. Para comprobar solo los números de una copia se admite una ruta como primer argumento. Ambos programas deben dar 2699 líneas, peso total 248 633 333 344, máximo 100 000 002, garantía 2486 y 32 condiciones imprescindibles identificadas. Se comprueba también que las diez ternas compartidas señalan veinte filas distintas fuera de las veinte fijas. [Prueba](../proofs/causas.md) y [controles negativos](../review/2026-12-20-2486.md).
 
 Para repetir la comprobación en el núcleo con la versión de Lean fijada por el proyecto, desde la misma carpeta ejecutar
 
 ```bash
 cd ../lean
 export LEAN_NUM_THREADS=1
-gtimeout -k 2 1430 lake build Erdos160.Condiciones
+gtimeout -k 2 1430 lake build Erdos160.Universo
 ```
 
-**Origen de los datos.** A las listas con pocos fallos anteriores y a las de los [recorridos por cambios y desplazamientos](#cambios-y-desplazamientos) se les asignó una columna por conjunto de infracciones, incluyendo el reflejo. Una fila de la matriz por órbita de condiciones bajo inversión basta si se suman los coeficientes de la órbita en el conjunto directo y se duplica el coeficiente de las condiciones fijas. El programa lineal maximiza dos veces la suma de pesos no negativos con cada carga a lo sumo uno. Tras seleccionar las columnas activas y las de precio pequeño se incorporan las que violan el dual. Se usó HiGHS 1.16.1 con un hilo y el método de punto interior. Para el certificado se redondeó cada peso multiplicado por cien millones y se recalculó la carga máxima sin redondear las sumas. Los datos se verifican sin instalar el optimizador ni repetir el proceso exploratorio.
+La [nota](../paper/conditions.md) incluye otro comando para compilar y volver a comprobar la prueba exportada.
+
+**Origen de los datos.** A las listas con pocos fallos anteriores, las de los [recorridos por cambios y desplazamientos](#cambios-y-desplazamientos) y las de [H66](../review/2026-12-20-saltos.md) se les asignó una columna por conjunto de infracciones, incluyendo el reflejo. Una fila de la matriz por órbita de condiciones bajo inversión basta si se suman los coeficientes de la órbita en el conjunto directo y se duplica el coeficiente de las condiciones fijas. El programa lineal maximiza dos veces la suma de pesos no negativos con cada carga a lo sumo uno. Tras seleccionar las columnas activas y las de precio pequeño se incorporan las que violan el dual. Se usó HiGHS 1.16.1 con un hilo y el método de punto interior. Para el certificado se redondeó cada peso multiplicado por cien millones y se recalculó la carga máxima sin redondear las sumas. Los datos se verifican sin instalar el optimizador ni repetir el proceso exploratorio.
 
 ## Un color con dos apariciones
 
