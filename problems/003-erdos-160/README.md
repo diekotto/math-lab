@@ -4,15 +4,15 @@
 
 19 de diciembre de 2026 · [Hoja de ruta](roadmap.md) · [Diario](journal.md) · [Fuentes](literature.md) · [Ficha de Erdős 160](../../research/erdos/problems/0160.md#valoración)
 
-**Partida en curso.** [Hipótesis y controles](hypotheses.md) · [Experimentos](experiments/README.md) · [Revisión de los certificados](review/2026-12-20-ternas.md)
+**Partida en curso.** [Hipótesis y controles](hypotheses.md) · [Experimentos](experiments/README.md) · [Revisión de los certificados](review/2026-12-20-grupos.md)
 
 **El caso libre sigue abierto.** Ocho [listas de 79 con siete colores](proofs/un-fallo.md) aciertan 1000 de 1001 progresiones. Una solución tendría que cambiar al menos 18 posiciones de cada una. Si se parte de las cuatro variantes de 78 ya publicadas, cualquier inserción exige al menos 13 cambios de las cifras antiguas.
 
 **Subconjuntos del intervalo.** [Siete colores bastan para todo subconjunto propio de las 79 posiciones](proofs/omisiones.md), sin cambiar las distancias. [Lean](lean/Erdos160/SinUnPunto.lean) comprueba las 79 omisiones y la deducción para conjuntos arbitrarios.
 
-**Selecciones de filas.** [Cualquier selección de 470 de las 1001 progresiones](proofs/ternas.md) admite siete colores. Una obstrucción necesitaría al menos 471 filas distintas, utilizar las 79 posiciones y contener [dieciséis progresiones concretas](proofs/un-fallo.md). La lista puede depender de la selección. El [teorema conjunto en Lean](lean/Erdos160/Obstruccion.lean) incluye doce de ellas. [La ampliación a dieciséis](lean/Erdos160/Restricciones.lean) está verificada por separado.
+**Selecciones de filas.** [Cualquier selección de 502 de las 1001 progresiones](proofs/ternas.md) admite siete colores. Una obstrucción necesitaría al menos 503 filas distintas, utilizar las 79 posiciones y contener [dieciséis progresiones concretas](proofs/un-fallo.md). La lista puede depender de la selección. El [teorema conjunto en Lean](lean/Erdos160/Obstruccion.lean) recoge las tres condiciones.
 
-Desde esta carpeta, `bash paper/verify-subsets.sh` reproduce la [nota de subconjuntos](paper/subsets.tex) y sus [comprobaciones](paper/subsets.md) sin búsqueda. En una copia limpia, los dos núcleos aceptaron la prueba exportada. La revisión externa sigue pendiente.
+Desde esta carpeta, `bash paper/verify-subsets.sh` reproduce la [nota de subconjuntos](paper/subsets.tex) y sus [comprobaciones](paper/subsets.md) sin búsqueda. La [reproducción anterior](review/2026-12-20-ternas.md) corresponde a la cota de 470. Falta repetir el control completo de la versión de 502 y obtener revisión externa.
 
 **Resultado parcial exacto.** Si leer la lista al revés equivale a renombrar los colores, la mayor longitud con siete colores es **74**, con 32 formas. Para longitudes impares el máximo es **71**, con tres formas. Las 35 quedan bloqueadas por ambos extremos. En 78 y 79 con esa condición hacen falta **ocho**. [Prueba en español](proofs/reflexion.md) · [Nota en inglés](paper/reflection.tex) · [Cómo reproducirla](paper/README.md).
 

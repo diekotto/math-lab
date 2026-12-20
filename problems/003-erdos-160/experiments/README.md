@@ -361,22 +361,22 @@ En una fila parcial hacen falta $3-v$ colores nuevos si los puntos fijos tienen 
 
 El [recuento por extremos](revisar-paletas.mjs) examina cada salida y cuenta los conjuntos de fallos al incluir las inversiones. En las dos ejecuciones se obtienen respectivamente 1499 y 2973 repartos. El control de las salidas no acredita la exhaustividad del recorrido.
 
-## Grupos de una o tres listas
+## Grupos de tamaño impar
 
-El [archivo](ternas.txt) contiene el peso decimal seguido de una o tres palabras de 79 cifras por línea. Los dos controles se ejecutan desde la carpeta del problema sin dependencias externas.
+El [archivo](ternas.txt) contiene el peso decimal seguido de una cantidad impar de palabras de 79 cifras por línea. Los controles se ejecutan desde la carpeta del problema sin dependencias externas.
 
 ```bash
 node experiments/ternas.mjs
 python3 experiments/revisar-ternas.py
 ```
 
-Deben dar demanda 470 246 302 y carga máxima 1 000 000. [Argumento](../proofs/ternas.md). Sin argumentos, Python reconstruye además los datos de [Lean](../lean/Erdos160/Ternas.lean) y exige igualdad textual. Usa el código $100d+a$ para la fila de comienzo $a$ y paso $d$. Al pasarle un archivo de prueba omite solo el cotejo con Lean.
+Deben dar demanda 502 794 176 y carga máxima 1 000 000. [Argumento](../proofs/ternas.md). Sin argumentos, Python reconstruye además los datos de [Lean](../lean/Erdos160/Ternas.lean) y exige igualdad textual. Usa el código $100d+a$ para la fila de comienzo $a$ y paso $d$. Al pasarle un archivo de prueba omite solo el cotejo con Lean. Se usan aserciones de Python, por lo que hay que ejecutarlo sin `-O`.
 
-Como controles negativos, se aumentó el primer peso en mil, se convirtió la primera línea en una terna con tres copias de la misma palabra, se introdujo una cifra 8, se truncó una palabra y se cambió un peso a −1. Ambos verificadores rechazaron los cinco casos. Un aumento de una unidad del primer peso sí conserva la desigualdad estricta y es admisible.
+**Controles negativos.** Sobre copias separadas se duplicó el primer peso, se sustituyó el primer grupo por tres copias de la misma palabra, se introdujo una cifra 8, se truncó una palabra, se cambió un peso a −1, se hizo de tamaño dos el primer grupo y se sustituyó la tercera palabra de la línea 181 por la primera. El último cambio deja tres fallos en una misma fila del grupo. Ambos verificadores rechazaron los siete casos. Aumentar en una unidad el primer peso sí conserva la desigualdad estricta y los dos lo admitieron.
 
-**Procedencia.** Se añadió la colección de redistribuciones a los ensayos de ponderación. Se conservaron conjuntos de fallos de hasta cuatro filas y se eliminaron los que contenían otro completo. Se buscaron tres conjuntos que se cortasen dos a dos sin intersección común. Cada par debía compartir un testigo distinto, lo que permite enumerar triángulos entre filas y elegir después los conjuntos que contienen sus lados. El generador favoreció grupos cuya unión sumaba menos de dos a precios duales de la ronda anterior. No se afirma que se usaran todos.
+**Procedencia.** Se añadió a las redistribuciones la colección de listas obtenidas por desplazamiento, ampliación y desempate por parejas. Se agruparon por conjuntos de fallos de hasta cuatro filas y se eliminaron los que contenían otro completo. Se buscaron ternas que se cortasen dos a dos sin intersección común y después recorridos impares más largos. Para estos últimos se representó cada lista por aristas entre subconjuntos disjuntos de sus fallos de tamaño uno o dos. Con precios duales $x$ y $x(S)=\sum_{r\in S}x_r$, la longitud de una arista de $A$ a $B$ con conjunto de fallos $F$ fue $\max(10^{-8},2x(F)-1-x(A)-x(B))$. Se buscaron recorridos cerrados cortos manteniendo la paridad del número de aristas. Se comprobó a continuación la multiplicidad real de cada fila en el grupo y se favorecieron uniones de precio inferior a la demanda.
 
-En la [ponderación](ponderar.py) original cada columna aportaba dos unidades de demanda por unidad de peso al contar ambas orientaciones. En el ensayo nuevo una terna aporta cuatro y su columna se forma sobre la unión de sus fallos. Se usó programación lineal en SciPy con `highs-ds`, se multiplicaron los pesos positivos por un millón y se redondearon hacia abajo. La prueba utiliza únicamente el archivo final y las cuentas enteras. Para volver a comprobar el teorema no hace falta reproducir la selección heurística ni confiar en la optimalidad del programa lineal.
+En la [ponderación](ponderar.py) original cada columna aportaba dos unidades de demanda por unidad de peso al contar ambas orientaciones. Un grupo de tamaño impar $m$ aporta $m+1$ y su columna se forma sobre la unión de sus fallos. Se usó programación lineal en SciPy con `highs-ds`, se multiplicaron los pesos positivos por un millón y se redondearon hacia abajo. La selección de grupos es heurística. Basta el archivo final y las cuentas enteras para auditar el teorema, independientemente de los precios y de la optimalidad del programa lineal.
 
 ## Extensiones de las clases de 17
 

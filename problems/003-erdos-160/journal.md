@@ -198,7 +198,7 @@ Ninguno de los 113 exteriores admite solución al cambiar solo la columna. Los 1
 
 **H15 demostrada, nivel 1.** Con las parejas de H14, la optimización individual sugirió un valor próximo a 454 para la masa relativa. Se ensayó exigir dos filas en la unión de tres conjuntos sin fallo común. El primer certificado de esta forma dio demanda 469 565 510 y carga 1 000 000. Buscar otros triángulos de intersección a precios duales bajos dio la [garantía de 470](proofs/ternas.md).
 
-**Control.** Los [456 grupos guardados](experiments/ternas.txt) contienen 828 listas antes de invertir. Incluyendo las inversiones son 1656 listas con multiplicidad. El [cálculo por extremos](experiments/ternas.mjs) y el [cálculo por paso](experiments/revisar-ternas.py) dieron ambos demanda 470 246 302 y carga máxima 1 000 000 con aritmética entera. Pasaron los [controles negativos](experiments/README.md#grupos-de-una-o-tres-listas). Se repitió la [búsqueda bibliográfica](literature.md#garantía-por-grupos). La nota y la formalización previas tratan 451. El objetivo siguiente para esta prueba es formalizar el paso de intersección vacía a dos filas distintas y comprobar los datos en Lean.
+**Control.** Los [456 grupos de la revisión `2947c83`](review/2026-12-20-ternas.md) contienen 828 listas antes de invertir. Incluyendo las inversiones son 1656 listas con multiplicidad. El [cálculo por extremos](experiments/ternas.mjs) y el [cálculo por paso](experiments/revisar-ternas.py) dieron ambos demanda 470 246 302 y carga máxima 1 000 000 con aritmética entera. Pasaron los [controles negativos](experiments/README.md#grupos-de-tamaño-impar). Se repitió la [búsqueda bibliográfica](literature.md#garantía-por-grupos). La nota y la formalización previas tratan 451. El objetivo siguiente para esta prueba es formalizar el paso de intersección vacía a dos filas distintas y comprobar los datos en Lean.
 
 ## 20 de diciembre de 2026 · Siete no bastan si se prescribe una clase de 17
 
@@ -257,3 +257,23 @@ En el siguiente ensayo se eligieron 15 000 inicios entre 44 790 variantes del tr
 **Revisión.** Los dos [recorridos de distancia](proofs/un-fallo.md#cuántas-cifras-habría-que-cambiar-a-la-vez) coinciden en que no se puede reparar G ni H con 17 cambios o menos. Para G tardaron 20,10 y 19,85 s, y para H 23,55 y 23,91 s. Los dos [recorridos por residuos](proofs/plantillas.md#conservar-un-residuo) rechazaron las diez plantillas adicionales, cuatro de paso dos y seis de paso tres. El primero sumó 52 563 y 171 353 nodos a los recuentos anteriores. El resultado libre sigue en un fallo. La siguiente jugada es reforzar y comprobar la garantía de los grupos mientras buscamos una lista común.
 
 **Verificación de H18.** La [nota de periodos](paper/periods.tex) se reprodujo en 779,55 s desde su ZIP local. El [control de seis tareas](review/2026-12-20-ciclos.md#reproducción-del-paquete) ya incluye ambos núcleos y las premisas externas explícitas. Nivel 1, sin envío.
+
+## 20 de diciembre de 2026 · Más de la mitad de las progresiones
+
+**H20, nivel 1.** [Cualquier selección de 502](proofs/ternas.md). La cuenta se generaliza de una o tres listas a grupos de tamaño impar. El salto de 470 a 502 garantiza por primera vez en la partida más de la mitad de las 1001 restricciones, con posibilidad de elegir una lista distinta según la familia. Quedan sin decidir las 1001 juntas.
+
+**Generación.** Las pruebas por temperatura en 76 y 79 recuperaron listas conocidas sin resolver el intervalo. En 79 se comprobaron por extremos las 80 460 listas guardadas en el ensayo por temperatura con semilla 198341. En otras 1620 trayectorias con desempate por parejas se obtuvieron 8289 listas. Desplazar, truncar y volver a ampliar produjo los siguientes lotes. Se guardó cada partición una vez salvo inversión y renombrado dentro de su lote.
+
+| Longitud de arranque | Semilla | Inicios | Intentos por inicio | Pasos por intento | Periodo | Salidas de 79 comprobadas | Tiempo de búsqueda |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 77 | 564891 | 50 000 | 5 | 1700 | 1409 | 741 279 | 148,87 s |
+| 78 | 72782 | 46 000 | 4 | 1990 | 2347 | 1 773 794 | 138,37 s |
+| 76 | 708009 | 50 000 | 4 | 1850 | 2029 | 53 521 | 132,82 s |
+
+En 77 se completaron dos cifras a izquierda, una por cada lado o dos a derecha. En 78 se probaron los dos extremos por separado. En 76 se conservó como máximo un par de fallos hasta 78 y tres en el último paso. El plazo local de cada cambio varió de 6 a 13. El verificador por extremos contó respectivamente 48, 46 y 48 salidas de un fallo, todas cubiertas por las [dieciséis filas conocidas](proofs/un-fallo.md). Ninguna fue solución. Estos ensayos sirven para hallar testigos. No se usa una afirmación de cobertura de los inicios.
+
+**Selección.** Se eliminaron los conjuntos de fallos que contenían otros completos. Tras incluir las inversiones quedaron 16 individuales, 1584 parejas, 58 489 ternas y 372 938 cuartetos. Se retuvieron los cuartetos cuya suma de precios anteriores era menor que 1,45. Se probaron [grupos con recorridos impares](experiments/README.md#grupos-de-tamaño-impar) y se actualizaron los precios. Las garantías intermedias fueron 488, 494 y 498. La última optimización duró 53,11 s. El [certificado final](experiments/ternas.txt) permite prescindir de los lotes completos y de la selección.
+
+**Control.** Independientemente de los decimales del optimizador, JavaScript y Python dan demanda 502 794 176 y carga máxima 1 000 000. [Revisión y controles](review/2026-12-20-grupos.md). La siguiente comprobación sobre la construcción es cerrar las redistribuciones en 77 y buscar una forma de evitar las familias conocidas.
+
+**Prueba formal.** La primera compilación falló al generar código para la tabla. El [control aislado](review/2026-12-20-grupos.md#compilación) permitió resolverlo sin cambiar los datos ni el límite de recursión. Lean 4.37.1 compiló el [resultado conjunto](lean/Erdos160/Obstruccion.lean) en limpio, con las 79 posiciones, las 16 filas y el mínimo de 503 filas distintas. En curso la revisión de la exportación.

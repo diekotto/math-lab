@@ -59,7 +59,9 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Clasificar los círculos de 1 a 79 y probar la cota exacta de 72 con una repetición de al menos diez cifras](proofs/ciclos.md). La [revisión](review/2026-12-20-ciclos.md) identifica las dos premisas externas.
 - [x] 2026-12-20 · [Excluir las repeticiones de nueve en 73 y rebajar el umbral de diez a ocho](proofs/ciclos.md#desigualdades-que-impone-una-pareja). Las [doce construcciones circulares](lean/Erdos160/Ciclos.lean) quedan comprobadas en Lean.
 - [x] 2026-12-20 · [Elevar a dieciséis las filas necesarias](proofs/un-fallo.md) y [verificar la implicación en Lean](lean/Erdos160/Restricciones.lean). Comprobar los radios y las diez plantillas nuevas de salto dos o tres.
-- [ ] **Siguiente jugada** · [Recalcular la garantía por grupos](hypotheses.md#desempatar-las-jugadas) y buscar una lista completa con los nuevos costes por progresión. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-20 · [Garantizar 502 progresiones de las 1001](proofs/ternas.md) y [revisar las cargas](review/2026-12-20-grupos.md) por dos procedimientos.
+- [x] 2026-12-20 · [Formalizar la cuenta de 502 y las dieciséis restricciones](review/2026-12-20-grupos.md#compilación) con reducción en el núcleo de Lean.
+- [ ] **Siguiente jugada** · [Redistribuir hasta cinco colores de los interiores encontrados en 77 y probar bloques de 21](hypotheses.md#cambiar-de-longitud). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.
 

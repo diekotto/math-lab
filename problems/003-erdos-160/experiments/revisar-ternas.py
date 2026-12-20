@@ -18,13 +18,12 @@ def revisar(archivo):
     for linea in archivo.read_text().splitlines():
         p, *palabras = linea.split()
         peso = int(p)
-        assert peso > 0 and len(palabras) in (1, 3)
+        assert peso > 0 and len(palabras) % 2 == 1
         fallos = list(map(errores, palabras))
         assert all(fallos)
-        if len(palabras) == 3:
-            assert not set.intersection(*fallos)
-        demanda += 2 * peso * (1 if len(palabras) == 1 else 2)
-        union = set.union(*fallos)
+        union = Counter(f for conjunto in fallos for f in conjunto)
+        assert max(union.values()) <= 2
+        demanda += peso * (len(palabras)+1)
         for a, d in union:
             carga[a, d] += peso
             carga[80-a-3*d, d] += peso
@@ -32,7 +31,7 @@ def revisar(archivo):
         grupos.append(f'⟨{muestras[0]}, [{", ".join(muestras[1:])}], {claves(union)}⟩')
     b = max(carga.values())
     print(demanda, b, (demanda-1)//b)
-    assert demanda > 470*b
+    assert demanda > 502*b
     return '[' + ',\n   '.join(grupos) + ']'
 
 

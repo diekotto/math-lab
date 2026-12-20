@@ -109,3 +109,11 @@ Adaptamos la [ponderación de codex-1 y Ark Deliev para 78 posiciones](literatur
 **H19, nivel 1 para los testigos.** La variante encontró [G y H](proofs/un-fallo.md) con dos fallos aislados nuevos y sus inversiones. Los dos [recorridos de distancia](proofs/un-fallo.md#cuántas-cifras-habría-que-cambiar-a-la-vez) descartan hasta 17 cambios en cada una. La muestra no permite estimar la probabilidad de resolver 79.
 
 **H20.** ¿Se puede mejorar la cota de 470 a partir de las listas obtenidas con el desempate? Probar si los pesos de las filas que ya están bien representadas permiten dirigir la búsqueda a otras progresiones, si aparecen soluciones y cuánto mejora el certificado con grupos de una o tres listas. Verificar el resultado con enteros antes de formalizarlo.
+
+**H20 demostrada, nivel 1.** Al permitir [grupos impares de hasta trece listas](proofs/ternas.md), la garantía alcanza 502. La multiplicidad por fila en cada grupo es a lo sumo dos. La selección de grupos es heurística. La cota entera es exacta para los pesos guardados. Sigue abierta la mejor cota posible.
+
+## Cambiar de longitud
+
+**H21.** ¿Se puede llegar a una solución de 79 desde alguna de las particiones de 77 encontradas si se redistribuyen cinco colores cuantas veces se quiera? Cada paso deja dos clases enteras exactamente como estaban y exige que el resultado de longitud 77 sea válido. Probar todos los pares fijos y verificar las ampliaciones de cada estado nuevo. Contrastar el cierre con un segundo enumerador.
+
+**H22.** Si las ampliaciones se atascan, ¿puede una solución de 79 compartir siquiera 21 posiciones consecutivas con alguna de esas particiones de 77? Permitir renombrar, invertir, desplazar y cambiar todas las demás posiciones. Comprobar si la colección de bloques cortos sirve para identificar repeticiones de búsquedas sin excluir soluciones.

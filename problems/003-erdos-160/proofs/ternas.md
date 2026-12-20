@@ -1,40 +1,51 @@
-# Siete colores para cualquier selección de 470 progresiones
+# Siete colores para cualquier selección de 502 progresiones
 
-**Teorema.** Cualquier familia de hasta 470 progresiones aritméticas ordinarias de cuatro términos en $\{1,\ldots,79\}$ se puede colorear con siete colores de modo que cada progresión elegida use tres o más colores. La coloración puede depender de la familia.
+**Teorema.** Cualquier familia de hasta 502 progresiones aritméticas ordinarias de cuatro términos en $\{1,\ldots,79\}$ admite una coloración de las 79 posiciones con siete colores en la que cada progresión elegida usa al menos tres. Se puede escoger la coloración entre las del [certificado](../experiments/ternas.txt) y sus inversas.
 
-## Una sola fila ya no basta
+## Descartar cinco listas
 
-Escribimos $F(w)$ para el conjunto de filas en que falla una lista $w$. Una familia imposible $R$ debe cortar todos esos conjuntos. Si tres listas tienen
+Escribimos $F(w)$ para el conjunto de filas en que falla una lista $w$. Una obstrucción es una familia de progresiones para la que ninguna coloración sirve. Por tanto debe cortar cada $F(w)$.
 
-$$F(w_1)\cap F(w_2)\cap F(w_3)=\varnothing,$$
+La línea 181 del certificado contiene cinco listas. Escribiendo las filas como pares de comienzo y paso, sean
 
-entonces $R$ necesita **dos filas distintas** en la unión de los tres conjuntos. De tener solo una, esa misma fila tendría que descartar las tres listas.
+$$A=(4,11),\quad B=(10,5),\quad C=(4,2),\quad D=(5,10),\quad E=(17,2).$$
 
-Por ejemplo, escribiendo $(a,d)$ para la fila de comienzo $a$ y paso $d$, la primera terna del [certificado](../experiments/ternas.txt) da
+En orden, los conjuntos de fallos de esas listas son
 
-$$A=(2,5),\quad B=(17,3),\quad C=(2,9).$$
+$$\{A,B\},\quad\{B,C\},\quad\{C,D\},\quad\{D,E\},\quad\{E,A\}.$$
 
-Los tres conjuntos de fallos son $\{A,B\},\{B,C\},\{A,C\}$. Descartar las tres listas obliga a conservar dos de esas tres filas. En otras ternas la unión tiene más de tres filas. Solo se requiere que la intersección sea vacía.
+Una fila de las cinco descarta dos listas. Dos filas descartan como mucho cuatro. Por tanto cualquier obstrucción debe incluir **al menos tres** de estas cinco filas.
 
 ## Cuenta con enteros
 
-Un grupo $g$ contiene una lista o una terna como las anteriores. Su demanda $b_g$ es respectivamente 1 o 2, su peso entero es $p_g>0$ y su conjunto $U_g$ es la unión de sus fallos. El archivo guarda 270 grupos individuales y 186 ternas. Se añade una copia de cada grupo con todas sus listas invertidas. La fila $(a,d)$ se refleja en $(80-a-3d,d)$, y si es fija se tienen en cuenta ambas copias. Dentro de un grupo cada fila se cuenta una sola vez aunque falle en dos listas.
+Tomamos un grupo $g$ de $m_g$ listas en que cada fila falla en dos listas como máximo. Sea $U_g$ la unión de sus fallos. Si $R$ fuera una obstrucción, cada lista fallaría en al menos una fila de $R\cap U_g$. Al contar incidencias entre esas filas y las listas,
 
-Si $R$ fuera imposible, al sumar la contribución de los grupos e intercambiar las dos sumas se obtendría
+$$m_g\le \sum_{r\in R\cap U_g}|\{w\in g:r\in F(w)\}|\le 2|R\cap U_g|.$$
 
-$$470\,246\,302=\sum_g p_g b_g
+El redondeo hacia arriba da la demanda $b_g=\lceil m_g/2\rceil$. El argumento admite repeticiones de listas, contadas con su multiplicidad. Entre grupos se pueden reutilizar libremente.
+
+| Listas por grupo | 1 | 3 | 5 | 7 | 9 | 11 | 13 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Grupos guardados | 104 | 107 | 149 | 86 | 19 | 8 | 1 |
+| Demanda | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+
+Cada grupo tiene un peso entero positivo $p_g$. A los 474 grupos les añadimos sus inversos con el mismo peso. La fila $(a,d)$ se refleja en $(80-a-3d,d)$. Si es fija, ambas copias contribuyen. Dentro de un grupo cada fila de la unión recibe el peso una sola vez. Así la carga total de una fila es $L(r)=\sum_{g:r\in U_g}p_g$.
+
+Si $R$ descarta todas las listas del certificado en ambos sentidos, al intercambiar las sumas obtenemos
+
+$$502\,794\,176=\sum_g p_g b_g
 \le \sum_g p_g|R\cap U_g|
-=\sum_{r\in R}\sum_{g:r\in U_g}p_g
+=\sum_{r\in R}L(r)
 \le |R|\cdot 1\,000\,000.$$
 
-Los dos valores numéricos se comprueban directamente. Para $|R|\le470$ se llega a una contradicción. La prueba mejora la [cuenta individual de 451](subfamilias.md). No implica que haya una familia imposible de 471 filas ni resuelve las 1001 juntas.
+Los dos valores numéricos se comprueban directamente. Para $|R|\le502$ hay contradicción. La prueba mejora la [cuenta individual de 451](subfamilias.md) y la [cuenta con ternas de 470](../review/2026-12-20-ternas.md). Queda abierta la existencia de una obstrucción de cualquier tamaño entre 503 y 1001. La coloración puede depender de $R$.
 
 ## Auditoría
 
-Desde la carpeta del problema ejecutar `node experiments/ternas.mjs` y `python3 experiments/revisar-ternas.py`. El [primer verificador](../experiments/ternas.mjs) invierte las listas y forma las filas por extremos. El [segundo](../experiments/revisar-ternas.py) usa comienzo y paso y refleja los índices de los fallos. Los dos recalculan los fallos con independencia de cómo se eligieron las listas y comprueban el umbral estricto. [Selección y controles](../experiments/README.md#grupos-de-una-o-tres-listas).
+Desde la carpeta del problema ejecutar `node experiments/ternas.mjs` y `python3 experiments/revisar-ternas.py`. El [primer verificador](../experiments/ternas.mjs) invierte las listas y forma las filas por extremos. El [segundo](../experiments/revisar-ternas.py) usa comienzo y paso y refleja los índices de los fallos. Ambos recalculan los fallos y comprueban la desigualdad estricta. [Selección y controles](../experiments/README.md#grupos-de-tamaño-impar).
 
 ## Prueba en Lean
 
-[Grupos.garantia](../lean/Erdos160/Grupos.lean) sirve para cualquier colección ponderada de grupos no vacíos. Dentro de un grupo múltiple cada fila de la unión declarada debe faltar en alguna lista de excepciones. En la prueba se elige una primera fila que descarta la primera palabra y después una palabra que esa fila no descarta. La segunda necesita otra fila. El lema vale también para las imágenes por reflexión.
+[Grupos.garantia](../lean/Erdos160/Grupos.lean) sirve para grupos no vacíos. Los lemas de cota inferior y superior cuentan las incidencias, incluso si la entrada tiene filas repetidas. La prueba abarca la lectura directa y la inversa. Para acelerar la comprobación de cada fila se verifica primero, sobre las $7^4$ cuádruplas de colores, que el test de tres colores implica el criterio por eliminación de duplicados.
 
-[Grupos.subfamilias](../lean/Erdos160/Ternas.lean) aplica esa cuenta a las 456 entradas. Se comprueba por reducción en el núcleo que las excepciones cubren todos los fallos, que las uniones bastan, que no hay excepción común en los grupos múltiples y que se cumple la desigualdad estricta. [Obstruccion.lean](../lean/Erdos160/Obstruccion.lean) elimina repeticiones antes de aplicar la cota y reúne las tres condiciones necesarias. El enunciado solo emplea números naturales y operaciones de listas. [Reproducción](../paper/subsets.md) · [Revisión interna](../review/2026-12-20-ternas.md).
+[Grupos.subfamilias](../lean/Erdos160/Ternas.lean) aplica esa cuenta a las 474 entradas. Se comprueba por reducción en el núcleo que las excepciones cubren todos los fallos, que las uniones bastan, que cada fila aparece como excepción a lo sumo dos veces por grupo y que se cumple la desigualdad estricta. [Obstruccion.lean](../lean/Erdos160/Obstruccion.lean) elimina repeticiones antes de aplicar la cota y reúne las tres condiciones necesarias. El enunciado solo emplea números naturales y operaciones de listas. [Reproducción](../paper/subsets.md) · [Revisión interna](../review/2026-12-20-grupos.md).
