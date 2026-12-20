@@ -10,11 +10,17 @@
 #endif
 
 using namespace std;
+#ifdef NUEVE
+using M = unsigned short;
+constexpr int COLORES = 9;
+#else
 using M = unsigned char;
+constexpr int COLORES = 8;
+#endif
 constexpr int MAX = 79;
 
 struct Estado {
-    M dom[MAX], n[MAX]{}, fijos[8]{};
+    M dom[MAX], n[MAX]{}, fijos[COLORES]{};
 };
 
 struct Rellenar {
@@ -22,12 +28,12 @@ struct Rellenar {
     int grado[MAX]{};
     vector<array<M,2>> afecta[MAX][MAX];
     // Cada rama conserva los prefijos de las pilas que recibió de su padre.
-    M distintos[MAX][MAX], miembros[8][MAX];
+    M distintos[MAX][MAX], miembros[COLORES][MAX];
     long long nodos = 0;
     string resultado;
 
     Rellenar(int N, int K): n(N), k(K) {
-        assert(4<=n && n<=MAX && 3<=k && k<=8);
+        assert(4<=n && n<=MAX && 3<=k && k<=COLORES);
         for (int d=1; 3*d<n; ++d) for (int a=0; a+3*d<n; ++a) {
             int t[4]={a,a+d,a+2*d,a+3*d};
 #ifdef OMITIR
@@ -86,7 +92,7 @@ struct Rellenar {
     bool resolver(Estado s, int inicio=-1) {
         ++nodos;
         if (!propagar(s,inicio)) return false;
-        int pos=-1, mejor=9;
+        int pos=-1, mejor=COLORES+1;
         unsigned usados=0;
         for (int i=0; i<n; ++i) {
             int t=popcount(s.dom[i]);

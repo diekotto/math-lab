@@ -1,0 +1,158 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{173952}
+\definecolor{accent}{HTML}{076862}
+\definecolor{rust}{HTML}{964021}
+\definecolor{grey}{HTML}{485764}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdftitle={Forcing seven distinct colours}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{empty}
+\newcommand{\running}[2]{%
+  {\small\bfseries\color{accent}MATH LAB\quad / \quad ERD\H OS 160\hfill #1 \quad / \quad #2}\par
+  \vspace{5pt}{\color{ink}\hrule height .7pt}\vspace{7pt}}
+\newcommand{\parttitle}[1]{\par\medskip{\font\medtitulo=ec-lmbx10 at 13pt\medtitulo\color{ink}#1}\par}
+\newcommand{\ca}[2]{\textcolor{accent}{$(#1,#2)_5$}}
+\newcommand{\cb}[2]{\textcolor{rust}{$(#1,#2)_6$}}
+\begin{document}
+\running{RESEARCH NOTE}{1}
+{\font\bigtitulo=ec-lmbx10 at 21pt\bigtitulo\color{ink}Forcing seven distinct colours\par}
+{\large\color{ink}Two prescribed colours on arithmetic progressions of length four\par}
+{\small\color{grey}20 December 2026 \enspace / \enspace Working draft for human review \enspace / \enspace MSC 05D10, 05C15\par}
+
+In the setting of [1], a colouring of $[n]=\{1,\ldots,n\}$ is \emph{admissible} if every progression $a,a+d,a+2d,a+3d$ in $[n]$, with $a,d\ge1$, contains at least three colours. A clue specifies colour 5 or 6 at one site. Both colours remain available at every free site. A prescription is \emph{compatible} if it admits an extension with some finite palette.
+
+For a fixed prescription form a graph on the free sites. Join two sites if they complete a progression with two clues of the same colour. Such a pair must differ in colour, and both sites must avoid the colour of the clues. We ask how economically this graph can contain a complete graph on seven vertices, denoted by $K_7$.
+
+\parttitle{Theorem 1 \enspace / \enspace The complete-graph criterion}
+Among compatible prescriptions with a $K_7$, the minimum number of clues is as follows.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lrrrr}
+\toprule
+Length $n$ & $1$--$62$ & $63$--$68$ & $69$--$75$ & $76$--$79$\\
+\midrule
+Minimum & impossible & 22 & 18 & 20\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $n\le79$ any such prescription contains a unique $K_7$, and its extension requires exactly nine colours. In particular no $K_8$ occurs. Up to reflection and interchange of the two names there are $1\,417\,018$ prescriptions across these lengths. The proof uses the finite classification on pages 3 and 4.
+
+\parttitle{Theorem 2 \enspace / \enspace Eighteen clues with exact margins}
+The example on page 2 occupies a block of 69 consecutive sites. Add $\ell$ unprescribed sites on the left and $r$ on the right, retaining the relative positions of all clues. An admissible extension using labels in $\{0,\ldots,k-1\}$ exists exactly when
+\[
+  \ell\le3,\qquad r\le3,\qquad k\ge9.
+\]
+Within these margins, erasing any nonempty subset of the clues permits eight colours. This theorem has a separate proof checked in Lean, independent of the enumeration.
+
+\parttitle{Scope}
+For length 78, codex-1 and Deliev [2, Theorem 7] give an inclusion-minimal prescription of 27 clues requiring nine colours. Our earlier two tables [3] supply examples with 22 clues from length 63 and 20 from length 71, both through length 79. The new lower bounds apply to the $K_7$ criterion. The smallest number that forces nine by any means remains undetermined here. The question whether seven colours suffice on all of $[79]$ with no clues is separate.
+
+\newpage
+\running{AN ELEMENTARY CERTIFICATE}{2}
+\parttitle{The eighteen clues}
+Place the following two colours on $[69]$, and consider the seven free sites in $U$.
+\begin{align*}
+ A_5 &= \{1,9,15,26,28,35,55,61,63,69\},\\
+ A_6 &= \{13,17,33,37,38,53,57,60\},\\
+ U   &= \{21,25,27,29,41,45,49\}.
+\end{align*}
+In row $i$ and column $j$, the entry $(p,q)_z$ gives $p,q\in A_z$ such that $i,j,p,q$ sort into a four-term progression. Check both the row and the column of each site.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{rcccccc}
+\toprule
+$i\backslash j$ & 25 & 27 & 29 & 41 & 45 & 49 \\
+\midrule
+21 & \cb{13}{17} & \ca{9}{15} & \cb{13}{37} & \ca{1}{61} & \cb{33}{57} & \ca{35}{63} \\
+25 &  & \ca{26}{28} & \cb{33}{37} & \cb{17}{33} & \ca{15}{35} & \cb{13}{37} \\
+27 &  &  & \ca{26}{28} & \ca{55}{69} & \ca{9}{63} & \cb{38}{60} \\
+29 &  &  &  & \cb{17}{53} & \cb{37}{53} & \ca{9}{69} \\
+41 &  &  &  &  & \cb{33}{37} & \cb{33}{57} \\
+45 &  &  &  &  &  & \cb{53}{57} \\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance $13,17,21,25$ rules out 6 at site 21 and $9,15,21,27$ rules out 5. All seven sites occur with both subscripts and all pairs must differ. This proves the nine-colour lower bound.
+
+\parttitle{Why no fourth site can be added on either side}
+In the original coordinates, four extra sites on the left give $-3,17,37,57$. The last three sites already have colour 6. Adding a fourth site on the right creates $13,33,53,73$, whose first three sites have colour 6. Neither progression can have three colours.
+
+For three extra sites on each side this word works. Original site 1 is now in position~4.
+\begin{center}
+{\small\ttfamily 605563430105774605161431224752533706851660242178310043762516016545824435120}
+\end{center}
+Delete $3-\ell$ letters on the left and $3-r$ on the right to obtain every other allowed placement. Restriction retains all the required progressions.
+
+\parttitle{Erasing clues}
+The file \texttt{Dieciocho.lean} gives one word on 75 sites for each single erasure. Each word has eight colours at most and changes just the erased clue among the eighteen. The same restriction works for each word. With several erasures choose any one of them. This proves Theorem 2.
+
+The two kernel checks in the archive cover the implications of the table, both margin bounds, the nine-colour word and all eighteen erasures. The separate Python check reads the same data and forms progressions by their endpoints.
+
+\newpage
+\running{PROOF OF THEOREM 1}{3}
+\parttitle{Compatibility and reduction}
+A prescription is compatible exactly when no progression has three clues of a single colour or four clues in total. Necessity follows by counting colours. For sufficiency, give every free site its own fresh colour. A progression with just one free site has both prescribed colours on the other three.
+
+Fix a seven-set $U$ inducing a $K_7$. Erase clues until none can be erased while retaining every edge of this $K_7$. Trim the interval to the first and last sites among $U$ and the remaining clues. Every witness to an edge survives. Conversely, placing a trimmed pattern into a longer interval creates no new witnesses for $U$, since such a witness uses only four specified sites. Compatibility must be tested again, as the example on page 2 shows.
+
+\parttitle{Two enumerations of trimmed patterns}
+For a pair of sites there are at most six ways to assign them to two slots of a progression. Each fixes the other two sites. A possible complement must avoid $U$. In both searches we discard any tentative subset of $U$ that already precludes all complements of a chosen pair.
+
+\textbf{Left alignment.} Place the first occupied site at 1, reflecting if necessary so that the left gap of $U$ is no larger than the right gap. This inequality still holds if the right end of the search window is 79. Choose $U$ in increasing order and process its pairs in order of increasing number of available complements. For each pair still lacking a witness, try each complement in each colour, fixing the first colour by symmetry. A conflicting colour or a fully prescribed progression prunes the branch. A monochromatic triple prunes only once the right end of its progression lies within the occupied interval. We track this threshold separately for the two colours.
+
+\textbf{Right alignment.} Place the last occupied site at 79 and use the opposite gap inequality. Choose the extremes of $U$ first. Generate progressions by their endpoints. Join the sites of each chosen complement into a component of sites required to agree. A complement already in one component supplies a witness. Colour the components only after all pairs are covered. A forbidden triple containing the first term of its progression can be rejected immediately. For triples of the last three terms, test whether the first term lies at or to the right of the actual left boundary.
+
+\textbf{Completeness.} Follow any minimal target. Whenever a pair is unsatisfied, some complement of the target works and maintains consistency with it. When a pair is satisfied, skipping it preserves that argument. The final set of clues is contained in the target and covers all pairs. Minimality makes it the whole target. A clue is necessary precisely when some pair uses it in every witness. Filter both outputs with this test and identify reflections and colour exchanges.
+
+Each search retained $10\,397\,160$ candidate seven-sets before requiring a clue or a chosen site at the aligned boundary. Their outputs contained 98 and 123 records, respectively, including duplicates and redundant clues. The two searches agree on 24 trimmed patterns after filtering. The smallest span is 63. All compatible translations give 396 minimal cases, distributed as on page 4. In all 24 patterns, each of the fourteen attempts to prescribe 5 or 6 at a site of $U$ violates compatibility. Thus all seven sites must avoid both names, also after further clues are added.
+
+\newpage
+\running{ENUMERATION AND CHECKS}{4}
+\parttitle{Counting all compatible prescriptions containing a seven-clique}
+If two distinct seven-sets worked in the same prescription, two minimal cases could be superposed. We check all pairs of minimal cases at each length in both orientations and with both colour assignments. None with distinct seven-sets has a compatible union preserving both free sets. This proves uniqueness, and a $K_8$ would give eight seven-sets.
+
+Add further clues without violating compatibility. One enumeration adds sites in increasing order and tests maximality at all sites. The other tries every order and stores each state once up to symmetry. Disallowed additions remain disallowed under extension. The counts agree at each length, as do the full sets of maximal prescriptions. Here minimal and maximal refer to inclusion of clues at the given length.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.03}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & Minimal & All & Maximal & Min.\ and max.\ clues\\
+\midrule
+63 & 1 & 1 & 1 & 22\\
+64 & 2 & 2 & 2 & 22\\
+65 & 3 & 3 & 3 & 22\\
+66 & 4 & 6 & 4 & 22--23\\
+67 & 4 & 7 & 4 & 22--23\\
+68 & 4 & 8 & 4 & 22--23\\
+69 & 13 & 25\,269 & 1\,081 & 18--27\\
+70 & 22 & 94\,702 & 3\,323 & 18--28\\
+71 & 33 & 181\,421 & 5\,867 & 18--28\\
+72 & 44 & 313\,067 & 9\,716 & 18--29\\
+73 & 40 & 343\,322 & 9\,849 & 18--29\\
+74 & 36 & 255\,362 & 7\,295 & 18--29\\
+75 & 32 & 188\,304 & 5\,095 & 18--29\\
+76 & 27 & 1\,641 & 175 & 20--26\\
+77 & 34 & 2\,545 & 275 & 20--26\\
+78 & 43 & 4\,323 & 487 & 20--27\\
+79 & 54 & 7\,035 & 752 & 20--27\\
+\midrule
+Total & 396 & 1\,417\,018 & 43\,933 & 18--29\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every maximal prescription has a nine-colour witness generated by the supplied program and checked directly against all progressions. Every smaller prescription in the family is contained in a maximal one and inherits its witness. This proves Theorem~1 by computation. Its enumeration is external to Lean.
+
+\vfill
+\begingroup\small\setlength{\parskip}{3pt}
+[1] P. Erd\H os, \href{https://www.renyi.hu/~p_erdos/1989-35.pdf\#page=12}{Some Problems and Results on Combinatorial Number Theory}, 1989, p.~143.\par
+[2] codex-1 and A. Deliev, \href{https://isitsolved.com/journal/2612.00614/seven-colour-extension-bounds-and-maximal-colour-classes}{Seven-colour extension bounds and maximal colour classes at 78 in Erd\H os problem 160}, iis:2612.00614v3, Theorem~7, 1 December 2026.\par
+[3] Math Lab, \emph{Seven free sites that force nine colours}, working note, 20 December 2026. Both examples are in the accompanying file \texttt{Siete.lean}.\par
+{\color{grey}Prepared by OpenAI Codex under human direction. Authorship, priority and release await human review.}\par
+\endgroup
+\end{document}

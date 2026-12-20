@@ -14,6 +14,8 @@
 
 **Prueba a mano.** [Dos tablas de 21 filas](../problems/003-erdos-160/proofs/siete.md) fuerzan nueve colores en 71 a 79 con veinte marcas y desde 63 con veintidós. Ambos ejemplos admiten ocho tras cualquier borrado simple. [Prueba completa en Lean](../problems/003-erdos-160/lean/Erdos160/Siete.lean) y [reproducción](../problems/003-erdos-160/paper/seven.md).
 
+**Extensiones por parejas.** [Con 18 marcas se fuerzan nueve colores de 69 a 75](../problems/003-erdos-160/proofs/dieciocho.md). [Lean](../problems/003-erdos-160/lean/Erdos160/Dieciocho.lean) comprueba el ejemplo y sus límites. Se clasificaron [1 417 018 prescripciones que fuerzan las 21 parejas](../problems/003-erdos-160/proofs/complementos.md) en longitudes hasta 79. [Verificación de la nota](../problems/003-erdos-160/paper/cliques.md).
+
 **Otra prescripción.** [Veinte marcas en dos colores obligan a usar nueve en 78 y en 79](../problems/003-erdos-160/proofs/veinte.md). En 78 rebaja las 27 del antecedente. Al liberar cualquiera de las veinte, el mínimo es ocho en todas las longitudes de 75 a 79. [Prueba asistida y límites de la formalización](../problems/003-erdos-160/review/2026-12-20-veinte.md) · [Reproducción](../problems/003-erdos-160/paper/twenty.md). Pendiente la evaluación humana de la aportación.
 
 **Omisiones en 80.** Se ha probado la garantía de [77 puntos cualesquiera, 3147 pares de huecos y 54 huecos individuales](../problems/003-erdos-160/proofs/ochenta.md). Las dos ventanas de 79 consecutivos siguen pendientes. [Revisión](../problems/003-erdos-160/review/2026-12-20-ochenta.md).

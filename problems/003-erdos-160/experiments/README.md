@@ -768,3 +768,15 @@ gtimeout -k 2 160 "$dir/i79" 204579 5800 11800 0 17 0 0 2 5
 ```
 
 Para los controles sin intercambio omitir la opción `-DINTERCAMBIO=1` y cambiar 3600 a 6600 y 5800 a 11200. Para reproducir solo la mejor salida en 79 usar la semilla 7846849882722170015 y una repetición. [Coste, resultados y alcance](../journal.md#20-de-diciembre-de-2026--intercambiar-dos-posiciones-a-la-vez).
+
+## Clasificar las veintiuna parejas
+
+Desde la carpeta del problema, `gtimeout -k 2 1350 bash paper/verify-cliques.sh` repite las tres fases siguientes con un solo hilo de Lean. Se usan Bash, Python 3.10 o posterior sin dependencias, un compilador C++20 con enteros de 128 bits, Lean 4.37.1 y los verificadores de la misma instalación. Las aserciones tienen que estar activas.
+
+1. `python3 experiments/complementos.py` verifica las 62 listas de nueve, las 18 de ocho y las 21 parejas del ejemplo de longitud 69. Compara los dos enumeradores con la definición directa para cinco intervalos pequeños. El script de Bash compila además la prueba de [dieciocho marcas](../proofs/dieciocho.md) y ejecuta los dos núcleos.
+2. `python3 experiments/complementos.py complementos` y `python3 experiments/complementos.py componentes` generan de forma independiente los patrones recortados de longitud hasta 79. Cada programa C++ recibe longitud máxima y número de puntos libres. Cada uno debe recuperar exactamente los mismos 24 mínimos después del filtro en Python.
+3. `python3 experiments/ampliar-marcas.py` contrasta las superposiciones y las 1 417 018 prescripciones por dos métodos. El binario de desigualdades con `-DTEST -DGRADO -DNUEVE` produce una lista por maximal. Se comparan las posiciones fijadas y se recorren de nuevo todas las progresiones.
+
+En [complementos.txt](complementos.txt) cada línea da el patrón y una coloración de nueve colores. Se usa `x` en los siete lugares elegidos, `5` y `6` en las marcas y `.` en los demás. El archivo conserva solo los mínimos de marcas que ya no pueden alargarse a izquierda ni derecha sin perder compatibilidad o superar 79. Recortar hasta el primer y último carácter que difiere del punto, invertir o intercambiar 5 y 6 y quitar duplicados da los 24 patrones. Es un catálogo reproducible, no una premisa de exhaustividad.
+
+[Prueba del recuento](../proofs/complementos.md) · [Controles y alcance](../review/2026-12-20-complementos.md) · [Guía del paquete](../paper/cliques.md).

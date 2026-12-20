@@ -87,7 +87,7 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Excluir la suma de 30 entre dos de los siete colores](proofs/treinta.md). [Recuentos y contraste del cálculo](review/2026-12-20-treinta.md) y [reducción formal](lean/Erdos160/Ocupacion.lean).
 - [x] 2026-12-20 · [Comparar intercambios y cambios individuales](journal.md#20-de-diciembre-de-2026--intercambiar-dos-posiciones-a-la-vez). Verificada la inversión de A.
 - [ ] **Siguiente jugada** · Probar [cambios conjuntos en los grupos de dos colores](hypotheses.md#mover-grupos-de-dos-colores) y comparar con el control de 53. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
-- [ ] [Determinar la menor cantidad de marcas que fuerza las 21 parejas en 79](hypotheses.md#forzar-colores-por-parejas-de-lugares-libres) y separar esa pregunta del mínimo general.
+- [x] 2026-12-20 · [Clasificar las 21 parejas en todos los intervalos hasta 79](proofs/complementos.md). [Dieciocho marcas](proofs/dieciocho.md) de 69 a 75 con [prueba completa en Lean](lean/Erdos160/Dieciocho.lean).
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.
 
@@ -104,6 +104,7 @@ Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una famil
 - [x] 2026-12-20 · [Reproducir la nota de 506 desde una extracción limpia](review/2026-12-20-506.md#reproducción-del-paquete). Ambos núcleos aceptaron la prueba.
 - [x] 2026-12-20 · [Reproducir la nota de veinte marcas desde una copia limpia](review/2026-12-20-veinte.md#reproducción-del-paquete). Pasaron ambos certificados y las dos comprobaciones del núcleo.
 - [x] 2026-12-20 · [Repetir la verificación de las dos tablas y las 44 listas en limpio](review/2026-12-20-siete.md#reproducción-del-paquete). Ambos núcleos aceptaron los teoremas sin premisas externas de búsqueda.
+- [x] 2026-12-20 · [Reproducir la nota de las 21 parejas desde el ZIP limpio](review/2026-12-20-complementos.md#reproducción-del-paquete). Pasaron los dos núcleos y las cuatro enumeraciones.
 - [ ] Revisar con una persona la nota y su interés para un registro. [Palomar](literature.md#entrega) requiere una comparación formal del enunciado, atribución, licencia, responsables humanos y repositorio público. Sin autorización de envío.
 - [ ] Para la aportación sobre reflexión, revisar la clasificación con una persona, resolver autoría, novedad y licencia, y decidir si interesa un depósito reproducible. Cualquier envío requiere autorización expresa.
 
