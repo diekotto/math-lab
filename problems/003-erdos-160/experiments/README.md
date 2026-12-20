@@ -117,3 +117,31 @@ done
 ```
 
 Por separado, las 480 salidas del control ciego de longitud 78 tampoco admitieron inserción con seis retoques. Se comprobó con el primer programa. Para reproducir las entradas se usaron `-DCONTROL_78 -DSIN_DESPLAZAR`, los parámetros del control ciego y la tercera columna de cada salida en orden. El SHA-256 de las listas, una por línea con salto final LF, es `e3620f7c20e0595da7f7202639fadf3c36a9168157a294b2372f3f07487597f1`. No hace falta ese control para verificar la cota sobre las cuatro variantes.
+
+## Exteriores y memoria
+
+Desde la carpeta del problema, con GNU timeout (`gtimeout` en este Mac). Cada orden de cálculo tiene su propio límite de reloj y un margen de dos segundos para interrumpirla. En la ejecución de referencia tardaron unos 25 s, 2 s y 5 s respectivamente.
+
+```bash
+set -euo pipefail
+dir=$(mktemp -d)
+for programa in contrastar-huecos exteriores; do
+  c++ -std=c++20 -O3 -Wall -Wextra "experiments/$programa.cpp" -o "$dir/$programa"
+done
+P=$(python3 -c 'import json; print(json.load(open("experiments/casos.json"))["publicada"])')
+gtimeout -k 2 80 "$dir/contrastar-huecos" "$P"
+gtimeout -k 2 80 "$dir/exteriores" 4 < experiments/finalistas.txt > "$dir/cpp"
+gtimeout -k 2 80 node --single-threaded experiments/revisar-exteriores.mjs > "$dir/js"
+diff -u "$dir/cpp" "$dir/js"
+cat "$dir/cpp"
+```
+
+El [contraste pequeño](contrastar-huecos.cpp) usa posiciones congruentes con 1 módulo 5. Enumera todos los exteriores, compara cada dominio con el recuento directo y prueba las completaciones en orden lexicográfico hasta acertar o agotarlas. «Internos» cuenta exteriores con todos los dominios no vacíos que fallan por la progresión de la columna. Para los dos controles positivos de 78 y 79 usa el paso 13.
+
+| Longitud | Colores | Exteriores ensayados | Pasan las filas de fuera | Admiten completación | Internos |
+|---:|---:|---:|---:|---:|---:|
+| 11 | 3 | 6561 | 720 | 18 | 0 |
+| 16 | 3 | 531 441 | 6864 | 0 | 0 |
+| 16 | 4 | 16 777 216 | 1 712 736 | 38 808 | 45 792 |
+
+Los dos recorridos de 79 imprimen el número de línea, los exteriores visitados, la máxima distancia al inicio y el histograma de bloqueos de cero a cuatro. [Alcance de la exclusión y tabla](../proofs/columna.md#caminos-en-las-72-posiciones). Un corte de tiempo no certifica el recorrido interrumpido.

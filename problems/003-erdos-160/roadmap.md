@@ -36,7 +36,8 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-19 · [Insertar en las cuatro variantes de 78 exige al menos 13 cambios](proofs/un-fallo.md#insertar-en-las-cuatro-variantes-de-78).
 - [x] 2026-12-19 · [Determinar el máximo impar bajo reflexión](proofs/reflexion.md) y su consecuencia para dos ventanas consecutivas de 78.
 - [x] 2026-12-19 · [Clasificar los 147 patrones de la columna de los extremos](proofs/columna.md) y localizar los 19 huecos bloqueados entre las finalistas.
-- [ ] **Siguiente jugada** · Buscar exteriores de 72 posiciones que satisfagan sus 684 filas y eviten los [bloqueos de la columna](proofs/columna.md#por-qué-se-atascan-las-dos-listas). Cuando se bloquee un hueco, prohibir la repetición de ese patrón de igualdades en los puntos implicados. Contrastar cada descarte con la enumeración directa en casos pequeños y completar las cinco filas internas. Antes de ampliar el cálculo, revisar el [presupuesto](journal.md#19-de-diciembre-de-2026--cierre-del-cálculo).
+- [x] 2026-12-20 · [Reutilizar los bloqueos y contrastar los descartes](experiments/README.md#exteriores-y-memoria). [Agotar los recorridos con hasta cuatro huecos bloqueados](proofs/columna.md#caminos-en-las-72-posiciones).
+- [ ] **Siguiente jugada** · Buscar exteriores de 72 posiciones desde cero. Medir por separado las 684 filas exteriores y el coste de completar la columna. Verificar los resultados directamente y contrastar el método con la lista de 78. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.
 

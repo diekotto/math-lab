@@ -19,7 +19,7 @@
 - **H4.** Una lista nueva podría aparecer al exigir que la inversión de un tramo intercambie parejas de colores. Es una restricción voluntaria para buscar candidatos. El fracaso de esta búsqueda dejaría abierta H1.
 - **Objetivo parcial separado.** Construir una lista de 79 con a lo sumo un fallo, indicando el fallo exacto y dando una prueba formal. Una lista así acota el mínimo de fallos entre cero y uno. La partida exige decidir cuál de esos dos valores se alcanza.
 
-El jugador autorizó hasta 30 minutos de CPU local en un solo núcleo para búsqueda y SAT en conjunto, con parada si aparece una solución y sin gasto externo.
+**Cálculo local.** El 20 de diciembre se aclaró el límite de 30 minutos de reloj por ejecución. Se puede seguir con experimentos distintos en el Mac, sin cuota acumulada ni gasto externo. Parar al encontrar una solución.
 
 **H5.** Desde una lista con un fallo, ¿cuántas progresiones hay que admitir que fallen temporalmente si se cambia una sola posición por paso? Fijado un tope, recorrer la componente completa del punto de partida. Si aparece una lista válida, conservarla. Si la componente se agota, ese tope es insuficiente para esa lista. Una interrupción deja la pregunta abierta.
 
@@ -31,3 +31,4 @@ El jugador autorizó hasta 30 minutos de CPU local en un solo núcleo para búsq
 - **H3 y H5.** Las [exclusiones de plantillas](proofs/plantillas.md) y [de correcciones](proofs/un-fallo.md) acotan las reparaciones. Permitir cinco fallos en una trayectoria de cambios unitarios no basta desde ninguno de los 113 inicios analizados.
 - **H4, objetivo parcial.** Para longitud impar, determinar el máximo con siete colores cuando invertir el intervalo equivale a renombrar colores. La [clasificación](proofs/reflexion.md) da 71 y tres formas. La simetría de todo el intervalo queda descartada en 79.
 - **H6.** ¿Hay dos particiones válidas de 78 distintas, incluso al invertir y renombrar, cuyo sufijo y prefijo de 77 tengan el mismo patrón de igualdades y cuyos extremos satisfagan la fila común? El lema de las [dos ventanas](proofs/reflexion.md#consecuencia-para-el-caso-libre-de-79) prueba que la condición de ser distintas es necesaria. Si la unión usa como máximo siete etiquetas y pasa esa fila, las dos ventanas garantizan las otras mil progresiones. Una colección incompleta de ventanas solo sirve para buscar ejemplos.
+- **H7.** Partiendo de los doce exteriores válidos, ¿se puede llegar a una solución cambiando una posición exterior por paso, sin romper sus 684 filas y con hasta cuatro huecos sin opciones en cada paso? La [enumeración](proofs/columna.md#caminos-en-las-72-posiciones) lo descarta. Queda abierta la construcción directa desde otros inicios, permitiendo fallos intermedios.

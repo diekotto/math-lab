@@ -30,7 +30,7 @@ El jugador dio paso al plan. Desde esta carpeta, `node experiments/extremos.mjs`
 
 El [recuento por partes](proofs/extremos.md) coincide fila por fila con el verificador directo para las 49 parejas de cada uno de siete interiores válidos. El de Canli deja al menos tres fallos. Las seis ventanas distintas de la familia de 78 dejan al menos dos. También se ensayaron interiores dañados y el control positivo de ocho colores. **Nivel 1, reproducción y comprobación local** de estos casos.
 
-Tras medir 1,47 segundos de CPU para cuatro millones de cambios, el jugador autorizó hasta 30 minutos de CPU local en un solo núcleo entre búsqueda y SAT, con parada si aparece una solución y sin AWS. Las pruebas breves previas se indican por separado.
+Tras medir 1,47 segundos de CPU para cuatro millones de cambios, interpretamos el límite como 30 minutos acumulados de CPU local en un solo núcleo entre búsqueda y SAT. El [20 de diciembre](#20-de-diciembre-de-2026--recorridos-exteriores) se aclaró que se aplica a cada ejecución. Las pruebas breves previas se indican por separado.
 
 ## 19 de diciembre de 2026 · Un fallo
 
@@ -75,3 +75,11 @@ Ninguno de los 113 exteriores admite solución al cambiar solo la columna. Los 1
 **Balance.** El caso de 79 con siete colores sigue pendiente. La [nota del máximo impar con reflexión](paper/README.md) está comprobada localmente, nivel 1. La [revisión interna](review/2026-12-19.md) distingue el recuento en C++ de las deducciones en Lean. No se envió a una plataforma ni se contactó con especialistas. La [revisión bibliográfica](literature.md#búsqueda-del-resultado-parcial) no acredita prioridad.
 
 **Al retomar.** Cada bloqueo mínimo de un hueco se explica mediante una terna monocroma o una [unión de estrellas](proofs/columna.md#qué-bloqueos-hay-que-recordar). En la [siguiente jugada](roadmap.md#3-si-la-construcción-se-atasca), reutilizar esas prohibiciones al construir las 72 posiciones exteriores y contrastar la cobertura en casos pequeños. Las 147 clases de la columna siguen abiertas.
+
+## 20 de diciembre de 2026 · Recorridos exteriores
+
+**Límite aclarado por el jugador.** Hasta 30 minutos de reloj por ejecución local. El tiempo de experimentos distintos no se acumula. Sin AWS ni gasto externo. Preferimos primero un control breve y paramos la búsqueda si aparece una solución.
+
+**Pregunta.** ¿Podemos recolorear las 72 posiciones exteriores de las doce finalistas que pasan las 684 filas? Se libera por completo la columna en cada paso. Se recuerda un bloqueo por hueco y se vuelve a comprobar con los colores actuales. Los [controles exhaustivos](experiments/README.md#exteriores-y-memoria) incluyen 16 777 216 asignaciones exteriores de longitud 16 con cuatro colores y dos controles positivos en 78 y 79.
+
+**Nivel 1, cálculo local.** Los [doce recorridos](proofs/columna.md#caminos-en-las-72-posiciones) desde esas finalistas se agotaron para cambios de una posición exterior, manteniendo las 684 filas y con hasta cuatro huecos bloqueados. Dos métodos concuerdan. De 487 964 visitas, ninguna deja los siete huecos con opciones. Una búsqueda preliminar con cinco huecos en A y B se interrumpió por el tamaño de la frontera y no acredita una exclusión. Falta buscar exteriores alejados de estas componentes.
