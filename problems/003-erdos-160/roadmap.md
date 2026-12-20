@@ -52,6 +52,7 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Excluir cinco coincidencias por lista en 445 entradas](proofs/plantillas.md#conservar-un-residuo) mediante dos enumeradores.
 - [x] 2026-12-20 · [Clasificar los 118 conjuntos admisibles de 17 posiciones del mismo color](proofs/clases.md). Con ocho colores se pueden realizar todos.
 - [x] 2026-12-20 · [Recorrer redistribuciones simultáneas de tres colores](journal.md#20-de-diciembre-de-2026--cambiar-una-paleta-a-la-vez) y recuperar 38 parejas de fallos adicionales.
+- [x] 2026-12-20 · [Subir a 470 la garantía para selecciones arbitrarias](proofs/ternas.md) mediante grupos de tres listas y dos verificadores enteros.
 - [ ] **Siguiente jugada** · [Intentar completar los 59 representantes con siete colores](hypotheses.md#colores-frecuentes). Contrastar el resultado con una segunda búsqueda. [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.

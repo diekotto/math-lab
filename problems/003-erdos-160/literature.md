@@ -92,3 +92,7 @@ El teorema 1 considera multiplicadores sobre los 78 residuos **no nulos**. Su pr
 El portal rotula la tercera versión como iis:2612.00614v3 y cita el archivo `iis-2612-00621.tex`. El [directorio del repositorio](https://github.com/isitsolved/journal/blob/3854c32aacedf4b0a6493392f1be29222d2fd074/papers/iis-2612-00621v3-seven-colour-extension-bounds-and-maximal-colour-classes-at/README.md) usa 00621v3. Ambos identificadores remiten aquí al mismo texto. Esta consulta recuperó el enunciado y el resumen del portal, sin acceso directo al adjunto. No se han vuelto a verificar sus archivos LRAT.
 
 Si una clase de 17 en 79 omite el 1 o el 79, queda entera en un intervalo de 78. Si contiene ambos extremos, ninguna de las dos ventanas conserva los 17 puntos. La búsqueda bibliográfica no localizó el resultado exacto en 79. Sigue siendo parcial.
+
+## Garantía por grupos
+
+El 20 de diciembre buscamos de nuevo `Erdős problem 160` combinado con `470`, `469`, `451`, `79 positions`, `seven colours`, `1001`, `hitting sets`, `subfamilies` y expresiones con `GitHub` y `arXiv`. El [antecedente de ponderación en 78](#quitar-posiciones) y la lista completa de 78 siguen siendo las referencias más próximas localizadas. El [argumento nuevo en esta partida](proofs/ternas.md) asigna una demanda de dos a una unión de tres conjuntos de fallos cuando su intersección es vacía. Esto es una desigualdad elemental de cobertura. No encontramos la misma cota para 79 y no reivindicamos prioridad ni novedad de la técnica.

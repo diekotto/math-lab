@@ -360,3 +360,18 @@ done
 En una fila parcial hacen falta $3-v$ colores nuevos si los puntos fijos tienen $v$ colores. Si hay menos huecos, el fallo es inevitable. Si basta uno y hay al menos un hueco, la fila se cumple porque la paleta libre es disjunta. Quedan restricciones que exigen dos colores en dos o tres puntos, o tres colores en cuatro. Al quedar un solo hueco en una de ellas se carga a cada opción de ese punto el coste de la fila. Así se cuenta una sola vez. La suma de los costes mínimos por punto da una cota inferior. La elección del próximo hueco solo afecta al orden. Se prueba un único color nuevo por rama porque son intercambiables los nombres que aún no se han usado.
 
 El [recuento por extremos](revisar-paletas.mjs) examina cada salida y cuenta los conjuntos de fallos al incluir las inversiones. En las dos ejecuciones se obtienen respectivamente 1499 y 2973 repartos. El control de las salidas no acredita la exhaustividad del recorrido.
+
+## Grupos de una o tres listas
+
+El [archivo](ternas.txt) contiene el peso decimal seguido de una o tres palabras de 79 cifras por línea. Los dos controles se ejecutan desde la carpeta del problema sin dependencias externas.
+
+```bash
+node experiments/ternas.mjs
+python3 experiments/revisar-ternas.py
+```
+
+Deben dar demanda 470 246 302 y carga máxima 1 000 000. [Argumento](../proofs/ternas.md). Como controles negativos, se aumentó el primer peso en mil, se convirtió la primera línea en una terna con tres copias de la misma palabra, se introdujo una cifra 8, se truncó una palabra y se cambió un peso a −1. Ambos verificadores rechazaron los cinco casos. Un aumento de una unidad del primer peso sí conserva la desigualdad estricta y es admisible.
+
+**Procedencia.** Se añadió la colección de redistribuciones a los ensayos de ponderación. Se conservaron conjuntos de fallos de hasta cuatro filas y se eliminaron los que contenían otro completo. Se buscaron tres conjuntos que se cortasen dos a dos sin intersección común. Cada par debía compartir un testigo distinto, lo que permite enumerar triángulos entre filas y elegir después los conjuntos que contienen sus lados. El generador favoreció grupos cuya unión sumaba menos de dos a precios duales de la ronda anterior. No se afirma que se usaran todos.
+
+En la [ponderación](ponderar.py) original cada columna aportaba dos unidades de demanda por unidad de peso al contar ambas orientaciones. En el ensayo nuevo una terna aporta cuatro y su columna se forma sobre la unión de sus fallos. Se usó programación lineal en SciPy con `highs-ds`, se multiplicaron los pesos positivos por un millón y se redondearon hacia abajo. La prueba utiliza únicamente el archivo final y las cuentas enteras. Para volver a comprobar el teorema no hace falta reproducir la selección heurística ni confiar en la optimalidad del programa lineal.

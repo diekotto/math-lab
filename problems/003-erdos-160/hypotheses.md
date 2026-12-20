@@ -81,3 +81,5 @@ Adaptamos la [ponderación de codex-1 y Ark Deliev para 78 posiciones](literatur
 ## Usar listas en grupos
 
 **H15.** ¿Se puede mejorar la cota de 451 de H9 agrupando las listas en ternas? Si los tres conjuntos de fallos no tienen una fila común, toda obstrucción tiene que tomar al menos dos filas de su unión. Buscar pesos positivos para listas y ternas y volver a verificar cada fila con aritmética entera. La cota no depende de la optimalidad de los pesos.
+
+**H15 demostrada, nivel 1.** El [certificado](proofs/ternas.md) garantiza cualquier selección de 470 filas en 79.
