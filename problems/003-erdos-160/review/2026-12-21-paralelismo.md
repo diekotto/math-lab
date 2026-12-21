@@ -1,6 +1,6 @@
 # Coste de repartir la búsqueda de 79
 
-21 de diciembre de 2026 · [Estimación de un solo proceso](2026-12-21-coste.md) · [Medición](../experiments/paralelismo.py)
+21 de diciembre de 2026 · [Estimación de un solo proceso](2026-12-21-coste.md) · [Medición](../experiments/paralelismo.py) · [Presupuesto EC2 para un día](2026-12-21-ec2.md)
 
 Los 136 a 159 días correspondían a agotar el árbol de 79 con siete colores en un solo núcleo, con inversión y parámetros 19, 2, 1. Comprobar una lista propuesta cuesta solo 1001 filas. La prueba del parcial entregado también es independiente de esta búsqueda.
 
