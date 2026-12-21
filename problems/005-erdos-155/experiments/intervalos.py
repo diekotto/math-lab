@@ -4,6 +4,9 @@ from itertools import combinations_with_replacement
 from math import comb
 from pathlib import Path
 
+if not __debug__:
+    raise RuntimeError("La verificación necesita las aserciones de Python. Ejecútala sin -O.")
+
 BASE = Path(__file__).parent
 
 

@@ -1,6 +1,7 @@
 """Traslada los dos ficheros de datos a términos literales para el verificador de Lean."""
 
 from contextlib import redirect_stdout
+from io import StringIO
 
 from intervalos import BASE, superiores, inferiores
 
@@ -35,5 +36,7 @@ set_option maxHeartbeats 6000000
 
 if __name__ == "__main__":
     ruta = BASE.parent / "lean/Erdos155/Datos.lean"
-    with ruta.open("w") as fichero, redirect_stdout(fichero):
+    salida = StringIO()
+    with redirect_stdout(salida):
         datos()
+    ruta.write_text(salida.getvalue())
