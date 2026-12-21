@@ -50,8 +50,30 @@ string invertir(const string &w) {
     return v;
 }
 
+// Cada hueco puede aportar a lo sumo un color a la fila.
+bool impide(string &s,int k,int libres) {
+    int n=int(s.size());
+    for(int a=0;a<n;++a)for(int b=a+3;b<n;b+=3) {
+        int huecos=0;
+        unsigned usados=0;
+        for(int i:{a,(2*a+b)/3,(a+2*b)/3,b}) {
+            if(s[i]=='.')++huecos;
+            else usados|=1u<<(s[i]-'0');
+        }
+        if(huecos+popcount(usados)<3)return true;
+    }
+    size_t i=s.find('.');
+    if(!libres || i==string::npos)return false;
+    for(char c='0';c<'0'+k;++c) {
+        s[i]=c;
+        if(!impide(s,k,libres-1))return false;
+    }
+    s[i]='.';
+    return true;
+}
+
 long long total[80]{}, admitidas[80]{}, finales[80]{}, testigos[80]{}, largo[80]{};
-void revisar(const string &w) {
+void revisar(const string &w,int maximo,int k,bool frontera) {
     int m=int(w.size());
     Prueba t(w);
     assert(t.dentro);
@@ -61,15 +83,17 @@ void revisar(const string &w) {
         ant.emplace_back(c+w);
         sig.emplace_back(w+c);
     }
-    for(int d=1;d<=(m==1 ? 1 : 78/(m-1));++d) {
+    for(int d=1;d<=(m==1 ? 1 : (maximo-1)/(m-1));++d) {
         int ancho=1+(m-1)*d;
-        for(int l=0;l+ancho<=79;++l)for(int r=0;l+ancho+r<=79;++r) {
+        for(int l=0;l+ancho<=maximo;++l)for(int r=0;l+ancho+r<=maximo;++r) {
             int n=l+ancho+r;
             ++total[n];
             if(!t.acepta(l/d,r/d))continue;
             ++admitidas[n];
-            if(n==79)++largo[m];
-            if(n<79) {
+            if(n==maximo)++largo[m];
+            if(frontera) {
+                if(n!=maximo)continue;
+            } else if(n<maximo) {
                 if(t.acepta((l+1)/d,r/d) || t.acepta(l/d,(r+1)/d))continue;
             } else {
                 bool crece=false;
@@ -83,21 +107,35 @@ void revisar(const string &w) {
             ++testigos[n];
             string s;
             getline(cin,s);
-            assert(int(s.size())==n && s.find_first_not_of("01234567")==string::npos);
+            if(frontera && s=="-") {
+                string t(n,'.');
+                for(int i=0;i<m;++i)t[l+i*d]=w[i];
+                assert(impide(t,k,8));
+                cout<<t<<'\n';
+                continue;
+            }
+            assert(int(s.size())==n && s.find_first_not_of("01234567",0,k)==string::npos);
             for(int i=0;i<m;++i)assert(s[l+i*d]==w[i]);
             for(int a=0;a<n;++a)for(int b=a+3;b<n;b+=3)assert(colores(s,a,b)>=3);
         }
     }
 }
 
-int main() {
+int main(int argc,char **argv) {
+    bool frontera=argc==3 && string_view(argv[2])=="--frontera";
+    assert(argc==1 || ((argc==2 || frontera) && string_view(argv[1]).size()==1));
+    int k=argc==1 ? 8 : argv[1][0]-'0';
+    assert(4<=k && k<=8);
+    constexpr int topes[]={9,12,15,36,79};
+    assert(!frontera || k<8);
+    int maximo=topes[k-4]+int(frontera);
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
     vector<string> nivel{"0"};
     while(!nivel.empty()) {
         vector<string> otro;
         for(auto &w:nivel) {
-            revisar(w);
+            revisar(w,maximo,k,frontera);
             char tope=*max_element(w.begin(),w.end());
             for(char c='0';c<='3' && c<=tope+1;++c) {
                 string v=w+c;
@@ -110,6 +148,10 @@ int main() {
         nivel=std::move(otro);
     }
     assert(cin.peek()==char_traits<char>::eof());
-    assert(largo[20]==671 && *max_element(largo+21,largo+80)==0);
-    for(int n=1;n<=79;++n)cout<<n<<' '<<total[n]<<' '<<admitidas[n]<<' '<<finales[n]<<' '<<testigos[n]<<'\n';
+    if(frontera) {
+        cerr<<maximo<<' '<<total[maximo]<<' '<<admitidas[maximo]<<' '<<testigos[maximo]<<'\n';
+        return 0;
+    }
+    if(maximo==79)assert(largo[20]==671 && *max_element(largo+21,largo+80)==0);
+    for(int n=1;n<=maximo;++n)cout<<n<<' '<<total[n]<<' '<<admitidas[n]<<' '<<finales[n]<<' '<<testigos[n]<<'\n';
 }

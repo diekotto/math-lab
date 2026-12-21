@@ -17,7 +17,7 @@ La prescripción es una palabra $p_0,\dots,p_{m-1}$ con etiquetas de 0 a 3. Una 
    $$a+id\le hd,\qquad n<a+(i+3h)d.$$
 3. Se puede completar con las ocho etiquetas de 0 a 7.
 
-La cota uniforme de ocho es óptima. Por ejemplo, la [misma palabra de 19 términos](escalas.md#qué-se-puede-prolongar-en-79) en las primeras 19 posiciones de 79 se prolonga con ocho y el máximo para siete con esta restricción es 67. La optimalidad usa la exclusión externa de siete. Cada prescripción individual puede tener un mínimo menor.
+La cota uniforme de ocho es óptima. El [ejemplo de 18 marcas en 37](escalones.md#el-salto-a-ocho-en-37) lo prueba a mano y en [Lean](../lean/Erdos160/Escalones.lean) para todos los tamaños de 37 a 79. Cada prescripción individual puede tener un mínimo menor.
 
 **Importa la forma del conjunto.** En posiciones arbitrarias, incluso dos colores de marcas compatibles pueden [obligar a usar nueve](dieciocho.md). Aquí se prescriben todos los términos de una única progresión. El caso libre de siete colores sigue pendiente.
 

@@ -879,3 +879,9 @@ Para siete, el [doble recuento](review/2026-12-21-escalas.md#siete-colores) da m
 ## 21 de diciembre de 2026 · La frontera de las 18 marcas
 
 **H120 y H122, nivel 1.** En una lista de siete colores, si 18 lugares en progresión usan cuatro o menos, los [máximos por paso](proofs/escalas18.md) son 70, 68, 72 y 72. [Dos enumeradores](review/2026-12-21-escalas18.md) dan las 272 clases en los extremos. Se confirmó el [antecedente de paso uno](literature.md#dieciocho-términos-en-progresión). En el paso cuatro, desde las 5328 clases de 69 se obtienen 47 de 72 y ninguna de 73. El orden por paridad no se mantuvo. Lean prueba los ejemplos y la deducción a partir de las cuatro exclusiones externas. Se ensayan los casos de 17 marcas y se trabaja en la tabla de extensión para paletas de cuatro a ocho.
+
+## 21 de diciembre de 2026 · La primera progresión que necesita ocho
+
+**H125 a H127, nivel 1.** Para conservar las etiquetas de toda progresión compatible pintada con los nombres 0 a 3 bastan exactamente [4, 5, 6, 7 y 8 colores](proofs/escalones.md) en los tramos que empiezan en 1, 10, 13, 16 y 37, hasta 79. Cada salto tiene una prueba a mano y [otra en Lean](lean/Erdos160/Escalones.lean). La cota superior usa 401 901 testigos revisados por [dos programas](review/2026-12-21-escalones.md). La necesidad de ocho ya se deduce de un único ejemplo en 37 sin la exclusión externa del paso uno.
+
+**H128, nivel 1.** En la primera longitud de fallo de cada paleta hay [7, 8, 7 y 1 excepciones](experiments/umbrales.txt) salvo reflejo y renombrado. En 37 solo la palabra `012030121322010331` en los puntos 9 a 26 impide usar siete. La clasificación es computacional. Queda repetir la prueba formal de suficiencia desde una copia limpia y acotar el caso de las 17 marcas para siete colores. Se mantiene la [distinción respecto al caso libre](literature.md#primeras-longitudes-que-obligan-a-ampliar-la-paleta).

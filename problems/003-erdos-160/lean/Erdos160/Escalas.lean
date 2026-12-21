@@ -27,17 +27,20 @@ def codigo (p : Nat → Nat) : Nat → Nodo
 def Ordenado (p : Nat → Nat) (n : Nat) : Prop :=
   ∀ j, j < n → p j ≤ (codigo p j).2
 
-def Cuatro (p : Nat → Nat) : Prop := ∀ j, j < 19 → p j < 4
+def Colores (p : Nat → Nat) (m : Nat) : Prop := ∀ j, j < m → p j < 4
 
-def Interna (p : Nat → Nat) : Prop :=
-  ∀ i h, 0 < h → i+3*h < 19 →
+def Interior (p : Nat → Nat) (m : Nat) : Prop :=
+  ∀ i h, 0 < h → i+3*h < m →
     3 ≤ [p i, p (i+h), p (i+2*h), p (i+3*h)].eraseDups.length
+
+abbrev Cuatro (p : Nat → Nat) := Colores p 19
+abbrev Interna (p : Nat → Nat) := Interior p 19
 
 def Bordes (p : Nat → Nat) (a d : Nat) : Prop :=
   ∀ i h, 0 < h → i+2*h < 19 → p i = p (i+h) → p i = p (i+2*h) →
     a+i*d ≤ h*d ∧ 79 < a+(i+3*h)*d
 
-theorem cifra {p : Nat → Nat} (hp : Cuatro p) {n j : Nat} (hn : n ≤ 19) (hj : j < n) :
+theorem cifra {p : Nat → Nat} {l : Nat} (hp : Colores p l) {n j : Nat} (hn : n ≤ l) (hj : j < n) :
     ver (codigo p n).1 (n-1-j) = p j := by
   induction n with
   | zero => omega
@@ -56,13 +59,13 @@ theorem cifra {p : Nat → Nat} (hp : Cuatro p) {n j : Nat} (hn : n ≤ 19) (hj 
       rw [show 2*(n-j) = 2 + 2*(n-1-j) by omega, Nat.shiftRight_add, ht]
       exact ih (by omega) (by omega)
 
-theorem prefijo {p : Nat → Nat} (hp : Cuatro p) (ho : Ordenado p 19) (hc : Interna p)
-    (r n : Nat) (h : r+n ≤ 19) : codigo p (r+n) ∈ generar r (codigo p r) n := by
+theorem prefijo {p : Nat → Nat} {l : Nat} (hp : Colores p l) (ho : Ordenado p l) (hc : Interior p l)
+    (r n : Nat) (h : r+n ≤ l) : codigo p (r+n) ∈ generar r (codigo p r) n := by
   induction n with
   | zero => simp [generar]
   | succ n ih =>
     let m := r+n
-    have hm : m < 19 := by unfold m; omega
+    have hm : m < l := by unfold m; omega
     rw [generar]
     apply List.mem_flatMap.mpr
     refine ⟨codigo p m, ih (by omega), List.mem_filter.mpr ⟨?_, ?_⟩⟩
@@ -164,11 +167,11 @@ private theorem anterior (p : Nat → Nat) {i j : Nat} (hj : j < i) : p j < (cod
     · have := ih (by omega)
       omega
 
-theorem normalizar (p : Nat → Nat) (hp : Cuatro p) (m : Nat) (hm : m ≤ 19) :
+theorem normalizar (p : Nat → Nat) {l : Nat} (hp : Colores p l) (m : Nat) (hm : m ≤ l) :
     ∃ f g : Nat → Nat, Function.LeftInverse g f ∧ Function.LeftInverse f g ∧
-      Cuatro (f ∘ p) ∧ (∀ y, y < 8 → g y < 8) ∧ Ordenado (f ∘ p) m := by
+      Colores (f ∘ p) l ∧ (∀ k, 4 ≤ k → ∀ y, y < k → g y < k) ∧ Ordenado (f ∘ p) m := by
   induction m with
-  | zero => exact ⟨id, id, fun _ => rfl, fun _ => rfl, hp, fun _ h => h, by intro j h; omega⟩
+  | zero => exact ⟨id, id, fun _ => rfl, fun _ => rfl, hp, fun _ _ _ h => h, by intro j h; omega⟩
   | succ m ih =>
     obtain ⟨f,g,hg,hf,cu,och,ord⟩ := ih (by omega)
     let q := f ∘ p
@@ -197,8 +200,8 @@ theorem normalizar (p : Nat → Nat) (hp : Cuatro p) (m : Nat) (hm : m ≤ 19) :
       have hi' : q i < 4 := cu i hi
       change permuta a b (q i) < 4
       unfold permuta; repeat' first | omega | split
-    · intro i hi
-      apply och
+    · intro k hk i hi
+      apply och k hk
       unfold t permuta; repeat' first | omega | split
     · intro i hi
       rw [coincide (q:=q) i (fun j hj => fijo _ (by omega))]
@@ -221,7 +224,7 @@ theorem completa (gs : List (Nodo × List Ficha))
   have ht' : Bordes (f ∘ p) a d :=
     fun i r hr hb h1 h2 => ht i r hr hb (hg.injective h1) (hg.injective h2)
   obtain ⟨c, hv, eq⟩ := ordenada gs inicio todo cu ord hc' h ht'
-  refine ⟨g ∘ c, ⟨fun i hi hj => och _ (hv.1 i hi hj), ?_⟩, ?_⟩
+  refine ⟨g ∘ c, ⟨fun i hi hj => och 8 (by decide) _ (hv.1 i hi hj), ?_⟩, ?_⟩
   · intro i r hi hr hb
     have v := Seis.renombrar g hf.injective [c i,c (i+r),c (i+2*r),c (i+3*r)]
     exact Nat.le_trans (hv.2 i r hi hr hb) (Nat.le_of_eq v.symm)

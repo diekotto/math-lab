@@ -1586,3 +1586,23 @@ bin="$(lean --print-prefix)/bin"
 gtimeout -k 2 120 "$bin/leanchecker" --from-export "$archivo"
 gtimeout -k 2 120 "$bin/con-ron" --verified --jobs=1 "$archivo"
 ```
+
+## Los cinco escalones
+
+Desde la carpeta del problema. Se necesitan Python 3.13, C++20, gzip y GNU timeout. Se comprueba cada paleta por separado. Los tamaños máximos correspondientes a 4, 5, 6, 7 y 8 colores son 9, 12, 15, 36 y 79. Se conserva la interfaz anterior para la paleta de ocho.
+
+```bash
+set -euo pipefail
+tmp=$(mktemp -d)
+c++ -O3 -std=c++20 -Wall -Wextra -Werror experiments/contrastar-prescripciones.cpp -o "$tmp/revisar"
+for k in 4 5 6 7 8; do
+    f="$tmp/prescripciones$k.txt.gz"
+    gtimeout -k 2 1560 python3 experiments/prescripciones.py --generar "$k" > "$f"
+    gtimeout -k 2 350 python3 experiments/prescripciones.py "$f" "$k"
+    gzip -dc "$f" | gtimeout -k 2 120 "$tmp/revisar" "$k" > "$tmp/cuentas$k"
+    awk '{a+=$2; b+=$3; c+=$4; d+=$5} END {print a,b,c,d}' "$tmp/cuentas$k"
+done
+gtimeout -k 2 360 python3 experiments/umbrales.py
+```
+
+[Umbrales](umbrales.py) comprueba además todas las prescripciones compatibles de longitudes de intervalo 10, 13, 16 y 37, sin pasar antes a un patrón mayor. Se lee el catálogo de [23 excepciones](umbrales.txt). Un punto representa una cifra libre. En la salida figuran la capacidad de la paleta, la longitud del intervalo, el número de casos internos, los compatibles, las clases después de la inversión y las que no admiten completarse con esa paleta. [Auditoría y cifras](../review/2026-12-21-escalones.md).
