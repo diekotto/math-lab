@@ -7,3 +7,7 @@ El último fallo fuerza dos extremos con huecos 1 y 2. El segundo limita el diá
 ## H2 · Acortar una regla
 
 En una regla con extremos $0,1,L-2,L$, ¿podemos borrar una marca y mover otra para conseguir diámetro a lo sumo $L-3$? Un éxito uniforme para reglas óptimas grandes resolvería $k=3$. Primero probar la versión más fuerte sin optimalidad. Para refutar una operación concreta basta una regla en que falle. Para refutar todas las sustituciones de una marca hay que agotar posiciones y elecciones de las marcas conservadas. Si falla la versión fuerte, estudiar la optimalidad del recorte de diámetro $L-2$ y la existencia de configuraciones densas que obstruyan el cambio.
+
+## H3 · Rigidez en reglas densas
+
+¿Puede una regla de $m$ marcas y longitud $(1+o(1))m^2$, con extremos 1 y 2, impedir incluso cambiar $o(m)$ marcas para conseguir $m-1$ en diámetro tres unidades menor? Probar primero dentro del intervalo original. Un posible mecanismo son las representaciones $x=a+b-c$ en reglas cíclicas de Singer. Hay que controlar la pérdida al pasar de congruencias a igualdades enteras, imponer los extremos y distinguir la reinserción de puntos exteriores del cambio interior. Una construcción así limitaría los argumentos locales basados solo en densidad. No refutaría $k=3$ sin probar optimalidad exacta.

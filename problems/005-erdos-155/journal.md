@@ -11,3 +11,9 @@ Primero reproducir el control de Yu y el [tanteo](ficha.md). Después imponer lo
 **Nivel 1 · [Separación](proofs/separacion.md).** El control reproduce los 12 de Yu. Para tres fallos desde 64, los dos recorridos dan 11 pares al tope 37 y ninguno menor, luego la separación total es al menos 35 frente a 29 en Yu y 32 al aplicar directamente A010895. [Tanteo](experiments/tanteo.py) y [contraste](experiments/alternos.py), Python 3.15.3, ejecución local determinista en segundos.
 
 H1 falla para los recortes estudiados. Con separaciones 16 y 19 sobrevive el [ejemplo](proofs/separacion.md#límite-del-modelo-de-recortes). La desigualdad a cuatro recortes usa la suma de las dos separaciones. Restar además la distancia al primer fallo sería ilegítimo. Quedan la revisión, novedad y la pregunta asintótica. Siguiente comprobación, H2 en reglas pequeñas.
+
+## 21 de diciembre de 2026 · Quitar el umbral y poner a prueba H2
+
+**Nivel 1 · [Cotas desde 1](proofs/separacion.md).** La [revisión independiente de 0569934](review/2026-12-21-extremos.md) reproduce el tanteo y aporta el tratamiento de los índices bajos. El primer fallo es real en $N=1$. Si tres fallos tienen amplitud 35, los dos últimos distan al menos 15.
+
+**Nivel 1 · [Contraejemplo a H2 sin optimalidad](proofs/cambio.md).** Entre las 2630 reglas de al menos cuatro marcas con los extremos forzados y diámetro hasta 36, una sola resiste la baja con un traslado. Comprobada por diferencias y por sumas con `python3 experiments/cambio.py` en Python 3.15.3. Tiene ocho marcas y admite dos traslados. No es óptima. El siguiente paso es averiguar qué obstrucciones sobreviven en reglas de longitud asintóticamente óptima.

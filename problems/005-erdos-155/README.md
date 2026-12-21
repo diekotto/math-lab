@@ -10,6 +10,6 @@ Sea $F(N)$ el máximo tamaño de un conjunto de Sidon en $\{1,\ldots,N\}$. Para 
 
 **Primera fase · $k=3$ · 76/100.** Probar que solo hay un número finito de saltos de 2 o que hay infinitos. Para $m\ge3$ los huecos de los extremos de cualquier óptimo son distintos y a lo sumo $J_m-J_{m-1}$, por lo que este es al menos 2. Así se resuelven $k=1,2$ y un fallo para 3 obliga a extremos de huecos 1 y 2. La dificultad es aprovechar que la regla y su recorte por el lado de 2 son ambos óptimos.
 
-**Primer contraste.** Yu da separación al menos 12 entre dos fallos desde 64 y 29 entre el primero y el tercero. Reproducir el 12, comprobar el [tanteo de 35](ficha.md) por dos métodos y estudiar los tres fallos simultáneamente. Contrastar cualquier reducción con reglas pequeñas, demostrar la cobertura y conservar verificadores ejecutables. Estos límites parciales no deciden la finitud.
+**Nivel 1.** Yu da separación al menos 12 entre dos fallos desde 64 y 29 entre el primero y el tercero. Obtenemos [12 y 35 desde 1](proofs/separacion.md) y una [obstrucción a mover una marca](proofs/cambio.md) en una regla sin optimalidad. Estos límites parciales no deciden la finitud.
 
 👤 **Defensa humana** · [Erdős Problem a Day](https://erdosproblemaday.com/submit) admite parciales y publica el dictamen con consentimiento. La verificación local y la revisión interna se registran por separado.

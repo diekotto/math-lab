@@ -4,7 +4,7 @@
 
 21 de diciembre de 2026 · [Erdős 155](../problems/005-erdos-155/README.md) · [Hoja de ruta](../problems/005-erdos-155/roadmap.md#tres-posiciones-más) · [Diario](../problems/005-erdos-155/journal.md) · [Selección](candidates.md)
 
-**Primero $k=3$.** ¿Puede haber infinitos saltos de 2 en las longitudes óptimas? Estamos comprobando [las restricciones de los extremos](../problems/005-erdos-155/hypotheses.md). Falta controlar los fallos aislados. El objetivo completo es Erdős 155.
+**Primero $k=3$.** ¿Puede haber infinitos saltos de 2 en las longitudes óptimas? Tenemos [separación 35 para tres fallos](../problems/005-erdos-155/proofs/separacion.md) y [un contraejemplo a la reparación con un traslado](../problems/005-erdos-155/proofs/cambio.md) sin optimalidad. Falta controlar los fallos aislados. El objetivo completo es Erdős 155.
 
 ## En pausa · 004 · Las mejores 25 potencias de dos
 

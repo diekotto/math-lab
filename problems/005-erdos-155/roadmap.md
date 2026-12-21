@@ -4,9 +4,11 @@
 
 - [x] 21 de diciembre de 2026 · [Fijar la pregunta y la evidencia de victoria](README.md) y [contrastar el antecedente](literature.md).
 - [x] 21 de diciembre de 2026 · [Repetir el tanteo con dos enumeraciones y contrastar los recortes simultáneos](proofs/separacion.md).
-- [ ] Someter las cotas candidatas a revisión adversarial y contrastarlas con la literatura de reglas de Golomb.
+- [x] 21 de diciembre de 2026 · [Revisión independiente de 0569934 y comparación con dos reglas sin huecos forzados](review/2026-12-21-extremos.md).
 - [ ] Formalizar en Lean la reducción al salto de 2 y los pasos decisivos que se obtengan.
-- [ ] **Siguiente jugada** · Probar o refutar la [hipótesis de acortamiento](hypotheses.md) y comprobar qué ocurre al exigir optimalidad.
+- [x] 21 de diciembre de 2026 · [Primer contraejemplo a un traslado sin optimalidad](proofs/cambio.md).
+- [ ] **Siguiente jugada** · Estudiar [H3](hypotheses.md#h3--rigidez-en-reglas-densas) y comprobar qué aporta la optimalidad exacta.
+- [ ] Revisar las extensiones a índices pequeños, los contraejemplos y su novedad.
 - [ ] Decidir si hay infinitos saltos de 2 en los umbrales reales y verificarlo contra $F$.
 
 ## Pregunta completa
