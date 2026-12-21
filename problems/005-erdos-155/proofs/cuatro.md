@@ -41,7 +41,7 @@ c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic experiments/cuatro.cpp -o /tm
 /tmp/erdos155-cuatro | python3 -B experiments/repartos.py
 ```
 
-[El enumerador](../experiments/cuatro.cpp) contrasta dos árboles hasta el tope indicado, incluido. Sus únicas utilidades comunes de búsqueda son las operaciones elementales sobre bits. El bit de índice $d$ representa una diferencia o una posición $d$. Inicialmente están ocupadas las diferencias 1 y 2 y se añade el bit cero para excluir repeticiones de posición. Todas las cantidades relevantes caben en 74 bits. Los desplazamientos de máscaras de 128 bits sin signo pueden descartar bits por encima de 127 al desplazar hacia la izquierda. Esos bits representan posiciones mayores que el tope y nunca se vuelven a desplazar hacia la derecha. Solo se desplaza a la derecha la máscara independiente de marcas reflejadas.
+[El enumerador](../experiments/cuatro.cpp) contrasta dos árboles hasta el tope indicado, incluido. Sus únicas utilidades comunes de búsqueda son las operaciones elementales sobre bits. El bit de índice $d$ representa una diferencia o una posición $d$. Inicialmente están ocupadas las diferencias 1 y 2 y se añade el bit cero para excluir repeticiones de posición. Las posiciones 0 a 73 ocupan 74 bits. Para crear el intervalo se usa además el bit de índice 74 como límite exclusivo. Los desplazamientos de máscaras de 128 bits sin signo pueden descartar bits por encima de 127 al desplazar hacia la izquierda. Esos bits representan posiciones mayores que el tope y nunca se vuelven a desplazar hacia la derecha. Solo se desplaza a la derecha la máscara independiente de marcas reflejadas.
 
 | Marcas por lado | Tope | Izquierdas sin distancia 2 | Pares por cada recorrido | Menor máximo |
 |---|---|---|---|---|

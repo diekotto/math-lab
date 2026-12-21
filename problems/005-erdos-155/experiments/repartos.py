@@ -19,7 +19,8 @@ def admite(c, pasos):
     for paso in reversed(pasos):
         suma += paso
         topes.extend((suma, suma+2))
-    return all(x <= y for x, y in zip(c, topes, strict=True))
+    assert len(c) == len(topes)
+    return all(x <= y for x, y in zip(c, topes))
 
 
 def comprobar():

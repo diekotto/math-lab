@@ -23,3 +23,12 @@ Si hay fallo de diámetro $L$, al borrar una marca interior y desplazar todas la
 ## H6 · Permitir traslaciones
 
 Un desplazamiento pequeño de la ventana podría evitar la cota interior de H3. Para intentar impedirlo, escoger el multiplicador de Singer de forma que las marcas cercanas a los extremos estén prescritas. La predicción es que existan reglas asintóticamente óptimas en razón en las que quepan tan pocos puntos nuevos en la extensión periódica que cualquier ventana desplazada como mucho $\lfloor\sqrt q/\log_2 q\rfloor$ obligue a perder una fracción positiva de las marcas. Refutaría este argumento hallar $m-1$ puntos de la extensión periódica en el dominio propuesto y diámetro $L-3$. Para desplazamientos libres hay que comparar, en ambos sentidos, los puntos que se ganan y los que se pierden.
+
+## H7 · Pérdida de energía y término lineal
+
+Para $p$ reglas de $n$ marcas cuyas diferencias positivas tienen multiplicidad conjunta a lo sumo $\gamma$, con $p,\gamma$ fijos, poner $D$ igual a la media de los diámetros. La predicción es
+$$
+\liminf_{n\to\infty}
+\frac{(\gamma/p) D-n^2+(4\sqrt2/3)n^{3/2}}{n}\ge16/9.
+$$
+Para $p=\gamma=1$, Cintioli obtiene $8/9$ mediante una ventana triangular. Estudiaremos el resto de la desigualdad de Cauchy en dos zonas disjuntas. En los extremos la densidad de marcas necesaria para aproximar la tabla queda limitada por las diferencias cortas. En el centro las mismas diferencias dejan menos posibilidades para los pares. Un resto de norma cuadrática inferior a $8/9$ en una sucesión crítica refutaría la mejora por esta vía. Comprobar la normalización, las pérdidas al cortar el centro y la saturación del recuento en el límite. Con $p=2$, $\gamma=1$ la cota se aplicaría a los dos extremos del último fallo.

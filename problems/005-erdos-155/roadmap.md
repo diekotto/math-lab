@@ -21,7 +21,7 @@
 - [x] 21 de diciembre de 2026 · [Revisión independiente y criterio de paridad para el corte restante](review/2026-12-21-ventana.md).
 - [ ] Estudiar si el corte de una sola marca que queda puede funcionar en la construcción asintótica.
 - [x] 21 de diciembre de 2026 · [Separación 71 para cuatro fallos y clasificación de los 172 repartos en los recortes](proofs/cuatro.md).
-- [ ] Revisión independiente de la separación 71.
+- [x] 21 de diciembre de 2026 · [Revisión independiente de la separación 71](review/2026-12-21-cuatro.md).
 - [ ] **Siguiente jugada** · Buscar una cota explícita para un número arbitrario de fallos con los mismos recortes.
 - [ ] Medir si los cortes y las restricciones del centro permiten avanzar más allá del control.
 - [ ] Estudiar [H3](hypotheses.md#h3--rigidez-en-reglas-densas) para desplazamientos libres y comprobar qué aporta la optimalidad exacta.
