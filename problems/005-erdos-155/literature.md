@@ -51,3 +51,7 @@ El 21 de diciembre se amplió la búsqueda a «deletion bound Singer Sidon sets�
 - [Plasma AI, E0044](https://erdosproblems.ai/wiki/research/sidon_extension_interfaces/finite_extremality) y [Alexeev y Mixon, teorema 9](https://pmc.ncbi.nlm.nih.gov/articles/PMC13213966/). La semilla $\{1,2,4,8,13\}$ no cabe en ningún conjunto perfecto de diferencias cíclicas. Es una cuestión de extensión distinta de los saltos de longitudes óptimas.
 
 La [prueba de los cortes](proofs/cortes.md) aplica el argumento de Davis en subintervalos disjuntos del corte y usa la involución para excluir los conjugados no diagonales. No encontramos la misma conclusión sobre cortes de bloques en esas fuentes. Falta establecer la prioridad del resultado y comparar la cota puramente combinatoria para conjuntos perfectos arbitrarios.
+
+## Dos reglas de ocho marcas
+
+El 21 de diciembre se buscó «difference triangle sets (2,7)», «two disjoint Golomb rulers scope», «fixed gaps difference triangle set» y «Erdős 155 four failures». [OEIS A010895, datos y bibliografía](https://oeis.org/A010895/internal) remite al CRC Handbook of Combinatorial Designs, segunda edición, §19.37, para el problema sin fijar los extremos. La entrada de ocho marcas por regla da 70. No se tomó como premisa ni se revisó el libro. [Yu, teorema 1](https://zenodo.org/records/24718802) da 59 para los cuatro fallos. La nueva comparación se basa en los dos huecos fijados. Falta descartar antecedentes con restricciones equivalentes sobre la colocación de las diferencias 1 y 2.

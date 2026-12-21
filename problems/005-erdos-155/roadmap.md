@@ -19,7 +19,10 @@
 - [x] 21 de diciembre de 2026 · [Revisión de la cuenta de ternas y de los cortes de Singer](review/2026-12-21-cortes.md).
 - [x] 21 de diciembre de 2026 · [Excluir todos los cortes salvo uno y permitir desplazamientos de la ventana](proofs/ventana.md).
 - [x] 21 de diciembre de 2026 · [Revisión independiente y criterio de paridad para el corte restante](review/2026-12-21-ventana.md).
-- [ ] **Siguiente jugada** · Estudiar si el corte de una sola marca que queda puede funcionar en la construcción asintótica.
+- [ ] Estudiar si el corte de una sola marca que queda puede funcionar en la construcción asintótica.
+- [x] 21 de diciembre de 2026 · [Separación 71 para cuatro fallos y clasificación de los 172 repartos en los recortes](proofs/cuatro.md).
+- [ ] Revisión independiente de la separación 71.
+- [ ] **Siguiente jugada** · Buscar una cota explícita para un número arbitrario de fallos con los mismos recortes.
 - [ ] Medir si los cortes y las restricciones del centro permiten avanzar más allá del control.
 - [ ] Estudiar [H3](hypotheses.md#h3--rigidez-en-reglas-densas) para desplazamientos libres y comprobar qué aporta la optimalidad exacta.
 - [x] 21 de diciembre de 2026 · [Revisión independiente de las extensiones a índices pequeños, la rigidez y los contraejemplos](review/2026-12-21-rigidez.md).
