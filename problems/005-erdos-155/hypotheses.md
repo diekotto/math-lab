@@ -15,3 +15,7 @@ En una regla con extremos $0,1,L-2,L$, ¿podemos borrar una marca y mover otra p
 ## H4 · Cortes circulares
 
 Si hay fallo de diámetro $L$, al borrar una marca interior y desplazar todas las marcas anteriores en $P>L$ se consigue diámetro $P$ menos la distancia entre las dos vecinas. Si se gana al menos tres unidades, tiene que haber una colisión. Predecimos que muchos de esos recortes son largos en cualquier regla de Sidon y que, incluso sobre un círculo, se puede batir la constante elemental $5/2$ en el máximo de dos huecos seguidos. Un ejemplo que alcance esa constante asintóticamente refutaría la mejora. La dificultad es controlar la irregularidad de los huecos sin postular equidistribución a la escala de la separación media.
+
+## H5 · Colisiones en cortes de reglas de Singer
+
+¿La densidad asintótica y los huecos 1 y 2 fuerzan la existencia de un corte que funcione? Probar si en una regla de Singer podemos obstruir a la vez todos los cortes que dejan al menos dos marcas por cada lado. Una posible vía es contar las representaciones enteras $a+b-c=x$ restringidas a un subintervalo. Una permutación proyectiva podría dar dependencia excepcional entre $a$ y $b$. Hay que clasificarla y tratarla aparte. Quedarían fuera los cortes de una sola marca y los cambios de ventana de periodo exacto.

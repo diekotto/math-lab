@@ -16,6 +16,7 @@ def constantes():
     assert 22*7*rho < error
     assert 4*sum(r*(8-r) for r in range(1, 8))*rho < error
     u = Q(5, 2)+c+Q(1, 2*10**12)
+    assert -3*eps <= c - Q(2, 5000) < c < u - Q(5, 2) <= eps
     assert 2*u-2-3*media+2*error < 2*eps
     assert u-Q(1, 2)-2*media+error < eps
     malas = [0]

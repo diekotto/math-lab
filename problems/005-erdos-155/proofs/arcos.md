@@ -30,7 +30,7 @@ La primera condición puede estar ya forzada por $P<m(m-1)+1$. La segunda especi
 
 Usamos $c=10^{-4}$, $\varepsilon=11\cdot10^{-5}$ y $\eta=10^{-8}$. Supongamos que existen siete distribuciones de probabilidad $\mu_1,\ldots,\mu_7$ de soporte acotado y dos números $B,U$ con estas propiedades. Escribimos $\nu=\mu_1+\mu_2$, $b=U-5/2$ y $t_+=\max(t,0)$.
 
-1. La suma de las siete distribuciones tiene densidad a lo sumo 1. El soporte de $\nu$ está por debajo de $U$ o en $U$. Se tiene $|b|\le3\varepsilon$.
+1. La suma de las siete distribuciones tiene densidad a lo sumo 1. El soporte de $\nu$ está por debajo de $U$ o en $U$. Se tiene $-3\varepsilon\le b\le\varepsilon$.
 2. La media de $\mu_r$ difiere de $rB$ en a lo sumo $\eta$. Los dos déficits
    $$
    D=2U-2-\int x\,d\nu,\qquad D_2=U-\tfrac12-\int x\,d\mu_2
@@ -111,7 +111,7 @@ Si $H\le(5/2+c)m-5/2$, las dos primeras leyes acaban a más tardar en $U=5/2+c-2
 $$
 0\le D\le2c-1/m-3/m^2,\qquad D_2\le c-2/m^2.
 $$
-En particular $m>5000$, de modo que $|b|\le3\varepsilon$. Todas las hipótesis del lema se cumplen, contradiciendo la desigualdad de signo opuesto.
+En particular $m>5000$, de modo que $-3\varepsilon\le b<\varepsilon$. Todas las hipótesis del lema se cumplen, contradiciendo la desigualdad de signo opuesto.
 
 ## Aplicación en la recta
 
@@ -125,7 +125,7 @@ Luego $B\ge\frac K{K+1}(1-(K+1)\rho/2)^2\ge1-3\cdot10^{-6}$.
 
 **Restaurar densidad a lo sumo 1.** Usamos las siete leyes desplazadas del argumento de signo. Quitamos los arcos no buenos, de masa a lo sumo $r\rho$ en la ley de orden $r$. Los intervalos que quedan son disjuntos salvo bordes. Fijamos $U=5/2+c+1/(2m)$. Para los dos primeros órdenes reponemos la masa quitada en porciones disjuntas de $[-1,0]$, por debajo de todos los intervalos buenos. El lema solo exige que las dos primeras leyes estén acotadas por arriba. Para los órdenes 3 a 7 usamos porciones disjuntas de $[20,21]$, que está por encima de todos los arcos buenos. En ambos casos reponemos con densidad 1. La hipótesis 3 se mantiene porque todo inicio bueno de orden $r\ge3$ lo es de orden 2, el desplazamiento puede acoplarse y la masa añadida en $[20,21]$ no contribuye.
 
-Las siete medidas resultantes cumplen la primera hipótesis. Mover la masa altera cada media en a lo sumo $22r\rho<\eta$. Por la cota de $B$ obtenemos $D\le2\varepsilon$ y $D_2\le\varepsilon$. La variación de $\mathcal P$ es a lo sumo $4\rho\sum_{r=1}^7 r(8-r)<\eta$ porque los cosenos están entre $-1$ y $1$. El lema daría $\mathcal P<-\eta$ y el cuadrado da $\mathcal P\ge-\eta$, contradicción. Como $t+1>m/10^{12}$, el entero $t$ es al menos la parte entera indicada.
+Las siete medidas resultantes cumplen la primera hipótesis, pues $0<b=c+1/(2m)<\varepsilon$. Mover la masa altera cada media en a lo sumo $22r\rho<\eta$. Por la cota de $B$ obtenemos $D\le2\varepsilon$ y $D_2\le\varepsilon$. La variación de $\mathcal P$ es a lo sumo $4\rho\sum_{r=1}^7 r(8-r)<\eta$ porque los cosenos están entre $-1$ y $1$. El lema daría $\mathcal P<-\eta$ y el cuadrado da $\mathcal P\ge-\eta$, contradicción. Como $t+1>m/10^{12}$, el entero $t$ es al menos la parte entera indicada.
 
 ## Controles
 
