@@ -9,7 +9,7 @@ usen al menos tres colores para todo $a$ y todo $d\not\equiv0\bmod p$, si y solo
 Para las listas ordinarias de longitud a lo sumo 79 se deducen dos resultados.
 
 - El mayor bloque que puede aparecer dos veces seguidas tiene longitud 23. Hay 506 particiones posibles en ese caso, todas equivalentes bajo transformaciones afines del círculo.
-- **72 es la longitud máxima de una lista que contiene dos copias contiguas idénticas de un bloque de longitud al menos 8.** En particular una solución de 79 tendría que evitar todas esas repeticiones.
+- **72 es la longitud máxima de una lista que contiene dos copias contiguas idénticas de un bloque de longitud al menos 6.** El umbral es [exacto](#el-umbral-exacto). Hay 58 clases en el máximo, salvo inversión y cambio de nombres. En particular una solución de 79 tendría que evitar todas esas repeticiones.
 
 En esta nota las dos copias tienen exactamente los mismos colores. Permitir renombrar la segunda de manera independiente sería otra pregunta.
 
@@ -118,10 +118,52 @@ Cada fila puede guardar a lo sumo una desigualdad en una rama. Para guardarla ti
 
 Se ramifica en el primer dominio de tamaño mínimo mayor que uno. Los nombres todavía sin usar son intercambiables, porque todas las posiciones libres partían de la misma paleta y las únicas prohibiciones individuales proceden de colores ya fijados. Se prueban todos los nombres usados disponibles y uno nuevo si cabe. El [contraste por extremos](../experiments/independiente.cpp) recorre las filas incidentes sin guardar las desigualdades.
 
-**Límite.** El teorema circular se ha comprobado solo hasta orden 79. La cota de 72 se refiere a bloques repetidos de longitud individual al menos 8. No se afirma que 8 sea el menor umbral posible. Por sí sola no responde si hay una lista de siete colores para todo el intervalo de 79. [Reproducción](../experiments/README.md#círculos-y-bloques-dobles) · [Antecedentes](../literature.md#ventanas-y-periodos).
+## El umbral exacto
+
+**Teorema asistido por ordenador.** En una lista válida con siete colores, si dos bloques contiguos e idénticos tienen longitud individual $6\le p\le79$, la longitud total es a lo sumo 72. El umbral 6 es el menor que da esa conclusión. La cota es exacta.
+
+El argumento anterior resuelve $p\ge8$. El paso $p/2$ elimina el caso par. Para siete, y para clasificar la igualdad en todos los tamaños, recortamos una ventana de **72** que contenga ambas copias. Siempre existe en listas de al menos 72, porque el resultado circular anterior deja solo periodos impares de 7 a 23. Cada ventana válida de 72 con esta propiedad se obtiene como sigue.
+
+### Cómo cubrir las posiciones de las dos copias de siete
+
+Sea $j$ el número de posiciones anteriores a las copias. El reflejo da $58-j$. Se puede suponer $0\le j\le29$. Escribimos $j=3q+r$ con $0\le r\le2$. Quitamos $r$ posiciones de la izquierda y $2-r$ de la derecha. Quedan 70 posiciones y el bloque doble empieza después de $3q$ cifras. El recorte no toca las dos copias porque $j\ge r$ y $58-j\ge 2-r$.
+
+Por tanto basta ensayar diez desplazamientos $0,3,\ldots,27$ en 70. Para cada uno se prueban las 78 particiones del círculo de orden 7 y se dejan libres todos los puntos exteriores. El [recorrido completo](../experiments/dobles72.py) se reparte fijando también todas las posibilidades de las cuatro o cinco cifras siguientes. Esas cifras siempre caben. Al reconstruir desde cada lista se admiten las dos orientaciones y todos los colores en cada extremo. El paso a clases por renombrado y reflexión conserva las extensiones porque cada extensión de una lista se transporta por la misma transformación.
+
+Quedan once clases en 72. Por ejemplo, la siguiente repite las posiciones 53 a 59 en 60 a 66. Sus 828 progresiones tienen tres colores en 568 casos y cuatro en los 260 restantes.
+
+~~~text
+001220341355644131565226302264406035431615562213622464030536403053122054
+~~~
+
+### Las 58 clases de longitud máxima
+
+Para cada $p$ impar de 9 a 23, al reflejar una lista de 72 se cambia el comienzo $a$ numerado desde uno por $74-2p-a$. Se prueban las $37-p$ posiciones hasta el centro, con todas las particiones posibles y todos los colores en las posiciones restantes. La cuenta de plantillas coincide con la de 73 porque la última posición que hace falta probar sigue siendo $37-p$. Ahora se guardan las listas completas.
+
+| Longitud individual | Clases con inversión y renombrado | Clases solo con renombrado |
+|---:|---:|---:|
+| 7 | 11 | 22 |
+| 9 | 9 | 18 |
+| 11, 13, 15, 17, 19, 21 | 0 | 0 |
+| 23 | 38 | 76 |
+| **Total** | **58** | **116** |
+
+Son clases disjuntas. Se distinguen las 116 lecturas por las respuestas a las [22 comparaciones de igualdad](../lean/Erdos160/Dobles.lean) entre pares de posiciones. Se comprueba que las 58 listas cumplen todas las progresiones, contienen las copias indicadas y no admiten ninguno de los siete colores en ninguno de los extremos. Si una lista más larga contuviera un bloque doble de los considerados, alguna ventana de 72 que lo contiene se podría prolongar a un lado. Eso contradice la última comprobación. [Revisión y cobertura](../review/2026-12-21-dobles.md).
+
+### Por qué no se puede bajar a cinco
+
+Las posiciones 32 a 36 y 37 a 41 de la siguiente lista son ambas `01233`. Tiene 73 posiciones y satisface las 852 progresiones. Por tanto, bajar el umbral a cinco o menos destruiría la cota de 72, aunque ningún periodo par sea posible.
+
+~~~text
+2263260141633245300514504052616012330123345425560446026061223116034235154
+~~~
+
+**Límite.** El teorema circular se ha comprobado solo hasta orden 79. No sabemos si hay una lista de siete colores para todo el intervalo de 79. [Reproducción](../experiments/README.md#círculos-y-bloques-dobles) · [Antecedentes](../literature.md#ventanas-y-periodos).
 
 ## Parte formal
 
 En [Ciclos.lean](../lean/Erdos160/Ciclos.lean), `dosCopias` prueba la equivalencia para todo periodo positivo y todo tamaño de paleta. `tresCopias` da la construcción de tres copias. `desdeDoble` extrae el círculo de cualquier aparición en una lista ordinaria. `imposiblePar` excluye los periodos pares. `pequenos` verifica un ejemplo por cada uno de los doce órdenes posibles, incluido el caso de `existe23`. La prueba de `ejemplo72` también es incondicional.
 
 `maximoCircular` y `clasificacionCircular` utilizan la hipótesis `ExclusionCircular` para los órdenes impares de 25 a 79. `maximoDoble` usa además `Exclusion73`, con los ocho tamaños impares de 9 a 23 y los comienzos hasta el centro. Lean justifica el recorte de la lista y la inversión que permite comprobar solo esos comienzos. La última conclusión vale de hecho para cualquier longitud si se especifica $8\le p\le79$. Ambas premisas dependen de la [comprobación externa](../review/2026-12-20-ciclos.md).
+
+[Dobles.lean](../lean/Erdos160/Dobles.lean) añade el catálogo de 72. `cinco`, `ejemplos`, `invariantes`, `distintas` y `controles` comprueban sin hipótesis de búsqueda el contraejemplo en 73 y los testigos del máximo con sus distinciones y bloqueos. `maximo` y `umbral` usan `ExclusionCircular` y `Dobles.Catalogo`. Esta segunda premisa precisa que toda lista válida de 72 con el periodo impar correspondiente entre 7 y 23 es una de las de la tabla, con posible inversión y un cambio de nombres. La prueba formal reduce así el umbral exacto al [cálculo de cobertura](../review/2026-12-21-dobles.md). Esta vía es independiente de la premisa anterior `Exclusion73`.

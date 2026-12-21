@@ -803,3 +803,11 @@ Para buscar listas distintas vamos a comparar movimientos en posiciones sin conf
 **H97, nivel 1.** Una jugada periódica sin restringir a cifras en conflicto dio una lista de tres fallos que se convierte en [Q](proofs/un-fallo.md#el-paso-doce) al desplazar. Ya son **82 clases de un fallo** y **34 progresiones necesarias**. Q y su inversa están comprobadas en [Lean](lean/Erdos160/Obstruccion.lean). La separación de al menos 18 cambios y el coste intermedio de al menos seis fallos dependen de [dos enumeraciones por prueba](review/2026-12-21-movimientos.md#la-lista-q). El control con el hueco 4 no mejoró la muestra. Las notas archivadas de H95 recogen las 32 filas anteriores.
 
 Sigue abierto el objetivo de las 79 cifras. Próxima comprobación, [dos copias de siete](hypotheses.md#dos-copias-de-siete) en intervalos más cortos extensibles por ambos lados.
+
+## 21 de diciembre de 2026 · Cuándo caben dos copias
+
+**H98 a H100, nivel 1.** Para cada periodo individual de 6 a 79, dos copias contiguas idénticas obligan a que la lista tenga a lo sumo 72 cifras. [El umbral es exacto](proofs/ciclos.md#el-umbral-exacto). La lista de 73 con copias de cinco lo atestigua. En el máximo hay exactamente 58 clases con inversión y cambio de nombres, repartidas en 11 de periodo 7, nueve de 9 y 38 de 23.
+
+Las [dos enumeraciones](review/2026-12-21-dobles.md) coinciden. El catálogo y la exclusión de los órdenes circulares mayores son premisas explícitas de [la deducción en Lean](lean/Erdos160/Dobles.lean). La validez de los 58 representantes, sus 116 lecturas distintas, sus bloqueos y el testigo de 73 se comprueban sin esas premisas. Ni el periodo mayor de 79 ni la pregunta sin repetición exigida quedan resueltos.
+
+Se comprobarán dos cuestiones separadas. Para volver al caso libre, medir una pequeña probabilidad de elegir un movimiento más caro. Para precisar el resultado sobre repeticiones, buscar el máximo de cada periodo impar de 11 a 21.

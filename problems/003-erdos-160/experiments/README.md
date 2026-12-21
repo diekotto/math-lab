@@ -1354,3 +1354,27 @@ PY
 ```
 
 Para las demás semillas se compila [buscar.cpp](buscar.cpp) con `-std=c++20 -O3 -DCOBERTURA=79 -DIMPULSO -DFOCO=5` más la opción del periodo, si procede. El control de 53 usa `-DCOBERTURA=53`. [Protocolo, semillas y límites](../review/2026-12-21-movimientos.md#posiciones-que-cumplen-todas-sus-filas). El [catálogo](saltos.py) identifica por renombrado e inversión las 82 clases conocidas hasta Q.
+
+## Clasificación de bloques dobles en 72
+
+Desde `experiments/` con Python 3.13, C++20 y GNU timeout. Cada orden ejecuta un programa completo, incluido el contraste con [las 58 listas de Lean](../lean/Erdos160/Dobles.lean). Cada programa usa hasta ocho trabajadores locales. Ejecutar por separado.
+
+```bash
+gtimeout -k 2 1700 python3 dobles72.py desigualdades
+gtimeout -k 2 1700 python3 dobles72.py independiente
+```
+
+[Tablas, controles y cobertura](../review/2026-12-21-dobles.md). Los dos deben dar 11 clases en el periodo 7, nueve en 9, ninguna en 11 a 21 y 38 en 23. Una parada anticipada no acredita cobertura. Para reproducir la búsqueda concreta del ejemplo de longitud 73 con dos copias de cinco basta el patrón 01233 tras 31 posiciones.
+
+```bash
+gtimeout -k 2 120 python3 - <<'PY'
+from tempfile import TemporaryDirectory
+from dobles import compilar, comprobar, ejecutar
+with TemporaryDirectory() as carpeta:
+    exe = compilar(carpeta, 'desigualdades')
+    w = ejecutar(exe, '73', '7', entrada='.'*31+'01233'*2+'.'*32+'\n')
+    assert len(w) == 73 and w[31:41] == '01233'*2
+    comprobar(w)
+    print(w)
+PY
+```

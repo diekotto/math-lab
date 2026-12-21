@@ -517,3 +517,19 @@ En la muestra de 128 bloques con comienzo en 13 se proyectan unos 4330 y 5660 se
 ## Dos copias de siete
 
 **H98.** Si una lista válida de 79 contiene dos copias contiguas idénticas de siete cifras, el bloque pertenece a una de las 78 particiones del círculo de orden 7. H18 solo probó una colocación central de cada partición. Medir los extremos y el centro con dos órdenes de variables. Comprobar si el coste permite completar la tabla en 79 y si se puede reforzar el umbral de ocho de H18. Probar como control positivo que el método recupera las copias de 23 de una lista de 72. Si una colocación es costosa, aprovechar que todas las filas que empiezan en ella se preservan al quitar extremos. Una exclusión parcial debe indicar exactamente los comienzos y los patrones cubiertos.
+
+## El umbral para dos copias
+
+**H99.** En H98 las once clases de longitud 72 de la primera enumeración no se prolongan a 73. Si se confirma el resultado, cualquier bloque doble de longitud individual entre 6 y 79 obligaría a quedarse en 72, por H18 y la exclusión de los periodos pares. Para demostrar que 6 es el menor umbral, buscar una lista válida de 73 con dos copias contiguas de cinco cifras. Probar primero los casos centrales. Contrastar el testigo por las progresiones originales y en Lean. Distinguir este ejemplo de la pregunta por la mayor longitud con cinco, aún independiente.
+
+## Clasificación en el máximo
+
+**H100.** El ejemplo de longitud 72 de H18 usa dos copias de 23 y H98 encuentra una con dos copias de siete. ¿Cuántas clases distintas alcanzan la cota, y con qué periodos? Probar todos los comienzos hasta el centro para cada periodo impar de 9 a 23, a longitud 72, por dos enumeraciones. Verificar los resultados al renombrar y reflejar, la posible intersección entre periodos y las prolongaciones por ambos extremos. Un mismo bloque puede tener varias apariciones en una sola palabra. Medir aparte los recuentos de colocaciones y de clases.
+
+## Un movimiento de coste inmediatamente superior
+
+**H101.** La búsqueda tabú elige al azar entre los movimientos de coste ponderado mínimo. Hay estados con pocos fallos donde el mejor camino exige empeorar. ¿Ayuda aceptar en una fracción pequeña de los pasos un incremento de una unidad respecto del mínimo, incluso si hay empates mejores? Comparar tres políticas. Permitirlo siempre que toque, solo cuando el mínimo no mejora o solo cuando lo mejora. No saltarse el veto tabú por una unidad ni pasar por alto una solución inmediata. Control por semilla y movimientos en 53 con seis colores, confirmación con semillas independientes y ensayo en 79 con siete colores. Separar rendimiento por intento y por segundo, y contrastar las clases recuperadas con los catálogos.
+
+## Longitud máxima para cada bloque de once a veintiuno
+
+**H102.** En el primer recorrido de H100 solo llegan a 72 las copias de 7, 9 y 23. Para cada $p$ impar de 11 a 21, determinar por separado la mayor longitud con dos copias contiguas de $p$. El lema circular garantiza $3p$. Un ejemplo explícito a longitud $m$ y la exclusión de todas las colocaciones a longitud $m+1$ bastan. Probar primero algunas particiones y longitudes, midiendo el tamaño de las salidas. En la prueba definitiva, contrastar todos los colores exteriores con dos propagadores.
