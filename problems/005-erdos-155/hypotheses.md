@@ -40,3 +40,7 @@ Objetivo, obtener $-O(n^{5/6})$ en lugar de $-o(n)$ en la corrección lineal de 
 ## H9 · Un umbral efectivo
 
 ¿Se puede sustituir el sumando $4/9$ de Umaru por $2/9$ para todo $N\ge10^7$? Probar una media positiva de traslaciones en vez de la combinación con signos, con una sola escala fijada antes de observar las marcas. Para los fallos interesa la versión conjunta de $p$ reglas enteras sin diferencias compartidas. Intentaremos el mismo término en función de $N/p$ cuando todas las reglas caben en $N$ posiciones. Invalidaría esta vía un exceso del coste diagonal o de la cola del perfil que agote el margen al principio del rango. Comprobar las cuentas numéricas con racionales y localizar las condiciones que dependen de la integralidad.
+
+## H10 · Huecos obligatorios al reducir módulo un periodo
+
+Si una regla de $n$ marcas y diámetro $D$ admite una marca adicional $x>D$, cada distancia $x-a$ falta en la lista original. Para un periodo $P>x$ puede recuperarse como residuo solamente si $a+P-x$ es una diferencia positiva. Las representaciones $a+b+P-x=c$ forman un emparejamiento parcial, con posibles puntos fijos. La predicción es que en las reglas de diámetro asintótico $n^2$ quedan al menos $(2/5-o(1))n$ residuos no nulos sin cubrir al contar ambos signos. Un solapamiento lineal de los residuos y sus opuestos, o el uso repetido de una misma etiqueta $c$ más de dos veces, invalidaría ese argumento. En la frontera de 585 queremos una desigualdad finita sin suponer que la regla proviene de una construcción modular.
