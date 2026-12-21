@@ -45,19 +45,21 @@ private theorem suma_mul {α : Type} (l : List α) (w : Nat) (f : α → Nat) :
   | nil => simp
   | cons _ l ih => simp only [List.map_cons,List.sum_cons,ih,Nat.mul_add]
 
-private theorem por_cortes {α : Type} (l : List α) (c : α → Nat) (g : Nat → Nat)
-    (k : α → Nat → Nat) (r : Nat)
-    (h : ∀ x ∈ l, c x ≤ ((List.range r).map fun i => k x i * g i).sum) :
-    (l.map c).sum ≤ ((List.range r).map fun i => (l.map fun x => k x i).sum * g i).sum := by
+private theorem por_cortes {α : Type} (l : List α) (g : Nat → Nat)
+    (k : α → Nat → Nat) (r : Nat) :
+    (l.map fun x => ((List.range r).map fun i => k x i * g i).sum).sum =
+      ((List.range r).map fun i => (l.map fun x => k x i).sum * g i).sum := by
   induction l with
-  | nil => simp
-  | cons a l ih =>
-    have u := h a (by simp)
-    have v := ih (fun x hx => h x (by simp [hx]))
-    rw [List.map_cons,List.sum_cons]
-    refine Nat.le_trans (Nat.add_le_add u v) (Nat.le_of_eq ?_)
+  | nil =>
     generalize List.range r = is
-    clear h u v
+    induction is with
+    | nil => simp
+    | cons i is hi =>
+      simp only [List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,Nat.zero_mul,Nat.zero_add] at hi ⊢
+      exact hi
+  | cons a l ih =>
+    rw [List.map_cons,List.sum_cons,ih]
+    generalize List.range r = is
     induction is with
     | nil => simp
     | cons i is hi =>
@@ -106,11 +108,16 @@ private theorem telescopio {m : Nat} {p : Nat → Nat} (h : Regla m p)
       ite_eq_left (show x.1 ≤ r ∧ r < x.2 by omega), Nat.one_mul]
     omega
 
-private theorem fila {m : Nat} {p : Nat → Nat} (h : Regla m p) (hm : 1 < m) (w : Fila) :
-    minimoFila m w ≤ ((List.range (m-1)).map fun i =>
-      carga m w i * (2*(p (i+1) - p i))).sum := by
+def distancias (m : Nat) (p : Nat → Nat) (codigo : Nat) :=
+  (grupo m (1,codigo)).map fun x => p x.2 - p x.1
+
+def valor (m : Nat) (p : Nat → Nat) (codigo : Nat) :=
+  (distancias m p codigo).sum
+
+theorem propiedades {m : Nat} {p : Nat → Nat} (h : Regla m p) (codigo : Nat) :
+    (distancias m p codigo).Nodup ∧ ∀ x ∈ distancias m p codigo, 0 < x := by
+  let w : Fila := (1,codigo)
   let d := fun x : Nat × Nat => p x.2 - p x.1
-  let g := fun i => 2 * (p (i+1) - p i)
   have indices {x : Nat × Nat} (hx : x ∈ grupo m w) : x.1 < x.2 ∧ x.2 < m := by
     exact indicesPar (List.mem_filter.mp hx).1
   have distintas : ((grupo m w).map d).Nodup := by
@@ -121,48 +128,71 @@ private theorem fila {m : Nat} {p : Nat → Nat} (h : Regla m p) (hm : 1 < m) (w
     obtain ⟨kl,lm⟩ := indices hy
     obtain ⟨e,f⟩ := h.unica _ _ _ _ ij jm kl lm eq
     exact ne (Prod.ext e f)
-  have c := triangular _ distintas (by
-    intro t ht
-    obtain ⟨x,hx,rfl⟩ := List.mem_map.mp ht
-    obtain ⟨ij,jm⟩ := indices hx
-    have := h.crece _ _ ij jm
-    unfold d
-    omega)
-  rw [List.length_map] at c
-  have z := por_cortes (grupo m w) (fun x => 2*d x) g paso (m-1) (by
-    intro x hx
-    obtain ⟨ij,jm⟩ := indices hx
-    have e := telescopio h x ij jm (m-1) (by omega)
-    rw [Nat.min_eq_right (by omega : x.2 ≤ m-1),Nat.min_eq_right (by omega : x.1 ≤ m-1)] at e
-    unfold d g
-    simp only [Nat.mul_left_comm (paso x _) 2, suma_mul, e]
-    exact Nat.le_refl _)
-  rw [suma_mul] at z
-  have total := Nat.mul_le_mul_left w.1 (Nat.le_trans c z)
-  unfold minimoFila carga
-  simp only [Nat.mul_assoc, suma_mul]
-  exact total
+  refine ⟨distintas,?_⟩
+  intro t ht
+  obtain ⟨x,hx,rfl⟩ := List.mem_map.mp ht
+  obtain ⟨ij,jm⟩ := indices hx
+  have := h.crece _ _ ij jm
+  omega
 
-theorem cotaDual (m D L : Nat) (filas : List Fila) (hm : 1 < m)
-    (peso : ∀ i ∈ List.range (m-1), (filas.map fun w => carga m w i).sum ≤ D)
-    (valor : 2*D*L < (filas.map (minimoFila m)).sum) : L+2 ≤ J m := by
-  obtain ⟨p,h,hc⟩ := optimo m
-  let g := fun i => 2 * (p (i+1) - p i)
-  have total := por_cortes filas (minimoFila m) g (carga m) (m-1) (fun w _ => fila h hm w)
+theorem identidad {m : Nat} {p : Nat → Nat} (h : Regla m p) (hm : 1 < m)
+    (filas : List Fila) :
+    (filas.map fun w => w.1 * valor m p w.2).sum =
+      ((List.range (m-1)).map fun i =>
+        (filas.map fun w => carga m w i).sum * (p (i+1) - p i)).sum := by
+  let g := fun i => p (i+1) - p i
+  rw [← por_cortes filas g (carga m) (m-1)]
+  congr 1
+  apply List.map_congr_left
+  intro w _
+  unfold valor distancias carga
+  simp only [Nat.mul_assoc,suma_mul]
+  congr 1
+  rw [← por_cortes (grupo m w) g paso (m-1)]
+  congr 1
+  apply List.map_congr_left
+  intro x hx
+  obtain ⟨ij,jm⟩ := indicesPar (List.mem_filter.mp hx).1
+  have e := telescopio h x ij jm (m-1) (by omega)
+  rw [Nat.min_eq_right (by omega : x.2 ≤ m-1),Nat.min_eq_right (by omega : x.1 ≤ m-1)] at e
+  exact e.symm
+
+theorem presupuesto {m : Nat} {p : Nat → Nat} (h : Regla m p) (hm : 1 < m)
+    (D : Nat) (filas : List Fila)
+    (peso : ∀ i ∈ List.range (m-1), (filas.map fun w => carga m w i).sum ≤ D) :
+    (filas.map fun w => w.1 * valor m p w.2).sum ≤ D * (p (m-1) - p 0) := by
+  rw [identidad h hm]
+  let g := fun i => p (i+1) - p i
   have c := suma_le (List.range (m-1)) (fun i => (filas.map fun w => carga m w i).sum * g i)
     (fun i => D * g i) (fun i hi => Nat.mul_le_mul_right _ (peso i hi))
   rw [suma_mul] at c
   have pasos := telescopio h (0,m-1) (by simp; omega) (by simp; omega) (m-1) (by omega)
   simp only [paso,Nat.zero_le,true_and,Nat.min_self,Nat.min_zero] at pasos
-  have eq : ((List.range (m-1)).map g).sum = 2 * (p (m-1) - p 0) := by
-    unfold g
-    rw [suma_mul, ← pasos]
-    congr 2
+  have eq : ((List.range (m-1)).map g).sum = p (m-1) - p 0 := by
+    rw [← pasos]
+    congr 1
     apply List.map_congr_left
     intro i hi
-    simp [List.mem_range.mp hi]
-  rw [eq,← Nat.mul_assoc,Nat.mul_comm D 2] at c
-  have big := Nat.lt_of_lt_of_le valor (Nat.le_trans total c)
+    simp [g,List.mem_range.mp hi]
+  rw [eq] at c
+  exact c
+
+theorem cotaDual (m D L : Nat) (filas : List Fila) (hm : 1 < m)
+    (peso : ∀ i ∈ List.range (m-1), (filas.map fun w => carga m w i).sum ≤ D)
+    (total : 2*D*L < (filas.map (minimoFila m)).sum) : L+2 ≤ J m := by
+  obtain ⟨p,h,hc⟩ := optimo m
+  have c := presupuesto h hm D filas peso
+  have lo := suma_le filas (minimoFila m) (fun w => 2 * (w.1 * valor m p w.2)) (by
+    intro w _
+    obtain ⟨nd,pos⟩ := propiedades h w.2
+    have low := Nat.mul_le_mul_left w.1 (triangular _ nd pos)
+    unfold minimoFila valor
+    rw [Nat.mul_left_comm 2]
+    simp only [distancias,List.length_map] at low ⊢
+    exact low)
+  rw [suma_mul] at lo
+  have big := Nat.lt_of_lt_of_le total (Nat.le_trans lo (Nat.mul_le_mul_left 2 c))
+  rw [← Nat.mul_assoc] at big
   have endlt := hc (m-1) (by omega)
   have : L < p (m-1)-p 0 :=
     Nat.lt_of_not_ge fun le => Nat.not_le_of_lt big (Nat.mul_le_mul_left _ le)

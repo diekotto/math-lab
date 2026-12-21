@@ -37,3 +37,9 @@ La [revisión adversarial de 73cc21c](review/2026-12-21-rigidez.md) reprodujo lo
 El primer valor pendiente tras el tramo citado por Yu es 585. En [Lean](lean/Erdos155.lean) se reduce exactamente a dos diámetros óptimos. Ni la tabla de 28 ni la relajación lineal deciden el segundo. Siguiente paso, estudiar qué exige un diámetro de 587 con extremos 1 y 2.
 
 La [revisión de 008d61c](review/2026-12-21-intervalos.md) confirmó por separado las seis construcciones y las cargas de los 75 grupos. Se corrigieron dos riesgos de reproducción, la pérdida del archivo generado ante un error de validación y la desactivación de aserciones con Python optimizado.
+
+## 21 de diciembre de 2026 · La primera distancia ausente
+
+**Nivel 1 · [las distancias 1 a 99](proofs/ausencia.md).** Con los pesos de 29, la primera desigualdad triangular impide omitir una distancia menor que 98. La paridad de la fila de seis pares llega hasta 98. Al probar 99, resolver las seis ecuaciones restantes daba una suma de dos distancias de 68,4. Para evitar depender de la eliminación usamos dos paridades y una congruencia módulo 5. Lean prueba ahora el enunciado para toda regla de 29 marcas de diámetro a lo sumo 587. Ninguna de las reglas conocidas acredita que exista una en ese diámetro.
+
+El filtro de extremos por las tres primeras filas, adaptado del [antecedente de 30](literature.md#longitudes-de-28-a-35-marcas), conserva 5271 perfiles. Un recorrido directo del centro crece enseguida y se abandonó como método de exclusión. Estudiaremos las sumas de las dos posiciones a igual índice desde cada extremo, para reducir los grados de libertad antes de ramificar. Primera prueba, suponer que falta 100 y contrastar el recuento por separado.

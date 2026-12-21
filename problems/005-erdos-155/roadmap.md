@@ -10,7 +10,8 @@
 - [x] 21 de diciembre de 2026 · [H3 dentro del intervalo y reducción a cambios de ventana para desplazamiento libre](proofs/rigidez.md).
 - [x] 21 de diciembre de 2026 · [Excluir cinco intervalos por certificados exactos y reducir el caso 585](proofs/intervalos.md).
 - [x] 21 de diciembre de 2026 · [Revisar los intervalos y probar entradas alteradas](review/2026-12-21-intervalos.md).
-- [ ] **Siguiente jugada** · Acotar los posibles extremos de 29 marcas en diámetro 587.
+- [x] 21 de diciembre de 2026 · [Acotar los posibles extremos y las distancias obligatorias de 29 marcas](proofs/ausencia.md).
+- [ ] **Siguiente jugada** · Resolver el sistema de sumas de extremos al suponer ausente la distancia 100.
 - [ ] Estudiar [H3](hypotheses.md#h3--rigidez-en-reglas-densas) para desplazamientos libres y comprobar qué aporta la optimalidad exacta.
 - [x] 21 de diciembre de 2026 · [Revisión independiente de las extensiones a índices pequeños, la rigidez y los contraejemplos](review/2026-12-21-rigidez.md).
 - [ ] Contrastar novedad y preparar una versión reproducible para revisión humana.

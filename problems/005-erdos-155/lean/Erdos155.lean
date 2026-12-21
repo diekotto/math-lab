@@ -1,6 +1,7 @@
 module
 public import Erdos155.Cobertura
 public import Erdos155.Datos
+public import Erdos155.Ausencia
 
 @[expose] public section
 namespace Erdos155
@@ -186,5 +187,6 @@ theorem frontera : Fallo 585 ↔ J 28 = 586 ∧ J 29 = 588 := by
 #print axioms construye
 #print axioms ventanas
 #print axioms frontera
+#print axioms noventaNueve
 
 end Erdos155
