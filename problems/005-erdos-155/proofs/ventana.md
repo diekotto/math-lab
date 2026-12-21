@@ -12,6 +12,8 @@ con las propiedades siguientes para toda regla de Sidon entera $B$ de $m-1$ marc
 
 La ventana puede trasladarse en ambas direcciones. El segundo punto es asimétrico porque orientamos el hueco 1 a la izquierda. Ningún punto establece optimalidad exacta ni excluye todos los desplazamientos posibles.
 
+**Mejora posterior.** Por el [teorema de intersección](interseccion.md#4-traslaciones-libres) en el punto 1 puede sustituirse $1/8$ por $1/3$. Incluso con desplazamiento libre, toda propuesta que introduzca una marca ajena módulo $v$ exige esa pérdida asintótica.
+
 ## Elección de parámetros
 
 Usamos la [construcción de Singer](rigidez.md#2-cómo-imponer-los-dos-huecos), en característica dos, con
