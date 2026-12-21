@@ -23,3 +23,5 @@ Sea $F(N)$ el máximo tamaño de un conjunto de Sidon en $\{1,\ldots,N\}$. Para 
 **Bloques de longitud variable.** La [cota del diámetro medio](proofs/energia.md) da una corrección lineal de $16/9$ para una sola regla tras la resta de $(4\sqrt2/3)n^{3/2}$. Cintioli da $8/9$ con control explícito del resto. Para $t$ fallos con $F(N_1)\ge2t-1$ la [segunda prueba](proofs/traslaciones.md) da $N_t-N_1\ge8t^2-(32/3)t^{3/2}+(64/9)t-O(t^{5/6})$. [Primera revisión](review/2026-12-21-energia.md) y [revisión de la segunda prueba](review/2026-12-21-traslaciones.md). Prioridad pendiente.
 
 **Cardinalidad.** La [inversión](proofs/incrementos.md) da $F(N)\le\sqrt N+(2\sqrt2/3)N^{1/4}+O(N^{-1/12})$. Para $h\le N+1$ se aplica el mismo lado derecho con argumento $h/2$ al incremento $F(N+h)-F(N)$.
+
+**Estimación efectiva.** El [manuscrito](paper/README.md) incluye la [cota con sumando $1/5$](proofs/efectiva.md) desde $N\ge2^{22}$ y la versión para incrementos desde $h\ge2^{23}$. En $N=2^{30}$ excluye una marca más que la fórmula de [Umaru](literature.md#cardinalidad-y-tercer-término). [Revisión interna](review/2026-12-21-efectiva.md), sin formalización de la parte analítica.

@@ -26,7 +26,8 @@
 - [x] 21 de diciembre de 2026 · [Segunda prueba cuantitativa](proofs/traslaciones.md), [revisión](review/2026-12-21-traslaciones.md) e [inversión para cardinalidades](proofs/incrementos.md).
 - [x] 21 de diciembre de 2026 · [Manuscrito en inglés sobre las cotas de diámetro, cardinalidad y espaciado](paper/README.md) compilado en limpio.
 - [x] 21 de diciembre de 2026 · [Revisión independiente y correcciones del corolario 2](review/2026-12-21-manuscrito.md).
-- [ ] **Siguiente jugada** · Cuantificar la mejora con un umbral efectivo para los conjuntos enteros de Sidon y sus incrementos.
+- [x] 21 de diciembre de 2026 · [Término de un quinto desde $2^{22}$](proofs/efectiva.md) y [revisión](review/2026-12-21-efectiva.md).
+- [ ] **Siguiente jugada** · Buscar condiciones de optimalidad que excluyan el salto aislado, empezando por los extremos de las construcciones periódicas.
 - [ ] Medir si los cortes y las restricciones del centro permiten avanzar más allá del control.
 - [ ] Estudiar [H3](hypotheses.md#h3--rigidez-en-reglas-densas) para desplazamientos libres y comprobar qué aporta la optimalidad exacta.
 - [x] 21 de diciembre de 2026 · [Revisión independiente de las extensiones a índices pequeños, la rigidez y los contraejemplos](review/2026-12-21-rigidez.md).

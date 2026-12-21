@@ -36,7 +36,8 @@ Let $F(N)$ be the maximum size of a Sidon subset of $\{1,\ldots,N\}$. We prove
 \[
  F(N)\le \sqrt N+\frac{2\sqrt2}{3}N^{1/4}+O(N^{-1/12}).
 \]
-The same bound with $N$ replaced by $h/2$ holds for $F(N+h)-F(N)$ when
+For $N\ge2^{22}$ the error term can be replaced by $1/5$.
+The same asymptotic bound with $N$ replaced by $h/2$ holds for $F(N+h)-F(N)$ when
 $1\le h\le N+1$. The argument raises the linear correction in the diameter bound for
 $n$ marks from $8n/9$ to $16n/9$, with an error of order $n^{5/6}$.
 We combine translates of a triangular window with signed weights, then recover a
@@ -68,7 +69,8 @@ For an integer Sidon set take $p=\gamma=1$. Cintioli
 correction of $8/9$ and a remainder of order $\sqrt n$. The new bound has a larger
 remainder and improves the linear correction. In the cardinality formulation,
 Umaru \cite{Uma} obtained the explicit additive constant $4/9$ for $N\ge10^7$.
-Our improvement is asymptotic. We give no numerical crossover threshold.
+Sections 10--13 give the effective version of our improvement under a
+cumulative bound on differences.
 
 \subt{Application.}
 For a fixed step of three, Erd\H os asked, as a special case of a more general
@@ -501,6 +503,201 @@ $b=1/2$.\hfill$\square$
 The spacing bound permits infinitely many isolated failures.
 Equation \eqref{inc} controls growth as $h$ increases and leaves the fixed-step
 question open. Equation \eqref{card} retains the coefficient of $N^{1/4}$.
+
+\newpage
+\running{AN EXPLICIT ESTIMATE}
+\parttitle{10. A finite bound with additive term 1/5}
+
+A second choice of translates gives an effective bound. We use a common
+upper bound on the diameters and a cumulative condition on differences.
+
+\textbf{Theorem 5.}
+Let $p,n\ge1$ be integers and let $D,\gamma>0$. Suppose that
+$A_1,\ldots,A_p$ are sets of $n$ real marks each, of diameter at most $D$, and
+\begin{equation}\label{cumulative}
+ \sum_{j=1}^p\#\{(x,y)\in A_j^2:0<y-x\le r\}\le\gamma r
+ \qquad(r>0).
+\end{equation}
+If $Y=\gamma D/p\ge2^{22}$, then
+\begin{equation}\label{explicit}
+ n<\sqrt Y+\frac{2\sqrt2}{3}Y^{1/4}+\frac15 .
+\end{equation}
+
+For integer marks with all positive differences distinct across the family,
+we can use $\gamma=1$ in either theorem. Over the reals the hypotheses differ.
+For $p=\gamma=1$, the set $\{0,2,4\}$ satisfies \eqref{cumulative} despite
+the repeated difference. The set $\{0,1/2\}$ satisfies the unit interval
+condition but violates \eqref{cumulative}.
+
+\subt{New scale.}
+Put $u=\sqrt Y$ and $W=\sqrt{2u}\ge64$. Translate each set to start at zero,
+then multiply the marks by $u/D$ to get $X_j\subset[0,u]$. For every
+nonnegative nonincreasing function $K$ on $[0,\infty)$,
+\begin{equation}\label{mono}
+ \frac1p\sum_{j=1}^p\sum_{\substack{y,z\in X_j\\y<z}}K(z-y)
+ \le u\int_0^\infty K(t)\dif t .
+\end{equation}
+Indeed, for the indicator of $[0,r]$ the upper bound on the count is
+$\gamma Dr/(pu)=ur$. Integrate over the level sets of $K$.
+
+\subt{Two changes.}
+We take a positive average of translates and shorten the interval of perfect
+coverage of the original table by $c$ on each side. Let $r,v$ be independent
+uniform points of $[0,a]$, where
+\[
+ a=7/4,\qquad c=1/4,\qquad s=u-2c .
+\]
+Using $L,J$ from Section 3 and $w_W(x)=w(x/W)/W$, put
+\[
+ \begin{aligned}
+ g(x)&=\mathbb E_r w_W(x-r), & f_j(x)&=\sum_{y\in X_j}g(y-x),\\
+ T(x)&=L((x-c)/W)-J(x-u+c), & V(x)&=\mathbb E_v T(x+v).
+ \end{aligned}
+\]
+The right edge is now formed by subtracting a step. This makes the loss
+of coverage identical at the two ends of the interval.
+
+\newpage
+\running{EFFECTIVE NORM BOUNDS}
+\parttitle{11. The two norms and the missing coverage}
+
+\subt{Window.}
+The autocorrelation of $g$ is the convolution of the autocorrelations of
+$w_W$ and of the uniform density on $[0,a]$. Both are nonnegative, even
+and nonincreasing for positive arguments. Their convolution is too, by
+writing each factor as a superposition of indicators of centred intervals.
+Intersection lengths decrease as the centres separate. Thus \eqref{mono}
+and the unit integral of the autocorrelation give
+\begin{equation}\label{effg}
+ \av{\|f_j\|_2^2}\le u+nG,\qquad
+ G=\|g\|_2^2=\frac4{3W}-\frac{2a}{3W^2}+\frac{a^3}{15W^4}.
+\end{equation}
+The formula for $G$ follows by averaging the autocorrelation in Section 4
+at $r-v$, using $\mathbb E|r-v|=a/3$ and $\mathbb E|r-v|^3=a^3/10$.
+
+\subt{Table.}
+The renewal kernel in Section 3 is at least $t$ in every row. If $s'<t$ its
+value is $e^{s'}\ge1$, and otherwise it is at least $e^t-1$. The common
+mass is at least $1/2$. Hence the oscillation of $L$, initially less than
+two, halves or better on each new interval. Since one lies in the closed
+range between the extreme values, $|L(t)-1|\le2\cdot 2^{-t}$ for $t\ge0$.
+For $0\le h\le a$, Section 3 gives
+\begin{align*}
+ \|T\|_2^2&=s+2W/3-2W\int_{s/W}^\infty (L(t)-1)\dif t,\\
+ \|\Delta_h T\|_2^2&=2h-2\int_{s-h}^s [L((x+h)/W)-L(x/W)]\dif x.
+\end{align*}
+The integral terms including their factors are bounded in modulus by
+$16W\,2^{-W/2}$ and $16h\,2^{-W/2}$ since $(s-a)/W\ge W/2-1$ and
+$\log 2\ge1/2$. As $(16W+8a)2^{-W/2}<1/10000$ for $W\ge64$, we have
+\begin{equation}\label{effv}
+ \|V\|_2^2=\|T\|_2^2-\tfrac12\mathbb E\|\Delta_{r-v}T\|_2^2
+ \le u-2c+2W/3-a/3+1/10000.
+\end{equation}
+
+\subt{Coverage.}
+Each mark $y$ contributes $\mathbb E(w_W*T)(y+v-r)$ to the inner product.
+By \eqref{profile} the deficit at argument $x$ is
+$\ell(c-x)+\ell(x-u+c)$, where $\ell(z)=1-(1-z_+/W)_+^2\le2z_+/W$.
+The density of $v-r$ is $(a-|t|)_+/a^2\le(a-t)_+/a^2$. Thus the mean loss
+at either end for a mark at distance $d$ from it is at most
+\[
+ \frac2W\,\mathbb E(c-d+v-r)_+
+ \le\frac{2}{Wa^2}\int_{d-c}^\infty(c-d+t)(a-t)_+\dif t
+ =\frac{\phi(d)}W,\qquad \phi(x)=\frac{(2-x)_+^3}{3a^2}.
+\]
+
+\newpage
+\running{DIAGONAL TERMS}
+\parttitle{12. Absorbing the diagonal contribution}
+
+For each of the $2p$ ends of the intervals $[0,u]$, let $D_e$ consist of
+the distances at most two of the marks from that end. We need to bound
+\begin{equation}\label{effa}
+ n-\av{\langle f_j,V\rangle}
+ \le A:=\frac1{pW}\sum_e\sum_{d\in D_e}\phi(d).
+\end{equation}
+Set $\delta=1/8$, $I=[-\delta/2,2+\delta/2]$ and
+\[
+ m_e(x)=\delta^{-1}\sum_{d\in D_e}
+       \ind_{[d-\delta/2,d+\delta/2]}(x).
+\]
+Each diagonal entry in $\int_I m_e^2$ contributes $1/\delta$, exactly its
+contribution to $\int_I m_e/\delta$. A pair at distance $t$ contributes
+$2(\delta-t)_+/\delta^2$ to the square. The two end zones are disjoint
+since $u>4$. The pair kernel on the positive half-line has integral one,
+so \eqref{mono} gives
+\[
+ \sum_e\int_I\left(m_e-\frac1{2\delta}\right)^2
+ \le pu+\frac{2p(2+\delta)}{4\delta^2}.
+\]
+Convexity of $\phi$ gives $pWA\le\sum_e\int_I m_e\phi$.
+Apply Cauchy--Schwarz to the centred functions and add back the constant.
+Using $W^2=2u$ gives
+\[
+ A\le \frac{I_1}{W\delta}
+     +\sqrt{I_2\left(1+\frac{2+\delta}{W^2\delta^2}\right)},\qquad
+ I_1=\frac{(2+\delta/2)^4}{12a^2},\qquad
+ I_2=\frac{(2+\delta/2)^7}{63a^4},
+\]
+where $I_i=\int_I\phi^i$. This upper bound decreases with $W$ and is
+less than $1177/2000$ at $W=64$. Indeed $I_1/8=395307/6422528$ and
+\[
+ (1177/2000-I_1/8)^2-I_2(1+(2+\delta)/64)
+ =\frac{253954587732967}{4511594708992000000}>0.
+\]
+
+\subt{Proof of Theorem 5.}
+The mean square of $f_j-V$ is nonnegative. By \eqref{effg}, \eqref{effv}
+and \eqref{effa},
+\[
+ (2-G)n\le2u+2W/3-2c-a/3+1/10000+2A .
+\]
+For $n_*=u+2W/3+1/5$, we have $n_*G\le2W/3+8/9-a/3$.
+In fact $n_*\le W^2$, $a^3/15<1/2$ and the excess after multiplying out
+is at most $(4/15-4a/9)/W+1/(2W^2)<0$. If $n\ge n_*$, since $G<2$,
+we would obtain
+\[
+ 1/5\le 4/9-c-a/3+1/20000+1177/2000=1/5-61/180000.
+\]
+This proves \eqref{explicit}.\hfill$\square$
+
+\newpage
+\running{FINITE CONSEQUENCES}
+\parttitle{13. Effective bounds for the increments}
+
+\textbf{Corollary 6.}
+With $\kappa=2\sqrt2/3$, for positive integers $N,h$ we have
+\begin{align*}
+ F(N)&<\sqrt N+\kappa N^{1/4}+1/5 &&(N\ge2^{22}),\\
+ F(N+h)-F(N)&<\sqrt{h/2}+\kappa (h/2)^{1/4}+1/5
+ &&(2^{23}\le h\le N+1).
+\end{align*}
+Under the assumptions of Corollary 4, for $t\ge1046$,
+\[
+ N_t-N_1>2\left(\sqrt{2t+1/45}-\frac{\sqrt2}{3}\right)^4-2.
+\]
+
+\textit{Proof.}
+For the first two bounds, set $\gamma=1$ and use the rulers of Corollary 3
+with $(p,D)=(1,N)$ and $(2,h)$, respectively. Their diameters even allow
+us to reduce the argument $N$ or $h$ on the right by one whenever the
+reduced argument still meets the indicated lower threshold.
+
+For the third bound, Section 9 gives two rulers with $2t$ marks each
+and all positive differences distinct across the two lists. Use Theorem 5
+with $Y=\max(2^{22},(N_t-N_1+2)/2)$ and $D=2Y$. The value $2^{22}$
+is impossible since $2048+128/3+1/5<2092\le2t$. Completing the square in
+$Y^{1/4}$ gives the claim, using $2/9-1/5=1/45$.\hfill$\square$
+
+For example, when $N=2^{8j+6}$ and $j\ge3$ is an integer,
+$\sqrt N$ is integral and $\kappa N^{1/4}=2^{2j+3}/3$ has fractional part
+$2/3$. Thus the first bound of Corollary 6 lowers the integer upper bound
+from \cite{Uma} by one on this whole sequence. For $N=2^{30}$ the two
+upper bounds after rounding down are $32938$ and $32939$, respectively.
+
+The finite and asymptotic estimates serve different purposes. Corollary 6
+has a stated range. Corollary 3 gives an additive error tending to zero.
+Neither gives a bound of one for a fixed step of three as $N$ increases.
 
 \begingroup\small
 \renewcommand{\refname}{References}

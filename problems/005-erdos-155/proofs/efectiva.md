@@ -1,6 +1,10 @@
 # Una cota efectiva desde $2^{22}$
 
-**Teorema.** Sean $p$ reglas de $n$ marcas reales cada una, todas de diámetro a lo sumo $D$. Supongamos que en sus listas de diferencias positivas internas, contando con multiplicidad, hay a lo sumo $\gamma r$ diferencias de tamaño a lo sumo $r$ para cada $r>0$, donde $\gamma>0$. Si $Y=\gamma D/p\ge2^{22}$, entonces
+**Teorema.** Sean $p,n\ge1$ enteros, $D,\gamma>0$ reales y $A_j\subset\mathbb R$ con $|A_j|=n$ y $\operatorname{diam} A_j\le D$ para $1\le j\le p$. Supongamos
+$$
+ \sum_{j=1}^p\#\{(x,y)\in A_j^2:0<y-x\le r\}\le\gamma r\qquad(r>0).
+$$
+Si $Y=\gamma D/p\ge2^{22}$, entonces
 $$
  n<\sqrt Y+\frac{2\sqrt2}{3}Y^{1/4}+\frac15. \tag{1}
 $$
@@ -15,6 +19,8 @@ $$
 \end{aligned}
 $$
 En ambas expresiones podemos restar 1 al argumento $N$ o $h$ del lado derecho si se mantiene el umbral correspondiente. Se usa una regla de diámetro $\le N-1$ o las dos reglas disjuntas en diferencias de la [prueba de los incrementos](incrementos.md#inversión), de diámetros $\le h-1$. [Umaru](../literature.md#cardinalidad-y-tercer-término) tiene $4/9$ desde $10^7$ en el primer resultado. La estimación [asintótica](traslaciones.md) de error que tiende a cero es distinta y sigue siendo preferible cuando el argumento tiende a infinito. Aquí se fija el umbral sin invocar ese resto.
+
+La hipótesis se refiere al total de las $p$ listas y a intervalos que empiezan en cero. Para marcas reales no es comparable en general con la condición de ventanas unitarias de la prueba asintótica. Con $\gamma=p=1$, la regla $\{0,2,4\}$ satisface el recuento acumulado y repite la distancia 2. La regla $\{0,1/2\}$ cumple la condición de ventanas unitarias y viola el recuento acumulado.
 
 ## 1. Escalas y prueba que se va a usar
 
@@ -134,7 +140,7 @@ Esto prueba (1).
 
 ## Aplicación a bloques de fallos
 
-Si $N_1<\cdots<N_t$ son fallos de paso tres y $F(N_1)\ge2t-1$, los [recortes](separacion.md#recortes) dan $p=2$ reglas de $2t$ marcas con $D=N_t-N_1+2$ y $\gamma=1$. Por tanto, con $Y=\max(2^{22},D/2)$,
+Si $N_1<\cdots<N_t$ son fallos de paso tres y $F(N_1)\ge2t-1$, el índice final $m$ cumple $m\ge F(N_1)+2t\ge4t-1$ por la separación de dos índices consecutivos de fallo. Así $J_{m-2t+1}\ge N_1+1$. En un óptimo de $m$ marcas, las primeras y las últimas $2t$ comparten a lo sumo una marca. Sus diámetros son a lo sumo $J_m-J_{m-2t+1}\le N_t-N_1+2$. Estos son los [recortes](separacion.md#recortes) de la sección 9 del [manuscrito](../paper/sidon.tex). Aplicamos (1) con $p=2$, $n=2t$, $D=N_t-N_1+2$ y $\gamma=1$, ampliando $D$ si hace falta para alcanzar el umbral. Por tanto, con $Y=\max(2^{22},D/2)$,
 $$
  2t<\sqrt Y+(2\sqrt2/3)Y^{1/4}+1/5 .
 $$
@@ -143,3 +149,7 @@ $$
  N_t-N_1>2\left(\sqrt{2t+1/45}-\frac{\sqrt2}{3}\right)^4-2.
 $$
 Se completa el cuadrado en $Y^{1/4}$. Esta es una condición necesaria para los bloques que se indican. Queda abierta la posibilidad de fallos aislados.
+
+## Efecto del redondeo
+
+Para $N=2^{8j+6}$ con $j\ge3$ entero, $\sqrt N$ es entero y $(2\sqrt2/3)N^{1/4}=2^{2j+3}/3$ tiene parte fraccionaria $2/3$. La nueva cota excluye una marca entera más que la de Umaru a lo largo de toda esta sucesión infinita. En $N=2^{30}$ se pasa de 32939 a 32938 como cota superior. La comparación no determina el verdadero máximo.
