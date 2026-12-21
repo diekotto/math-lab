@@ -473,3 +473,7 @@ En la muestra de 128 bloques con comienzo en 13 se proyectan unos 4330 y 5660 se
 ## Buscar en 79 con una marca provisional
 
 **H87.** Al estudiar las posiciones 4 y 9 aparecieron L y M. ¿Las marcas sirven para encontrar otras listas mejores, incluso lejos de los extremos? Usar la misma colección de semillas en varias posiciones, con una marca o sin ella. Conservar también los estados intermedios que tienen tres fallos o menos. Reponer los siete colores, probar cambios y desplazamientos y comparar por tiempo y por número de inicios los finales en siete colores. Separar las mejoras por tratar más candidatas de las debidas a la marca.
+
+## Tres parejas al borde de 80
+
+**H88.** Para las tres parejas restantes basta estudiar $(2,3)$ y $(3,78)$ por simetría. Dejan sin huecos, respectivamente, 77 y 74 posiciones seguidas. ¿Pueden las ventanas de las listas casi válidas de 79 completar esos tramos y después resolver el resto? Repetir el crecimiento por ambos extremos desde los testigos de 79, recoger cualquier interior de 77 desconocido y aprovechar las ventanas de 75 para la marca en 4. Como control, recuperar una pareja ya resuelta y las cuatro lecturas de 78 salvo reflexión y renombrado.

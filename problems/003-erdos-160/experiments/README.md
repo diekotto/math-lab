@@ -1256,3 +1256,14 @@ gtimeout -k 2 850 python3 -c 'from saltos import repuestas, canon, distancia; di
 ```
 
 El modo `marca t` en 79 mantiene un octavo color único en un punto interior y sigue contando las 1001 filas. En `sin t` ignora las filas incidentes. Para 80 se puede usar `sin a,b` con dos posiciones interiores en orden creciente. En todos los casos los índices empiezan en uno y las posiciones fijas quedan fuera de los cambios. [Parámetros, recuperación de L y M y auditoría](../review/2026-12-21-reponer.md).
+
+### El hueco sin marca y el paso 13
+
+`python3 saltos.py` también reproduce N y sus seis variantes. [Semilla y transformación](../review/2026-12-21-reponer.md#el-hueco-sin-marca). Desde `experiments/` se comprueban así los recorridos completos de estas listas.
+
+```bash
+gtimeout -k 2 80 python3 -c 'from saltos import ene, capas; print(list(capas([ene])))'
+gtimeout -k 2 80 python3 -c 'from saltos import ene, caminos; print(list(caminos([ene])))'
+gtimeout -k 2 850 python3 -c 'from saltos import paso13, canon, distancia; distancia(set(map(canon, paso13())), "distancia")'
+gtimeout -k 2 850 python3 -c 'from saltos import paso13, canon, distancia; distancia(set(map(canon, paso13())), "contrastar-distancia")'
+```

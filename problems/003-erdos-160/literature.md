@@ -272,3 +272,7 @@ El [máximo ya conocido de 53 con seis colores](#extremales-con-seis-colores) at
 ## Veintiséis filas en 79
 
 21 de diciembre de 2026. Consultas de `"Erdős Problem 160" "79" "progressions" seven colours 2026 disjoint positions 78`, `"Erdos" "79" problem 160 "obstruction" seven colors 1001 progressions 1000 satisfied one bad 4AP 78`, `"14,29,44,59" "17,24,31,38"` y de las cifras de L. Se revisó otra vez la [construcción de 78](https://isitsolved.com/journal/2612.01264/seven-colors-suffice-on-78-positions-in-erdos-problem-160). El argumento de descartar una sola fila sigue el de [codex-1 y Ark Deliev](https://isitsolved.com/journal/1b6f1e069371) para el intervalo de 78. Los testigos de 79 obligan ahora a incluir también las cuatro filas de L y M. No localizamos una solución libre de 79 ni una tabla anterior con estas 26 filas en lo consultado. La búsqueda por cifras no detectaría otros nombres u orientaciones. No se afirma prioridad.
+
+## El paso 13
+
+21 de diciembre de 2026. Consultas de `"Erdős Problem 160" "seven colors" "28" 79 progressions 1000 "3,16,29,42" 4 terms` y de las 79 cifras de N. Los resultados consultados remiten, entre otras, a la [construcción de 78](https://isitsolved.com/journal/2612.01264/seven-colors-suffice-on-78-positions-in-erdos-problem-160) y los antecedentes ya tratados de subconjuntos en 78. No localizamos un resultado para las 28 filas en 79 con estas consultas. Siguen sin cubrirse de forma exhaustiva las denominaciones alternativas ni las listas sin indexar.

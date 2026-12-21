@@ -743,3 +743,9 @@ En cualquier intervalo válido de longitud al menos 66 con siete colores, todos 
 **H72, H80 y H81, nivel 1.** [La nota](paper/singletons.md) reúne la clasificación, las preguntas de igualdad y la frecuencia mínima que esto impone. [Desde el ZIP limpio](review/2026-12-20-solitarias.md#reproducción-del-paquete) pasaron las dos comprobaciones del núcleo, ambas enumeraciones y los dos procedimientos para ampliar las 1 195 625 listas. La prueba formal mantiene una hipótesis de cobertura y la reproducción por sí sola no acredita prioridad. No se ha enviado el paquete.
 
 **Siguiente comprobación.** Incorporar a la revisión de 79 las listas aparecidas al quitar por completo la posición 4.
+
+## 21 de diciembre de 2026 · La familia N
+
+**H86, nivel 1 para los seis ejemplos.** Ignorar las filas que tocan 4 y reponer su color ha dado [otras seis clases con un único fallo](proofs/un-fallo.md#la-familia-de-paso-trece). Las 73 formas resisten correcciones arbitrarias de hasta 17 símbolos por dos recorridos externos. [Las 28 filas necesarias](lean/Erdos160/Obstruccion.lean) se han comprobado en Lean sin esa hipótesis. [Semilla, controles y límite del cálculo](review/2026-12-21-reponer.md#el-hueco-sin-marca). No queda probado que sean las únicas familias ni que el mínimo sea uno.
+
+**Siguiente comprobación.** Volver a completar las ventanas de las listas casi válidas. Las únicas parejas de 80 sin ejemplo por el momento son $(2,3)$, $(3,78)$ y $(78,79)$.

@@ -70,9 +70,27 @@ theorem veintiseisNecesarias {P : Nat → Nat → Prop} (h : ¬ Admite P) :
 
 #print axioms veintiseisNecesarias
 
+def salto13 : List Nat :=
+  [0, 1, 2, 1, 3, 4, 0, 0, 5, 6, 0, 5, 6, 5, 1, 2, 3, 4, 3, 0, 5, 4, 2, 2,
+   5, 6, 3, 6, 2, 3, 6, 5, 4, 0, 1, 0, 5, 1, 1, 3, 4, 0, 4, 3, 6, 2, 2, 5,
+   1, 1, 0, 2, 1, 2, 6, 6, 3, 5, 4, 5, 0, 4, 0, 1, 3, 4, 2, 6, 6, 1, 2, 6,
+   5, 0, 5, 2, 6, 4, 3]
+
+theorem veintiochoNecesarias {P : Nat → Nat → Prop} (h : ¬ Admite P) :
+    P 2 25 ∧ P 3 25 ∧ P 53 2 ∧ P 21 2 ∧ P 61 1 ∧ P 16 1 ∧
+    P 32 1 ∧ P 45 1 ∧ P 46 1 ∧ P 31 1 ∧ P 14 18 ∧ P 12 18 ∧
+    P 14 17 ∧ P 15 17 ∧ P 40 7 ∧ P 19 7 ∧ P 12 4 ∧ P 56 4 ∧
+    P 8 11 ∧ P 39 11 ∧ P 10 10 ∧ P 40 10 ∧ P 14 15 ∧ P 21 15 ∧
+    P 17 7 ∧ P 42 7 ∧ P 3 13 ∧ P 38 13 := by
+  obtain ⟨a,b,c,d,e,f,g,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z,z'⟩ := veintiseisNecesarias h
+  exact ⟨a,b,c,d,e,f,g,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z,z',
+    necesaria h salto13 (by decide +kernel), necesaria h salto13.reverse (by decide +kernel)⟩
+
+#print axioms veintiochoNecesarias
+
 /-- Each pair (a,d) denotes the ordinary row with start a and positive step d.
 Any family that rules out seven colours has at least 519 distinct rows,
-uses every position and contains the twenty-six displayed rows. -/
+uses every position and contains the twenty-eight displayed rows. -/
 theorem obstruccion (rs : List (Nat × Nat))
     (hr : ∀ r ∈ rs, 1 ≤ r.1 ∧ 1 ≤ r.2 ∧ r.1+3*r.2 ≤ 79)
     (h : ¬ ∃ c : Nat → Nat, (∀ i, 1 ≤ i → i ≤ 79 → c i < 7) ∧
@@ -84,7 +102,7 @@ theorem obstruccion (rs : List (Nat × Nat))
             (32,1),(45,1),(46,1),(31,1),(14,18),(12,18),
             (14,17),(15,17),(40,7),(19,7),
             (12,4),(56,4),(8,11),(39,11),(10,10),(40,10),
-            (14,15),(21,15),(17,7),(42,7)], r ∈ rs) := by
+            (14,15),(21,15),(17,7),(42,7),(3,13),(38,13)], r ∈ rs) := by
   have imposible : ¬ Admite (fun a d => (a,d) ∈ rs) := by
     rintro ⟨c, hc, ok⟩
     apply h
@@ -110,7 +128,7 @@ theorem obstruccion (rs : List (Nat × Nat))
     exact ok a d ha hd hf (Ne.symm hi.1) (Ne.symm hi.2.1)
       (Ne.symm hi.2.2.1) (Ne.symm hi.2.2.2)
   · simpa only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]
-      using veintiseisNecesarias imposible
+      using veintiochoNecesarias imposible
 
 #print axioms obstruccion
 

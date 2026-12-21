@@ -1,4 +1,4 @@
-"""Reproducir las listas I a M y comprobar sus variantes de un fallo."""
+"""Reproducir las listas I a N y comprobar sus variantes de un fallo."""
 
 import sys
 from itertools import product
@@ -9,7 +9,7 @@ from seis import canon
 from variantes import capas, caminos
 from vecinas import distancia, errores
 
-i, j, k, ele, eme = (base/'saltos.txt').read_text().split()
+i, j, k, ele, eme, ene = (base/'saltos.txt').read_text().split()
 
 
 def sustituir(w, puntos, cifras):
@@ -33,6 +33,10 @@ def repuestas():
     return unas, otras
 
 
+def paso13():
+    return {sustituir(ene, (7, 73, 63), v+x) for v in ('05', '40', '45') for x in '03'}
+
+
 def reproducir():
     with TemporaryDirectory() as carpeta:
         exe = compilar(carpeta, 'buscar', '-DCOBERTURA=79', '-DIMPULSO', '-DFOCO=5')
@@ -48,6 +52,10 @@ def reproducir():
         _, n, v = ejecutar(exe, '10947106114684859856', '1', '18065', '0', '17', 'marca', '9', '2', '5').split()
         assert v[8] == '7' and v.count('7') == 1 and int(n) == len(errores(v)) == 1
         assert canon(sustituir(v, (78, 3, 9), '302')) == eme
+        _, n, v = ejecutar(exe, '10932362657837208600', '1', '23150', '0', '17', 'sin', '4', '2', '5').split()
+        assert int(n) == sum(4 not in range(a, a+4*d, d) for a, d, _ in errores(v)) == 2
+        puntos = (7, 9, 15, 19, 43, 51, 63, 64, 65, 66, 67, 76, 77)
+        assert canon(sustituir('140'+v[:-3], puntos, '1542311423006')) == ene
         exe = compilar(carpeta, 'buscar', '-DCOBERTURA=79', '-DIMPULSO', '-DFOCO=5', '-DALTERNATIVAS=2')
         v = buscar('4056691803051417797')
         assert len(errores(v)) == 3
@@ -59,7 +67,7 @@ def reproducir():
         _, n, v = ejecutar(exe, '13601070391193063243', '1', '19300', '0', '17', 'marca', '4', '2', '5').split()
         assert v[3] == '7' and v.count('7') == 1 and int(n) == len(errores(v)) == 2
         assert canon(sustituir(v, (2, 4), '66')[1:]+'3') == ele
-        print('I a M reproducidas')
+        print('I a N reproducidas')
 
 
 def comprobar(formas, fallo):
@@ -92,8 +100,9 @@ if __name__ == '__main__':
         assert comprobar({k}, (10, 10, '0010')) == 0
         assert comprobar(cuatro, (14, 15, '0010')) == 4
         assert comprobar(dos, (17, 7, '0110')) == 1
+        assert comprobar(paso13(), (3, 13, '0001')) == 7
         previas = set((base/'variantes79.txt').read_text().split())
-        assert len(previas | set(map(canon, una | otra | {k} | cuatro | dos))) == 67
+        assert len(previas | set(map(canon, una | otra | {k} | cuatro | dos | paso13()))) == 73
     elif sys.argv[1] in ('cpp', 'js'):
         recorrer = capas if sys.argv[1] == 'cpp' else caminos
         registros = list(recorrer([canon(i), canon(j)]))
