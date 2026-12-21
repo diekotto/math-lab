@@ -39,7 +39,7 @@ assert.deepEqual(verificar([...casos.salto17].reverse().join('')).fallos, ['15,3
 assert.deepEqual(verificar(casos.salto7), { recuento: [0, 0, 1, 668, 332], fallos: ['40,47,54,61'] })
 assert.deepEqual(verificar([...casos.salto7].reverse().join('')).fallos, ['19,26,33,40'])
 
-const [salto4, salto11, salto10, salto15, segunda7, salto13] =
+const [salto4, salto11, salto10, salto15, segunda7, salto13, salto6, salto20] =
   readFileSync(new URL('saltos.txt', import.meta.url), 'utf8').trim().split('\n')
 assert.deepEqual(verificar(salto4), { recuento: [0, 0, 1, 656, 344], fallos: ['12,16,20,24'] })
 assert.deepEqual(verificar([...salto4].reverse().join('')).fallos, ['56,60,64,68'])
@@ -53,6 +53,10 @@ assert.deepEqual(verificar(segunda7), { recuento: [0, 0, 1, 676, 324], fallos: [
 assert.deepEqual(verificar([...segunda7].reverse().join('')).fallos, ['42,49,56,63'])
 assert.deepEqual(verificar(salto13), { recuento: [0, 0, 1, 688, 312], fallos: ['3,16,29,42'] })
 assert.deepEqual(verificar([...salto13].reverse().join('')).fallos, ['38,51,64,77'])
+assert.deepEqual(verificar(salto6), { recuento: [0, 0, 1, 668, 332], fallos: ['5,11,17,23'] })
+assert.deepEqual(verificar([...salto6].reverse().join('')).fallos, ['57,63,69,75'])
+assert.deepEqual(verificar(salto20), { recuento: [0, 0, 1, 670, 330], fallos: ['14,34,54,74'] })
+assert.deepEqual(verificar([...salto20].reverse().join('')).fallos, ['6,26,46,66'])
 assert.deepEqual(verificar(base, 77).fallos, [])
 assert.deepEqual(verificar(publicada, 78).recuento, [0, 0, 0, 679, 296])
 assert.throws(() => verificar(publicada))

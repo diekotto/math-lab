@@ -493,3 +493,11 @@ En la muestra de 128 bloques con comienzo en 13 se proyectan unos 4330 y 5660 se
 ## Rigidez del hueco en 4
 
 **H92.** En el único ejemplo de la muestra que sirve al retirar 4, los puntos 3, 5 y 6 tienen el mismo color. Por eso ni un color extra repone el 4. Fijadas dos clases cualesquiera, permitir a las restantes posiciones todos los colores, incluidos los dos fijados. Si aun así la palabra queda determinada salvo renombrado, soltar puntos prescritos. Probar cada caso por dos enumeraciones y exigir que ambas devuelvan el ejemplo de partida. Buscar en particular si una sola clase basta. La rigidez bajo condiciones parciales no prueba unicidad sin ellas.
+
+## Transferir tramos largos desde 80
+
+**H93.** Los dos inicios de H90 recuperan las seis clases incluso conservando 52 puntos. Probar otras semillas para esos mismos huecos y, como contraste, dos pares cercanos al borde que ya admiten siete colores. En cada caso tomar el intervalo intacto más largo y completar todos sus tramos de 52 en las 28 posiciones posibles dentro de 79. Separar las ventanas repetidas, las listas que resuelvan 79 u 80 con huecos y las clases de un fallo ajenas a las 81 de control. Si ningún resultado mejora la cota, comprobar si el método recupera al menos los ejemplos de H90.
+
+## Probar ventanas de menor tamaño en los intentos sin filtrar
+
+**H94.** H93 recuperó los controles en 52 pero no mejoró la muestra. Es posible que un tramo válido de 48 esté oculto en una lista con muchos fallos fuera de él. Conservar los intervalos sin huecos más largos de **todas** las salidas directas de las búsquedas de 80 disponibles, antes de filtrar por calidad de la lista completa. Comparar por longitud de ventana, memoizando cada tramo una vez por longitud. Medir el tiempo y comprobar cada lista de 79 contra el enunciado antes de clasificarla.

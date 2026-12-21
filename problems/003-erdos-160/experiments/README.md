@@ -1294,3 +1294,25 @@ python3 experiments/grados.py
 ```
 
 [Grados](grados.txt) tiene 40 bloques. Cada cabecera indica $t$ y una transversal de filas con códigos $100d+a$ separados por comas. Las líneas siguientes son palabras de 79 caracteres. El punto representa el hueco en $t$. Cada programa acepta otra ruta de entrada como único argumento. Las columnas de salida son el punto, las palabras, los conjuntos mínimos de fallos y el tamaño de la transversal mínima. Python inserta antes de los conjuntos mínimos el número de filas que contienen el punto. La línea 27 debe dar 133 palabras, 345 conjuntos mínimos y 26 filas necesarias. [Prueba](../proofs/incidencias.md#grados-mínimos-por-un-punto) y [auditoría](../review/2026-12-21-grados.md).
+
+## De 80 a 79
+
+Desde `experiments/` con Python 3.13, C++20, Node y GNU timeout. [Hipótesis y límites](../review/2026-12-21-tramos.md). [saltos.py](saltos.py) regenera los dos tramos de H90 por semilla y recupera las seis soluciones de un fallo antes de incorporar las otras dos. El modo sin argumentos comprueba las ocho listas, los fallos, sus vecinos y las extensiones a ambos lados.
+
+```bash
+node extremos.mjs
+gtimeout -k 2 120 python3 saltos.py
+gtimeout -k 2 120 python3 - <<'PY'
+from saltos import capas, caminos, canon, desde80, o
+a, b = desde80()
+for metodo in capas, caminos:
+    recorridos = metodo([o, max(b)])
+    for (_, distancia, hist, v), grupo in zip(recorridos, [a, b], strict=True):
+        assert not hist[0] and set(map(canon, v)) == grupo
+        print(distancia, hist)
+PY
+gtimeout -k 2 950 python3 -c 'from saltos import desde80, distancia; distancia(set.union(*desde80()), "distancia")'
+gtimeout -k 2 950 python3 -c 'from saltos import desde80, distancia; distancia(set.union(*desde80()), "contrastar-distancia")'
+```
+
+Para H93 compilar `buscar.cpp` con `-std=c++20 -O3 -DCOBERTURA=80 -DIMPULSO -DFOCO=5`. Para cada $(a,b)$ en $(2,3),(3,78),(2,4),(4,77)$ ejecutar con semilla $9\,313\,793+100a+b$ y el resto de argumentos `24610 21800 0 17 sin a,b 2 5`, sustituyendo `a,b` por los números. El primer acierto en 80 con huecos detiene esa ejecución. Del tercer campo de cada línea se conserva el intervalo más largo que evite ambos huecos. A esas líneas se añaden los dos tramos de control de H90 y se pasan por la entrada estándar a [recortes](recortes.cpp) con `79 7 52 1`.

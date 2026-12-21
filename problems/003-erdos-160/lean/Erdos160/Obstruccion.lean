@@ -88,9 +88,35 @@ theorem veintiochoNecesarias {P : Nat → Nat → Prop} (h : ¬ Admite P) :
 
 #print axioms veintiochoNecesarias
 
+def salto6 : List Nat :=
+  [0, 0, 1, 2, 3, 4, 2, 1, 5, 1, 4, 5, 4, 6, 1, 1, 3, 2, 0, 2, 6, 6, 3, 5,
+   3, 0, 5, 4, 0, 3, 0, 4, 4, 6, 5, 3, 4, 5, 2, 1, 2, 6, 6, 0, 1, 3, 2, 4,
+   6, 3, 1, 0, 6, 0, 5, 2, 4, 1, 5, 4, 1, 2, 3, 2, 4, 6, 0, 5, 0, 2, 6, 0,
+   5, 1, 3, 5, 6, 1, 3]
+
+def salto20 : List Nat :=
+  [0, 1, 2, 1, 0, 3, 3, 4, 5, 3, 2, 5, 2, 6, 6, 1, 5, 1, 4, 0, 6, 4, 4, 5,
+   3, 0, 1, 0, 2, 6, 0, 2, 0, 5, 5, 2, 3, 3, 1, 5, 5, 3, 1, 4, 3, 4, 6, 0,
+   4, 6, 4, 2, 1, 6, 6, 3, 2, 2, 5, 0, 0, 1, 2, 1, 5, 4, 0, 3, 3, 5, 0, 1,
+   4, 6, 4, 2, 3, 1, 6]
+
+theorem treintaYDosNecesarias {P : Nat → Nat → Prop} (h : ¬ Admite P) :
+    P 2 25 ∧ P 3 25 ∧ P 53 2 ∧ P 21 2 ∧ P 61 1 ∧ P 16 1 ∧
+    P 32 1 ∧ P 45 1 ∧ P 46 1 ∧ P 31 1 ∧ P 14 18 ∧ P 12 18 ∧
+    P 14 17 ∧ P 15 17 ∧ P 40 7 ∧ P 19 7 ∧ P 12 4 ∧ P 56 4 ∧
+    P 8 11 ∧ P 39 11 ∧ P 10 10 ∧ P 40 10 ∧ P 14 15 ∧ P 21 15 ∧
+    P 17 7 ∧ P 42 7 ∧ P 3 13 ∧ P 38 13 ∧
+    P 5 6 ∧ P 57 6 ∧ P 14 20 ∧ P 6 20 := by
+  obtain ⟨a,b,c,d,e,f,g,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z,z',u₁,u₂⟩ := veintiochoNecesarias h
+  exact ⟨a,b,c,d,e,f,g,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z,z',u₁,u₂,
+    necesaria h salto6 (by decide +kernel), necesaria h salto6.reverse (by decide +kernel),
+    necesaria h salto20 (by decide +kernel), necesaria h salto20.reverse (by decide +kernel)⟩
+
+#print axioms treintaYDosNecesarias
+
 /-- Each pair (a,d) denotes the ordinary row with start a and positive step d.
 Any family that rules out seven colours has at least 552 distinct rows,
-uses every position and contains the twenty-eight displayed rows. -/
+uses every position and contains the thirty-two displayed rows. -/
 theorem obstruccion (rs : List (Nat × Nat))
     (hr : ∀ r ∈ rs, 1 ≤ r.1 ∧ 1 ≤ r.2 ∧ r.1+3*r.2 ≤ 79)
     (h : ¬ ∃ c : Nat → Nat, (∀ i, 1 ≤ i → i ≤ 79 → c i < 7) ∧
@@ -102,7 +128,8 @@ theorem obstruccion (rs : List (Nat × Nat))
             (32,1),(45,1),(46,1),(31,1),(14,18),(12,18),
             (14,17),(15,17),(40,7),(19,7),
             (12,4),(56,4),(8,11),(39,11),(10,10),(40,10),
-            (14,15),(21,15),(17,7),(42,7),(3,13),(38,13)], r ∈ rs) := by
+            (14,15),(21,15),(17,7),(42,7),(3,13),(38,13),
+            (5,6),(57,6),(14,20),(6,20)], r ∈ rs) := by
   have imposible : ¬ Admite (fun a d => (a,d) ∈ rs) := by
     rintro ⟨c, hc, ok⟩
     apply h
@@ -128,7 +155,7 @@ theorem obstruccion (rs : List (Nat × Nat))
     exact ok a d ha hd hf (Ne.symm hi.1) (Ne.symm hi.2.1)
       (Ne.symm hi.2.2.1) (Ne.symm hi.2.2.2)
   · simpa only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]
-      using veintiochoNecesarias imposible
+      using treintaYDosNecesarias imposible
 
 #print axioms obstruccion
 

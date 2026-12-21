@@ -1,4 +1,4 @@
-"""Reproducir las listas I a N y comprobar sus variantes de un fallo."""
+"""Reproducir las listas I a P y comprobar sus variantes de un fallo."""
 
 import sys
 from itertools import product
@@ -9,7 +9,7 @@ from seis import canon
 from variantes import capas, caminos
 from vecinas import distancia, errores
 
-i, j, k, ele, eme, ene = (base/'saltos.txt').read_text().split()
+i, j, k, ele, eme, ene, o, p = (base/'saltos.txt').read_text().split()
 
 
 def sustituir(w, puntos, cifras):
@@ -35,6 +35,12 @@ def repuestas():
 
 def paso13():
     return {sustituir(ene, (7, 73, 63), v+x) for v in ('05', '40', '45') for x in '03'}
+
+
+def desde80():
+    unas = {sustituir(o, (2, 7, 34), x+v) for x in '01' for v in ('21', '26', '36')}
+    otras = {sustituir(p, [78], x) for x in '14'}
+    return unas, otras
 
 
 def reproducir():
@@ -67,7 +73,18 @@ def reproducir():
         _, n, v = ejecutar(exe, '13601070391193063243', '1', '19300', '0', '17', 'marca', '4', '2', '5').split()
         assert v[3] == '7' and v.count('7') == 1 and int(n) == len(errores(v)) == 2
         assert canon(sustituir(v, (2, 4), '66')[1:]+'3') == ele
-        print('I a N reproducidas')
+        exe = compilar(carpeta, 'buscar', '-DCOBERTURA=80', '-DIMPULSO', '-DFOCO=5')
+        entradas = []
+        for semilla, a, b, objetivo in [('1075712642545426946', 2, 3, 1), ('7061814252879154932', 3, 78, 2)]:
+            s, n, v = ejecutar(exe, semilla, '1', '21800', '0', '17', 'sin', f'{a},{b}', '2', '5').split()
+            assert s == semilla and len(v) == 80
+            assert int(n) == sum(not {a, b}.intersection(range(i, i+4*d, d)) for i, d, _ in errores(v)) == objetivo
+            entradas.append(v[3:] if b == 3 else v[3:77])
+        exe = compilar(carpeta, 'recortes')
+        salida = ejecutar(exe, '79', '7', '48', '1', entrada='\n'.join(entradas)+'\n')
+        unas, otras = desde80()
+        assert set(salida.splitlines()) == {'1 '+w for w in unas | otras if w in otras or w[33] == '6'}
+        print('I a P reproducidas')
 
 
 def comprobar(formas, fallo):
@@ -93,6 +110,7 @@ if __name__ == '__main__':
         raise SystemExit('Ejecutar con aserciones habilitadas.')
     una, otra = variantes()
     cuatro, dos = repuestas()
+    grupo_o, grupo_p = desde80()
     if len(sys.argv) == 1:
         reproducir()
         assert comprobar(una, (12, 4, '0100')) == 2
@@ -101,8 +119,11 @@ if __name__ == '__main__':
         assert comprobar(cuatro, (14, 15, '0010')) == 4
         assert comprobar(dos, (17, 7, '0110')) == 1
         assert comprobar(paso13(), (3, 13, '0001')) == 7
+        assert comprobar(grupo_o, (5, 6, '0100')) == 7
+        assert comprobar(grupo_p, (14, 20, '0100')) == 1
         previas = set((base/'variantes79.txt').read_text().split())
-        assert len(previas | set(map(canon, una | otra | {k} | cuatro | dos | paso13()))) == 73
+        nuevas = una | otra | {k} | cuatro | dos | paso13() | grupo_o | grupo_p
+        assert len(previas | set(map(canon, nuevas))) == 81
     elif sys.argv[1] in ('cpp', 'js'):
         recorrer = capas if sys.argv[1] == 'cpp' else caminos
         registros = list(recorrer([canon(i), canon(j)]))

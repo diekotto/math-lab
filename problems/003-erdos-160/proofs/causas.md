@@ -52,7 +52,7 @@ Para cada entrada hay una [lista de 79 cifras](../lean/Erdos160/Condiciones.lean
 
 **Un ejemplo de dos filas a la vez.** La terna $(33,38,43)$ pertenece tanto a $(28,33,38,43)$ como a $(33,38,43,48)$. La lista correspondiente satisface todas las filas excepto esas dos. Una obstrucción formada por progresiones enteras tiene que elegir al menos una de las dos.
 
-Entre las 44 condiciones hay catorce ternas compartidas. Las parejas de la terna $(21,23,25)$ y su reflejo ya contienen las filas $(21,2)$ y $(53,2)$, respectivamente, escritas como comienzo y paso. Las doce parejas restantes son disjuntas y evitan las [28 filas imprescindibles](un-fallo.md). Otras dos condiciones pueden exigir una misma fila. En particular, sobre 32, 33, 34, 35 hacen falta tanto la regla de la terna $(32,34,35)$ como la de las parejas $(32,35)$ y $(33,34)$. Esto explica que contar filas y contar condiciones dé resultados diferentes.
+Entre las 44 condiciones hay catorce ternas compartidas. Las parejas de la terna $(21,23,25)$ y su reflejo ya contienen las filas $(21,2)$ y $(53,2)$, respectivamente, escritas como comienzo y paso. Las doce parejas restantes son disjuntas y evitan las [32 filas imprescindibles](un-fallo.md). Otras dos condiciones pueden exigir una misma fila. En particular, sobre 32, 33, 34, 35 hacen falta tanto la regla de la terna $(32,34,35)$ como la de las parejas $(32,35)$ y $(33,34)$. Esto explica que contar filas y contar condiciones dé resultados diferentes.
 
 ## Por qué bastan siete colores para 2623 condiciones cualesquiera
 

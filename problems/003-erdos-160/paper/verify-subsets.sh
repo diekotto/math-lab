@@ -13,7 +13,7 @@ lake build Erdos160.Obstruccion
 archivo=$(mktemp)
 trap 'rm -f "$archivo"' EXIT
 lake env leanexport Erdos160.Obstruccion -- \
-  Erdos160.subconjuntoPropio Erdos160.sinUnPunto Erdos160.veintiochoNecesarias \
+  Erdos160.subconjuntoPropio Erdos160.sinUnPunto Erdos160.treintaYDosNecesarias \
   Erdos160.Grupos.subfamilias Erdos160.obstruccion > "$archivo"
 bin="$(lean --print-prefix)/bin"
 "$bin/leanchecker" --from-export "$archivo"

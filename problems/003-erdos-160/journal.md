@@ -773,3 +773,9 @@ En cualquier intervalo válido de longitud al menos 66 con siete colores, todos 
 ## 21 de diciembre de 2026 · Reproducción de 551 y 2623
 
 **Nivel 1.** Se extrajeron y comprobaron por separado la [nota de 551 filas y la de 2623 condiciones](review/2026-12-21-551.md#reproducción-de-los-paquetes) en 997,86 y 1158,65 segundos. Los dos núcleos aceptaron cada exportación. La primera incluye 28 filas concretas obligatorias en esa versión. La segunda incluye 44 condiciones concretas. Sigue pendiente determinar si la elección de colores puede ser la misma para todas las restricciones.
+
+## 21 de diciembre de 2026 · Los pasos 6 y 20
+
+**Nivel 1, H90 y H93.** Dos semillas de 80 con huecos producen mediante [tramos de 48](review/2026-12-21-tramos.md) cuatro formas de O y dos de P. Dos cambios unitarios alternativos producen otras dos de O. La cifra anterior sube de 73 a [81 clases de un fallo](proofs/un-fallo.md#de-80-a-79). [Lean](lean/Erdos160/Obstruccion.lean) comprueba las 32 filas imprescindibles contando la inversión. Dos enumeraciones independientes descartan una solución a distancia 17 y dos recorridos descartan un camino de cambios unitarios con cinco fallos o menos desde las ocho nuevas.
+
+Con tramos de 52 de otras 81 339 salidas y los controles [reaparecieron ocho clases conocidas](review/2026-12-21-tramos.md#control-con-otras-semillas). Falta decidir el caso libre. Se contrastarán los tramos más cortos sin filtrar por errores totales y se comprobará cuánto se puede cambiar el ejemplo del hueco 4.
