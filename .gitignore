@@ -8,3 +8,4 @@ __pycache__/
 /problems/002-hipercubo/paper/*.zip
 /problems/002-hipercubo/paper/cinco.txt
 /problems/003-erdos-160/paper/output/
+.env
