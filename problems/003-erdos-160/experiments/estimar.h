@@ -28,6 +28,19 @@ struct Medida : Rellenar {
         }
         return 0;
     }
+    int elegir(const Estado &s,unsigned &vistos) const {
+        int pos=-1, mejor=1000000;
+        vistos=0;
+        for(int i=0;i<n;++i) {
+            int t=popcount(s.dom[i]);
+            if(t==1){vistos|=s.dom[i];continue;}
+            int f=abs(2*i+1-n);
+            int coste=t*factor+f-bono*s.n[i];
+            if(forma==1)coste-=factor*max(0,t-4)/2;
+            if(coste<mejor){mejor=coste;pos=i;}
+        }
+        return pos;
+    }
     void contar(Estado s,int inicio=-1,uint64_t num=1,unsigned den=1,bool sim=true) {
         ++nodos;
         suma+=static_cast<long double>(num)/den;
@@ -37,16 +50,8 @@ struct Medida : Rellenar {
             if(lado>0)return;
             sim=lado==0;
         }
-        int pos=-1, mejor=1000000;
-        unsigned vistos=0;
-        for(int i=0;i<n;++i) {
-            int t=popcount(s.dom[i]);
-            if(t==1){vistos|=s.dom[i];continue;}
-            int f=abs(2*i+1-n);
-            int coste=t*factor+f-bono*s.n[i];
-            if(forma==1)coste-=factor*max(0,t-4)/2;
-            if(coste<mejor){mejor=coste;pos=i;}
-        }
+        unsigned vistos;
+        int pos=elegir(s,vistos);
         if(pos<0) {
             ++hojas;
             if(n!=79 || k!=7)return;
@@ -78,6 +83,7 @@ struct Medida : Rellenar {
     }
 };
 
+#ifndef REPARTIR
 int main(int argc,char **v) {
     assert(argc==6);
     int n=stoi(v[1]),k=stoi(v[2]),rep=stoi(v[3]),seed=stoi(v[4]);
@@ -106,3 +112,4 @@ int main(int argc,char **v) {
     }
     assert(cin.eof());
 }
+#endif

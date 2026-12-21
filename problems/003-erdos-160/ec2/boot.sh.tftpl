@@ -1,0 +1,28 @@
+#!/bin/bash
+set -euo pipefail
+export AWS_DEFAULT_REGION=eu-west-1 AWS_RETRY_MODE=standard AWS_MAX_ATTEMPTS=5
+dest="s3://${bucket}/runs/${index}.log"
+finish() {
+    trap - EXIT
+    timeout 20 aws s3 cp /var/log/erdos79.log "$dest" || echo "No se pudo subir el registro" >/dev/console
+    systemctl poweroff
+}
+trap finish EXIT
+exec >/var/log/erdos79.log 2>&1
+shutdown -P +${minutes}
+mkdir -p /opt/erdos79
+cd /opt/erdos79
+dnf -y install gcc-c++
+aws s3 cp "s3://${bucket}/src/" . --recursive
+sha256sum -c <<'HASHES'
+%{ for name, hash in hashes ~}
+${hash}  ${name}
+%{ endfor ~}
+HASHES
+g++ --version
+g++ -std=c++20 -O3 -mcpu=native ramas.cpp -o ramas
+read -r uptime _ </proc/uptime
+seconds=$((${minutes} * 60 - $${uptime%%.*} - 90))
+(( seconds > 0 ))
+python3 -u buscar.py "${bucket}" "${index}" "${total}" "$seconds"
+echo "Fin del proceso"
