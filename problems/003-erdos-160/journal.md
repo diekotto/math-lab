@@ -791,3 +791,7 @@ Las dos implementaciones de cada control y las 95 tareas de Lean aceptaron los d
 **H92 y H96, nivel 1.** Al fijar dos clases salvo dos puntos se obtiene la [misma partición](proofs/incidencias.md#rigidez-de-la-lista-sin-el-4) en las 4988 plantillas, por dos algoritmos. Otra partición de los 78 puntos necesita 13 diferencias al menos. Una solución de todo el intervalo requeriría al menos 18 diferencias en esos 78 puntos, por las dos comprobaciones del radio 18 con el cuarto punto repuesto en el color 3. [Tiempos, controles y límites](review/2026-12-21-grados.md#la-lista-sin-el-4). El ensayo con una única clase prescrita se cortó, de modo que siguen abiertas su rigidez y la unicidad sin prescripciones.
 
 Para buscar listas distintas vamos a comparar movimientos en posiciones sin conflicto con el criterio de escoger solo las involucradas en fallos.
+
+## 21 de diciembre de 2026 · Reproducción de 554 y 2635
+
+**H95, nivel 1.** Los [dos paquetes de 30838df](review/2026-12-21-554.md#reproducción-de-los-paquetes) pasaron los controles de los pesos y ambas verificaciones de cada exportación desde extracciones limpias. Se acreditan coloraciones que pueden depender del subconjunto elegido. Sigue abierta la existencia de una que sirva para las 1001 progresiones.
