@@ -14,6 +14,8 @@ $$
 $$
 Para una sola baja, los residuos ausentes incluyen ambos signos de al menos $(1/5-o(1))m$ diferencias entre la marca borrada y las restantes.
 
+**Antecedente.** La [prueba del corolario 3.7 de MathLab en Hexagon](https://hexagonmath.org/pdf/2612.01079v1#page=19) ya da el término $2/5$ cuando $B$ es de Sidon módulo $P$. Aquí se permite que $B$ siga teniendo colisiones. La cuenta distingue qué residuos desaparecen por las bajas incluso si ya faltaban otros en $A$.
+
 **Aplicación a $k=3$.** En un fallo con $m$ marcas, al quitar el extremo del hueco 2 queda una regla óptima de $n=m-1$ marcas. Si hay una sucesión infinita de fallos, $m$ tiende a infinito y $L\sim m^2$ por la asintótica de [Erdős, §2](https://hrj.episciences.org/125/pdf#page=4). En efecto $F(L+1)=m$ y $F(N)\sim\sqrt N$. Esta regla de $n$ marcas no puede ser circular con periodo $P\le n^2-(3/5+\epsilon)n$ para ningún $\epsilon>0$ fijo a partir de cierto índice. Si $P\le L-2$, tomando representantes entre 0 y $P-1$ ya se obtendría una regla entera más corta. Para $P>L-2$ el arco de cierre $P-(L-2)$ en una regla circular óptima es un hueco máximo, pues cortar en uno mayor reduce el diámetro. Por tanto es al menos $P/n\ge n-1+1/n>2$ para $n\ge3$, lo que justifica $P>L$. El resultado concierne al óptimo que admite la extensión. Podría existir otro óptimo del mismo tamaño y diámetro.
 
 En [la frontera de 585](periodos.md) demostramos una versión finita sin usar el error asintótico. La condición no decide si existe la regla entera original.

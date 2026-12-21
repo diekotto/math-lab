@@ -11,7 +11,7 @@ La distancia se mide en las coordenadas indicadas. El intervalo de llegada impor
 
 Las reglas son asintóticamente óptimas en razón por la cota clásica de Erdős y Turán. Esa comparación no asegura optimalidad exacta. La construcción impide deducir $k=3$ solo de la densidad, los huecos 1 y 2 y un método que conserve todas salvo $o(m)$ marcas dentro del intervalo original.
 
-La pérdida de $1/8$ por inserción en Singer es un [resultado de Davis](../literature.md#inserciones-y-cortes). Damos también una estimación elemental más débil para todo conjunto perfecto de diferencias cíclicas, incluso sin suponer una representación por un cuerpo finito.
+La pérdida de $1/8$ por inserción en Singer es un [resultado de Davis](../literature.md#inserciones-y-cortes). El [teorema 3.4 de MathLab en Hexagon](https://hexagonmath.org/pdf/2612.01079v1#page=17) ya da $1/20$ para todo conjunto perfecto de diferencias cíclicas sin suponer una representación por un cuerpo finito. Reproducimos también ese argumento y explicitamos la dependencia de la distancia al intervalo.
 
 ## 1. Representaciones enteras
 
