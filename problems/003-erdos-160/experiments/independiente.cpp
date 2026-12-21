@@ -10,7 +10,10 @@
 #endif
 
 using namespace std;
-#ifdef CONTROL_73
+#ifdef LONGITUD
+constexpr int N = LONGITUD;
+static_assert(4<=N && N<=79);
+#elif defined(CONTROL_73)
 constexpr int N = 73;
 #elif defined(REPARTOS_77)
 constexpr int N = 77;
@@ -20,6 +23,11 @@ constexpr int N = 76;
 constexpr int N = 79;
 #endif
 using Estado = array<unsigned, N>;
+#ifdef CONTROL_73
+constexpr bool porGrado = false;
+#else
+constexpr bool porGrado = true;
+#endif
 vector<array<int,3>> filas[N];
 long long nodos;
 
@@ -59,7 +67,7 @@ bool completar(Estado s, int nuevo = -1) {
     for (int i=0; i<N; ++i) {
         int n=popcount(s[i]);
         if (n==1) usados |= s[i];
-        if (n>1 && (n<mejor || (N!=73 && n==mejor && filas[i].size()>filas[pos].size()))) {
+        if (n>1 && (n<mejor || (porGrado && n==mejor && filas[i].size()>filas[pos].size()))) {
             pos=i;
             mejor=n;
         }
@@ -103,7 +111,8 @@ int main(int argc, char **argv) {
         }
         ++total;
     }
-    assert(total==(N==79 ? 1001 : N==77 ? 950 : N==76 ? 925 : 852));
+    constexpr int pasos=(N-1)/3;
+    assert(total==N*pasos-3*pasos*(pasos+1)/2);
     ifstream in(argv[1]);
 #ifdef CRUCES
     return cruzar(in,argc==3 ? stoi(argv[2]) : 79,nodos,[](Estado s){ return completar(s); });

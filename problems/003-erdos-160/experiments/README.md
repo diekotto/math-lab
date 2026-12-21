@@ -1506,3 +1506,16 @@ done
 ```
 
 [El contraste de las mitades](mitad.py) se puede ejecutar por separado con el binario como único argumento. El [buscador por parejas](mitad.cpp) comprueba de nuevo todas las progresiones de cada salida por sus extremos. [Resultados y alcance](../review/2026-12-21-movimientos.md#reconstrucción-por-paridades).
+
+## Prescribir diecinueve posiciones
+
+Desde la carpeta del problema, con Python 3.13, C++20 y Lean 4.37.1. Las órdenes siguientes se ejecutan por separado. [Escalas](escalas.py) sin argumentos comprueba directamente los testigos de ocho colores y no necesita compilar. Con un método, genera los dominios para las siete enumeraciones, compila el programa con aserciones y contrasta sus resultados con las [39 listas](escalas.txt). La versión para longitud variable del enumerador por extremos aplica la fórmula del recuento de filas y desempata por grado. [Tabla de comprobación](../review/2026-12-21-escalas.md#siete-colores).
+
+```bash
+python3 experiments/escalas.py
+gtimeout -k 2 1700 python3 experiments/escalas.py desigualdades
+gtimeout -k 2 1700 python3 experiments/escalas.py independiente
+gtimeout -k 2 1700 bash paper/verify-scales.sh
+```
+
+Para regenerar los testigos positivos, compilar `desigualdades.cpp` con `-std=c++20 -O3 -DGRADO`. Pasar en orden los moldes de `plantillas(79, d, list(palabras()))` para $d=1,2,3,4$. Invocar el binario con `79 8` y un solo molde por la entrada estándar. Guardar una línea de 79 cifras por molde y comprimir con gzip. Basta cualquier lista que respete las marcas y las filas. El archivo comprimido se verifica por su contenido. El [chequeo de Lean](../paper/verify-scales.sh) vuelve a generar todos los patrones, en los dos sentidos, y comprueba sus propias listas de ocho colores junto con los demás teoremas de [Escalas](../lean/Erdos160/Escalas.lean).

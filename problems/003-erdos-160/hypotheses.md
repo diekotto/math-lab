@@ -565,3 +565,11 @@ En la muestra de 128 bloques con comienzo en 13 se proyectan unos 4330 y 5660 se
 ## Cuánto cuesta resolver sin empezar por el centro
 
 **H110.** El cálculo de H25 estima el trabajo de fijar un bloque central y después completar el resto por dominios. ¿Cuánto cambia si escogemos la posición más restringida desde el primer paso y alteramos el desempate? Muestrear ramas con pesos inversos a su probabilidad y terminar subárboles pequeños. Comprobar el estimador en una longitud que se pueda agotar. Estimar por separado el número de nodos y el coste por nodo. Medir sin presuponer la simetría por inversión, que no todos los órdenes de variables respetan. Una reducción de la estimación nunca equivale a una exclusión.
+
+## El mínimo al exigir la progresión
+
+**H111.** Hay 136 progresiones de longitud 19 en 79, con pasos de uno a cuatro. Para cada una por separado, ¿es ocho el mínimo de colores si se exige que no aparezcan más de cuatro en la progresión? La cota inferior dependería de H109. Para la superior bastan listas comprobables, una por ubicación hasta reflexión o menos si una lista cubre varias. Comprobarlas directamente y en Lean, distinguiendo la verificación de los ejemplos de la cobertura externa para siete.
+
+## Prolongar todas las prescripciones de diecinueve
+
+**H112.** Ya hay una sola palabra de 19 cifras que se prolonga en las 136 ubicaciones con ocho colores. ¿Qué ocurre si se prescribe una palabra cualquiera con cuatro colores? Comprobar si la validez interna y la ausencia de tres posiciones del mismo color en una progresión de cuatro términos de 79 son suficientes para prolongarla con ocho. Para cada plantilla sobreviviente hace falta un testigo o una exclusión contrastada. Verificar por separado que las 136 ubicaciones con sus dos sentidos quedan cubiertas por el catálogo de plantillas.
