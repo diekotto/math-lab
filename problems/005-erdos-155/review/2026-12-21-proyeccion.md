@@ -1,0 +1,8 @@
+# Revisión de las distancias obligatorias · 21 de diciembre de 2026
+
+**Versiones de4c82d y 22492d4.** La revisión independiente con contexto nuevo no halló objeciones de validez. Es una revisión interna del razonamiento y del cálculo, sin evaluación de la novedad.
+
+1. Se reprodujeron ambos programas completos y se contrastaron los coeficientes por marca, las dos congruencias de paridad, la congruencia módulo 5, las reflexiones, los intervalos y los 27 cortes. Se añadieron en [ausencia.md](../proofs/ausencia.md#extremos-de-un-posible-fallo) las dos desigualdades necesarias para explicar el límite 21.
+2. El bloque de seis incógnitas de [sumas.md](../proofs/sumas.md) tiene determinante $-10$. El revisor comprobó la inversa sobre los seis vectores de la base. Mediante programación dinámica del margen y de los residuos módulo 2 y 5 contó 104233 y 231571 sistemas con 7 y 9 perfiles respectivamente. Reprodujo también los 5271 perfiles iniciales, los límites 21 y 62 y el margen máximo 2805.
+3. En los dos finales de diámetro 585, los tamaños máximos de los grupos de candidatos centrales compatibles dos a dos son 3 y 2. En los siete de diámetro 587 son 1, 2, 2, 3, 1, 2 y 2. Se calcularon por sumas con repetición. En una copia temporal se amplió la máscara para aceptar el diámetro 623 y se confirmó que la función del centro admite completar las nueve marcas de la construcción conocida.
+4. El módulo de Lean de la ausencia compiló en limpio con un hilo, 12 trabajos. Solo se usaron los tres axiomas indicados en [la revisión de Lean](2026-12-21-lean.md) para el presupuesto y la cota 99. La cota 105 se comprobó por ordenador fuera de Lean.

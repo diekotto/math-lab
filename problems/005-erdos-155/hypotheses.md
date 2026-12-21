@@ -11,3 +11,7 @@ En una regla con extremos $0,1,L-2,L$, ¿podemos borrar una marca y mover otra p
 ## H3 · Rigidez en reglas densas
 
 ¿Puede una regla de $m$ marcas y longitud $(1+o(1))m^2$, con extremos 1 y 2, impedir incluso cambiar $o(m)$ marcas para conseguir $m-1$ en diámetro tres unidades menor? Probar primero dentro del intervalo original. Un posible mecanismo son las representaciones $x=a+b-c$ en reglas cíclicas de Singer. Hay que controlar la pérdida al pasar de congruencias a igualdades enteras, imponer los extremos y distinguir la reinserción de puntos exteriores del cambio interior. Una construcción así limitaría los argumentos locales basados solo en densidad. No refutaría $k=3$ sin probar optimalidad exacta.
+
+## H4 · Cortes circulares
+
+Si hay fallo de diámetro $L$, al borrar una marca interior y desplazar todas las marcas anteriores en $P>L$ se consigue diámetro $P$ menos la distancia entre las dos vecinas. Si se gana al menos tres unidades, tiene que haber una colisión. Predecimos que muchos de esos recortes son largos en cualquier regla de Sidon y que, incluso sobre un círculo, se puede batir la constante elemental $5/2$ en el máximo de dos huecos seguidos. Un ejemplo que alcance esa constante asintóticamente refutaría la mejora. La dificultad es controlar la irregularidad de los huecos sin postular equidistribución a la escala de la separación media.

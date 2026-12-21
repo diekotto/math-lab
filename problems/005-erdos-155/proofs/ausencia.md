@@ -34,7 +34,7 @@ La prueba usa la integridad de las posiciones en las tres congruencias. Formalme
 $$
 82(2u+2v-21)+74(u+v+x+y-36)\le2887.
 $$
-En particular $u+v\le21$, $u+v\ge11$ y $x+y\le62$. Al exigir que las doce diferencias internas sean distintas quedan **5271** pares. Es una condición necesaria. El margen máximo restante es 2805 en $a=(0,1,4,10)$, $b=(0,2,7,15)$.
+Como los huecos 1 y 2 ya se usaron, $(x-u)+(y-v)\ge3+4$. Sustituyendo, $312(u+v)-3868\le2887$, luego $u+v\le21$. Por otra parte $2(u+v)\ge21$ da $u+v\ge11$, de donde $x+y\le62$. Al exigir que las doce diferencias internas sean distintas quedan **5271** pares. Es una condición necesaria. El margen máximo restante es 2805 en $a=(0,1,4,10)$, $b=(0,2,7,15)$.
 
 ## Comprobación
 
