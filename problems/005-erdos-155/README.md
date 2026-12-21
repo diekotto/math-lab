@@ -1,0 +1,15 @@
+# 005 · Los saltos de las reglas de Golomb
+
+21 de diciembre de 2026 · [Ficha de partida](ficha.md) · [Hoja de ruta](roadmap.md) · [Diario](journal.md) · [Fuentes](literature.md) · [Hipótesis](hypotheses.md)
+
+Un conjunto de enteros es de Sidon si todas sus sumas de dos elementos, con repetición y sin importar el orden, son distintas. Equivale a que todas las diferencias positivas entre sus marcas sean distintas. Basta reordenar una igualdad no trivial para pasar de una colisión a la otra. Una regla de Golomb es un conjunto de este tipo trasladado para que empiece en cero.
+
+Sea $F(N)$ el máximo tamaño de un conjunto de Sidon en $\{1,\ldots,N\}$. Para $m\ge1$, sea $J_m$ el menor $N$ con $F(N)\ge m$. La longitud óptima para $m$ marcas es $J_m-1$. Existen reglas de todo tamaño, por ejemplo las potencias de dos trasladadas, pues la potencia de dos que divide exactamente una diferencia determina el menor de sus sumandos originales.
+
+**Victoria · Erdős 155 · 84/100.** ¿Para todo entero $k\ge1$ existe un entero $N_0(k)\ge1$ tal que $F(N+k)\le F(N)+1$ para todo entero $N\ge N_0(k)$? Hay que probarlo o dar un $k$ fijo con infinitos fallos. Equivale a decidir si $J_m-J_{m-1}\to\infty$. Una ventana de $k$ enteros consecutivos contiene dos umbrales si y solo si contiene dos consecutivos, en cuyo caso su diferencia es menor que $k$. A la inversa, cada salto menor que $k$ da esa ventana empezando en el umbral anterior. Una cota sobre varios saltos juntos permite saltos cortos aislados.
+
+**Primera fase · $k=3$ · 76/100.** Probar que solo hay un número finito de saltos de 2 o que hay infinitos. Para $m\ge3$ los huecos de los extremos de cualquier óptimo son distintos y a lo sumo $J_m-J_{m-1}$, por lo que este es al menos 2. Así se resuelven $k=1,2$ y un fallo para 3 obliga a extremos de huecos 1 y 2. La dificultad es aprovechar que la regla y su recorte por el lado de 2 son ambos óptimos.
+
+**Primer contraste.** Yu da separación al menos 12 entre dos fallos desde 64 y 29 entre el primero y el tercero. Reproducir el 12, comprobar el [tanteo de 35](ficha.md) por dos métodos y estudiar los tres fallos simultáneamente. Contrastar cualquier reducción con reglas pequeñas, demostrar la cobertura y conservar verificadores ejecutables. Estos límites parciales no deciden la finitud.
+
+👤 **Defensa humana** · [Erdős Problem a Day](https://erdosproblemaday.com/submit) admite parciales y publica el dictamen con consentimiento. La verificación local y la revisión interna se registran por separado.

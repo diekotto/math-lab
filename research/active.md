@@ -1,6 +1,10 @@
 # Partida activa y partidas en pausa
 
-**Sin partida activa.** Las cuatro partidas quedan en pausa. [Selección de problemas](candidates.md).
+## Activa · 005 · Los saltos de las reglas de Golomb
+
+21 de diciembre de 2026 · [Erdős 155](../problems/005-erdos-155/README.md) · [Hoja de ruta](../problems/005-erdos-155/roadmap.md#tres-posiciones-más) · [Diario](../problems/005-erdos-155/journal.md) · [Selección](candidates.md)
+
+**Primero $k=3$.** ¿Puede haber infinitos saltos de 2 en las longitudes óptimas? Estamos comprobando [las restricciones de los extremos](../problems/005-erdos-155/hypotheses.md). Falta controlar los fallos aislados. El objetivo completo es Erdős 155.
 
 ## En pausa · 004 · Las mejores 25 potencias de dos
 
