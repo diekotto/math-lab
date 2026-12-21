@@ -18,6 +18,8 @@ Para un conjunto A de 25 enteros positivos distintos, D(A) es la densidad relati
 
 Las tres preguntas son independientes del dictamen sobre 25. Una lista fija siempre deja infinitos fallos. Resolver A por sí sola no cerraría B ni C.
 
+**Avance en A.** Para cada tamaño, el [supremo se reduce a finitos patrones](proofs/digitos.md). La [parte finita se ha comprobado en Lean](review/2026-12-21-a2.md). Falta decidir las comparaciones y demostrar si siempre hay una lista que alcance ese valor.
+
 ## Ficha inicial
 
 **48/100 · 👤 Defensa humana.** La [revisión de Rakhmanov](https://erdosproblemaday.com/submission/xrfmpb) da un candidato mejor que cambiar 25 por 27. El reto es controlar todos los repartos de residuos y justificar el paso de la criba a la densidad. Primera jugada, reproducir los histogramas y probar si los momentos del candidato son mínimos simultáneos. [Erdős Problem a Day](https://erdosproblemaday.com/submit) revisa el material y ofrece publicar el dictamen con consentimiento.

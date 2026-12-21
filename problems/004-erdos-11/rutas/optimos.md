@@ -1,6 +1,6 @@
 # A · Elegir las mejores k potencias
 
-[Partida 004](../README.md) · [Hoja de ruta](../roadmap.md) · 68/100 · [A1 comprobado](../review/2026-12-21-a1.md) · A2 pendiente
+[Partida 004](../README.md) · [Hoja de ruta](../roadmap.md) · 68/100 · [A1](../review/2026-12-21-a1.md) y [A2](../review/2026-12-21-a2.md) comprobados · A3 pendiente
 
 **Pregunta.** Dado cualquier entero $k\ge1$, ¿podemos producir un conjunto $A$ de $k$ exponentes positivos distintos que maximice $D(A)$ entre todos los conjuntos de ese tamaño? $D(A)$ es la densidad relativa entre impares positivos de los $n$ para los que algún $n-2^a$, con $a\in A$, es positivo y libre de cuadrados.
 
@@ -22,16 +22,17 @@ $$
 
 Para cualquier tolerancia racional positiva basta tomar $Y\ge k/\varepsilon$. Es una garantía aditiva, demasiado cara para distinguir fallos tan pequeños como los de 25. Además, $A_Y$ puede cambiar con $Y$. Este argumento no prueba que exista un máximo.
 
-## Idea para la comparación exacta
+<a id="idea-para-la-comparación-exacta"></a>
 
-**Borrador para revisar.** En vez de imponer una cota a los exponentes, comprimimos las particiones que inducen sobre $k$ etiquetas. Una colisión en $p$ ocurre cuando $d_p$ divide la diferencia de exponentes. Para comprobarla basta conocer las igualdades módulo cada potencia prima que divide $d_p$.
+## A2 · Reducción comprobada
 
-- Para cada primo auxiliar $q<k$, agrupar las etiquetas por los dígitos de los exponentes en base $q$, desde el menos significativo. Compartir los primeros $e$ dígitos equivale a coincidir módulo $q^e$. Dentro de cada grupo saltar los niveles en que todos sus miembros siguen juntos. Conservar cada separación con dígitos distintos para sus hijos. Cada paso reduce estrictamente el tamaño del grupo que sigue una etiqueta. A profundidad $k-1$ todas están separadas.
-- Para $q\ge k$ dar un primer dígito distinto a cada etiqueta. En ambos casos dos etiquetas pueden separarse antes, nunca después. Al combinar las condiciones para los factores de $d_p$, cada bloque nuevo refina un bloque anterior. Por el argumento de [Rakhmanov](https://erdosproblemaday.com/submission/xrfmpb) la densidad solo puede mejorar. La capacidad se respeta porque cada módulo $d_p$ combina dígitos compatibles por el teorema chino del resto.
-- Para $k\ge2$ solo quedan posibles colisiones si $d_p$ divide $M=\prod_{q<k,\ q\ \mathrm{primo}} q^{k-2}$. Todo primo de ese tipo satisface $p^2\mid 2^M-1$. Esto da finitud teórica. Calcular ese entero para 25 sería impracticable. Para $k=1$ solo hay una etiqueta.
-- Hay finitos árboles etiquetados para cada $q<k$. Para cualquier combinación, se pueden copiar sus dígitos hasta los niveles que piden los $d_p$ con $p\le Y$, y tomar exponentes positivos distintos por el teorema chino del resto. Las densidades del patrón abstracto y del testigo difieren a lo sumo en $k/Y$. Así, si la reducción se confirma, el máximo entre los patrones abstractos coincide con $S_k$.
+**21 de diciembre de 2026.** La [prueba](../proofs/digitos.md) reduce $S_k$ al máximo de una familia finita de patrones que sirve para todos los cortes. La [comprobación en Lean](../lean/Erdos11.lean) llega hasta la comparación de fallos en cualquier criba finita. El paso al límite y el criterio de igualdad tienen [prueba escrita](../proofs/digitos.md#5-de-las-particiones-a-la-densidad). [Revisión y reproducción](../review/2026-12-21-a2.md).
 
-**Dónde puede fallar la estrategia.** Copiar cada prefijo finito puede requerir una lista distinta. Para certificar un testigo concreto hay que descartar cualquier colisión adicional que empeore su densidad. Para cada diferencia positiva $d$ de la lista, basta comprobar qué cuadrados de primos dividen $2^d-1$. Incluso con finitos patrones, comparar sus densidades exige controlar los infinitos primos que actúan individualmente. Dos intervalos solapados no certifican un empate.
+Para cada primo auxiliar $q<k$ repartimos las etiquetas por los dígitos originales en base $q$, empezando por las unidades. En cada grupo de $s$ etiquetas usamos los dígitos libres para separar hasta tener $\min(q,s)$ hijos. Quien comparte $t$ dígitos nuevos compartía los $t$ originales, incluso si las ramas tienen distintas profundidades. Bastan $\lceil(k-1)/(q-1)\rceil$ niveles. Para $q\ge k$ usamos la propia etiqueta.
+
+Cada pareja queda descrita por un entero $g_{ij}$ divisor de $M_k=\prod_{q<k,\ q\ \mathrm{primo}} q^{\lfloor(k-2)/(q-1)\rfloor}$. En el patrón choca en el primo de criba $p$ exactamente cuando $d_p\mid g_{ij}$. Para 25, el límite $M_{25}$ pasa de 193 cifras en el borrador a 26. Sigue siendo inviable construir $2^{M_{25}}-1$. Los primos sin colisiones también afectan a la densidad.
+
+**Qué queda.** Por el teorema chino del resto, cada corte admite una lista exacta. Para alcanzar $S_k$ con una lista fija hay que igualar las particiones de algún patrón ganador en **todos los periodos** $d_p$. Exigirlo para todo módulo descartaría [testigos válidos ya con cuatro etiquetas](../proofs/digitos.md#7-dos-límites-de-la-realización). Antes de buscar esa lista, A3 debe certificar comparaciones y detectar cuándo las cotas no bastan. Dos intervalos solapados no certifican un empate.
 
 ## Plan de ejecución
 
