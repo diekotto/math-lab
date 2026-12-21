@@ -1,0 +1,524 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=25mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{183651}
+\definecolor{accent}{HTML}{016761}
+\definecolor{slate}{HTML}{4A5766}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+  pdftitle={A vanishing additive error in an upper bound for finite Sidon sets}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.105}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\newcommand{\running}[1]{%
+  {\small\sffamily\bfseries\color{slate}FINITE SIDON SETS\hfill #1}\par
+  \vspace{-2pt}{\color{accent}\hrule height .65pt}\vspace{9pt}}
+\newcommand{\parttitle}[1]{{\Large\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\subt}[1]{\par\smallskip{\bfseries\color{ink}#1}\quad}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dif}{\,\mathrm d}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\av}[1]{\overline{#1}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\DeclareFontShape{T1}{lmr}{bx}{n}{<->ec-lmbx10}{}
+\running{RESEARCH DRAFT \enspace / \enspace 21 DECEMBER 2026}
+{\raggedright\bfseries\fontsize{21}{24}\selectfont\color{ink}A vanishing additive error in an\\
+upper bound for finite Sidon sets\par}
+{\small\color{slate}Draft for human review \hfill Additive combinatorics \enspace / \enspace 11B30\par}
+\medskip
+
+\textbf{Abstract.}
+Let $F(N)$ be the maximum size of a Sidon subset of $\{1,\ldots,N\}$. We prove
+\[
+ F(N)\le \sqrt N+\frac{2\sqrt2}{3}N^{1/4}+O(N^{-1/12}).
+\]
+The same bound with $N$ replaced by $h/2$ holds for $F(N+h)-F(N)$ when
+$1\le h\le N+1$. The argument raises the linear correction in the diameter bound for
+$n$ marks from $8n/9$ to $16n/9$, with an error of order $n^{5/6}$.
+We combine translates of a triangular window with signed weights, then recover a
+nonnegative window. The loss of coverage is controlled by counting short differences
+at both ends of a ruler. The method also bounds the mean diameter of families with
+a common limit on difference multiplicities.
+
+\medskip
+\parttitle{1. The diameter bound}
+
+A Sidon set has distinct sums of unordered pairs, with repetitions allowed.
+Equivalently, all positive differences are distinct. We call a set of $n$ distinct
+real marks a ruler. Its diameter is the distance between the first and last marks.
+
+\textbf{Theorem 1.}
+Let $p,n\ge1$ be integers and let $\gamma>0$. Consider $p$ rulers of $n$ marks
+each. Count the positive differences within each ruler, with multiplicity, and pool
+the lists. Suppose that every interval $[x,x+1)$ contains at most $\gamma$ entries.
+Let $D$ be the mean diameter and $b=\gamma/p$. Then
+\begin{equation}\label{main}
+ bD\ge n^2-\frac{4\sqrt2}{3}n^{3/2}
+           +\frac{16}{9}n-O(n^{5/6}+b\sqrt n).
+\end{equation}
+The implied constant is absolute. In particular, the linear term dominates the
+remainder for $b=o(\sqrt n)$.
+
+For an integer Sidon set take $p=\gamma=1$. Cintioli
+\cite[Theorem 1.6]{Cin} obtained the coefficient $4\sqrt2/3$ with a linear
+correction of $8/9$ and a remainder of order $\sqrt n$. The new bound has a larger
+remainder and improves the linear correction. In the cardinality formulation,
+Umaru \cite{Uma} obtained the explicit additive constant $4/9$ for $N\ge10^7$.
+Our improvement is asymptotic. We give no numerical crossover threshold.
+
+\subt{Application.}
+For a fixed step of three, Erd\H os asked, as a special case of a more general
+problem, whether $F(N+3)-F(N)\ge2$ can occur infinitely often.
+Such failures give pairs of rulers whose positive differences are disjoint.
+The case $p=2$ and $\gamma=1$ of Theorem 1 bounds the span of a block of
+failures. Section 9 gives the result and explains the limitation for isolated
+failures.
+
+\newpage
+\running{PROOF STRATEGY}
+\parttitle{2. Why the ends matter}
+
+Carter, O'Bryant and Tao \cite{COT} use a pair of functions called a window and a
+table. Placing a copy of the window at each mark gives a function $f$.
+The table $T$ is chosen so that $\langle f,T\rangle$ counts the marks.
+The bound on differences controls $\|f\|_2^2$. The support and shape of the table
+control $\|T\|_2^2$. Cintioli \cite{Cin} found the optimal asymptotic coefficient
+for that framework using a triangular window and a renewal profile.
+
+We allow the coverage to drop near the ends. Our window and table each save $4/3$
+in squared norm. Short differences bound the mean loss of coverage by $8/9$ up to
+a vanishing error. In the squared norm comparison this loss enters twice.
+The net gain $2(4/3)-2(8/9)=8/9$ supplies the extra linear term in
+\eqref{main}. We retain the coefficient of $n^{3/2}$ throughout.
+
+\subt{Normalization.}
+Translate each ruler to start at zero and multiply its marks by $b/n$.
+Write $X_j$ for the result, $s_j$ for its diameter and $\av{v}$ for the average
+$p^{-1}\sum_{j=1}^p v_j$. Put
+\[
+ W=\sqrt{2n},\qquad \lambda=1+\frac4{3W},\qquad
+ B=\av s-n+\frac43W.
+\]
+Thus $\av s=bD/n$ and we seek $B\ge16/9-O(W^{-1/3}+b/W)$.
+It suffices to treat large $n$ and $B\le2$. In particular $\av s\le n$.
+We call a ruler long if $s_j\ge n/2$ and short otherwise. We first suppose
+$b\le W$. Section 7 deals with the other case.
+
+\subt{Counting differences.}
+For a continuous nonnegative compactly supported function $K$ of bounded
+variation, one has
+\begin{equation}\label{count}
+ \frac1p\sum_{j=1}^p\sum_{\substack{y,z\in X_j\\y<z}} K(z-y)
+ \le n\int_0^\infty K(u)\dif u+b\,\Var_{[0,\infty)}K .
+\end{equation}
+Indeed, divide the positive half-line into half-open intervals of length $b/n$.
+Each contains at most $\gamma$ entries. Sum the suprema on those intervals
+and bound the error by the sum of their oscillations.
+
+If $g\ge0$ is a compactly supported probability density of bounded variation,
+write $\widetilde g(x)=g(-x)$ and $f_j(x)=\sum_{y\in X_j}g(y-x)$.
+The autocorrelation $g*\widetilde g$ is even, nonnegative, integrates to one
+and has variation at most $\Var_{\R}g$. Expanding the square in the integral
+and applying \eqref{count} gives
+\begin{equation}\label{energy}
+ \av{\|f_j\|_2^2}\le n+n\|g\|_2^2+2b\,\Var_{\R}g .
+\end{equation}
+
+\newpage
+\running{THE BOUNDARY PROFILE}
+\parttitle{3. The triangular window and its table}
+
+We recall the profile of \cite[Lemmas 4.1 and 4.3]{Cin} and give the details
+needed for translated tables. Write
+\[
+ w(u)=2(1-u)\ind_{[0,1]}(u),\qquad J=\ind_{[0,\infty)}.
+\]
+There is a bounded function $L$, zero on $(-\infty,-1)$, such that
+\begin{equation}\label{profile}
+ (w*L)(u)=(\widetilde w*J)(u)=
+ \begin{cases}
+ 0& u<-1,\\
+ (1+u)^2&-1\le u<0,\\
+ 1&u\ge0,
+ \end{cases}
+ \qquad L(u)=1+O(e^{-cu})\quad(u>0).
+\end{equation}
+Here and below $c>0$ is an absolute constant which may decrease.
+
+\subt{Construction.}
+Set $L(u)=e^{1+u}-1$ on $[-1,0)$ and impose
+$L(u)=\int_{u-1}^u L(v)\dif v$ for $u\ge0$. If $r$ is its restriction to one
+unit interval in local coordinates, the next restriction is
+\[
+ (Ar)(s)=\int_0^1 e^s(1-\ind_{t\le s}e^{-t})r(t)\dif t,\qquad 0\le s<1.
+\]
+This follows by solving $(Ar)(s)=\int_s^1 r+\int_0^s Ar$.
+Each row of this nonnegative kernel integrates to one and dominates
+$1-e^{-t}$, whose integral is $1/e$. The ranges on successive intervals
+therefore lie in nested closed intervals with oscillation contracting by
+$1-1/e$. The derivative of $w*L$ is
+$2L(u)-2\int_{u-1}^u L(v)\dif v$ almost everywhere. Integrating gives
+\eqref{profile} and forces the limiting constant to be one.
+
+\subt{Translation identity.}
+Let $\Delta_h V(x)=V(x+h)-V(x)$. By \eqref{profile},
+$w*\Delta_h L=\widetilde w*\Delta_h J$. Both differences are in $L^2$.
+The Fourier multipliers have the same modulus, nonzero almost everywhere
+since the transform of $w$ is entire and nonzero at zero.
+Plancherel gives $\|\Delta_h L\|_2^2=\|\Delta_h J\|_2^2=|h|$.
+
+Put $Z=L-J\in L^1\cap L^2$. Integrating
+$w*Z=(\widetilde w-w)*J$ gives $\int Z=2/3$ by \eqref{profile} and
+$\int_0^1 u w(u)\dif u=1/3$. Expanding
+$\|\Delta_h L\|_2^2-\|\Delta_h J\|_2^2=0$ and letting $h\to+\infty$ gives
+$\int_0^\infty Z-\int_{-\infty}^0 Z+\|Z\|_2^2=0$.
+Here $\langle Z,Z(\cdot+h)\rangle\to0$ by approximation in $L^2$ by
+compactly supported functions. Thus $\int_{\R}(L^2-J)=\int_{\R}Z=2/3$.
+
+For a long ruler let $T_j(x)=L(x/W)\ind_{x\le s_j}$.
+Uniformly for $|h|\le W/2$,
+\begin{equation}\label{table}
+ \|T_j\|_2^2=s_j+2W/3+O(e^{-cW}),\qquad
+ \|\Delta_h T_j\|_2^2=2|h|+O(e^{-cW}).
+\end{equation}
+Indeed, truncation amounts to subtracting $J(\cdot-s_j)$ with exponentially
+small $L^2$ error since $s_j/W\ge W/4$. The cross term of the two differences
+is exponentially small on the support of the shifted step difference.
+
+\newpage
+\running{SIGNED TRANSLATIONS}
+\parttitle{4. Saving a fixed amount in both norms}
+
+Let $H=W^{1/3}$ and $a=4/3$. Choose $\theta>0$ with
+$\theta(1+\theta)=(1-4/H)/10$. We may take $H\ge8$, so $\theta<1/10$
+and $3H<W/2$. For the uniform probability measure $U_I$ on $I$, put
+\[
+ \psi=(1+\theta)U_{[0,H]}-\theta U_{[2H,3H]},\qquad
+ P(x)=\iint (|u-v|-x)_+\dif\psi(u)\dif\psi(v),\quad x\ge0 .
+\]
+This signed measure has total mass one and total variation at most $6/5$.
+The two features of the choice are
+\begin{equation}\label{tent}
+ P(0)=a,\qquad P(x)\le(a-x)_++O(H^{-1})\ind_{[0,2]}(x).
+\end{equation}
+In fact, for $0\le t\le1$ and $d=\theta(1+\theta)$,
+\[
+ \frac{P(Ht)}H=(1+2d)\frac{(1-t)^3}{3}-2d(2-t)
+ =\frac aH-t+(1+2d)(t^2-t^3/3).
+\]
+Two independent uniform points in one block give the cubic. Points in
+different blocks have distance at least $H$ and mean distance $2H$.
+This proves \eqref{tent} for $x\le2$. The polynomial is convex on $[2/H,1]$
+and nonpositive at both ends since $P(2)\le-2/3+24/(5H)<0$.
+Beyond $H$ only the negative cross term can remain.
+
+\subt{The adjusted window.}
+Set $w_W(x)=W^{-1}w(x/W)$ and $\omega=w_W*\psi$.
+To use \eqref{energy}, take $g=\omega_+/\int\omega_+$. Then
+\begin{equation}\label{repair}
+ \|g-\omega\|_1=O(H^2/W^2),\qquad
+ \|g\|_\infty+\Var_{\R}g=O(W^{-1}).
+\end{equation}
+Only the positive block can contribute for $x<2H$. On $[2H,W]$,
+\[
+ W^2\omega(x)/2=(W-x)\psi([0,x])+\int_{[0,x]}u\dif\psi(u)\ge0,
+\]
+because the mass is at least one and the partial moment is at least
+$(1-4\theta)H/2$. The negative part is confined to $[W,W+3H]$ where
+$|\omega|=O(H/W^2)$. The $L^1$ cost is twice the negative mass.
+The other estimates follow from those for $w_W$ and the variation of $\psi$.
+
+For $|z|\le W$ the autocorrelation of $w_W$ is
+$4/(3W)-2|z|/W^2+2|z|^3/(3W^4)$. Integrate this expression at $z=u-v$
+against the product of the two signed measures. Equations
+\eqref{tent} and \eqref{repair} yield
+\begin{equation}\label{wn}
+ n\|g\|_2^2=n\|\omega\|_2^2+O(H^2/W)=2W/3-a+O(H^2/W).
+\end{equation}
+For a long ruler set $V_j(x)=\int T_j(x+v)\dif\psi(v)$.
+Polarization and \eqref{table} give
+\begin{equation}\label{tn}
+ \|V_j\|_2^2
+ =\|T_j\|_2^2-\tfrac12\iint\|\Delta_{u-v}T_j\|_2^2\dif\psi(u)\dif\psi(v)
+ =s_j+2W/3-a+O(e^{-cW}).
+\end{equation}
+
+\newpage
+\running{SHORT DIFFERENCES}
+\parttitle{5. Counting marks at the ends}
+
+We need two estimates. The first is a bound on the mean number of marks
+in intervals of length $W$. Their positions may differ from ruler to ruler.
+The second is a sharper bound on a weighted sum at the endpoints.
+
+\subt{Intervals of length $W$.}
+Let $C_j(x)=|X_j\cap(x,x+W]|$.
+Each mark contributes $W$ to $\int C_j^2$, and each pair at distance $u$
+contributes $2(W-u)_+$. Applying \eqref{count} gives
+\[
+ \av{\int_{-W}^{s_j}(C_j-W)^2}
+ \le nW+(\av s-n+W)W^2+2bW=O(W^3).
+\]
+Here we used $\int C_j=nW$, $\av s\le n$ and $b\le W$.
+Every mark in $[z_j,z_j+W]$ is counted for $W$ units of time over
+$[z_j-W,z_j+W]$. Intersect this last interval with $[-W,s_j]$,
+which contains the support of $C_j$ up to endpoints. Integrating $C_j-W$
+over the intersection and applying Cauchy--Schwarz in $j$ and $x$ yields
+\begin{equation}\label{strip}
+ W\,\av{|X_j\cap[z_j,z_j+W]|}\le 2W^2+O(\sqrt{W\cdot W^3})=O(W^2).
+\end{equation}
+Thus the mean count is $O(W)$, uniformly in the chosen origins.
+
+\subt{A weighted count near the ends.}
+Let $e$ run over both ends of all long rulers. Write $D_e$ for the distances
+of the marks to that end, including zero. We claim that
+\begin{equation}\label{edge}
+ \frac1{pW}\sum_e\sum_{d\in D_e}(a-d)_+
+ \le \sqrt{a^3/3}+O(W^{-1/2})=\frac89+O(W^{-1/2}).
+\end{equation}
+Fix any constant $R\ge a$ and put $\delta=W^{-1/2}$. For each end set
+\[
+ m_e(x)=\delta^{-1}\sum_{d\in D_e\cap[0,R]}\ind_{[d-\delta,d]}(x).
+\]
+The two $R$-neighbourhoods of a long ruler are disjoint for large $n$.
+Consequently all the pairs used in these squares are different pairs from
+the original lists. With $M=\sum_e |D_e\cap[0,R]|=O(pW)$ by
+\eqref{strip}, inequality \eqref{count} applied to $(\delta-u)_+$ gives
+\begin{equation}\label{ms}
+ \sum_e\int m_e^2\le pn+(M+2\gamma)/\delta=pn(1+O(W^{-1/2})).
+\end{equation}
+The error includes the diagonal terms $M/\delta$.
+
+The average of $(a-x)_+$ over $[d-\delta,d]$ is at least $(a-d)_+$.
+Integrating against $m_e$ and using Cauchy--Schwarz bounds the left-hand
+side of \eqref{edge} by
+\[
+ \frac1{pW}\sqrt{2p(a+\delta)^3/3}\,
+ \sqrt{pn(1+O(W^{-1/2}))}.
+\]
+This is \eqref{edge} since $W^2=2n$. Taking $R=a$ gives absolute constants.
+We will use larger fixed values of $R$ only for a stability consequence.
+
+\newpage
+\running{COVERAGE}
+\parttitle{6. What the shifted windows miss}
+
+Let $\mathcal J$ index the long rulers. The key estimate is
+\begin{equation}\label{cover}
+ \frac1p\sum_{j\in\mathcal J}\big(n-\langle f_j,V_j\rangle\big)
+ \le\frac1{pW}\sum_e\sum_{d\in D_e}(a-d)_+
+       +O(H^{-1}+H^2/W),
+\end{equation}
+where $f_j$ uses the nonnegative density $g$ of Section 4.
+The normalization is by the number of all rulers, as in \eqref{edge}.
+
+\subt{Before taking the positive part.}
+First replace $g$ by $\omega$. A mark $y$ then contributes
+\[
+ \int_{\R}\omega(y-x)V_j(x)\dif x
+ =\iint(w_W*T_j)(y+v-u)\dif\psi(u)\dif\psi(v).
+\]
+By \eqref{profile}, $w_W*T_j$ is one on $[0,s_j]$.
+For $0\le z\le3H$, its value at $-z$ is $(1-z/W)^2$.
+At $s_j+z$ its deficit from one is
+\[
+ \int_0^z w_W(t)L\big((s_j+z-t)/W\big)\dif t
+ =2z/W+O(H^2/W^2).
+\]
+The factor $L$ in the integrand differs from one by an exponentially small
+amount because the ruler is long.
+
+Thus a mark at distance $d\le3H$ from the left end contributes the deficit
+\[
+ \frac2W\iint (u-v-d)_+\dif\psi(u)\dif\psi(v)+O(H^2/W^2)
+ =\frac{P(d)}W+O(H^2/W^2).
+\]
+The product measure is invariant under exchange of $u$ and $v$, even with
+signed weights. At the right end the same calculation interchanges $u$ and $v$.
+The end zones are disjoint. Marks farther from both ends have zero deficit.
+By \eqref{strip}, the mean error after summation is $O(H^2/W)$.
+Equation \eqref{tent} then gives the claimed upper bound for the uncorrected
+window, since only distances at most two incur the error $O(1/(HW))$.
+
+\subt{Restoring nonnegativity.}
+The correction $g-\omega$ has integral zero. Subtracting one from $V_j$
+inside the error integral bounds the absolute change for a mark $y$ by
+\[
+ \|g-\omega\|_1\,\sup_{0\le t\le W+3H}|V_j(y-t)-1|.
+\]
+For marks within $2W$ of either end, the supremum is bounded absolutely.
+For every other mark it is $O(e^{-cy/W})$ by \eqref{profile}.
+Use \eqref{strip} on successive strips of width $W$ from the left and
+separately on the last two strips on the right. The sum of the suprema is
+$O(W)$ on average. Multiplication by the first estimate in \eqref{repair}
+gives $O(H^2/W)$ and proves \eqref{cover}.
+
+\newpage
+\running{THE LINEAR CORRECTION}
+\parttitle{7. Completing the comparison}
+
+Combining \eqref{energy}, \eqref{repair} and \eqref{wn} gives
+\begin{equation}\label{u}
+ \av{\|f_j\|_2^2}\le n+2W/3-a+O(H^2/W+b/W).
+\end{equation}
+For a long ruler, the squared norm of $f_j-\lambda V_j$ gives
+\[
+ \|f_j\|_2^2\ge 2\lambda\langle f_j,V_j\rangle-\lambda^2\|V_j\|_2^2 .
+\]
+For a short ruler, the integral of $f_j$ and its support give directly
+\begin{equation}\label{short}
+ \|f_j\|_2^2\ge\frac{n^2}{s_j+W+3H}
+ \ge 2\lambda n-\lambda^2(s_j+2W/3-a).
+\end{equation}
+Indeed, with $u=s_j/n\in[0,1/2]$ and $\eps=(W+3H)/n$, the function
+$1/(u+\eps)-2\lambda+\lambda^2u$ is decreasing on this interval for
+large $n$, and its value at $1/2$ tends to $1/2$.
+This also gives slack of at least $n/4$ per short ruler for large $n$.
+
+Average these inequalities and use \eqref{tn}, \eqref{edge} and \eqref{cover}.
+Writing $E=H^{-1}+H^2/W+b/W$, we obtain
+\begin{align*}
+ \av{\|f_j\|_2^2}
+ &\ge 2\lambda n-\lambda^2(\av s+2W/3-a)\\
+ &\hspace{12mm} -\frac{2\lambda}{pW}\sum_e\sum_{d\in D_e}(a-d)_+-O(E)\\
+ &\ge 2\lambda n-\lambda^2(\av s+2W/3-a)-\frac{16\lambda}{9}-O(E).
+\end{align*}
+Comparison with \eqref{u} and substitution of $\av s=n-4W/3+B$ yield
+\[
+ \lambda^2 B-\frac89-\frac{32}{27W}
+ \ge (1+\lambda^2)a-\frac{16\lambda}{9}-O(E).
+\]
+Here the two subtracted terms on the left come from
+$n+2W/3-2\lambda n+\lambda^2(n-2W/3)$ with $n=W^2/2$.
+Since $2a-16/9=8/9$, $H=W^{1/3}$ and $\lambda=1+O(1/W)$,
+this proves $B\ge16/9-O(W^{-1/3}+b/W)$ for $b\le W$.
+
+\subt{Large multiplicities.}
+If $b>W$, use $w_W$ and $T_j$ without any translations.
+The bound in \eqref{energy} becomes $n+2W/3+O(b/W)$.
+Coverage is exact at every mark of a long ruler, and \eqref{short} holds
+with $a=0$. The same comparison gives $B\ge8/9-O(b/W)$.
+Since $b/W>1$, this implies the claimed estimate.
+Finally, bounded values of $n$ are covered by increasing the absolute
+constant, using $bD\ge0$. This proves Theorem 1.\hfill$\square$
+
+\newpage
+\running{STABILITY AND CARDINALITY}
+\parttitle{8. Two consequences of the comparison}
+
+\textbf{Corollary 2 (end profiles).}
+Fix $p,\gamma$ and suppose a sequence of families satisfies $B\to16/9$ as $n\to\infty$.
+At either end of any one of the rescaled rulers, for every fixed $x\ge0$,
+\begin{equation}\label{lim}
+ \frac2W\,\#\{d\in D_e: d\le x\}
+ \ \longrightarrow\ 1-(1-3x/4)_+^2 .
+\end{equation}
+This is a necessary condition. Existence of families at this precision is open.
+
+\textit{Proof.}
+All the rulers are eventually long by the slack in \eqref{short} and fixed $p$.
+The comparison in Section 7 forces the left side of \eqref{edge} to tend to $8/9$.
+Take $R>\max(a,x)$ in Section 5, and put $q_e=2m_e/W$.
+In the norm of $L^2(\R)$ averaged over the $2p$ ends,
+\eqref{ms} gives $\av{\|q_e\|_2^2}\le1+o(1)$, where only in this paragraph
+the bar averages over ends. The inner product against
+$v_\delta(u)=(a-u)_+\ind_{u\ge-\delta}$ has average at least $8/9-o(1)$
+by the proof of \eqref{edge}, and $\|v_\delta\|_2\to8/9$.
+It follows by expanding the square that each $q_e$ converges in $L^2$ to
+\[
+ \frac98(a-u)_+\ind_{u\ge0}=\frac32(1-3u/4)_+\ind_{u\ge0}.
+\]
+Each relevant interval $[d-\delta,d]$ lies in $[-\delta,x]$ if $d\le x$.
+Conversely only marks with $d\le x$ contribute to the integral up to
+$x-\delta$. Integrating the limiting density between zero and $x$ and
+using these two bounds proves \eqref{lim}.\hfill$\square$
+
+\medskip
+\textbf{Corollary 3 (cardinality).}
+Write $\kappa=2\sqrt2/3$. For positive integers $N$ and $1\le h\le N+1$,
+\begin{align}
+ F(N)&\le\sqrt N+\kappa N^{1/4}+O(N^{-1/12}),\label{card}\\
+ F(N+h)-F(N)&\le\sqrt{h/2}+\kappa(h/2)^{1/4}+O(h^{-1/12}).\label{inc}
+\end{align}
+
+\textit{Proof.}
+Set $Q(x)=x^2-2\kappa x^{3/2}+2\kappa^2x$. If
+$Q(m)\le y+O(m^{5/6})$ then $m=O(\sqrt y)$ for $y\ge1$.
+At $z=\sqrt y+\kappa y^{1/4}$, concavity gives $\sqrt z\le y^{1/4}+\kappa/2$.
+Thus
+\[
+ Q(z)=(z-\kappa\sqrt z+\kappa^2/2)^2+\kappa^3\sqrt z-\kappa^4/4\ge y .
+\]
+Since $Q'(u)\ge u$ for $u\ge4\kappa^2$, we get $m\le z+O(y^{-1/12})$.
+Apply this with $y=N$ to a largest Sidon set in $[1,N]$.
+For \eqref{inc} let $m=F(N+h)-F(N)$. The first and last $h$ positions
+of an optimal set in $[1,N+h]$ each contain at least $m$ marks.
+They share at most one position. Selecting $m$ marks on each side gives
+two rulers with disjoint positive differences. Use Theorem 1 with $b=1/2$
+and invert with $y=h/2$. The cases $m=0$ and $h=1$ are immediate.\hfill$\square$
+
+\newpage
+\running{INCREMENTS OF THE SIDON FUNCTION}
+\parttitle{9. Application to an Erd\H os problem}
+
+Erd\H os \cite[p.~38, (9)]{Erdos} asked whether for each fixed $k$ one has
+$F(N+k)\le F(N)+1$ for all sufficiently large $N$.
+At $k=3$ call $N\ge1$ a failure if $F(N+3)\ge F(N)+2$.
+Yu \cite[Theorem 1]{Yu} showed that $t$ failures starting at $N_1\ge64$
+span at least $8t^2-O(t^{3/2})$ provided $F(N_1)\ge2t-1$.
+
+\textbf{Corollary 4.}
+If $1\le N_1<\cdots<N_t$ are failures and $F(N_1)\ge2t-1$, then
+\[
+ N_t-N_1\ge 8t^2-\frac{32}3 t^{3/2}+\frac{64}9t-O(t^{5/6}).
+\]
+
+\textit{Proof.}
+Let $G(m)$ be the minimum diameter of an $m$-mark integer ruler with
+distinct positive differences. Its threshold is $G(m)+1$. For $m\ge3$,
+deleting each endpoint in turn gives two distinct positive gaps at most
+$G(m)-G(m-1)$, so this increment is at least two.
+At a failure, $m=F(N)+2$ satisfies $G(m-1)\ge N$ and $G(m)\le N+2$.
+Hence both are equalities. Call $m$ the final index of the failure.
+
+Two final indices cannot be consecutive. Otherwise $G(m)-G(m-2)=4$
+at the later one. For $m\ge5$, the first and last three marks of an optimum
+would each have diameter at most four, giving six distinct positive differences
+at most four. The remaining case $m=4$ is excluded by $G(4)\ge6$ and $G(3)=3$.
+
+At the last failure, $m\ge F(N_1)+2t\ge4t-1$, so $G(m-2t+1)\ge N_1$. The first and last $2t$
+marks of an optimum share at most one mark. Deleting $2t-1$ marks from
+either end shows that their diameters are each at most
+$G(m)-G(m-2t+1)\le N_t-N_1+2$. Apply \eqref{main} with $n=2t$ and
+$b=1/2$.\hfill$\square$
+
+The spacing bound permits infinitely many isolated failures.
+Equation \eqref{inc} controls growth as $h$ increases and leaves the fixed-step
+question open. Equation \eqref{card} retains the coefficient of $N^{1/4}$.
+
+\begingroup\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\raggedright\setlength{\itemsep}{2pt}
+\bibitem{COT} D. Carter, K. O'Bryant and T. Tao.
+\emph{On the diameter and distribution of Sidon sets}.
+\href{https://arxiv.org/abs/2610.36207v2}{arXiv:2610.36207v2}, 2026.
+\bibitem{Cin} P. Cintioli. \emph{On the Distribution of Dense Golomb Rulers}.
+\href{https://arxiv.org/abs/2612.00687v3}{arXiv:2612.00687v3}, 2026.
+\bibitem{Erdos} P. Erd\H os. Some of my forgotten problems in number theory.
+\emph{Hardy--Ramanujan Journal} \textbf{15} (1992).
+\href{https://doi.org/10.46298/hrj.1992.125}{doi:10.46298/hrj.1992.125}.
+\bibitem{Uma} N. Umaru. \emph{An Exact Closed-Form Upper Bound for Finite Sidon Sets}.
+\href{https://doi.org/10.5281/zenodo.24852846}{doi:10.5281/zenodo.24852846}, 2026.
+\bibitem{Yu} Y. Yu. \emph{Erd\H os Problem 155 (OEIS A003022): Spacing Bounds for
+Failure Blocks at k=3,4}. \href{https://doi.org/10.5281/zenodo.24718802}{doi:10.5281/zenodo.24718802}, 2026.
+\end{thebibliography}
+\textbf{Research disclosure.} OpenAI Codex (GPT-6) developed the arguments, drafted the text
+and performed internal adversarial checks under human direction. The proofs are analytic
+and use no computer enumeration. Human verification and authorship review are pending.
+\endgroup
+\end{document}

@@ -24,7 +24,8 @@
 - [x] 21 de diciembre de 2026 · [Revisión independiente de la separación 71](review/2026-12-21-cuatro.md).
 - [x] 21 de diciembre de 2026 · [Argumento de energía para el término lineal](proofs/energia.md) y [revisión independiente](review/2026-12-21-energia.md).
 - [x] 21 de diciembre de 2026 · [Segunda prueba cuantitativa](proofs/traslaciones.md), [revisión](review/2026-12-21-traslaciones.md) e [inversión para cardinalidades](proofs/incrementos.md).
-- [ ] **Siguiente jugada** · Preparar el manuscrito sobre las cotas de diámetro y cardinalidad con su aplicación al 155 y revisar la versión resultante.
+- [x] 21 de diciembre de 2026 · [Manuscrito en inglés sobre las cotas de diámetro, cardinalidad y espaciado](paper/README.md) compilado en limpio.
+- [ ] **Siguiente jugada** · Revisar el argumento autónomo del manuscrito e intentar cuantificar la mejora con un umbral efectivo.
 - [ ] Medir si los cortes y las restricciones del centro permiten avanzar más allá del control.
 - [ ] Estudiar [H3](hypotheses.md#h3--rigidez-en-reglas-densas) para desplazamientos libres y comprobar qué aporta la optimalidad exacta.
 - [x] 21 de diciembre de 2026 · [Revisión independiente de las extensiones a índices pequeños, la rigidez y los contraejemplos](review/2026-12-21-rigidez.md).
