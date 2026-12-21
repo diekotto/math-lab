@@ -16,6 +16,8 @@
 
 **Progresiones prescritas.** En cualquier intervalo de hasta 79 posiciones, si una progresión pintada con cuatro colores se puede completar con alguna paleta, [se puede completar con ocho](proofs/prescripciones.md). En 79 la mayor progresión de cuatro colores tiene 20 términos. [Dos comprobaciones y 322 932 testigos](review/2026-12-21-prescripciones.md).
 
+**Diecisiete posiciones.** Una solución en 79 tendría que usar [al menos cinco colores en cada una de las 156 progresiones de 17 términos](proofs/escalas17.md). Con cuatro, los máximos para pasos uno a tres son 73, 70 y 72. [Contraste del paso cuatro en 79 y alcance de Lean](review/2026-12-21-escalas17.md).
+
 **Dieciocho posiciones.** Con siete colores, una progresión de 18 que use a lo sumo cuatro impone [máximos de 70, 68, 72 y 72 según el paso](proofs/escalas18.md). En 79 cada una de las 146 progresiones necesitaría al menos cinco colores. [Dos recorridos y alcance de Lean](review/2026-12-21-escalas18.md).
 
 **Diecinueve posiciones.** En 79, [dos controles locales](proofs/escalas.md) deciden si se puede completar con ocho colores una progresión de 19 términos ya pintada con cuatro. [Lean](lean/Erdos160/Escalas.lean) comprueba el criterio sin hipótesis de búsqueda. Con siete, los máximos para pasos uno, dos y tres son 67, 58 y 70. Con paso cuatro es imposible desde 73. Por tanto, en 79 harían falta cinco colores en cada una de las 136 progresiones de 19 términos. [Cálculos y alcance](review/2026-12-21-escalas.md). [Nota y verificación](paper/scales.md).

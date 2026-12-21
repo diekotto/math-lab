@@ -893,3 +893,7 @@ Para siete, el [doble recuento](review/2026-12-21-escalas.md#siete-colores) da m
 ## 21 de diciembre de 2026 · Nota de los cinco tamaños
 
 **H124 a H128, nivel 1.** La [copia limpia](review/2026-12-21-escalones.md#reproducción-del-paquete) comprobó los testigos, los cuatro recuentos de excepciones y la prueba formal de los umbrales y del máximo de 20. Ambos verificadores aceptaron la exportación final. Fueron 801,22 s. La [nota en inglés](paper/prescriptions.tex) y su [guía](paper/prescriptions.md) están listas para revisión humana. Se mantiene la búsqueda de una coloración libre de siete en 79 y el contraste de los cuatro pasos de 17.
+
+## 21 de diciembre de 2026 · Las 156 progresiones de diecisiete
+
+**H129 y H132, nivel 1.** Usar cuatro colores en 17 términos de una progresión dentro de una lista de siete da [máximos de 73, 70 y 72](proofs/escalas17.md) para los tres primeros pasos. En el paso cuatro, A y B excluyeron los 5201 casos de longitud 79 en 1286,15 y 1079,12 s. Se mantienen los extremos 72 y 78 para el máximo aún desconocido. Así, en 79 y 80 cada progresión de 17 términos requiere al menos cinco colores. [Los dos recorridos](review/2026-12-21-escalas17.md) usan órdenes distintos y la misma regla necesaria sobre las parejas iguales. Lean comprueba los ejemplos y la inferencia bajo las cuatro exclusiones. La pregunta sin restricciones sigue abierta. Se investigan las progresiones de 26 con cinco colores y la elección de extremos durante los cambios.

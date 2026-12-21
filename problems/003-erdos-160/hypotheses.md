@@ -639,3 +639,15 @@ En la muestra de 128 bloques con comienzo en 13 se proyectan unos 4330 y 5660 se
 ## Diecisiete posiciones marcadas
 
 **H129.** ¿Siguen haciendo falta cinco colores en cada progresión de 17 términos de 79? Medir cada paso por separado y comparar el coste con el de 18. Empezar por los pasos uno a tres en 72 y 73, con la posibilidad de bajar a un máximo exacto o de encontrar ejemplos nuevos. En el paso cuatro, donde la longitud mínima es 65, estimar primero el coste en 79 y mejorar el orden si no cabe una comprobación completa. Exigir dos recorridos para los límites y conservar cualquier lista que solucione el caso libre.
+
+## Progresiones con cinco colores
+
+**H130.** ¿Qué longitud puede tener una progresión con cinco colores como máximo dentro de una lista de siete en 79? Se toma primero el máximo independiente de 35 y se intenta prolongar cada palabra normalizada tanto de paso uno como de paso dos. Por encima de 27 términos son los únicos pasos posibles. Si el coste lo permite se baja la longitud y se determina el primer intervalo que ya no las admite. Para evitar confundir una prueba de imposibilidad con un fallo del algoritmo, cotejar la generación de las palabras con un segundo enumerador y guardar las listas extremas.
+
+## Actualizar el coste de los extremos libres
+
+**H131.** En H1 se eligen de manera óptima los dos extremos para registrar candidatos. Durante los movimientos, el buscador todavía cobra por los colores que ocupan los extremos en ese instante. Al cambiar una posición interior, solo varían los costes de los extremos si esa posición comparte alguna fila con ellos. ¿Ayuda calcular la variación exacta del mínimo tras volver a elegir los extremos en cada movimiento? Mantener la fila común como una condición sobre la pareja. Comparar primero todos los costes con un barrido de las parejas en listas pequeñas y después contrastar el número de aciertos y clases en 53 al mismo tiempo de cálculo. El objetivo sigue siendo una lista válida de 79.
+
+## Reducir el tiempo de verificación del paso cuatro
+
+**H132.** En lugar de recorrer todas las filas por cada cifra nueva, formar las filas por los extremos, registrar como máscaras los miembros de cada color y las parejas cuya igualdad ya está prohibida. Quitar al volver de una rama solo las prohibiciones añadidas en ella. El orden de elección de sitio debe ser el del comprobador por extremos. Se exige igualdad de nodos y listas frente a esa referencia en los controles. Contrastar la búsqueda del paso cuatro de H129 con el programa por desigualdades, que usa otro orden de elección.

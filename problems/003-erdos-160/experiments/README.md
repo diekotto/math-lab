@@ -1618,3 +1618,30 @@ gtimeout -k 2 1700 bash paper/verify-prescriptions.sh
 [El guion](../paper/verify-prescriptions.sh) lee `paper/output/prescriptions4.txt.gz`, las variantes 5, 6, 7 y `paper/output/prescriptions.txt.gz` para ocho. Regenera en un directorio temporal cualquier tabla que falte. Comprueba las cinco en Python y C++ y compara las [23 excepciones](umbrales.txt). [Certificar](certificar.py) escribe en el mismo directorio los módulos de datos de Lean. Los cuatro números de control son 37 774 palabras normalizadas, 896 grupos, 13 786 combinaciones de grupo, paleta y ubicación, y 446 930 listas contando las orientaciones centrales repetidas.
 
 La compilación ordinaria de la biblioteca demuestra la reducción. **Ejecutar el guion es imprescindible para obtener las conclusiones sin la premisa de cobertura.** Se espera que los tres teoremas de `Erdos160.Cierre` usen solo `propext`, `Classical.choice` y `Quot.sound`. Se exportan junto a los ejemplos de necesidad y de 20 marcas. Los dos últimos comandos vuelven a comprobar la misma prueba con `leanchecker` y `con-ron --verified`. [Qué se verifica](../review/2026-12-21-escalones.md#cobertura-en-lean).
+
+## Progresiones de 17 términos
+
+Desde la carpeta del problema, con Python 3.13, C++20 y enteros de 128 bits para el recorrido por máscaras. Se puede ejecutar cada línea por separado. Los dos últimos cálculos de 79 usan cinco y siete procesos respectivamente. La ausencia de una salida final para las 5201 plantillas deja el recorrido incompleto.
+
+```bash
+gtimeout -k 2 120 python3 experiments/probar-opuestos.py
+gtimeout -k 2 850 python3 experiments/escalas17.py cortos desigualdades
+gtimeout -k 2 1250 python3 experiments/escalas17.py cortos independiente
+gtimeout -k 2 1000 python3 experiments/escalas17.py cortos opuestos
+gtimeout -k 2 1700 python3 experiments/escalas17.py cuatro desigualdades
+gtimeout -k 2 1700 python3 experiments/escalas17.py cuatro opuestos
+```
+
+[El contraste](probar-opuestos.py) compara listas y nodos de [opuestos](opuestos.cpp) con [la referencia](independiente.cpp). [El guion](escalas17.py) usa las plantillas de [18 posiciones](escalas18.py), con longitud deducida de la palabra. En el modo `cortos` coteja las clases de los tres primeros pasos con los [32 representantes](escalas17.txt) y prueba prolongaciones a ambos lados. En `cuatro` comprueba cada respuesta y cuenta las plantillas y los nodos acumulados. En caso de testigo en 79, lo imprime y se detiene para volver a comprobarlo con `verificar.mjs`. [Cifras y límites](../review/2026-12-21-escalas17.md).
+
+```bash
+set -euo pipefail
+cd lean
+export LEAN_NUM_THREADS=1
+gtimeout -k 2 240 lake build Erdos160.Escalas17 Erdos160.Escalas18
+archivo=$(mktemp)
+gtimeout -k 2 160 lake env leanexport Erdos160.Escalas17 -- Erdos160.Escalas17.{alcanzadas,limites,cinco} > "$archivo"
+bin="$(lean --print-prefix)/bin"
+gtimeout -k 2 170 "$bin/leanchecker" --from-export "$archivo"
+gtimeout -k 2 170 "$bin/con-ron" --verified --jobs=1 "$archivo"
+```

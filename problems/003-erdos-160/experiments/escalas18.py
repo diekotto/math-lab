@@ -15,28 +15,30 @@ from seis import ampliar, normal, valida
 
 
 def moldes(n, d, nivel):
+    m = len(nivel[0])
     for w in nivel:
         x, y = margenes(w)
-        libres = n-1-17*d
+        libres = n-1-(m-1)*d
         for i in range(libres//2+1):
             j = libres-i
             if i//d > x or j//d > y or (i == j and w > normal(w[::-1])):
                 continue
             t = ['.']*n
-            t[i:i+18*d:d] = w
+            t[i:i+m*d:d] = w
             yield ''.join(t)
 
 
 def por_filas(n, d, nivel):
+    m = len(nivel[0])
     filas = [{a, (2*a+b)//3, (a+2*b)//3, b} for a in range(n) for b in range(a+3, n, 3)]
-    for i in range(n-17*d):
-        sitios = {i+j*d: j for j in range(18)}
+    for i in range(n-(m-1)*d):
+        sitios = {i+j*d: j for j in range(m)}
         cortes = [[sitios[p] for p in f if p in sitios] for f in filas]
         ternas = [t for t in cortes if len(t) == 3]
         for w in nivel:
             if all(not (w[a] == w[b] == w[c]) for a, b, c in ternas):
                 t = ['.']*n
-                t[i:i+18*d:d] = w
+                t[i:i+m*d:d] = w
                 yield canon(''.join(t))
 
 
@@ -47,7 +49,7 @@ def revisar(carpeta, programa, n, d, nivel, cantidad):
     assert marcas == set(por_filas(n, d, nivel))
     Random(1204647).shuffle(entrada)
     uno = programa == 'desigualdades'
-    opciones = ['-DCENTRAR'] if d != 1 else (['-DGRADO'] if uno else [])
+    opciones = ['-DCENTRAR'] if d != 1 or len(nivel[0]) == 17 else (['-DGRADO'] if uno else [])
     if not uno:
         opciones.append(f'-DLONGITUD={n}')
     exe = compilar(carpeta, programa, '-DENUMERAR', *opciones)
@@ -56,8 +58,9 @@ def revisar(carpeta, programa, n, d, nivel, cantidad):
     def calcular(i):
         grupo = entrada[i:i+lote]
         datos = ''.join(t+'\n' for t in grupo)
-        if uno:
-            r = run([exe, str(n), '7'], input=datos, text=True, capture_output=True, check=True)
+        if programa != 'independiente':
+            args = [str(n), '7'] if uno else []
+            r = run([exe, *args], input=datos, text=True, capture_output=True, check=True)
         else:
             ruta = Path(carpeta)/str(i)
             ruta.write_text(datos)
