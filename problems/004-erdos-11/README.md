@@ -2,6 +2,8 @@
 
 21 de diciembre de 2026 · [Erdős 11](https://erdosproblemaday.com/problem/11) · [Hoja de ruta](roadmap.md) · [Diario](journal.md) · [Fuentes](literature.md)
 
+**[En pausa desde el 21 de diciembre de 2026](journal.md#pausa-de-la-partida-004).** A5 sigue abierto. La [revisión interna](review/2026-12-21-a5-adversarial.md) recoge los límites de las pruebas y las objeciones pendientes para una nota parcial sobre los obstáculos. La [entrega de 25 y 26](review/2026-12-21-entrega-conjunta.md) es anterior y se mantiene pendiente de dictamen.
+
 Para un conjunto A de 25 enteros positivos distintos, D(A) es la densidad relativa entre impares positivos de los n tales que n − 2ᵃ es positivo y libre de cuadrados para algún a de A. **¿Qué conjunto maximiza D(A) sin límite sobre los exponentes?**
 
 **Victoria.** Exhibir A y demostrar D(B) ≤ D(A) para todo B admisible, con verificación reproducible. Basta un óptimo. La pregunta original pide representar todo impar suficientemente grande permitiendo que el exponente dependa de n y queda abierta por separado.

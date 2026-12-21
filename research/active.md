@@ -1,6 +1,8 @@
 # Partida activa y partidas en pausa
 
-## 004 · Las mejores 25 potencias de dos
+**Sin partida activa.** Las cuatro partidas quedan en pausa. [Selección de problemas](candidates.md).
+
+## En pausa · 004 · Las mejores 25 potencias de dos
 
 21 de diciembre de 2026 · [Erdős 11](../problems/004-erdos-11/README.md) · [Hoja de ruta](../problems/004-erdos-11/roadmap.md) · [Diario](../problems/004-erdos-11/journal.md)
 
@@ -8,7 +10,9 @@
 
 **[Entrega conjunta recibida](../problems/004-erdos-11/review/2026-12-21-entrega-conjunta.md).** El 21 de diciembre quedó en cola con referencia `xr4w3h`. Al recibir el dictamen, comprobar su alcance y el acceso público.
 
-**Ruta A · [A5 en curso](../problems/004-erdos-11/rutas/optimos.md#de-a4-a-a5).** [Óptimos globales de 1 a 43, 60 y 84](../problems/004-erdos-11/review/2026-12-21-a5.md) y [aproximación relativa para todo tamaño](../problems/004-erdos-11/proofs/aproximacion.md). Siguen abiertas la existencia de una lista óptima por tamaño y la certificación de eventuales empates entre firmas distintas. Los [intercambios individuales se atascan en R](../problems/004-erdos-11/proofs/intercambios.md). Al retomar, estudiar cómo variar los datos de las parejas sin cambiar las particiones efectivas para romper los [ciclos de signos módulo 3](../problems/004-erdos-11/proofs/ternario.md). Quedan [B · crecimiento](../problems/004-erdos-11/rutas/crecimiento.md) y [C · coberturas](../problems/004-erdos-11/rutas/coberturas.md).
+**[Pausa de A5](../problems/004-erdos-11/journal.md#pausa-de-la-partida-004).** [Óptimos globales de 1 a 43, 60 y 84](../problems/004-erdos-11/review/2026-12-21-a5.md) y [aproximación relativa para todo tamaño](../problems/004-erdos-11/proofs/aproximacion.md). Siguen abiertas la existencia de una lista óptima por tamaño y la certificación de eventuales empates entre firmas distintas.
+
+**Para retomar la 004.** Delimitar la nota parcial sobre obstáculos a partir de la [revisión interna](../problems/004-erdos-11/review/2026-12-21-a5-adversarial.md#bloqueantes-antes-de-enviar). El argumento de escalas sigue en borrador. La nota de A5 está sin enviar. Se conservan las rutas [A](../problems/004-erdos-11/rutas/optimos.md#de-a4-a-a5), [B](../problems/004-erdos-11/rutas/crecimiento.md) y [C](../problems/004-erdos-11/rutas/coberturas.md).
 
 ## En pausa · 003 · Siete colores para 79
 

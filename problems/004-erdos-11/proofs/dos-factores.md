@@ -2,7 +2,7 @@
 
 [Realización](realizacion.md) · [Un factor primo](cocientes-primos.md) · [Alcance](../review/2026-12-21-a5.md)
 
-Con un factor primo por pareja, la cota de la unión requiere que los primos malos sean escasos. Con dos factores basta una fracción positiva, por pequeña que sea, de primos buenos bien repartidos en las progresiones. **Es otra condición suficiente. No hemos demostrado que la base 2 la cumpla.**
+**Esbozo condicional.** La [revisión interna](../review/2026-12-21-a5-adversarial.md#estado-de-cada-resultado) deja pendiente completar la sección 4. Con un factor primo por pareja, la cota de la unión requiere que los primos malos sean escasos. Con dos factores se busca que baste una fracción positiva, por pequeña que sea, de primos buenos bien repartidos en las progresiones. No hemos demostrado que la base 2 cumpla esa hipótesis.
 
 ## 1. Enunciado
 

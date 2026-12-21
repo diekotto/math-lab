@@ -1,0 +1,32 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#define NT 11025
+static int lists[200][2000]; static int lens[200];
+static unsigned char cnt[NT];
+static int K, MAXP, LIM9, LIMHI, HI; // HI: threshold that's forbidden (>=HI), LIM9 count limit at HI-1
+static int target[30]; static long nodes=0, sols=0; static int cur[64];
+static int nhi=0, nmid=0;
+static void add(int a){int*l=lists[a];for(int i=0;i<lens[a];i++){int t=l[i];int c=++cnt[t]; if(c==HI) nhi++; if(c==HI-1) nmid++; if(c==HI) nmid--;}}
+static void rem(int a){int*l=lists[a];for(int i=0;i<lens[a];i++){int t=l[i];int c=cnt[t]--; if(c==HI) {nhi--; nmid++;} if(c==HI-1) nmid--;}}
+static void dfs(int pos,int ch){
+  nodes++;
+  if(ch==K){int h[30]={0};for(int t=0;t<NT;t++)h[cnt[t]]++; for(int j=0;j<30;j++) if(h[j]!=target[j]) return;
+    sols++; printf("SOL:");for(int i=0;i<K;i++)printf(" %d",cur[i]);printf("\n");fflush(stdout);return;}
+  if(pos>MAXP) return;
+  if(ch+(MAXP-pos+1)<K) return;
+  add(pos);
+  if(nhi==0 && nmid<=LIM9){cur[ch]=pos;dfs(pos+1,ch+1);}
+  rem(pos);
+  dfs(pos+1,ch);
+}
+int main(int argc,char**argv){
+  K=atoi(argv[1]); MAXP=atoi(argv[2]); HI=atoi(argv[3]); LIM9=atoi(argv[4]);
+  for(int j=5;j<argc;j++) target[j-5]=atoi(argv[j]);
+  for(int a=0;a<=MAXP;a++){ int r9=1,r25=1,r49=1; for(int e=0;e<a;e++){r9=r9*2%9;r25=r25*2%25;r49=r49*2%49;}
+    lens[a]=0; for(int x=0;x<9;x++)for(int y=0;y<25;y++)for(int z=0;z<49;z++) if(x==r9||y==r25||z==r49) lists[a][lens[a]++]=(x*25+y)*49+z; }
+  memset(cnt,0,sizeof cnt);
+  // force 0 in set
+  add(0); cur[0]=0; dfs(1,1);
+  fprintf(stderr,"nodes=%ld sols=%ld\n",nodes,sols);
+}

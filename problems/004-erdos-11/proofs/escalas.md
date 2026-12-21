@@ -17,7 +17,9 @@ $$
 \frac{|G_m\cap[1,X]|}{\pi(X)}.
 $$
 
-**Teorema.** Supongamos que
+**Esbozo pendiente de prueba.** La [revisión interna](../review/2026-12-21-a5-adversarial.md#bloqueantes-antes-de-enviar) identifica pasos pendientes en las secciones 5 a 7. Las consecuencias que usan este argumento quedan sujetas a su demostración.
+
+Supongamos que
 
 1. $\theta>0$,
 2. para cada $m,h\ge1$ y cada subgrupo propio de $(\mathbb Z/h\mathbb Z)^\times$ hay infinitos primos de $G_m$ cuyas clases quedan fuera de ese subgrupo.

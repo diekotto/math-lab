@@ -146,3 +146,15 @@ python3 -B problems/004-erdos-11/experiments/intercambios.py
 ~~~
 
 **Siguiente comprobación.** Buscar una condición para cambiar los $g_{ij}$ sin alterar las particiones en los periodos efectivos que permita satisfacer los signos de una ganadora. Separar el caso de un solo divisor del de varias marcas mínimas y mantener abierta la cuestión de los empates. No se ha hecho una nueva entrega.
+
+<a id="pausa-de-la-partida-004"></a>
+
+## 21 de diciembre de 2026 · Pausa de la partida 004
+
+Pausa por decisión del jugador. **A5 sigue abierto.** Se mantienen en nivel 1 los [óptimos de 1 a 43, 60 y 84](review/2026-12-21-a5.md) y la [aproximación relativa para cualquier tamaño](proofs/aproximacion.md). Para cerrar A5 falta alcanzar el supremo con una lista de enteros para cada tamaño y certificar el máximo incluso si empatan firmas distintas. Se conserva la [línea de los ciclos módulo 3](proofs/ternario.md).
+
+**¿Qué dificultades podría documentar una nota parcial?** [Ningún óptimo de 26 contiene uno de 25](proofs/amplitud.md). Si se alcanzara el supremo al añadir un tercer exponente a dos fijos para infinitas distancias de la forma $6^j$, habría [infinitos primos $\ell$ con $2^\ell-1$ libre de cuadrados](proofs/extensiones.md#6-ya-con-dos-exponentes-fijos-aparece-un-problema-aditivo). La implicación se refiere a esa estrategia de extensión. A5 permite elegir todos los exponentes. El [criterio de parada](proofs/decision.md) se refiere al certificado por histogramas.
+
+**Revisión interna de `b0170fd`.** Se conservan el [informe](review/2026-12-21-a5-adversarial.md) y los [scripts de contraste](experiments/revision-a5/README.md). El argumento de escalas tiene pasos pendientes. Quedan condicionadas las conclusiones que dependen de ellos. Lean cubre lemas y cálculos concretos. La revisión no reprodujo la [comprobación local con FLINT](review/2026-12-21-a5.md#cambios-en-la-lista-r) para los 42 factores mayores. Falta contrastar la novedad de la asintótica con el texto completo de Towell.
+
+**Al retomar por petición del jugador**, delimitar la nota sobre obstáculos siguiendo la [revisión](review/2026-12-21-a5-adversarial.md#bloqueantes-antes-de-enviar). La nota de A5 sigue sin enviar. Cuando llegue el dictamen de la [entrega conjunta de 25 y 26](review/2026-12-21-entrega-conjunta.md), comprobar el alcance de lo verificado y el acceso público.
