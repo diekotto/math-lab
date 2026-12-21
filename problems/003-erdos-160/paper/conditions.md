@@ -1,6 +1,6 @@
-# Seven colours under 2623 elementary constraints
+# Seven colours under 2635 elementary constraints
 
-Working draft for human review, 21 December 2026. The [note](conditions.tex) separates each of the 1001 progressions on the 79-point interval into four triple and three pair constraints. Each selection of up to 2623 of the 6266 distinct constraints has a seven-colouring. The colouring may depend on the selection. The result leaves the simultaneous problem open.
+Working draft for human review, 21 December 2026. The [note](conditions.tex) separates each of the 1001 progressions on the 79-point interval into four triple and three pair constraints. Each selection of up to 2635 of the 6266 distinct constraints has a seven-colouring. The colouring may depend on the selection. The result leaves the simultaneous problem open.
 
 ## Check the data
 
@@ -16,12 +16,12 @@ Each line of the [certificate](../experiments/causas.txt) contains a positive we
 | Quantity | Expected value |
 |---|---:|
 | Lines before reversal | 2648 |
-| Total weight after reversal | 262333333320 |
-| Largest constraint load | 100000001 |
-| Guaranteed selection size | 2623 |
-| Distinct constraints witnessed as single violations | 44 |
+| Total weight after reversal | 263566666658 |
+| Largest constraint load | 100000002 |
+| Guaranteed selection size | 2635 |
+| Distinct constraints witnessed as single violations | 50 |
 
-Of the 44 constraints, 36 concern triples and eight concern pairs. Thirty belong to a single progression each, giving 28 distinct required progressions. The remaining 14 each occur in two progressions. Two of these alternatives already include a required progression. The other twelve pairs are disjoint from one another and from the required rows.
+Of the 50 constraints, 42 concern triples and eight concern pairs. Thirty-four belong to a single progression each, giving 32 distinct required progressions. The remaining 16 each occur in two progressions. Two of these alternatives already include a required progression. The other fourteen pairs are disjoint from one another and from the required rows.
 
 ## Check the proof
 

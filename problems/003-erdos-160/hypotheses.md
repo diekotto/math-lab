@@ -501,3 +501,11 @@ En la muestra de 128 bloques con comienzo en 13 se proyectan unos 4330 y 5660 se
 ## Probar ventanas de menor tamaño en los intentos sin filtrar
 
 **H94.** H93 recuperó los controles en 52 pero no mejoró la muestra. Es posible que un tramo válido de 48 esté oculto en una lista con muchos fallos fuera de él. Conservar los intervalos sin huecos más largos de **todas** las salidas directas de las búsquedas de 80 disponibles, antes de filtrar por calidad de la lista completa. Comparar por longitud de ventana, memoizando cada tramo una vez por longitud. Medir el tiempo y comprobar cada lista de 79 contra el enunciado antes de clasificarla.
+
+## Nuevos certificados a partir de O, P y las listas con dos fallos
+
+**H95.** Dar peso a los nuevos ejemplos de un fallo y a las parejas que surgen al mover la marca. Una terna repetida en dos progresiones puede constituir una única condición necesaria aunque ninguna de las dos filas falle por separado. Volver a calcular las condiciones desde las 79 cifras en cada caso. Comprobar si la selección garantiza 554 progresiones y 2635 condiciones con pesos enteros. Comprobar por separado la disjunción de las parejas de filas y la diferencia entre listas e identificadores de filas o condiciones.
+
+## Distancia al ejemplo del hueco 4
+
+**H96.** La rigidez de H92 restringe una segunda partición de los 78 puntos incluso sin reponer el hueco. Para la extensión a 79 se puede obtener una distancia mayor. Elegir una de las siete reposiciones, contar sus fallos y buscar todas las correcciones de radio 18 con los dos algoritmos. Si ambas descartan ese radio, toda solución difiere de la lista parcial en al menos 18 puntos, descontando el único hueco. Medir primero el coste con radio 14. Una respuesta positiva se comprueba sobre las 1001 progresiones.

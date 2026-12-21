@@ -779,3 +779,9 @@ En cualquier intervalo válido de longitud al menos 66 con siete colores, todos 
 **Nivel 1, H90 y H93.** Dos semillas de 80 con huecos producen mediante [tramos de 48](review/2026-12-21-tramos.md) cuatro formas de O y dos de P. Dos cambios unitarios alternativos producen otras dos de O. La cifra anterior sube de 73 a [81 clases de un fallo](proofs/un-fallo.md#de-80-a-79). [Lean](lean/Erdos160/Obstruccion.lean) comprueba las 32 filas imprescindibles contando la inversión. Dos enumeraciones independientes descartan una solución a distancia 17 y dos recorridos descartan un camino de cambios unitarios con cinco fallos o menos desde las ocho nuevas.
 
 Con tramos de 52 de otras 81 339 salidas y los controles [reaparecieron ocho clases conocidas](review/2026-12-21-tramos.md#control-con-otras-semillas). Falta decidir el caso libre. Se contrastarán los tramos más cortos sin filtrar por errores totales y se comprobará cuánto se puede cambiar el ejemplo del hueco 4.
+
+## 21 de diciembre de 2026 · De 551 a 554
+
+**H95, nivel 1.** Se añadieron los candidatos de O, P y la marca móvil. La [selección de grupos](review/2026-12-21-554.md) da una garantía para [554 progresiones](proofs/ternas.md). La [selección de condiciones](proofs/causas.md) alcanza 2635, de las que 50 son necesarias en cualquier obstrucción. Esto último implica 14 alternativas por parejas fuera de las 32 filas imprescindibles. Se rechazó una estimación espuria de 2747 por mezclar dos índices de restricciones. Los verificadores detectaron la discrepancia y se regeneraron los datos desde las palabras.
+
+Las dos implementaciones de cada control y las 95 tareas de Lean aceptaron los datos definitivos. [Controles negativos](review/2026-12-21-554.md#intentos-de-refutación). Queda repetir desde los paquetes y determinar si siete colores sirven para las 1001 filas a la vez.
