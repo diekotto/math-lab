@@ -619,3 +619,23 @@ En la muestra de 128 bloques con comienzo en 13 se proyectan unos 4330 y 5660 se
 ## Comprobar muchas coloraciones con una sola operación
 
 **H124.** ¿Se puede verificar H119 y H121 con el núcleo de Lean sin depender de un recuento externo? Representar varias listas con tres enteros, uno por dígito binario del color, reservando 80 bits por lista y enmascarando los extremos. Verificar de forma abstracta que cada bloque codifica una coloración válida y que conserva las cifras prescritas. Agrupar patrones de un mismo tamaño por los dos márgenes que permiten y por cuánto pueden crecer por cada extremo. Para cada grupo comprobar las ubicaciones que quedan. Probar primero el rendimiento en una parte representativa del catálogo y contrastar el recuento con los dos verificadores externos. Si la cobertura queda fuera del núcleo, declarar de forma explícita qué falta comprobar.
+
+## Probar la necesidad de ocho sin una enumeración externa
+
+**H125.** La cota uniforme de ocho para prolongar una progresión con cuatro colores se alcanza si basta una sola prescripción compatible que impida siete. Medir el número de nodos de distintos ejemplos de 19 o 20 marcas. Intentar verificar la exclusión más corta en Lean, junto con un testigo de ocho. Si una parte de sus marcas basta, registrar el intervalo y la prescripción reducida por separado. Comprobar el alcance de cada premisa y el etiquetado de los colores. Este objetivo no requiere clasificar todas las listas con siete.
+
+## Primer intervalo que puede exigir ocho al prescribir una progresión
+
+**H126.** Para la palabra `0102113032201321030` en los puntos 17 a 35 de 52 no se encontró extensión a siete. ¿Se puede forzar el octavo color en un intervalo aún menor con cualquier progresión de cuatro etiquetas que admita completarse? Buscar la primera longitud de fallo. Para cubrir todos los tamaños anteriores, conservar los casos de márgenes máximos de H121 y los casos sin marca adicional cuando se alcanza el tope. Repetir el contraste por extremos sin usar esa reducción para enumerar los casos iniciales. Exigir un testigo de siete para cada caso restante, una exclusión concreta y un ejemplo con ocho. Para el fallo, anotar si se conserva al agrandar el intervalo. Una terna monocroma que el intervalo mayor deje de admitir invalidaría ese paso.
+
+## Escalones para las demás paletas
+
+**H127.** Sea $F(n)$ la menor paleta de tamaño al menos cuatro que basta para prolongar cualquier prescripción compatible de una progresión con nombres en $\{0,1,2,3\}$ en el intervalo de longitud $n$. El barrido preliminar predice $4,5,6,7,8$ en los tramos que comienzan en $1,10,13,16,37$, respectivamente, hasta 79. Verificar los extremos superiores con el mismo método de H124 y los inferiores mediante ejemplos en 10, 13, 16 y 37 sin ternas monocromas. No asumir monotonía sin probar que el ejemplo sigue siendo compatible. En tamaños 1 a 3 se distingue el requisito de mantener la etiqueta 3 del de usar el menor número de nombres distintos.
+
+## Clasificación en la primera longitud de fallo
+
+**H128.** En la primera longitud donde una paleta no basta, ¿qué prescripciones compatibles son realmente imposibles? Probar todos los tamaños de progresión. Si una prescripción falla, cualquier ampliación compatible con más marcas también falla. En una ampliación maximal de paso fijo basta mostrar que al quitar cada extremo por separado ya hay testigo para descartar todo subtramo propio. Contar hasta inversión y nombres. Para el caso de 37 posiciones comprobar si es único. Si se afirma algo sobre las longitudes posteriores, distinguir entre prolongar el patrón y clasificar todas las obstrucciones en esos tamaños.
+
+## Diecisiete posiciones marcadas
+
+**H129.** ¿Siguen haciendo falta cinco colores en cada progresión de 17 términos de 79? Medir cada paso por separado y comparar el coste con el de 18. Empezar por los pasos uno a tres en 72 y 73, con la posibilidad de bajar a un máximo exacto o de encontrar ejemplos nuevos. En el paso cuatro, donde la longitud mínima es 65, estimar primero el coste en 79 y mejorar el orden si no cabe una comprobación completa. Exigir dos recorridos para los límites y conservar cualquier lista que solucione el caso libre.

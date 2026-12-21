@@ -1568,3 +1568,21 @@ gtimeout -k 2 1650 python3 hueco75.py origen
 ```
 
 [Resultado y alcance](../proofs/tramos.md#otras-426-clases-y-1270-tramos) · [Controles y parámetros](../review/2026-12-21-hueco75.md)
+
+## Progresiones de 18 términos
+
+Desde la carpeta del problema con Python 3.13, C++20, GNU timeout y la instalación de Lean del repositorio. [Tabla de control y límites](../review/2026-12-21-escalas18.md). Los comandos numéricos usan como máximo cuatro procesos de búsqueda. Cada ejecución prueba los cuatro pasos. Se barajan las plantillas con semilla 1204647 y se agrupan en lotes de seis para el último paso y de cien para los anteriores. No se rompe una búsqueda por tiempo entre los lotes.
+
+```bash
+set -euo pipefail
+gtimeout -k 2 1650 python3 experiments/escalas18.py desigualdades
+gtimeout -k 2 1650 python3 experiments/escalas18.py independiente
+cd lean
+export LEAN_NUM_THREADS=1
+gtimeout -k 2 120 lake build Erdos160.Escalas18
+archivo=$(mktemp)
+gtimeout -k 2 120 lake env leanexport Erdos160.Escalas18 -- Erdos160.Escalas18.{alcanzadas,limites,cinco} > "$archivo"
+bin="$(lean --print-prefix)/bin"
+gtimeout -k 2 120 "$bin/leanchecker" --from-export "$archivo"
+gtimeout -k 2 120 "$bin/con-ron" --verified --jobs=1 "$archivo"
+```
