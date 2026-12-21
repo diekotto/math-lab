@@ -1,0 +1,138 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{173952}
+\definecolor{accent}{HTML}{076862}
+\definecolor{grey}{HTML}{485764}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdftitle={A rare colour in a window of 53 positions}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{empty}
+\newcommand{\running}[2]{%
+  {\small\bfseries\color{accent}MATH LAB\quad / \quad ERD\H OS 160\hfill #1 \quad / \quad #2}\par
+  \vspace{5pt}{\color{ink}\hrule height .7pt}\vspace{7pt}}
+\newcommand{\parttitle}[1]{\par\medskip{\font\medtitulo=ec-lmbx10 at 13pt\medtitulo\color{ink}#1}\par}
+\begin{document}
+\running{RESEARCH NOTE}{1}
+{\font\bigtitulo=ec-lmbx10 at 21pt\bigtitulo\color{ink}A rare colour in a window of 53 positions\par}
+{\large\color{ink}A sharp bound and the four extremal classes in Erd\H os problem 160\par}
+{\small\color{grey}21 December 2026 \enspace / \enspace Working draft for human review \enspace / \enspace MSC 05D10, 05C55\par}
+
+Call a word $w$ on $[n]=\{1,\ldots,n\}$ \emph{valid} if at least three different letters occur at positions $a,a+d,a+2d,a+3d$ for integers $a,d\ge 1$ and $a+3d\le n$. Use the alphabet $\{0,\ldots,6\}$. A window consists of consecutive positions. A partition identifies words up to renaming the letters. A class also permits reversal.
+
+\parttitle{Main result}
+\textbf{Theorem (computer-assisted).} Suppose some letter occurs at most once in a window of length 53 of a valid word. Then $n\le65$. At equality there are exactly four classes. The representatives below and their reversals give eight different partitions, hence $8\cdot 7!=40\,320$ labelled words.
+
+\begin{center}
+\begin{tabular}{@{}r@{\quad}l@{}}
+\toprule
+&\small Representative, read from left to right\\
+\midrule
+1&\texttt{00123245346163134245662531214014565431635322612416441250024350601}\\
+2&\texttt{01023425216603013465634010425510503631164364346501044156350306632}\\
+3&\texttt{01023452516603013462634010452210203631164364346201044126320306635}\\
+4&\texttt{01223134124566353426162162551213435440635361242615313225040614350}\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{@{}crcrc@{}}
+\toprule
+Word&One witness window&Letter&Position&All witness starts\\
+\midrule
+1&$3$--$55$&0&30&3\\
+2&$11$--$63$&2&28&10, 11, 12\\
+3&$11$--$63$&5&28&10, 11, 12\\
+4&$3$--$55$&0&38&2, 3, 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each representative passes all 672 progression tests. Each window of length 53 in every representative contains all seven colours. Direct inspection also rules out all fourteen one-letter extensions of each word. Pages 2 and 3 prove completeness. We also show that three adaptive equality queries, or four fixed ones, identify the oriented partition.
+
+\parttitle{Consequence for the unrestricted question}
+Every valid word of length at least 66 contains each letter at least twice in every window of length 53. In particular, a seven-colouring of $[79]$ would have to meet this test on all 27 windows. Existence on $[79]$ remains undecided here.
+
+The original problem concerns the number of colours required as $n$ grows [1]. The known six-colour maximum of 53 [2] motivates our choice of window. The proof below needs no classification for six colours. A seven-colouring of $[78]$ is known [3].
+
+\vfill
+{\small
+[1] P. Erd\H os, \href{https://www.renyi.hu/~p_erdos/1989-35.pdf\#page=12}{Some Problems and Results on Combinatorial Number Theory}, 1989, p.~143.\par
+[2] S. Schluer, project director, \href{https://github.com/scottschluer/erdos160/blob/c5745c8e359e4f0602382c18bc512c0e9559207b/results/erdos160-small-values/README.md}{Erd\H os Problem \#160, first exact small values of $h(N)$}, revision \texttt{c5745c8}, with the accompanying verification report.\par
+[3] progression-replay, \href{https://isitsolved.com/journal/2612.01264/seven-colors-suffice-on-78-positions-in-erdos-problem-160}{Seven colors suffice on 78 positions in Erd\H os problem 160}, iis:2612.01264, 12 December 2026.\par}
+\newpage
+\running{PROOF OF THE CLASSIFICATION}{2}
+\parttitle{A single occurrence}
+First suppose the distinguished letter occurs exactly once in a chosen window of length 53. Call it 6. Reverse the word if necessary to put this occurrence in positions 27 through 53 of the window, counting from one. At position 27 keep both orientations. Throughout the initial enumeration, 6 is available only in the specified range and must be used exactly once.
+
+\textbf{Exhaustion of the starting windows.} Choose an initial block of eleven consecutive positions in the first 26. It uses at most six letters. Assigning the names $0,\ldots,5$ in order of first use gives $82\,101$ valid oriented blocks. To check this count one may append a letter at a time, testing progressions ending there and allowing all used names and the first unused name. Two searches extend these blocks to the full window.
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item[$\bullet$] From positions 13 to 23, propagate inequalities. Once two sites on a progression agree, its other two sites must differ from each other and avoid the repeated letter. These conditions suffice since a row with four distinct letters is already valid.
+\item[$\bullet$] From positions 14 to 24, enumerate progressions by their endpoints. Recompute admissible colours using already assigned sites. In particular, three equal letters cannot be completed, and a triple with two colours forbids both.
+\end{itemize}
+
+Choose a free position and branch on every permitted old letter, the first unused ordinary letter if any, and 6 when allowed. Unused ordinary letters are interchangeable. The distinguished letter stays separate. After renaming the ordinary letters in reading order the two sorted outputs agree entry for entry, with $1\,195\,625$ distinct words.
+
+The minimum multiplicity among the other six letters is at least four in every output. Thus forgetting which letter was singled out introduces no ambiguity. Of the $108\,636$ central occurrences, 50 are fixed by reversal up to renaming. All other central cases form pairs. This leaves $1\,195\,625-(108\,636-50)/2=1\,141\,332$ classes.
+
+\parttitle{Free extensions}
+Now allow all seven letters on either side. An extension passes exactly when every new progression ending at the new site passes, after reversal for a left extension. Retain one representative per class since renaming and reversal preserve both extension choices together. The complete counts are
+
+\begin{center}
+\begin{tabular}{@{}rr@{\qquad}rr@{\qquad}rr@{}}
+\toprule
+$n$&Classes&$n$&Classes&$n$&Classes\\
+\midrule
+53&1\,141\,332&58&172\,327&63&635\\
+54&1\,502\,405&59&64\,562&64&103\\
+55&1\,380\,214&60&23\,999&65&4\\
+56&827\,387&61&7\,551&66&0\\
+57&461\,721&62&2\,460&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Deleting outside letters down to a witness window proves coverage by induction. A second implementation grows first on the left and then on the right, retaining the witness. Any target word can be built in this order since every intermediate interval is valid. It finds the same four classes at 65 and no word at 66. Any longer example would have a subinterval of length 66 containing the witness.
+
+\newpage
+\running{ABSENCE AND QUERIES}{3}
+\parttitle{Removing the assumption of a single occurrence}
+Let $n\ge65$ and suppose a window of length 53 omits a letter $z$. If $z$ occurs elsewhere, slide the window one step at a time toward such an occurrence. When $z$ enters for the first time, exactly one copy appears. The preceding classification then forces $n=65$ and one of the four classes on page 1. Yet all thirteen windows of each representative contain every letter, a contradiction.
+
+If $z$ is absent everywhere, recolour position 1 with $z$. Every affected progression loses at most one colour and gains a new one. The new valid word has a window with $z$ and another, positions 13 through 65, without it. The previous argument applies. This proves the theorem, including the case of zero occurrences.
+
+\parttitle{Identifying a hidden partition}
+Suppose only equality tests $w_i=w_j$ are available, with answer 1 for equality. The goal is to identify the partition in its given orientation, up to renaming. Number the eight possibilities as in the header below, where $r$ indicates reversal.
+
+\begin{center}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+&1&$1^r$&2&$2^r$&3&$3^r$&4&$4^r$\\
+\midrule
+Adaptive&000&100&010&110&011&111&101&001\\
+Fixed&0000&1000&0010&1100&0110&1110&1111&0111\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Adaptive minimum, three.} First ask $(1,38)$. On answer 0 ask $(1,3)$ and $(4,8)$. On answer 1 ask $(5,65)$ and $(11,62)$. The table distinguishes all eight readings. A binary tree of depth two has at most four leaves.
+
+\textbf{Fixed minimum, four.} The second row uses $(1,38),(4,30),(11,62),(1,65)$. If three fixed queries sufficed, all eight three-bit strings would occur exactly once. Each query would therefore give four positive answers. Among all $\binom{65}{2}=2080$ pairs, the only such response patterns, in the order of the table, are
+\begin{center}
+  \texttt{01010110},\quad\texttt{10010110},\quad
+  \texttt{01101001},\quad\texttt{10101001}
+\end{center}
+with multiplicities $41,25,25,41$. In every pattern the third and fifth bits agree. Such queries cannot distinguish words 2 and 3. This also proves that the difference between the two minima holds on the displayed examples alone.
+
+\parttitle{Verification and scope}
+The supplementary files contain the enumerators, a direct checker and a Lean proof. Lean verifies the examples, the absence of one-letter extensions, the equality tests and both lower bounds on the displayed examples. The deduction of the global bound and classification assumes that the list of words of length 65 with a singleton in a window of length 53 is complete up to renaming and reversal. The two independent computations on page 2 establish this premise outside Lean.
+
+\vfill
+{\small\color{grey}The reproduction guide is \texttt{paper/singletons.md}. AI assistance was used for the mathematics, software, verification and writing under human direction. This working draft awaits human review.}
+\end{document}

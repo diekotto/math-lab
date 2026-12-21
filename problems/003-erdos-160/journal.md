@@ -737,3 +737,9 @@ En cualquier intervalo válido de longitud al menos 66 con siete colores, todos 
 **H79, H84 y H85, nivel 1 para las listas.** [Un octavo color en 9](review/2026-12-21-reponer.md#cómo-aparecieron) unido al de 8 cubre cuatro puntos más contando inversos. Dos intentos fallidos de pintar 4 y 9 con esa marca dieron al reponer el color [las seis variantes de L y M](proofs/un-fallo.md#dos-familias-al-reponer-una-marca). Por dos métodos se acreditan 67 particiones de un fallo con radio 17 sin solución. [Lean](lean/Erdos160/Obstruccion.lean) comprueba las 26 filas imprescindibles sin presuponer la corrección del buscador. [Controles](review/2026-12-21-reponer.md#correcciones). No hay exclusión general ni publicación.
 
 **Siguiente comprobación.** En paralelo a la revisión de 80, probar con la posición 4 totalmente libre y con marcas repartidas por 79. Contrastar las familias nuevas, recalcular las cotas y repetir las verificaciones afectadas.
+
+## 21 de diciembre de 2026 · Reproducción de longitud 65
+
+**H72, H80 y H81, nivel 1.** [La nota](paper/singletons.md) reúne la clasificación, las preguntas de igualdad y la frecuencia mínima que esto impone. [Desde el ZIP limpio](review/2026-12-20-solitarias.md#reproducción-del-paquete) pasaron las dos comprobaciones del núcleo, ambas enumeraciones y los dos procedimientos para ampliar las 1 195 625 listas. La prueba formal mantiene una hipótesis de cobertura y la reproducción por sí sola no acredita prioridad. No se ha enviado el paquete.
+
+**Siguiente comprobación.** Incorporar a la revisión de 79 las listas aparecidas al quitar por completo la posición 4.
