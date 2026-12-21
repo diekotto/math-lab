@@ -61,3 +61,11 @@ La [revisión adversarial de 22492d4](review/2026-12-21-proyeccion.md) ha confir
 [Control local](experiments/arcos.py) con Python 3.15.3 y fracciones, 1322 reglas, 5656 círculos válidos y 49304 cambios de corte. El argumento es analítico. No resuelve la existencia de un corte libre ni mejora por sí solo el primer valor pendiente de 585. Pendientes revisión y prioridad.
 
 La [revisión de c0cddf0](review/2026-12-21-arcos.md) encontró que el enunciado auxiliar permitía un valor de $b$ que no justificaba la estimación intermedia. Se limitó el lema al intervalo que necesitan las dos aplicaciones. El revisor comprobó de nuevo el cambio y sus consecuencias. Permanecen la cota $2{,}5001$ y la condición de colisión.
+
+## 21 de diciembre de 2026 · Recortes de Singer
+
+**Nivel 1 · [cortes de bloques](proofs/cortes.md).** La búsqueda por el problema 44 localizó [dos antecedentes](literature.md#inserciones-y-cortes) que daban mejores cotas de inserción en Singer que el primer argumento de rigidez. Adoptamos la de Davis, $1/8$ de pérdidas, y en la [prueba elemental](proofs/rigidez.md) pasamos de $1/32$ a $1/20$ para conjuntos perfectos cíclicos arbitrarios contando separadamente los errores por arriba y por abajo.
+
+Una pareja de intervalos restringe los sumandos a un lado del corte. La involución excluye el caso de conjugados de orden tres. Se obtienen reglas con extremos 1 y 2 de longitud asintótica $m^2$ en las que ningún corte con al menos dos marcas por lado permite acortar en tres tras una baja. La cuenta cubre todos esos cortes simultáneamente. Aún podría funcionar uno de los de una sola marca.
+
+Python 3.15.3, [cortes.py](experiments/cortes.py) y [singer.py](experiments/singer.py). Contrastados 19346 cortes con sumas directas. Hay una salida de 51 en ocho marcas y ninguna de 29474 en el ejemplo de 121. Las cuatro inserciones periódicas del ejemplo continúan siendo posibles. Quedan la revisión adversarial y los dos cortes de los extremos en la sucesión infinita. No se ha comprobado optimalidad exacta.
