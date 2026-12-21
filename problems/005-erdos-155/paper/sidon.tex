@@ -158,14 +158,15 @@ unit interval in local coordinates, the next restriction is
 \]
 This follows by solving $(Ar)(s)=\int_s^1 r+\int_0^s Ar$.
 Each row of this nonnegative kernel integrates to one and dominates
-$1-e^{-t}$, whose integral is $1/e$. The ranges on successive intervals
+$1-e^{-t}$, whose integral is $1/e$. The ranges on successive intervals of length one
 therefore lie in nested closed intervals with oscillation contracting by
-$1-1/e$. The derivative of $w*L$ is
+$1-1/e$. Since $\|w(\cdot+h)-w\|_1\le |h|\Var_{\R}w$, the convolution $w*L$
+is Lipschitz. Its derivative is
 $2L(u)-2\int_{u-1}^u L(v)\dif v$ almost everywhere. Integrating gives
 \eqref{profile} and forces the limiting constant to be one.
 
 \subt{Translation identity.}
-Let $\Delta_h V(x)=V(x+h)-V(x)$. By \eqref{profile},
+Here $\Delta_h V(x)=V(x+h)-V(x)$. By \eqref{profile},
 $w*\Delta_h L=\widetilde w*\Delta_h J$. Both differences are in $L^2$.
 The Fourier multipliers have the same modulus, nonzero almost everywhere
 since the transform of $w$ is entire and nonzero at zero.
@@ -411,13 +412,14 @@ constant, using $bD\ge0$. This proves Theorem 1.\hfill$\square$
 \parttitle{8. Two consequences of the comparison}
 
 \textbf{Corollary 2 (end profiles).}
-Fix $p,\gamma$ and suppose a sequence of families satisfies $B\to16/9$ as $n\to\infty$.
+Fix $p,\gamma$. Suppose a sequence of families satisfying the hypotheses of
+Theorem 1 has $B\to16/9$ as $n\to\infty$.
 At either end of any one of the rescaled rulers, for every fixed $x\ge0$,
 \begin{equation}\label{lim}
  \frac2W\,\#\{d\in D_e: d\le x\}
  \ \longrightarrow\ 1-(1-3x/4)_+^2 .
 \end{equation}
-This is a necessary condition. Existence of families at this precision is open.
+We do not know whether this precision is attainable even for integer Sidon sets.
 
 \textit{Proof.}
 All the rulers are eventually long by the slack in \eqref{short} and fixed $p$.

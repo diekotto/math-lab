@@ -36,3 +36,7 @@ Para $p=\gamma=1$, Cintioli obtiene $8/9$ mediante una ventana triangular. Estud
 ## H8 · Resto cuantitativo
 
 Objetivo, obtener $-O(n^{5/6})$ en lugar de $-o(n)$ en la corrección lineal de H7. Al promediar traslaciones con pesos positivos aparece una pérdida por las distancias entre traslaciones. Probar una combinación con signos cuyo efecto sobre las marcas lejanas sea no positivo en el déficit de cobertura. Refutaría el argumento una parte negativa sin controlar en la autocorrelación, o una corrección de masa que altere la energía en más de $O(n^{-1/6})$ en la escala de la separación media. Contrastar el caso de reglas individuales, familias con diámetros desiguales y diferencias no enteras.
+
+## H9 · Un umbral efectivo
+
+¿Se puede sustituir el sumando $4/9$ de Umaru por $2/9$ para todo $N\ge10^7$? Probar una media positiva de traslaciones en vez de la combinación con signos, con una sola escala fijada antes de observar las marcas. Para los fallos interesa la versión conjunta de $p$ reglas enteras sin diferencias compartidas. Intentaremos el mismo término en función de $N/p$ cuando todas las reglas caben en $N$ posiciones. Invalidaría esta vía un exceso del coste diagonal o de la cola del perfil que agote el margen al principio del rango. Comprobar las cuentas numéricas con racionales y localizar las condiciones que dependen de la integralidad.
