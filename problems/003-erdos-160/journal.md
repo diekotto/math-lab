@@ -901,3 +901,7 @@ Para siete, el [doble recuento](review/2026-12-21-escalas.md#siete-colores) da m
 ## 21 de diciembre de 2026 · Las 87 progresiones de veintiséis
 
 **H130 y H133, nivel 1.** Con siete colores, una progresión de 26 con a lo sumo cinco solo cabe [hasta 66 en los pasos uno y dos](proofs/escalas26.md). En el tercero falla desde su mínimo de 76. Los [dos programas](review/2026-12-21-escalas26.md) encontraron las mismas 26 clases extremas en 66 y las mismas 548 de control en 63. Con ocho colores se pueden conservar dos patrones concretos en cualquiera de las 156 y 87 ubicaciones de longitudes 17 y 26. [Lean](lean/Erdos160/Patrones.lean) comprueba esos ejemplos sin premisas y exige las exclusiones externas para los mínimos. Ningún resultado excluye una lista de siete que use más colores en las progresiones señaladas. Queda por comprobar hasta qué longitud se puede extender un mismo patrón con cinco nombres en toda ubicación y volver a atacar el caso libre.
+
+## 21 de diciembre de 2026 · Elegir las puntas en cada movimiento
+
+**H131, tanteo y control local de las entradas.** [Comparación en 53 y 79](review/2026-12-21-extremos.md). Ninguna solución de 79 en 31 515 intentos. Tras quitar repeticiones quedaron [5231 entradas](experiments/extremos79.txt.gz) con uno a cuatro fallos. De sus 1 996 257 visitas mediante cambios y desplazamientos solo salieron dos clases de un fallo, ambas conocidas. Se conserva el buscador anterior. Recalcular siempre las puntas multiplicó por 4,4 el tiempo en 79. Este tanteo no es una exclusión del caso libre.
