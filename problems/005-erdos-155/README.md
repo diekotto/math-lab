@@ -15,3 +15,5 @@ Sea $F(N)$ el máximo tamaño de un conjunto de Sidon en $\{1,\ldots,N\}$. Para 
 👤 **Defensa humana** · [Erdős Problem a Day](https://erdosproblemaday.com/submit) admite parciales y publica el dictamen con consentimiento. La verificación local y la revisión interna se registran por separado.
 
 **Reglas densas.** La [rigidez dentro del intervalo](proofs/rigidez.md) excluye una estrategia basada solo en la densidad asintótica y un número sublineal de cambios interiores. El [ejemplo de 121 marcas](proofs/rigidez.md#4-ejemplo-finito-con-desplazamiento-libre) distingue permitir y prohibir desplazar la ventana.
+
+**Intervalos sin fallos.** [218 valores desde 586](proofs/intervalos.md) verificados en Lean. En 585 hay fallo si y solo si los diámetros óptimos de 28 y 29 son respectivamente 585 y 587.

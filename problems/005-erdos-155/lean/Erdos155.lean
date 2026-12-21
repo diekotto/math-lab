@@ -1,6 +1,6 @@
 module
 public import Erdos155.Cobertura
-public import Erdos155.Pequenos
+public import Erdos155.Datos
 
 @[expose] public section
 namespace Erdos155
@@ -133,6 +133,43 @@ theorem tres_fallos {n k l : Nat} (f : Fallo n) (g : Fallo k) (t : Fallo l)
     have := w.ult
     omega
 
+theorem ventanas {n : Nat}
+    (hn : (586 ≤ n ∧ n ≤ 674) ∨ (681 ≤ n ∧ n ≤ 723) ∨ (748 ≤ n ∧ n ≤ 773) ∨
+      (785 ≤ n ∧ n ≤ 825) ∨ (860 ≤ n ∧ n ≤ 878)) :
+    F (n+3) ≤ F n + 1 := by
+  have paso (m : Nat) (u : J m ≤ n) (l : n+3 < J (m+2)) : F (n+3) ≤ F n + 1 := by
+    have := umbral.mp u
+    have : ¬ m+2 ≤ F (n+3) := fun le => Nat.not_le_of_lt l (umbral.mpr le)
+    omega
+  rcases hn with h|h|h|h|h
+  · by_cases c : 624 ≤ n
+    · exact paso 29 (Nat.le_trans sup29 c) (Nat.lt_of_lt_of_le (by omega) inf31)
+    · exact paso 28 (Nat.le_trans sup28 h.1) (Nat.lt_of_lt_of_le (by omega) inf30)
+  · exact paso 30 (Nat.le_trans sup30 h.1) (Nat.lt_of_lt_of_le (by omega) inf32)
+  · exact paso 31 (Nat.le_trans sup31 h.1) (Nat.lt_of_lt_of_le (by omega) inf33)
+  · exact paso 32 (Nat.le_trans sup32 h.1) (Nat.lt_of_lt_of_le (by omega) inf34)
+  · exact paso 33 (Nat.le_trans sup33 h.1) (Nat.lt_of_lt_of_le (by omega) inf35)
+
+theorem frontera : Fallo 585 ↔ J 28 = 586 ∧ J 29 = 588 := by
+  rw [fallo_iff]
+  constructor
+  · rintro ⟨m,h⟩
+    have := h.ant
+    have := h.ult
+    have e : m = 29 := by
+      by_cases small : m ≤ 28
+      · have := mono small
+        have := sup28
+        omega
+      · by_cases big : 30 ≤ m
+        · have := mono big
+          have := inf30
+          omega
+        · omega
+    subst m
+    exact ⟨h.ant,h.ult⟩
+  · exact fun h => ⟨29,by decide,h.1,h.2⟩
+
 #print axioms maxSidon
 #print axioms completo
 #print axioms unoDos
@@ -144,5 +181,10 @@ theorem tres_fallos {n k l : Nat} (f : Fallo n) (g : Fallo k) (t : Fallo l)
 #print axioms contra
 #print axioms dos_fallos
 #print axioms tres_fallos
+
+#print axioms cotaDual
+#print axioms construye
+#print axioms ventanas
+#print axioms frontera
 
 end Erdos155

@@ -6,37 +6,39 @@ namespace Erdos155
 
 def pares (m : Nat) := (List.range m).flatMap fun j => (List.range j).map fun i => (i,j)
 
+theorem indicesPar {m : Nat} {x : Nat × Nat} (hx : x ∈ pares m) : x.1 < x.2 ∧ x.2 < m := by
+  obtain ⟨j,hj,hx⟩ := List.mem_flatMap.mp hx
+  obtain ⟨i,hi,rfl⟩ := List.mem_map.mp hx
+  exact ⟨List.mem_range.mp hi,List.mem_range.mp hj⟩
+
+theorem sinRepetir (m : Nat) : (pares m).Nodup := by
+  apply List.pairwise_flatMap.mpr
+  constructor
+  · intro j _
+    apply List.pairwise_map.mpr
+    exact List.Pairwise.imp_of_mem (fun _ _ ne eq => ne (congrArg Prod.fst eq))
+      List.nodup_range
+  · refine List.Pairwise.imp_of_mem ?_ List.nodup_range
+    intro a b _ _ ne x hx y hy eq
+    obtain ⟨_,_,rfl⟩ := List.mem_map.mp hx
+    obtain ⟨_,_,rfl⟩ := List.mem_map.mp hy
+    exact ne (congrArg Prod.snd eq)
+
 theorem contar (m : Nat) (hm : 0 < m) : (pares m).length + 1 ≤ J m := by
   obtain ⟨p,h,hc⟩ := optimo m
-  have indices {x : Nat × Nat} (hx : x ∈ pares m) : x.1 < x.2 ∧ x.2 < m := by
-    obtain ⟨j,hj,hx⟩ := List.mem_flatMap.mp hx
-    obtain ⟨i,hi,rfl⟩ := List.mem_map.mp hx
-    exact ⟨List.mem_range.mp hi,List.mem_range.mp hj⟩
-  have unicos : (pares m).Nodup := by
-    apply List.pairwise_flatMap.mpr
-    constructor
-    · intro j _
-      apply List.pairwise_map.mpr
-      exact List.Pairwise.imp_of_mem (fun _ _ ne eq => ne (congrArg Prod.fst eq))
-        List.nodup_range
-    · refine List.Pairwise.imp_of_mem ?_ List.nodup_range
-      intro a b _ _ ne x hx y hy eq
-      obtain ⟨_,_,rfl⟩ := List.mem_map.mp hx
-      obtain ⟨_,_,rfl⟩ := List.mem_map.mp hy
-      exact ne (congrArg Prod.snd eq)
   let d := fun x : Nat × Nat => p x.2 - p x.1
   have distintas : ((pares m).map d).Nodup := by
     apply List.pairwise_map.mpr
-    refine List.Pairwise.imp_of_mem ?_ unicos
+    refine List.Pairwise.imp_of_mem ?_ (sinRepetir m)
     intro x y hx hy ne eq
-    obtain ⟨ij,jm⟩ := indices hx
-    obtain ⟨kl,lm⟩ := indices hy
+    obtain ⟨ij,jm⟩ := indicesPar hx
+    obtain ⟨kl,lm⟩ := indicesPar hy
     obtain ⟨e,f⟩ := h.unica _ _ _ _ ij jm kl lm eq
     exact ne (Prod.ext e f)
   have sub : (pares m).map d ⊆ List.range' 1 (J m - 1) := by
     intro t ht
     obtain ⟨x,hx,rfl⟩ := List.mem_map.mp ht
-    obtain ⟨ij,jm⟩ := indices hx
+    obtain ⟨ij,jm⟩ := indicesPar hx
     have := h.crece _ _ ij jm
     have := hc x.2 jm
     unfold d

@@ -29,3 +29,9 @@ H1 falla para los recortes estudiados. Con separaciones 16 y 19 sobrevive el [ej
 **Nivel 1 · [Lean 4.37.1](review/2026-12-21-lean.md).** El proyecto formaliza el criterio general, los casos 1 y 2, el criterio del salto de 2 y las cotas 12 y 35 para todo $N\ge1$. Se detuvo la reducción monolítica a los dos minutos. Dividir la misma comprobación en ramas verificadas por el núcleo permitió completar el proyecto en limpio. No se asume el resultado de los programas Python. El resto del trabajo sigue separado de este certificado.
 
 La [revisión adversarial de 73cc21c](review/2026-12-21-rigidez.md) reprodujo los cálculos finitos y no dejó objeciones de validez sobre la rigidez. Se precisó el cuantificador eventual para la ventana desplazada. Quedan la novedad y el control del fallo aislado.
+
+## 21 de diciembre de 2026 · Los primeros tamaños sin óptimo conocido
+
+**Nivel 1 · [218 posiciones](proofs/intervalos.md).** El dual sin restricciones de extremos da 584,676 aproximadamente para el diámetro de 29. Fijar huecos 1 y 2 no lo aumentó de manera útil. Para 30 da 630 por redondeo, ya superado en Leaps in Bounds. La idea útil es saltar un tamaño. Combinando seis construcciones conocidas y seis certificados de pesos se descartan fallos en [586,674], [681,723], [748,773], [785,825] y [860,878]. La verificación entera y la prueba en Lean no requieren conocer óptimos. No se afirma novedad de las cotas individuales.
+
+El primer valor pendiente tras el tramo citado por Yu es 585. En [Lean](lean/Erdos155.lean) se reduce exactamente a dos diámetros óptimos. Ni la tabla de 28 ni la relajación lineal deciden el segundo. Siguiente paso, estudiar qué exige un diámetro de 587 con extremos 1 y 2.

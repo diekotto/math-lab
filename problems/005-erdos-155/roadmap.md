@@ -8,7 +8,9 @@
 - [x] 21 de diciembre de 2026 · [Formalizar en Lean la reducción al salto de 2 y las cotas 12 y 35](review/2026-12-21-lean.md).
 - [x] 21 de diciembre de 2026 · [Primer contraejemplo a un traslado sin optimalidad](proofs/cambio.md).
 - [x] 21 de diciembre de 2026 · [H3 dentro del intervalo y reducción a cambios de ventana para desplazamiento libre](proofs/rigidez.md).
-- [ ] **Siguiente jugada** · Estudiar [H3](hypotheses.md#h3--rigidez-en-reglas-densas) para desplazamientos libres y comprobar qué aporta la optimalidad exacta.
+- [x] 21 de diciembre de 2026 · [Excluir cinco intervalos por certificados exactos y reducir el caso 585](proofs/intervalos.md).
+- [ ] **Siguiente jugada** · Acotar los posibles extremos de 29 marcas en diámetro 587.
+- [ ] Estudiar [H3](hypotheses.md#h3--rigidez-en-reglas-densas) para desplazamientos libres y comprobar qué aporta la optimalidad exacta.
 - [x] 21 de diciembre de 2026 · [Revisión independiente de las extensiones a índices pequeños, la rigidez y los contraejemplos](review/2026-12-21-rigidez.md).
 - [ ] Contrastar novedad y preparar una versión reproducible para revisión humana.
 - [ ] Decidir si hay infinitos saltos de 2 en los umbrales reales y verificarlo contra $F$.
