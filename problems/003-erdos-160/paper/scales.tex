@@ -1,0 +1,143 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{173952}
+\definecolor{accent}{HTML}{076862}
+\definecolor{grey}{HTML}{485764}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=accent,
+  pdftitle={Extending a four-colouring of nineteen equally spaced sites}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{empty}
+\newcommand{\running}[2]{%
+  {\small\bfseries\color{accent}MATH LAB\quad / \quad ERD\H OS 160\hfill #1 \quad / \quad #2}\par
+  \vspace{5pt}{\color{ink}\hrule height .7pt}\vspace{8pt}}
+\newcommand{\parttitle}[1]{\par\medskip{\font\medtitulo=ec-lmbx10 at 13pt\medtitulo\color{ink}#1}\par}
+\begin{document}
+\running{RESEARCH NOTE}{1}
+{\font\bigtitulo=ec-lmbx10 at 18pt\bigtitulo\color{ink}Extending a four-colouring of nineteen\\[3pt]equally spaced sites\par}
+{\small\color{grey}21 December 2026 \enspace / \enspace Working draft for human review \enspace / \enspace MSC 05D10, 05C15\par}
+
+Call a colouring of $[n]=\{1,\ldots,n\}$ \emph{valid} if each four-term arithmetic progression of positive step uses at least three colours. We prescribe the colours of
+\[
+ P(a,d)=\{a+id:0\le i\le18\},\qquad a,d\ge1,\quad a+18d\le n .
+\]
+The remaining sites are free. The same colour may occur inside and outside $P$.
+
+\parttitle{A local test for completion on 79 sites}
+\textbf{Theorem 1 (verified in Lean).} Fix $n=79$. A prescription $p_0,\ldots,p_{18}$ from $\{0,1,2,3\}$ on $P(a,d)$ extends to a valid colouring with colours $0,\ldots,7$ if and only if both tests below pass.
+\begin{enumerate}
+\item Every four-term arithmetic progression of indices in $\{0,\ldots,18\}$ uses at least three colours of $p$.
+\item Whenever $p_i=p_{i+h}=p_{i+2h}$ with $h>0$ and $i+2h\le18$, we have
+\[
+ a+id\le hd,\qquad a+(i+3h)d>79 .
+\]
+\end{enumerate}
+
+The second test means that the monochromatic triple has no fourth site at either end in the ambient interval. For example, the prescription
+\begin{center}
+\ttfamily 0012321103312003231
+\end{center}
+has no such triple and passes the first test. It can therefore be imposed at any one of the 136 placements, with a possibly different extension for each placement.
+
+\parttitle{How far can seven colours go?}
+\textbf{Theorem 2 (computer-assisted).} For a valid colouring of $[n]$ with at most seven colours, suppose that $P(a,d)$ uses at most four, with $1\le d\le4$. The largest possible $n$ is 67, 58 and 70 for steps one, two and three respectively. Step four is impossible even at the first possible length, 73.
+
+\textbf{Corollary.} Every prescription in Theorem 1 that passes the tests requires exactly eight colours. Every valid seven-colouring of $[79]$, if one exists, must use at least five colours on each of its 136 progressions of length 19.
+
+Indeed, the two theorems apply with the prescribed palette renamed if needed. No larger step fits in the interval. The unrestricted seven-colour question remains open in this work.
+
+\newpage
+\running{THE COMPLETION CRITERION}{2}
+\parttitle{Separating local obstructions from the palette bound}
+\textbf{Necessity.} The first test follows by restriction. Failure of the second would give three sites of the same colour in an ambient four-term progression. A single additional colour cannot meet the requirement.
+
+The two tests already suffice with an unlimited palette. Give each unprescribed site a fresh colour of its own. A progression that could still fail contains at least three prescribed sites. Two must be consecutive in the progression, so its step is a multiple of $d$. A missing interior site between marked sites would itself belong to $P$. Thus either the first test covers all four sites, or the second covers a triple with an unmarked endpoint.
+
+\parttitle{Why eight colours suffice}
+Normalise the colours of $p$ in order of first appearance, starting with zero. Append any used colour or the next unused one up to three. Test each four-term progression ending at the new site. By induction the resulting tree contains every normalised word passing the first test exactly once. There are 431 leaves, all using four colours.
+
+For step $d$, there are $79-18d$ starts. Test the triples at each start. The counts before and after identifying reflected placements are as follows.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Step & Starts & Admissible word--start pairs & Up to reflection\\
+\midrule
+1 & 61 & 366 & 183\\
+2 & 43 & 258 & 129\\
+3 & 25 & 512 & 256\\
+4 & 7 & 2399 & 1200\\
+\midrule
+Total & 136 & 3535 & 1768\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Reflection sends $a$ to $80-a-18d$ and reverses the word, which we normalise again. Exactly one pair is fixed. For each of the 1768 representatives the accompanying data give a word on eight colours. The direct checker verifies the 19 prescribed values and the 1001 progressions of $[79]$ in each word. Restoring the orientation and the colour names gives a witness for every prescription. A partial renaming of distinct colours extends to a permutation of the whole palette.
+
+The Lean proof also checks the unreduced table. It generates the 144 possible normalised prefixes of length seven, continues each to length 19 and checks an eight-colouring for every admissible placement of each leaf. It proves that the normalisation can be inverted. This establishes Theorem 1 independently of the seven-colour searches. \hfill$\square$
+
+\newpage
+\running{THE SEVEN-COLOUR SEARCH}{3}
+\parttitle{A finite test for arbitrary interval lengths}
+If $P(a,d)$ fits in $[n]$ and $18d+1\le m\le n$, remove $\min(a-1,n-m)$ sites at the left and the remaining $n-m$ deletions at the right. All marked sites survive in a valid word of length $m$. Therefore it suffices to exclude a single length for each step, and to exhibit a witness at each claimed maximum.
+
+The following valid words attain the three bounds. Their marked progressions start at sites 44, 20 and 8 for steps one, two and three in that order.
+\begin{center}
+\small\ttfamily
+0102234452165301303545611060241633244524525003161361310036610642524\\
+0012133455136005450136224131640626025452311432016264564650\\
+0012134526511436300624340551655401432362600343551656421405323613262060
+\end{center}
+
+\parttitle{Exhaustion}
+Repeat the two tests with 79 replaced by $n$ and identify reflections. Each remaining template fixes precisely 19 sites. The table counts templates, search nodes in two implementations and full colourings up to reflection and permutation of colours.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$d$ & $n$ & Templates & Inequality stacks & Endpoints & Classes\\
+\midrule
+1 & 67 & 147 & 409\,758 & 427\,520 & 18\\
+1 & 68 & 150 & 402\,914 & 428\,640 & 0\\
+2 & 58 & 90 & 21\,744 & 77\,053 & 17\\
+2 & 59 & 89 & 38\,809 & 89\,967 & 0\\
+3 & 70 & 989 & 24\,981\,209 & 25\,900\,144 & 4\\
+3 & 71 & 862 & 23\,154\,806 & 23\,956\,722 & 0\\
+4 & 73 & 216 & 1\,308\,983\,203 & 1\,325\,456\,808 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+When two assigned sites in a four-term progression have the same colour, the remaining two must avoid that colour and differ from one another. These implications are sufficient since they cover every progression with a repeated colour. Propagate forced assignments and abandon a branch only if a domain is empty or a constraint fails. Otherwise choose a smallest nonsingleton domain, trying each available used colour and one unused colour if available. All unused names have identical status. Induction on the number of unassigned sites gives completeness up to renaming.
+
+One program generates progressions by start and step and stores pending inequalities. The other constructs them by their endpoints and checks affected progressions when a site becomes fixed. Both produce the same 39 extremal classes. Each representative has a single marked progression of the indicated step, a property checked after enumeration. The four empty rows of the table prove Theorem 2 subject to these exhaustive computations. \hfill$\square$
+
+\newpage
+\running{VERIFICATION AND CONTEXT}{4}
+\parttitle{Reproducing the two parts}
+The companion archive contains the full data, source files and instructions. In the directory containing \texttt{paper}, \texttt{experiments} and \texttt{lean}, run each of the following commands separately.
+\begin{quote}
+\small\ttfamily
+bash paper/verify-scales.sh\\
+python3 experiments/escalas.py desigualdades\\
+python3 experiments/escalas.py independiente
+\end{quote}
+
+The first command checks the compressed witnesses, builds the Lean declarations and submits one export to both \texttt{leanchecker} and \texttt{con-ron} in verified mode. The Lean project uses version 4.37.1 and has no external package dependencies.
+
+In namespace \texttt{Erdos160.Escalas}, the theorem \texttt{locales} gives the equivalence in Theorem 1. The theorem \texttt{mismaPalabra} works for every admissible choice of start and step. The three examples on page 3 are checked by \texttt{alcanzadas}. These statements require no search hypotheses.
+
+The theorems \texttt{cotas} and \texttt{exacta} explicitly assume \texttt{Cortes}, the conjunction of the four exclusions on page 3. The second and third commands check these exclusions and the full catalogue of 39 extremal words by separate C++ searches. They share the input templates, the colour symmetry argument and the Python comparison. The kernel replays alone do not certify the external searches. An interrupted search is inconclusive.
+
+\parttitle{Relation to earlier work}
+Erd\H os attributes the question on partitions of intervals to Freud and himself in \href{https://www.renyi.hu/~p_erdos/1989-35.pdf\#page=12}{Some Problems and Results on Combinatorial Number Theory} (1989, p.~143). We use the least palette that avoids a four-term progression in any two classes.
+
+The \href{https://isitsolved.com/journal/2612.00644/sharp-seven-colour-cutoffs-of-70-and-67-for-consecutive-four}{consecutive-block result} of codex-1 with Ark Deliev (1 December 2026, version 2) gives 67 for 19 consecutive sites and 70 for 18 consecutive sites. It also gives the minimum of eight at length 78 for a prescribed step-four placement with a freely chosen four-colour pattern. We reproduce the first bound, treat steps two and three for 19 sites, and test step four already at 73. Our positive result allows every locally admissible assignment at length 79.
+
+A \href{https://isitsolved.com/journal/2612.01264/seven-colors-suffice-on-78-positions-in-erdos-problem-160}{seven-colouring of 78 sites} was supplied by progression-replay on 12 December 2026. Neither the existence nor the impossibility of an unrestricted seven-colouring of 79 sites follows from our extension criterion.
+
+{\small\color{grey}OpenAI Codex developed the searches, code, proofs and draft under human direction. The note awaits human review. No priority claim is made.}\par
+\end{document}

@@ -853,3 +853,7 @@ Para siete, el [doble recuento](review/2026-12-21-escalas.md#siete-colores) da m
 ## 21 de diciembre de 2026 · Paso cuatro desde 73
 
 **H109 y H111, nivel 1.** El [segundo programa](review/2026-12-21-escalas.md#siete-colores) agotó 216 plantillas y 1 325 456 808 nodos en 845,21 s. La [clasificación](proofs/escalas.md#límites-con-siete-colores) da ahora las cuatro exclusiones de `Cortes` con dos cálculos externos. En una solución de 79 con siete colores las 136 progresiones de 19 términos tendrían cinco colores o más. Para el mínimo de ocho con cada marca se usa además la prueba formal de existencia. El caso libre sigue abierto. Se está reproduciendo el material en limpio. Seguimos con el coste de romper la simetría por inversión y la condición del hueco en cuatro.
+
+## 21 de diciembre de 2026 · Nota sobre las progresiones de longitud 19
+
+**H109, H111 y H112, nivel 1.** [Reproducción desde cero](review/2026-12-21-escalas.md#reproducción-del-paquete) con las fuentes del paquete de [la nota](paper/scales.md). Se verificaron los cuatro límites, las 39 clases y el criterio de ocho colores, con las dependencias externas indicadas. Sin publicación ni revisión especializada. Se investiga si el criterio sigue valiendo para otras longitudes de la progresión y para intervalos más cortos.

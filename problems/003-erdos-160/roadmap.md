@@ -159,6 +159,7 @@ Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una famil
 - [x] 2026-12-21 · [Reproducir las notas de 554 y 2635 desde sus ZIP](review/2026-12-21-554.md#reproducción-de-los-paquetes). Ambos verificadores de Lean y las dos comprobaciones numéricas de cada paquete.
 - [x] 2026-12-21 · [Reproducir la nota de los nueve periodos](review/2026-12-21-dobles.md#reproducción-del-paquete). Coinciden las 179 clases desde el ZIP limpio y pasan las dos comprobaciones de Lean.
 - [x] 2026-12-21 · [Reproducir la nota de 564 y la de 2678 desde las copias de revisión](review/2026-12-21-564.md#reproducción-de-los-paquetes). Se incluyó R en ambas exportaciones.
+- [x] 2026-12-21 · [Reproducir el criterio para 19 posiciones y sus cuatro límites](review/2026-12-21-escalas.md#reproducción-del-paquete). Los dos programas coinciden en las 39 clases y los dos verificadores aceptan la exportación.
 - [ ] Revisar con una persona la nota y su interés para un registro. [Palomar](literature.md#entrega) requiere una comparación formal del enunciado, atribución, licencia, responsables humanos y repositorio público. Sin autorización de envío.
 - [ ] Para la aportación sobre reflexión, revisar la clasificación con una persona, resolver autoría, novedad y licencia, y decidir si interesa un depósito reproducible. Cualquier envío requiere autorización expresa.
 
