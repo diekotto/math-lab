@@ -1,10 +1,10 @@
-# Treinta y cuatro restricciones necesarias y diecisiete listas con un fallo
+# Treinta y seis restricciones necesarias y dieciocho listas con un fallo
 
 Numeramos las posiciones del 1 al 79. Una fila es una progresión aritmética de cuatro términos con salto positivo. Falla si sus cuatro términos usan menos de tres colores.
 
-## Treinta y cuatro maneras de acertar 1000 de 1001
+## Treinta y seis maneras de acertar 1000 de 1001
 
-Estas son las [ocho listas iniciales](../experiments/casos.json), más [las nueve de saltos 4, 11, 10, 15, 7, 13, 6, 20 y 12](../experiments/saltos.txt), leídas de izquierda a derecha.
+Estas son las [ocho listas iniciales](../experiments/casos.json), más [las diez de saltos 4, 11, 10, 15, 7, 13, 6, 20, 12 y 19](../experiments/saltos.txt), leídas de izquierda a derecha.
 
 ```text
 A  3402321521256604035614540113432240552023653561464011303224660252346361440552155
@@ -24,6 +24,7 @@ N  01213400560565123430542256362365401051134043622511021266354504013426612650526
 O  0012342151454611320266353054030446534521266013246310605241541232460502605135613
 P  0121033453252661514064453010260205523315531434604642166322500121540335014642316
 Q  0012301405465223134452563624616005113544024521652331603056546344161201405022162
+R  0121344564030626322051503564423241645253130115600313446046265422015431362516503
 ```
 
 **Procedencia de A.** A es la [lista de Canli de 77](../literature.md#resultados-finitos) seguida de `45`, leída al revés y con las etiquetas `0123456` sustituidas por `0526431`, en ese orden. El [control directo](../experiments/omisiones.mjs) comprueba que, de las 49 parejas que se pueden añadir a la derecha de Canli, solo `45` deja a lo sumo un fallo. Es distinto de añadir un extremo por cada lado. El buscador recuperó así una construcción anterior dentro de A.
@@ -64,12 +65,14 @@ Q  00123014054652231344525636246160051135440245216523316030565463441612014050221
 | P invertida | 6, 26, 46, 66 | 6, 6, 5, 6 | 670 | 330 |
 | Q | 28, 40, 52, 64 | 4, 4, 1, 4 | 684 | 316 |
 | Q invertida | 16, 28, 40, 52 | 4, 1, 4, 4 | 684 | 316 |
+| R | 12, 31, 50, 69 | 3, 3, 3, 3 | 675 | 325 |
+| R invertida | 11, 30, 49, 68 | 3, 3, 3, 3 | 675 | 325 |
 
-**Proposición.** Toda colección de filas de este intervalo que impida una coloración válida con siete colores debe contener las treinta y cuatro filas de la tabla.
+**Proposición.** Toda colección de filas de este intervalo que impida una coloración válida con siete colores debe contener las treinta y seis filas de la tabla.
 
-**Prueba.** Si falta alguna, su lista correspondiente sirve para toda la colección. Para verificar cada lista se recorren los comienzos $1\le a\le79-3d$ para $1\le d\le26$, contando los colores distintos en los cuatro términos. Invertir las posiciones mediante $i\mapsto80-i$ conserva el salto y cambia el comienzo a $80-a-3d$. El [control independiente](../experiments/extremos.mjs) comprueba las treinta y cuatro lecturas y el teorema [`treintaYCuatroNecesarias`](../lean/Erdos160/Obstruccion.lean) verifica la proposición en Lean.
+**Prueba.** Si falta alguna, su lista correspondiente sirve para toda la colección. Para verificar cada lista se recorren los comienzos $1\le a\le79-3d$ para $1\le d\le26$, contando los colores distintos en los cuatro términos. Invertir las posiciones mediante $i\mapsto80-i$ conserva el salto y cambia el comienzo a $80-a-3d$. El [control independiente](../experiments/extremos.mjs) comprueba las treinta y seis lecturas y el teorema [`treintaYSeisNecesarias`](../lean/Erdos160/Obstruccion.lean) verifica la proposición en Lean.
 
-**Alcance.** El mínimo número de fallos es cero o uno. Si se quita cualquiera de esas treinta y cuatro filas, el mínimo baja o se mantiene en cero. Aún podría existir una lista que satisfaga todas las filas. Las diecisiete listas son inequivalentes incluso renombrando colores e invirtiendo el intervalo. Ninguna de sus filas fallidas coincide con la de otra lista en ninguno de los dos sentidos.
+**Alcance.** El mínimo número de fallos es cero o uno. Si se quita cualquiera de esas treinta y seis filas, el mínimo baja o se mantiene en cero. Aún podría existir una lista que satisfaga todas las filas. Las dieciocho listas son inequivalentes incluso renombrando colores e invirtiendo el intervalo. Ninguna de sus filas fallidas coincide con la de otra lista en ninguno de los dos sentidos.
 
 **Procedencia de C.** Se obtuvo al buscar listas que fallan en progresiones diferentes. Para reproducirla, ejecutar `buscar 9201227421644156211 1 700000 1 8191 sin 10` y cambiar las posiciones 2 y 10 por 3 y 1 respectivamente. La [lista guardada](../experiments/casos.json) se llama `consecutiva`.
 
@@ -122,6 +125,14 @@ La lista Q se obtiene de una salida con tres fallos. Se renombra por primer uso,
 La fila fallida es $(28,40,52,64)$. Su reflejo $(16,28,40,52)$ comparte tres puntos con ella. Los tres colores iguales de la primera infracción están en 28, 40 y 64, por lo que su terna no es la intersección. De hecho el reflejo es válido en Q y la fila original es válida en la inversa. [La verificación en Lean](../lean/Erdos160/Obstruccion.lean) llega así a 34 progresiones necesarias.
 
 Q no tiene vecinos de un fallo por cambio de una cifra. [Dos recorridos](../review/2026-12-21-movimientos.md#la-lista-q) dan el mismo límite de al menos seis fallos intermedios que las listas anteriores, y dos búsquedas de correcciones exigen al menos 18 cambios para llegar a una solución. Estas últimas restricciones son asistidas por ordenador.
+
+## Un único fallo monocromo
+
+La lista R y la que se obtiene al sustituir la cifra 78 por un 3 son dos clases nuevas. Ambas fallan únicamente en $(12,31,50,69)$ y los cuatro términos tienen color 3. En cualquiera de las 82 clases anteriores la fila fallida usaba dos colores. Aquí cualquier arreglo debe tocar al menos dos de las cuatro posiciones. Las [comprobaciones de distancia](../review/2026-12-21-movimientos.md#la-lista-r) dan la cota más fuerte de al menos 18 cambios en la lista completa.
+
+Una fila monocroma $(a,a+d,a+2d,a+3d)$ que sea el único fallo tiene que satisfacer $a\le d$ y $a+4d>79$. De lo contrario se podría añadir un término a un extremo y aparecería otra progresión con tres términos de ese mismo color. Por tanto $5d>79$ y $d\ge16$. Para R, $12\le19$ y $12+4\cdot19=88$.
+
+La lista demuestra que se puede satisfacer toda la colección salvo esa fila. Al formular el problema por [condiciones elementales](causas.md) se incumplen las siete condiciones de la fila. El testigo obliga a incluir alguna de esas siete en una obstrucción y deja abierta cuál.
 
 ## Cambiar una posición cada vez
 

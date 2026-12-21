@@ -533,3 +533,11 @@ En la muestra de 128 bloques con comienzo en 13 se proyectan unos 4330 y 5660 se
 ## Longitud máxima para cada bloque de once a veintiuno
 
 **H102.** En el primer recorrido de H100 solo llegan a 72 las copias de 7, 9 y 23. Para cada $p$ impar de 11 a 21, determinar por separado la mayor longitud con dos copias contiguas de $p$. El lema circular garantiza $3p$. Un ejemplo explícito a longitud $m$ y la exclusión de todas las colocaciones a longitud $m+1$ bastan. Probar primero algunas particiones y longitudes, midiendo el tamaño de las salidas. En la prueba definitiva, contrastar todos los colores exteriores con dos propagadores.
+
+## Actualizar los dos certificados
+
+**H103.** Las pruebas de Q, la omisión de 4 y R pueden aumentar la garantía de 554 progresiones y 2635 condiciones. Volver a calcular las condiciones desde las 79 cifras antes de optimizar. La terna monocroma de Q no es compartida y la lista R deja fallar las siete condiciones de su fila. Comprobar si obligan a dos condiciones adicionales y a una selección entre siete para cada orientación de R. Mantener la cuenta de filas independiente de la de condiciones.
+
+## Probar directamente 78
+
+**H104.** Si hay una solución de 79, cada una de sus dos ventanas de 78 debe admitir la prolongación por un extremo. Ninguna de las cuatro variantes de la palabra publicada lo permite. Aplicar las variantes con apertura global o desvío de H97 y H101 directamente en 78. Recuperar primero la palabra publicada desde sus 77 cifras y contrastar el recuento de las 975 filas cuando los extremos no están en una misma progresión. Revisar también en 79 con cambios, desplazamientos y reconstrucción de extremos los tramos con pocos fallos. Distinguir las listas inéditas para el laboratorio de las nuevas aportaciones externas.

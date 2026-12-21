@@ -664,6 +664,23 @@ struct Busqueda {
 #else
             int m = opciones[azar(n)], i = m/K;
 #endif
+#ifdef DESVIO
+            static_assert(DESVIO>0 && DESVIO<=1000);
+            assert(!simetria && !libre && columna.empty() && omitido<0);
+            if (foco<0 && minimo>=0 && minimo<499 && azar(1000)<DESVIO) {
+                int alternativas=0;
+                for (int z=0; z<N; ++z) {
+                    int x=w[z];
+                    U p=puntos[z]+extra[z];
+                    int antes=coste(p,x);
+                    if (!todas && !antes) continue;
+                    for (int y=0; y<K; ++y)
+                        if (y!=x && tabu[z][y]<=t && coste(p,y)-antes==minimo+1)
+                            if (!azar(++alternativas)) m=z*K+y;
+                }
+                i=m/K;
+            }
+#endif
 #ifdef INTERCAMBIO
             assert(!simetria && !libre && columna.empty() && omitido<0 && !global);
             int j=minimo>=0 && !azar(INTERCAMBIO) ? intercambio(i,t,minimo) : -1;

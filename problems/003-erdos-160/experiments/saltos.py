@@ -1,4 +1,4 @@
-"""Reproducir las listas I a Q y comprobar sus variantes de un fallo."""
+"""Reproducir las listas I a R y comprobar sus variantes de un fallo."""
 
 import sys
 from itertools import product
@@ -9,7 +9,7 @@ from seis import canon
 from variantes import capas, caminos
 from vecinas import distancia, errores
 
-i, j, k, ele, eme, ene, o, p, q = (base/'saltos.txt').read_text().split()
+i, j, k, ele, eme, ene, o, p, q, r = (base/'saltos.txt').read_text().split()
 
 
 def sustituir(w, puntos, cifras):
@@ -43,9 +43,13 @@ def desde80():
     return unas, otras
 
 
+def paso19():
+    return {r, sustituir(r, [78], '3')}
+
+
 def catalogo():
     previas = (base/'variantes79.txt').read_text().split()
-    formas = set(previas).union(*variantes(), {k, q}, *repuestas(), paso13(), *desde80())
+    formas = set(previas).union(*variantes(), {k, q}, *repuestas(), paso13(), *desde80(), paso19())
     return set(map(canon, formas))
 
 
@@ -94,7 +98,10 @@ def reproducir():
         _, n, v = ejecutar(exe, '12174487450359556396', '1', '19500', '0', '17', '0', '0', '2', '5').split()
         assert int(n) == len(errores(v)) == 3
         assert canon(canon(v)[1:]+'3') == q
-        print('I a Q reproducidas')
+        exe = compilar(carpeta, 'buscar', '-DCOBERTURA=79', '-DIMPULSO', '-DFOCO=5', '-DDESVIO=4')
+        _, n, v = ejecutar(exe, '13864877323147165950', '1', '19500', '0', '17', '0', '0', '2', '5').split()
+        assert int(n) == 1 and canon(v) == r
+        print('I a R reproducidas')
 
 
 def comprobar(formas, fallo):
@@ -132,7 +139,8 @@ if __name__ == '__main__':
         assert comprobar(grupo_o, (5, 6, '0100')) == 7
         assert comprobar(grupo_p, (14, 20, '0100')) == 1
         assert comprobar({q}, (28, 12, '0010')) == 0
-        assert len(catalogo()) == 82
+        assert comprobar(paso19(), (12, 19, '0000')) == 1
+        assert len(catalogo()) == 84
     elif sys.argv[1] in ('cpp', 'js'):
         recorrer = capas if sys.argv[1] == 'cpp' else caminos
         registros = list(recorrer([canon(i), canon(j)]))

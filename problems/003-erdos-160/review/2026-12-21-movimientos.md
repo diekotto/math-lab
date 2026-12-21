@@ -78,3 +78,32 @@ Se repitió H97 con `0 17 sin 4 2 5`, semilla 979315, 15 310 intentos de 21 500 
 | 128 | 0 | 6 | 176 | 1843 | 6336 |
 
 Las 6027 clases parciales de hasta tres fallos condujeron a 643 117 estados por cambios de un color sin pasar de tres. Se contrastó que al reponer se vuelvan a evaluar las 30 filas omitidas independientemente del coste previo. Hubo 170 539 reposiciones con hasta cuatro fallos, 169 434 clases. El recorrido posterior dio 1 711 093 estados en 10,52 s. Los dos con un fallo ya eran conocidos. Sigue abierta la unicidad sin prescripciones de [la lista válida sin el 4](../proofs/incidencias.md#rigidez-de-la-lista-sin-el-4).
+
+## La lista R
+
+**H101.** Entre las sustituciones sin veto se eligió en algunos pasos una de coste exactamente una unidad superior al mínimo ponderado. Si ninguna existe se conserva la decisión anterior. Se muestrea sin sesgo entre las candidatas con la regla de sustituir la elegida con probabilidad $1/j$ al ver la candidata $j$. El sorteo se omite al enfocar una fila y si el mínimo alcanza 499, para que el recargo tabú de 500 no genere candidatas. La [variante conservada](../experiments/buscar.cpp) hace el sorteo solo cuando el mínimo es no negativo. Se conserva el impulso de pesos calculado sobre el mínimo original.
+
+Se compararon también un prototipo que sortea independientemente del signo y otro que sortea si el mínimo es negativo. En los dos se conservó una jugada que resolvería el problema. Se usaron `-std=c++20 -O3 -DCOBERTURA=N -DIMPULSO -DFOCO=5` y los argumentos finales `0 17 0 0 2 5`. El valor del desvío se mide en oportunidades por mil. Con semilla 101985, 2980 arranques y hasta 11 050 pasos en 53 se obtuvieron 156 aciertos sin desvío. En 91,63 s se midieron las variantes siguientes.
+
+| Cuándo se sortea | 4 | 14 | 48 | 125 |
+|---|---:|---:|---:|---:|
+| Ambos signos | 153 | 144 | 135 | 138 |
+| Mínimo no negativo | 161 | 130 | 147 | 143 |
+| Mínimo negativo | 162 | 146 | 147 | 142 |
+
+Con semilla reservada 1017583 se mantuvo el 4 por mil. En 53 se usaron 9251 arranques de 11 900 cambios, tiempo conjunto de 39,06 s. En 79 fueron 14 780 arranques de 19 500 cambios, 135,30 s en total. Se contrastaron directamente las semillas, longitud, paleta y número de fallos de las salidas. En la versión conservada se repitieron también los primeros 37 intentos, 37 desde la mitad y los últimos 37, tanto con desvío como sin él en las dos longitudes. Las 444 líneas coincidieron exactamente.
+
+| Cuándo se sortea | Aciertos en 53 | Clases de esos aciertos | Un fallo en 79 | Dos | Tres | Cuatro |
+|---|---:|---:|---:|---:|---:|---:|
+| Nunca | 469 | 75 | 0 | 20 | 297 | 2059 |
+| Ambos signos | 459 | 64 | 0 | 22 | 286 | 1980 |
+| Mínimo no negativo | 510 | 73 | 1 | 25 | 277 | 2024 |
+| Mínimo negativo | 510 | 74 | 1 | 22 | 297 | 2035 |
+
+Hay más aciertos de 53 en las dos últimas variantes y se recuperan menos clases distintas. Los tiempos a igualdad de presupuesto son muy similares. No se concluye una mejora estadística de la probabilidad de resolver 79.
+
+El acierto de un fallo con mínimo no negativo es [R](../proofs/un-fallo.md#un-único-fallo-monocromo). El otro era conocido. La semilla directa es 13864877323147165950 con `-DDESVIO=4`. La cifra 78 se puede cambiar de 0 a 3. Se comprobaron las dos lecturas del fallo monocromo y las 1000 filas restantes con [el control por extremos](../experiments/extremos.mjs) y en [Lean](../lean/Erdos160/Obstruccion.lean). La tabla de 84 clases identifica una lista y su renombrado inverso. En la primera comprobación del par, la segunda palabra canónica había quedado invertida y falló la comparación de su comienzo. Se verificó la misma pareja en orientación común y también se compararon sus formas canónicas.
+
+Se redujeron 9346 listas con hasta cuatro fallos a 9330 clases. Por cambios y desplazamientos `uno 4 4` se alcanzaron 3 105 132 estados, distribuidos en 0, 16, 2282, 113 993 y 2 988 841 en 16,73 s. Solo R y su variante eran nuevas. En la componente por cambios de una posición con hasta cinco fallos, los dos programas coinciden en 0, 2, 119, 2810, 42 139 y 459 467 estados y en la distancia máxima de 21 desde R. Los únicos dos de un fallo son las dos clases indicadas.
+
+En el radio 17 sin límite de fallos intermedios los programas de distancia descartan toda solución. El primero recorrió 139 194 505 y 136 482 355 nodos. El segundo, 200 241 955 y 187 347 487. En conjunto tardaron 54,85 s. La afirmación de distancia es asistida por ordenador. Con Lean 4.37.1, `LEAN_NUM_THREADS=1 lake build Erdos160` terminó sus 97 tareas en 13,79 s aprovechando los módulos ya compilados. `monocroma19`, `treintaYSeisNecesarias` y `obstruccion` usan solo `propext`, `Classical.choice` y `Quot.sound` o subconjuntos de ellos. La deducción de las 36 progresiones utiliza los testigos independientemente de los algoritmos de búsqueda.

@@ -133,9 +133,33 @@ theorem treintaYCuatroNecesarias {P : Nat → Nat → Prop} (h : ¬ Admite P) :
 
 #print axioms treintaYCuatroNecesarias
 
+def salto19 : List Nat :=
+  [0, 1, 2, 1, 3, 4, 4, 5, 6, 4, 0, 3, 0, 6, 2, 6, 3, 2, 2, 0, 5, 1, 5, 0,
+   3, 5, 6, 4, 4, 2, 3, 2, 4, 1, 6, 4, 5, 2, 5, 3, 1, 3, 0, 1, 1, 5, 6, 0,
+   0, 3, 1, 3, 4, 4, 6, 0, 4, 6, 2, 6, 5, 4, 2, 2, 0, 1, 5, 4, 3, 1, 3, 6,
+   2, 5, 1, 6, 5, 0, 3]
+
+theorem monocroma19 : Prueba 79 7 salto19 (12,19) ∧
+    [12,31,50,69].map (pintar salto19) = [3,3,3,3] := by
+  decide +kernel
+
+theorem treintaYSeisNecesarias {P : Nat → Nat → Prop} (h : ¬ Admite P) :
+    P 12 19 ∧ P 11 19 ∧ P 28 12 ∧ P 16 12 ∧
+    P 2 25 ∧ P 3 25 ∧ P 53 2 ∧ P 21 2 ∧ P 61 1 ∧ P 16 1 ∧
+    P 32 1 ∧ P 45 1 ∧ P 46 1 ∧ P 31 1 ∧ P 14 18 ∧ P 12 18 ∧
+    P 14 17 ∧ P 15 17 ∧ P 40 7 ∧ P 19 7 ∧ P 12 4 ∧ P 56 4 ∧
+    P 8 11 ∧ P 39 11 ∧ P 10 10 ∧ P 40 10 ∧ P 14 15 ∧ P 21 15 ∧
+    P 17 7 ∧ P 42 7 ∧ P 3 13 ∧ P 38 13 ∧
+    P 5 6 ∧ P 57 6 ∧ P 14 20 ∧ P 6 20 :=
+  ⟨necesaria h salto19 monocroma19.1, necesaria h salto19.reverse (by decide +kernel),
+    treintaYCuatroNecesarias h⟩
+
+#print axioms monocroma19
+#print axioms treintaYSeisNecesarias
+
 /-- Each pair (a,d) denotes the ordinary row with start a and positive step d.
 Any family that rules out seven colours has at least 555 distinct rows,
-uses every position and contains the thirty-four displayed rows. -/
+uses every position and contains the thirty-six displayed rows. -/
 theorem obstruccion (rs : List (Nat × Nat))
     (hr : ∀ r ∈ rs, 1 ≤ r.1 ∧ 1 ≤ r.2 ∧ r.1+3*r.2 ≤ 79)
     (h : ¬ ∃ c : Nat → Nat, (∀ i, 1 ≤ i → i ≤ 79 → c i < 7) ∧
@@ -143,7 +167,7 @@ theorem obstruccion (rs : List (Nat × Nat))
         3 ≤ [c a, c (a+d), c (a+2*d), c (a+3*d)].eraseDups.length) :
     555 ≤ rs.eraseDups.length ∧
     (∀ i, 1 ≤ i → i ≤ 79 → ∃ a d, (a,d) ∈ rs ∧ i ∈ [a, a+d, a+2*d, a+3*d]) ∧
-    (∀ r ∈ [(28,12),(16,12),(2,25),(3,25),(53,2),(21,2),(61,1),(16,1),
+    (∀ r ∈ [(12,19),(11,19),(28,12),(16,12),(2,25),(3,25),(53,2),(21,2),(61,1),(16,1),
             (32,1),(45,1),(46,1),(31,1),(14,18),(12,18),
             (14,17),(15,17),(40,7),(19,7),
             (12,4),(56,4),(8,11),(39,11),(10,10),(40,10),
@@ -174,7 +198,7 @@ theorem obstruccion (rs : List (Nat × Nat))
     exact ok a d ha hd hf (Ne.symm hi.1) (Ne.symm hi.2.1)
       (Ne.symm hi.2.2.1) (Ne.symm hi.2.2.2)
   · simpa only [List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]
-      using treintaYCuatroNecesarias imposible
+      using treintaYSeisNecesarias imposible
 
 #print axioms obstruccion
 

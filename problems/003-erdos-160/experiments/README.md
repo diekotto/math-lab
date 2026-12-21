@@ -1378,3 +1378,23 @@ with TemporaryDirectory() as carpeta:
     print(w)
 PY
 ```
+
+## Desviarse una unidad
+
+La [lista R](../proofs/un-fallo.md#un-único-fallo-monocromo) se reproduce con `-DDESVIO=4` y los argumentos `13864877323147165950 1 19500 0 17 0 0 2 5`. Desde `experiments/` con Python 3.13, C++20, Node y GNU timeout.
+
+```bash
+gtimeout -k 2 120 python3 saltos.py
+node extremos.mjs
+gtimeout -k 2 330 python3 - <<'PY'
+from saltos import r, paso19, canon, capas, caminos, distancia
+for recorrido in (capas, caminos):
+    (_, radio, hist, formas), = recorrido([r])
+    assert radio == 21 and hist == [0, 2, 119, 2810, 42139, 459467]
+    assert set(map(canon, formas)) == set(map(canon, paso19()))
+for verificador in ('distancia', 'contrastar-distancia'):
+    distancia(paso19(), verificador)
+PY
+```
+
+[Controles y tiempos](../review/2026-12-21-movimientos.md#la-lista-r). El [catálogo](saltos.py) contiene hasta R un total de 84 clases.

@@ -811,3 +811,7 @@ Sigue abierto el objetivo de las 79 cifras. Próxima comprobación, [dos copias 
 Las [dos enumeraciones](review/2026-12-21-dobles.md) coinciden. El catálogo y la exclusión de los órdenes circulares mayores son premisas explícitas de [la deducción en Lean](lean/Erdos160/Dobles.lean). La validez de los 58 representantes, sus 116 lecturas distintas, sus bloqueos y el testigo de 73 se comprueban sin esas premisas. Ni el periodo mayor de 79 ni la pregunta sin repetición exigida quedan resueltos.
 
 Se comprobarán dos cuestiones separadas. Para volver al caso libre, medir una pequeña probabilidad de elegir un movimiento más caro. Para precisar el resultado sobre repeticiones, buscar el máximo de cada periodo impar de 11 a 21.
+
+## 21 de diciembre de 2026 · La primera progresión monocroma aislada del catálogo
+
+**H101, nivel 1.** Al permitir a veces una jugada una unidad más cara cuando no hay mejora, la [semilla de R](review/2026-12-21-movimientos.md#la-lista-r) alcanzó 1000 aciertos. La fila 12, 31, 50, 69 es monocroma. Una variante cambia la cifra 78 sin crear más fallos. [Comprobación de las dos](experiments/README.md#desviarse-una-unidad). Son 84 clases. Dos programas excluyen arreglos de hasta 17 cambios en ambas nuevas. [Lean](lean/Erdos160/Obstruccion.lean) comprueba el fallo de R y su aportación a las **36 filas necesarias**. No se ha encontrado una solución común. Falta precisar qué garantizan las listas de las dos últimas búsquedas para subconjuntos de progresiones y condiciones, además de terminar el control por periodos.
