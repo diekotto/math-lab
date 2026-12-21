@@ -827,3 +827,7 @@ Se comprobarán dos cuestiones separadas. Para volver al caso libre, medir una p
 ## 21 de diciembre de 2026 · Garantías de 564 y 2678
 
 **H103, nivel 1.** Tras Q, R y el hueco 4 se llegó a 562 progresiones y 2663 condiciones. Añadir las listas de H104 produjo certificados para [564 progresiones](proofs/ternas.md) y [2678 condiciones](proofs/causas.md). [Dos verificadores por certificado y Lean](review/2026-12-21-564.md#prueba-formal) prueban las dos garantías, las 56 condiciones individuales y la contribución de R. Al usar filas completas se exigirían al menos 565 filas distintas, las 36 concretas y al menos una fila de cada una de dieciocho parejas disjuntas adicionales. Los ZIP de revisión se están comprobando desde cero. El caso libre sigue abierto y no sabemos si las garantías son óptimas.
+
+## 21 de diciembre de 2026 · Reproducción de las repeticiones
+
+**H102, nivel 1.** El [ZIP limpio](review/2026-12-21-dobles.md#reproducción-del-paquete) reprodujo las 179 clases por dos vías. Se aceptó la exportación formal en los dos verificadores. El recorrido más largo duró 28 min 24 s. Se mantiene la salvedad de la cobertura externa y sigue en curso la redistribución de seis colores de H105.

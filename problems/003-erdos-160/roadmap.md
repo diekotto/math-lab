@@ -153,6 +153,7 @@ Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una famil
 - [x] 2026-12-20 · [Examinar una revista y preparar las declaraciones de trabajo](review/2026-12-20-editorial-grafos.md). Quedan por revisar la prueba, la novedad y los requisitos de autoría y de IA.
 - [x] 2026-12-21 · [Reproducir la nota de las cuatro clases de 65 desde el ZIP limpio](review/2026-12-20-solitarias.md#reproducción-del-paquete). Dos núcleos, dos enumeraciones y doble comprobación de las extensiones.
 - [x] 2026-12-21 · [Reproducir las notas de 554 y 2635 desde sus ZIP](review/2026-12-21-554.md#reproducción-de-los-paquetes). Ambos verificadores de Lean y las dos comprobaciones numéricas de cada paquete.
+- [x] 2026-12-21 · [Reproducir la nota de los nueve periodos](review/2026-12-21-dobles.md#reproducción-del-paquete). Coinciden las 179 clases desde el ZIP limpio y pasan las dos comprobaciones de Lean.
 - [ ] Revisar con una persona la nota y su interés para un registro. [Palomar](literature.md#entrega) requiere una comparación formal del enunciado, atribución, licencia, responsables humanos y repositorio público. Sin autorización de envío.
 - [ ] Para la aportación sobre reflexión, revisar la clasificación con una persona, resolver autoría, novedad y licencia, y decidir si interesa un depósito reproducible. Cualquier envío requiere autorización expresa.
 
