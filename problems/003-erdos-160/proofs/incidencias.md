@@ -72,7 +72,7 @@ La [comprobación en Python](../experiments/grados.py) da respuesta negativa par
 
 En 27 inciden 64 de las 1001 filas. Las 133 palabras parciales dan 931 palabras completas al rellenar el hueco. Hay 345 conjuntos mínimos de fallos. La transversal más pequeña tiene 26 filas. De este modo se pueden exigir las **937 filas que evitan el 27 y cualesquiera 25 de las otras 64**. Se obtiene una lista que satisface las 962 a la vez. La elección de la lista puede depender de esas 25 filas.
 
-Hay una mejora incluso respecto a la mejor selección de conjuntos disjuntos que se encontró para este punto, con 21 en la muestra ampliada. El [resultado para 554](ternas.md) permite elegir filas sin restricción de incidencia. La presente garantía de 962 sí requiere esa restricción. [Reproducción y límites](../review/2026-12-21-grados.md).
+Hay una mejora incluso respecto a la mejor selección de conjuntos disjuntos que se encontró para este punto, con 21 en la muestra ampliada. El [resultado para 564](ternas.md) permite elegir filas sin restricción de incidencia. La presente garantía de 962 sí requiere esa restricción. [Reproducción y límites](../review/2026-12-21-grados.md).
 
 ## Rigidez de la lista sin el 4
 

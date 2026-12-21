@@ -121,7 +121,9 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-21 · [Obtener el umbral exacto de seis y clasificar las 58 listas de 72](review/2026-12-21-dobles.md). El catálogo se comprueba por dos métodos. Lean prueba los ejemplos, los bloqueos y la reducción.
 - [x] 2026-12-21 · [Probar R y su variante](review/2026-12-21-movimientos.md#la-lista-r). Un único fallo monocromo y 36 filas necesarias en Lean.
 - [x] 2026-12-21 · [Comprobar el máximo para cada periodo](proofs/ciclos.md#máximo-por-tamaño-de-bloque). [Dos catálogos idénticos y 179 listas en Lean](review/2026-12-21-dobles.md#los-seis-tamaños-intermedios).
-- [ ] **Siguiente jugada** · [Actualizar las garantías de progresiones y condiciones](hypotheses.md#actualizar-los-dos-certificados). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-21 · [Probar los recorridos de 78](review/2026-12-21-desde78.md). [49 clases en diez componentes de 77](proofs/interiores77.md#décima-componente).
+- [x] 2026-12-21 · [Verificar las garantías de 564 progresiones y 2678 condiciones](review/2026-12-21-564.md#prueba-formal) con Python, JavaScript y Lean. Se comprobaron también la tabla de 56 y las condiciones de R.
+- [ ] **Siguiente jugada** · [Fijar un color de una lista de 77 y redistribuir los otros seis](hypotheses.md#dejar-fijo-un-único-color-en-77). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 - [x] 2026-12-21 · [Obligar a tres apariciones de cada color en 71](proofs/dos-marcas.md#de-73-a-71). [Dos comprobaciones y deducción en Lean](review/2026-12-20-dos-marcas.md#las-ocho-plantillas-para-71).
 - [x] 2026-12-20 · [Clasificar las 21 parejas en todos los intervalos hasta 79](proofs/complementos.md). [Dieciocho marcas](proofs/dieciocho.md) de 69 a 75 con [prueba completa en Lean](lean/Erdos160/Dieciocho.lean).
 - [x] 2026-12-20 · [Representar grafos en subconjuntos sin colores prescritos](proofs/complejidad.md). [Controles con 63 grafos](review/2026-12-20-complejidad.md#contrastes-pequeños).

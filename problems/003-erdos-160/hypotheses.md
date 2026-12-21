@@ -541,3 +541,11 @@ En la muestra de 128 bloques con comienzo en 13 se proyectan unos 4330 y 5660 se
 ## Probar directamente 78
 
 **H104.** Si hay una solución de 79, cada una de sus dos ventanas de 78 debe admitir la prolongación por un extremo. Ninguna de las cuatro variantes de la palabra publicada lo permite. Aplicar las variantes con apertura global o desvío de H97 y H101 directamente en 78. Recuperar primero la palabra publicada desde sus 77 cifras y contrastar el recuento de las 975 filas cuando los extremos no están en una misma progresión. Revisar también en 79 con cambios, desplazamientos y reconstrucción de extremos los tramos con pocos fallos. Distinguir las listas inéditas para el laboratorio de las nuevas aportaciones externas.
+
+## Dejar fijo un único color en 77
+
+**H105.** Hasta ahora se han fijado dos grupos de colores de tamaños 2 y 5 o 3 y 4. En la décima componente de 77 hay dos colores que no varían en cierta orientación común de las 24 listas. ¿Basta fijar solo uno y redistribuir los otros seis para escapar de esa componente? Para una clase $C$ de posiciones se exige que todos y solo los puntos de $C$ lleven el primer color. Reservar los otros seis para el complemento. Contrastar ambas enumeraciones sobre marcas de distinto tamaño, recuperar cada lista de control y medir antes de ampliar. Si aparecen clases adicionales, intentar alargar por los extremos y reconstruir desde sus tramos.
+
+## Combinar dos listas y liberar el resultado
+
+**H106.** H23 exigía que cada punto tomara una de dos cifras dadas o un mismo color adicional. Probar en su lugar un cruce de particiones como estado inicial del buscador tabú. En cada cruce alternar los progenitores, copiar una clase con el máximo número de puntos aún libres y quitarla de ambos. Comparar frente a reinicios independientes con el mismo límite de cambios, sin fijar después ninguna posición. Medir clases distintas de pocos fallos, recuperación de listas válidas de control y tiempo. Guardar la semilla y el estado inicial de cualquier mejora para poder reproducirla sin repetir la evolución.

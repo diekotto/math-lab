@@ -16,7 +16,7 @@ using namespace std;
 using U = uint64_t;
 #if defined(COBERTURA)
 constexpr int N = COBERTURA;
-static_assert(N==53 || N==76 || N==77 || N==79 || N==80);
+static_assert(N==53 || N==76 || N==77 || N==78 || N==79 || N==80);
 #elif defined(CONTROL_78)
 constexpr int N = 78;
 #else

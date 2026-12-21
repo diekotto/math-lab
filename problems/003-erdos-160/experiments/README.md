@@ -370,11 +370,11 @@ node experiments/ternas.mjs
 python3 experiments/revisar-ternas.py
 ```
 
-Deben dar demanda 554 514 828 y carga máxima 1 000 000. [Argumento](../proofs/ternas.md). Sin argumentos, Python reconstruye además los datos de [Lean](../lean/Erdos160/Ternas.lean) y exige igualdad textual. Usa el código $100d+a$ para la fila de comienzo $a$ y paso $d$. Al pasarle un archivo de prueba omite solo el cotejo con Lean. Se usan aserciones de Python, por lo que hay que ejecutarlo sin `-O`.
+Deben dar demanda 564 714 616 y carga máxima 1 000 000. [Argumento](../proofs/ternas.md). Sin argumentos, Python reconstruye además los datos de [Lean](../lean/Erdos160/Ternas.lean) y exige igualdad textual. Usa el código $100d+a$ para la fila de comienzo $a$ y paso $d$. Al pasarle un archivo de prueba omite solo el cotejo con Lean. Se usan aserciones de Python, por lo que hay que ejecutarlo sin `-O`.
 
 **Controles negativos.** Sobre copias separadas se duplicó el primer peso, se sustituyó el primer grupo por tres copias de la misma palabra, se introdujo una cifra 8, se truncó una palabra, se cambió un peso a −1, se hizo de tamaño dos el primer grupo y se sustituyó la tercera palabra de la línea 104 por la primera. El último cambio deja tres fallos en una misma fila del grupo. Ambos verificadores rechazaron los siete casos. Aumentar en una unidad el primer peso sí conserva la desigualdad estricta y los dos lo admitieron.
 
-**Procedencia.** Se añadió a las redistribuciones la colección de listas obtenidas por desplazamiento, ampliación y desempate por parejas. Después se incorporaron los [testigos de centros y omisiones](../journal.md#20-de-diciembre-de-2026--de-79-a-80-y-vuelta). La versión de 514 incorpora también los [recorridos por cambios y desplazamientos](#cambios-y-desplazamientos). La de 518 incluye [las dos familias de pasos 4 y 11](#dos-familias-de-pasos-4-y-11) y listas que las acompañan. La [de 551](../review/2026-12-21-551.md) llega hasta la familia N y las pruebas con una posición marcada. La [de 554](../review/2026-12-21-554.md) incluye O y P y las listas de la marca móvil. Se agruparon por conjuntos de fallos de hasta cuatro filas y se eliminaron los que contenían otro completo. Se buscaron ternas que se cortasen dos a dos sin intersección común y después recorridos impares más largos. Para estos últimos se representó cada lista por aristas entre subconjuntos disjuntos de sus fallos de tamaño uno o dos. Con precios duales $x$ y $x(S)=\sum_{r\in S}x_r$, la longitud de una arista de $A$ a $B$ con conjunto de fallos $F$ fue $\max(10^{-8},2x(F)-1-x(A)-x(B))$. Se buscaron recorridos cerrados cortos manteniendo la paridad del número de aristas. Se comprobó a continuación la multiplicidad real de cada fila en el grupo y se favorecieron uniones de precio inferior a la demanda.
+**Procedencia.** Se añadió a las redistribuciones la colección de listas obtenidas por desplazamiento, ampliación y desempate por parejas. Después se incorporaron los [testigos de centros y omisiones](../journal.md#20-de-diciembre-de-2026--de-79-a-80-y-vuelta). La versión de 514 incorpora también los [recorridos por cambios y desplazamientos](#cambios-y-desplazamientos). La de 518 incluye [las dos familias de pasos 4 y 11](#dos-familias-de-pasos-4-y-11) y listas que las acompañan. La [de 551](../review/2026-12-21-551.md) llega hasta la familia N y las pruebas con una posición marcada. La [de 554](../review/2026-12-21-554.md) incluye O y P y las listas de la marca móvil. La [de 564](../review/2026-12-21-564.md) añade los ensayos de Q, R, el hueco 4 y los recorridos desde 78. Se agruparon por conjuntos de fallos de hasta cuatro filas y se eliminaron los que contenían otro completo. Se buscaron ternas que se cortasen dos a dos sin intersección común y después recorridos impares más largos. Para estos últimos se representó cada lista por aristas entre subconjuntos disjuntos de sus fallos de tamaño uno o dos. Con precios duales $x$ y $x(S)=\sum_{r\in S}x_r$, la longitud de una arista de $A$ a $B$ con conjunto de fallos $F$ fue $\max(10^{-8},2x(F)-1-x(A)-x(B))$. Se buscaron recorridos cerrados cortos manteniendo la paridad del número de aristas. Se comprobó a continuación la multiplicidad real de cada fila en el grupo y se favorecieron uniones de precio inferior a la demanda.
 
 En la [ponderación](ponderar.py) original cada columna aportaba dos unidades de demanda por unidad de peso al contar ambas orientaciones. Un grupo de tamaño impar $m$ aporta $m+1$ y su columna se forma sobre la unión de sus fallos. Se usó programación lineal en SciPy con `highs-ds`, se multiplicaron los pesos positivos por un millón y se redondearon hacia abajo. La selección de grupos es heurística. Basta el archivo final y las cuentas enteras para auditar el teorema, independientemente de los precios y de la optimalidad del programa lineal.
 
@@ -917,7 +917,7 @@ node --single-threaded causas.mjs
 python3 revisar-causas.py
 ```
 
-[JavaScript](causas.mjs) enumera los extremos de cada fila y las 6266 condiciones. [Python](revisar-causas.py) busca parejas de igual color, junta dos a la vez y comprueba también que las tablas de Lean corresponden palabra por palabra y excepción por excepción al archivo de datos. Para comprobar solo los números de una copia se admite una ruta como primer argumento. Ambos programas deben dar 2648 líneas, peso total 263 566 666 658, máximo 100 000 002, garantía 2635 y 50 condiciones imprescindibles identificadas. Las condiciones señalan 62 filas diferentes en total. Hay 32 filas obligatorias y catorce parejas disjuntas fuera de ellas. [Prueba](../proofs/causas.md) y [controles negativos](../review/2026-12-21-554.md#intentos-de-refutación).
+[JavaScript](causas.mjs) enumera los extremos de cada fila y las 6266 condiciones. [Python](revisar-causas.py) busca parejas de igual color, junta dos a la vez y comprueba también que las tablas de Lean corresponden palabra por palabra y excepción por excepción al archivo de datos. Para comprobar solo los números de una copia se admite una ruta como primer argumento. Ambos programas deben dar 2640 líneas, peso total 267 833 333 312, máximo 100 000 002, garantía 2678 y 56 condiciones imprescindibles identificadas. Las condiciones señalan 72 filas diferentes en total. Hay 34 filas obligatorias y dieciocho parejas disjuntas fuera de ellas. Otras dos filas obligatorias provienen de [R](../proofs/un-fallo.md#un-único-fallo-monocromo). [Prueba](../proofs/causas.md) y [controles negativos](../review/2026-12-21-564.md#intentos-de-refutación).
 
 Para repetir la comprobación en el núcleo con la versión de Lean fijada por el proyecto, desde la misma carpeta ejecutar
 
@@ -1143,7 +1143,7 @@ cd ../lean
 LEAN_NUM_THREADS=1 gtimeout -k 2 1210 lake build Erdos160.Obstruccion
 ```
 
-[Resultados y tiempos](../review/2026-12-20-alternativas.md). El límite de compilación permite reconstruir la prueba de las 554 filas si procede.
+[Resultados y tiempos](../review/2026-12-20-alternativas.md). El límite de compilación permite reconstruir la prueba de las 564 filas si procede.
 
 
 ## Las ocho plantillas para 71
@@ -1398,3 +1398,45 @@ PY
 ```
 
 [Controles y tiempos](../review/2026-12-21-movimientos.md#la-lista-r). El [catálogo](saltos.py) contiene hasta R un total de 84 clases.
+
+## Buscar en 78 y reconstruir 77 y 79
+
+Desde `experiments` con C++20, Node.js y Python 3.13. La [búsqueda de H104](../review/2026-12-21-desde78.md) se reproduce con cuatro combinaciones de opciones. Para repetir solo el hallazgo bastan los dos primeros binarios de este bloque y la semilla indicada.
+
+```bash
+set -euo pipefail
+tmp=$(mktemp -d)
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -DCOBERTURA=78 -DFOCO=5 -DIMPULSO -DDESVIO=4 buscar.cpp -o "$tmp/perdida"
+c++ -std=c++20 -O3 -Wall -Wextra -Werror recortes.cpp -o "$tmp/recortes"
+"$tmp/perdida" 14544735630244750554 1 19830 0 17 0 0 2 5 | awk '{print $3}' > "$tmp/semilla"
+"$tmp/recortes" 77 7 47 0 < "$tmp/semilla" > "$tmp/ver"
+awk '{print $2}' "$tmp/ver" | LC_ALL=C sort -u | cmp - decima77.txt
+gtimeout -k 2 450 python3 otros77.py decima
+python3 otros77.py decima "$tmp"
+cat "$tmp/pares" "$tmp/bloques" > "$tmp/prueba"
+c++ -std=c++20 -O3 -Wall -Wextra -DGRADO desigualdades.cpp -o "$tmp/desigualdades"
+c++ -std=c++20 -O3 -Wall -Wextra independiente.cpp -o "$tmp/independiente"
+gtimeout -k 2 820 "$tmp/desigualdades" 79 7 < "$tmp/prueba"
+gtimeout -k 2 1580 "$tmp/independiente" "$tmp/prueba"
+```
+
+Para la muestra completa compilar también sin `-DDESVIO=4` y añadir `-DINTERVALO_GLOBAL=16` en otras dos compilaciones, una con desvío y otra sin él. Ejecutar cada binario con `104874 17650 19830 0 17 0 0 2 5`. Concatenar la tercera columna de sus salidas en `$tmp/listas` en el orden base, global, desvío, ambos. Los comandos siguientes prueban todos los recortes indicados y todas las inserciones que dejan hasta cuatro fallos. [Insertar](insertar.cpp) calcula una sola vez por hueco las filas que no lo tocan. Para cada terna restante, una cifra distinta de las otras dos salva la fila bicolor. Si las tres son iguales, el fallo es inevitable.
+
+```bash
+gtimeout -k 2 540 "$tmp/recortes" 79 7 49 1 < "$tmp/listas" > "$tmp/final79"
+gtimeout -k 2 180 "$tmp/recortes" 78 7 47 0 < "$tmp/listas" > "$tmp/final78"
+gtimeout -k 2 180 "$tmp/recortes" 77 7 47 0 < "$tmp/listas" > "$tmp/final77"
+c++ -std=c++20 -O3 -Wall -Wextra -Werror insertar.cpp -o "$tmp/insertar"
+gtimeout -k 2 65 "$tmp/insertar" < "$tmp/listas" > "$tmp/inserciones"
+python3 - "$tmp" <<'PY'
+from pathlib import Path
+import sys
+from saltos import canon, errores
+base = Path(sys.argv[1])
+v = sorted(set(map(canon, (base/'inserciones').read_text().split())))
+assert len(v) == 13330 and all(len(errores(w)) <= 4 for w in v)
+(base/'entrada').write_text(''.join(w+'\n' for w in v))
+PY
+c++ -std=c++20 -O3 -Wall -Wextra -Werror desplazar.cpp -o "$tmp/desplazar"
+gtimeout -k 2 225 "$tmp/desplazar" uno 4 4 < "$tmp/entrada" > "$tmp/alcanzadas"
+```

@@ -86,3 +86,41 @@ Se obtuvieron las seis palabras siguientes al crecer desde tramos de 49. Cada un
 Con cualquiera de los dos repartos de nombres, los índices en esta tabla se agrupan en $\{1,2\}$, $\{3,4,5\}$ y $\{6\}$. Para 2 y 5 hay 93 plantillas de las cuales 66 dan una palabra, 21 dan dos y seis dan tres. Para 3 y 4 hay 165 con recuentos 125, 35 y cinco. La [doble enumeración](../review/2026-12-20-interiores77.md#seis-clases-más) da exactamente esos resultados sin añadir palabras. Se puede pasar de una palabra a otra dentro de su componente. Una cadena de tales repartos no permite salir del catálogo.
 
 A las restricciones sobre 79 se añaden 96 patrones de dos clases y 197 de bloques de 21. Al contemplar todos los desplazamientos resultan 288 y 11 623 plantillas, respectivamente. Ambos métodos las rechazan. En total las **25 clases en nueve componentes** excluyen 364 patrones de dos colores y 545 patrones de 21 posiciones de cualquier solución de 79. Sigue abierta la existencia de otras componentes de 77.
+
+## Décima componente
+
+Hay [24 clases más](../experiments/decima77.txt). Junto con las anteriores dan **49 clases en diez componentes** bajo los dos tipos de redistribución, con las mismas componentes tanto si se permiten los dos tamaños de reparto como si solo se permite uno de ellos. El resultado se refiere a las clases halladas.
+
+### Las siete cifras que varían
+
+Orientando y renombrando las palabras adecuadamente, las 24 coinciden en 70 puntos. Un punto en la siguiente línea significa cifra libre.
+
+```text
+.1.2432.0012134005466532215126425134300456506623631421240342151602.5.6.05035.
+```
+
+| Posición | 1 | 3 | 8 | 67 | 69 | 71 | 77 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Variable | $a$ | $b$ | $c$ | $d$ | $e$ | $f$ | $g$ |
+| Valores | 3, 4 | 1, 4 | 3, 5, 6 | 3, 4 | 4, 6 | 3, 6 | 1, 6 |
+
+Las filas que ya tienen al menos tres posiciones fijas dan exactamente los dominios de la tabla. Para comprobarlo, recorrer los 950 pares $(i,h)$ de comienzo y paso, tachando en cada fila con un hueco los colores que dejan menos de tres distintos. Las filas completas son válidas. De las que aún tienen dos o más huecos, las únicas restricciones adicionales son las siguientes. En la tabla $ab=44$ significa $a=4$ y $b=4$ a la vez.
+
+| Comienzo y paso | Combinación prohibida |
+|---|---|
+| $(68,1)$ y $(69,1)$ | $ef=66$ |
+| $(1,2)$ | $ab=44$ |
+| $(63,4)$ | $df=33$ |
+| $(3,5)$ | $bc=15$ |
+| $(1,7)$ | $ac=45$ |
+| $(8,21)$ | $cf=33$ |
+| $(1,22)$ | $ad=33$ |
+| $(3,22)$ | $be=44$ |
+
+Las posibilidades para $abc$ son $313,316,345,346,413,416$. Al escoger $def$ quedan respectivamente $1,3,1,1,2,4$ opciones. La cifra $g$ se escoge libremente. En total salen $2(1+3+1+1+2+4)=24$ palabras. Se han contrastado las 192 combinaciones con el test de las progresiones. Al identificar reflejos y permutaciones de nombres se recuperan las 24 clases sin repetición.
+
+### El cierre de las 24
+
+Los colores 0 y 2 no cambian en esta escritura. Las posiciones de ambos permiten pasar entre cualesquiera dos de las palabras redistribuyendo los otros cinco. Para el reparto en 3 y 4 la conexidad se comprueba por las marcas comunes. [Dos enumeradores](../review/2026-12-20-interiores77.md#décima-componente) dan 162 marcas de tamaño dos y 333 de tamaño tres. Todas las palabras de cada marca pertenecen a la componente. Por inducción sobre el número de pasos no se sale de ella. Ninguna permite añadir una cifra por un extremo.
+
+Para 79 se excluyeron 576 colocaciones de 192 patrones de dos colores y 6431 colocaciones de 109 patrones de longitud 21. Esos patrones son distintos de los anteriores. En total quedan 556 patrones de dos colores y 654 de 21 posiciones que una solución tendría que evitar.

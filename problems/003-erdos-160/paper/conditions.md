@@ -1,6 +1,6 @@
-# Seven colours under 2635 elementary constraints
+# Seven colours under 2678 elementary constraints
 
-Working draft for human review, 21 December 2026. The [note](conditions.tex) separates each of the 1001 progressions on the 79-point interval into four triple and three pair constraints. Each selection of up to 2635 of the 6266 distinct constraints has a seven-colouring. The colouring may depend on the selection. The result leaves the simultaneous problem open.
+Working draft for human review, 21 December 2026. The [note](conditions.tex) separates each of the 1001 progressions on the 79-point interval into four triple and three pair constraints. Each selection of up to 2678 of the 6266 distinct constraints has a seven-colouring. The colouring may depend on the selection. The result leaves the simultaneous problem open.
 
 ## Check the data
 
@@ -15,13 +15,13 @@ Each line of the [certificate](../experiments/causas.txt) contains a positive we
 
 | Quantity | Expected value |
 |---|---:|
-| Lines before reversal | 2648 |
-| Total weight after reversal | 263566666658 |
+| Lines before reversal | 2640 |
+| Total weight after reversal | 267833333312 |
 | Largest constraint load | 100000002 |
-| Guaranteed selection size | 2635 |
-| Distinct constraints witnessed as single violations | 50 |
+| Guaranteed selection size | 2678 |
+| Distinct constraints witnessed as single violations | 56 |
 
-Of the 50 constraints, 42 concern triples and eight concern pairs. Thirty-four belong to a single progression each, giving 32 distinct required progressions. The remaining 16 each occur in two progressions. Two of these alternatives already include a required progression. The other fourteen pairs are disjoint from one another and from the required rows.
+Of the 56 constraints, 48 concern triples and eight concern pairs. Thirty-six belong to a single progression each, giving 34 distinct required progressions. The remaining 20 each occur in two progressions. Two of these alternatives already include a required progression. The other eighteen pairs are disjoint from one another and from the required rows. The proof of `dosFilas19` adds two mandatory rows of step 19. Each of the two words fails precisely the seven conditions in one of these rows, with all fourteen conditions outside the table.
 
 ## Check the proof
 
@@ -33,7 +33,7 @@ This [script](verify-conditions.sh) repeats the data checks, builds the required
 
 The [bit masks](../lean/Erdos160/Mascaras.lean) check all progressions of one step together. The theorem `Erdos160.Mascaras.todas` proves that a fully marked step satisfies the row test. For a step with any unmarked position, the proof checks the rows individually. The input words, weights and exceptions are unchanged.
 
-The main namespace is `Erdos160.Causas`. In [Causas](../lean/Erdos160/Causas.lean), `equivalencia` relates the constraints to the original progression condition. In [Universo](../lean/Erdos160/Universo.lean), `recuento`, `sinRepetir` and `exacto` check the count, uniqueness and membership. In [Condiciones](../lean/Erdos160/Condiciones.lean), `seleccion`, `obstruccion` and `distintas` give the bound and the necessary constraints. The last three checks in Universo, `verificadas`, `separadas` and `alternativas`, certify the witnesses and the restrictions on families of whole rows. These conclusions require no assumption that a search was exhaustive.
+The main namespace is `Erdos160.Causas`. In [Causas](../lean/Erdos160/Causas.lean), `equivalencia` relates the constraints to the original progression condition. In [Universo](../lean/Erdos160/Universo.lean), `recuento`, `sinRepetir` and `exacto` check the count, uniqueness and membership. In [Condiciones](../lean/Erdos160/Condiciones.lean), `seleccion`, `obstruccion` and `distintas` give the bound and the necessary constraints. The results `verificadas`, `separadas`, `alternativas`, `testigo19` and `dosFilas19` in Universo certify the witnesses and the restrictions on families of whole rows. These conclusions require no assumption that a search was exhaustive.
 
 To typeset the note, run `mkdir -p paper/output/pdf` and `tectonic --outdir paper/output/pdf paper/conditions.tex`.
 

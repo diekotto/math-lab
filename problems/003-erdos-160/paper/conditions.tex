@@ -7,7 +7,7 @@
 \definecolor{accent}{HTML}{076862}
 \definecolor{grey}{HTML}{485764}
 \hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
-  pdftitle={Seven colours under 2635 elementary constraints}}
+  pdftitle={Seven colours under 2678 elementary constraints}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
 \pagestyle{empty}
@@ -18,7 +18,7 @@
 \newcommand{\pair}[4]{\ensuremath{(#1,#2)\mid(#3,#4)}}
 \begin{document}
 \running{RESEARCH NOTE}{1}
-{\font\bigtitulo=ec-lmbx10 at 19pt\bigtitulo\color{ink}Seven colours under 2635 elementary constraints\par}
+{\font\bigtitulo=ec-lmbx10 at 19pt\bigtitulo\color{ink}Seven colours under 2678 elementary constraints\par}
 {\small\color{grey}21 December 2026 \enspace / \enspace Working draft for human review \enspace / \enspace MSC 05D10, 05C55\par}
 
 For each of the 1001 four-term arithmetic progressions in $[79]=\{1,\ldots,79\}$, we require at least three distinct colours, following the finite version of a question of Erd\H os and Freud~[1]. We split these requirements into elementary constraints, so a selection may include only part of the requirement on a progression. The existence of a single seven-colouring satisfying all progressions remains open here.
@@ -35,29 +35,30 @@ A row is the progression $a,b,c,d$ with positive common difference. Its four tri
 Adding the counts proves the claim. \hfill$\square$
 
 \parttitle{A certificate with integer weights}
-\textbf{Theorem 1.} For each selection of at most 2635 elementary constraints, some word in $\{0,\ldots,6\}^{79}$ satisfies every selected constraint.
+\textbf{Theorem 1.} For each selection of at most 2678 elementary constraints, some word in $\{0,\ldots,6\}^{79}$ satisfies every selected constraint.
 
-\textbf{Proof.} The accompanying \texttt{experiments/causas.txt} lists 2648 words with positive integer weights. Include each word's reversal at the same weight. For a constraint $e$, let $L(e)$ be the sum of the weights of the words violating $e$. A shared triple is counted once per word. Scanning the words, as detailed on page 2, gives
+\textbf{Proof.} The accompanying \texttt{experiments/causas.txt} lists 2640 words with positive integer weights. Include each word's reversal at the same weight. For a constraint $e$, let $L(e)$ be the sum of the weights of the words violating $e$. A shared triple is counted once per word. Scanning the words, as detailed on page 2, gives
 \[
-  \sum_w p_w=263\,566\,666\,658,\qquad \max_e L(e)=100\,000\,002.
+  \sum_w p_w=267\,833\,333\,312,\qquad \max_e L(e)=100\,000\,002.
 \]
-If a selection $S$ ruled out every listed word in both orientations, each word would be counted at least once. For $|S|\le2635$ we would have
+If a selection $S$ ruled out every listed word in both orientations, each word would be counted at least once. For $|S|\le2678$ we would have
 \[
-  263\,566\,666\,658 \ \le\ \sum_{e\in S}L(e)
-    \ \le\ 2635\cdot100\,000\,002=263\,500\,005\,270,
+  267\,833\,333\,312 \ \le\ \sum_{e\in S}L(e)
+    \ \le\ 2678\cdot100\,000\,002=267\,800\,005\,356,
 \]
 a contradiction. The word may depend on $S$. \hfill$\square$
 
-The argument adapts a weighted count for whole rows on 78 positions by codex-1 and Deliev~[2]. Since $7\cdot376=2632$, the theorem by itself covers any 376 whole rows of $[79]$. Keeping complete rows together can yield stronger bounds for that question.
+The argument adapts a weighted count for whole rows on 78 positions by codex-1 and Deliev~[2]. Since $7\cdot382=2674$, the theorem by itself covers any 382 whole rows of $[79]$. Keeping complete rows together can yield stronger bounds for that question.
 
 \newpage
+\setlength{\parskip}{3pt}
 \running{NECESSARY CONSTRAINTS}{2}
 {\font\bigtitulo=ec-lmbx10 at 18pt\bigtitulo\color{ink}What must a seven-colour obstruction contain?\par}
 
-\textbf{Theorem 2.} Any family of elementary constraints admitting no seven-colouring must include all 50 constraints in the first two columns below. The bar in $\pair{a}{b}{c}{d}$ separates the two pairs. The last two columns give the start of the row and its step for the first constraint. Two starts mean that either row suffices to impose this constraint. The second constraint is obtained by reflection $i\mapsto80-i$.
+\textbf{Theorem 2.} Every obstruction must include all 56 constraints below. The bar separates pairs. The last columns give the possible starts and the common step of the rows imposing the first constraint. The second is its reflection under $i\mapsto80-i$.
 
 \begin{center}
-\fontsize{9.2}{10.1}\selectfont
+\fontsize{9.0}{9.7}\selectfont
 \begin{tabular}{@{}llrr@{}}
 \toprule
 Constraint & Reflection & Start(s) & Step\\
@@ -72,11 +73,14 @@ $(12,30,66)$ & $(14,50,68)$ & 12 & 18\\
 $(14,29,59)$ & $(21,51,66)$ & 14 & 15\\
 $(15,32,49)$ & $(31,48,65)$ & 15 & 17\\
 $(16,17,19)$ & $(61,63,64)$ & 16 & 1\\
+$(16,23,30)$ & $(50,57,64)$ & 9 or 16 & 7\\
+$(16,40,52)$ & $(28,40,64)$ & 16 & 12\\
 $(19,26,40)$ & $(40,54,61)$ & 19 & 7\\
 $(20,37,54)$ & $(26,43,60)$ & 3 or 20 & 17\\
 $(21,23,25)$ & $(55,57,59)$ & 19 or 21 & 2\\
 $(21,23,27)$ & $(53,57,59)$ & 21 & 2\\
 $(21,38,55)$ & $(25,42,59)$ & 4 or 21 & 17\\
+$(25,34,43)$ & $(37,46,55)$ & 16 or 25 & 9\\
 $(26,39,52)$ & $(28,41,54)$ & 13 or 26 & 13\\
 $(30,39,48)$ & $(32,41,50)$ & 21 or 30 & 9\\
 $(31,39,47)$ & $(33,41,49)$ & 23 or 31 & 8\\
@@ -92,12 +96,16 @@ $(34,39,44)$ & $(36,41,46)$ & 29 or 34 & 5\\
 \end{tabular}
 \end{center}
 
-\textbf{Proof.} Each displayed constraint is the sole violation of a listed word or its reversal. That word satisfies any family omitting the constraint. The check below finds all 50 witnesses. \hfill$\square$
+\textbf{Proof.} Each displayed constraint is the sole violation of a listed word or its reversal. That word satisfies any family omitting the constraint. The check below finds all 56 witnesses. \hfill$\square$
 
-\textbf{Consequence for whole rows.} Thirty-two rows are individually required, and at least one row is required from each of fourteen disjoint pairs outside those thirty-two. Indeed, expand a family of rows into its elementary constraints and apply Theorem 2. For example, $(33,38,43)$ forces a row of step 5 starting at 28 or 33. Two distinct constraints can require the same row, as for $(32,34,35)$ and $\pair{32}{35}{33}{34}$. The two choices for $(21,23,25)$ and its reflection already meet the required rows. A reflected row with start $a$ and step $h$ has start $80-a-3h$.
+\textbf{Consequence for whole rows.} Expanding whole rows into constraints forces 34 individual rows and at least one row from each of eighteen disjoint pairs outside them. For example, $(33,38,43)$ forces a row of step 5 starting at 28 or 33. Two distinct constraints can require the same row, as for $(32,34,35)$ and $\pair{32}{35}{33}{34}$. The two choices for $(21,23,25)$ and its reflection already meet the required rows.
+
+\textbf{Two additional rows.} This word and its reversal each violate just the seven constraints of one row, starting at 12 and 11 respectively with step 19.
+\par{\fontsize{9.5}{10.6}\selectfont\ttfamily 0121344564030626322051503564423241645253130115600313446046265422015431362516503\par}
+Each obstruction must meet both seven-element sets. They are disjoint from each other and from the 56 constraints in the table. Both rows are outside the eighteen pairs.
 
 \parttitle{How to check the certificate}
-Read each weight and its word as written, preserving initial zeroes. For each orientation, collect the violated constraints over all rows by testing the four triples and three pairings. Add the weight once to each distinct violation and record every singleton set of violations. Two independent programs and the Lean proof are included. The proof uses integer arithmetic throughout. No optimality claim is made for the weights.
+Read each word with its leading zeroes. In each orientation, test the four triples and three pairings of every row. Add the weight once per distinct violation and record singleton sets of violations. The two programs and the Lean proof use integers. The weights need not be optimal.
 
 \begingroup\small\setlength{\parskip}{3pt}
 [1] P. Erd\H os, \href{https://www.renyi.hu/~p_erdos/1989-35.pdf\#page=12}{Some Problems and Results on Combinatorial Number Theory}, 1989, p.~143.\par

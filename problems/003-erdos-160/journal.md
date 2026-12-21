@@ -819,3 +819,11 @@ Se comprobarán dos cuestiones separadas. Para volver al caso libre, medir una p
 ## 21 de diciembre de 2026 · Los nueve periodos posibles a partir de seis
 
 **H102, nivel 1.** Para dos copias contiguas de un bloque de 7, 9, 11, 13, 15, 17, 19, 21 o 23 cifras, los [máximos](proofs/ciclos.md#máximo-por-tamaño-de-bloque) son 72, 72, 69, 66, 66, 64, 66, 68 y 72. [Dos recorridos](review/2026-12-21-dobles.md#los-seis-tamaños-intermedios) reproducen las 179 clases. [Lean](lean/Erdos160/Dobles.lean) comprueba las listas y excluye sus 2506 extensiones por un extremo. Para cada cota superior usa como hipótesis explícita la cobertura del catálogo correspondiente. La [nota](paper/periods.md) queda en fase de reproducción limpia. Sigue pendiente el caso general sin repeticiones. La siguiente prueba trata la aportación de las nuevas listas a la cota para subconjuntos.
+
+## 21 de diciembre de 2026 · La décima componente de 77
+
+**H104, nivel 1.** En los [70 600 intentos en 78](review/2026-12-21-desde78.md) no apareció una lista válida de 78. Una semilla de un fallo dio [24 clases nuevas en 77](proofs/interiores77.md#décima-componente). Solo varían siete cifras. Las [dos enumeraciones](review/2026-12-20-interiores77.md#décima-componente) coinciden en los dos repartos de colores y excluyen las 7007 plantillas indicadas en 79. Tenemos 49 clases en diez componentes. Se conocen más restricciones para cualquier solución de 79, sin excluir todo el dominio. La prueba siguiente consiste en conservar un único color.
+
+## 21 de diciembre de 2026 · Garantías de 564 y 2678
+
+**H103, nivel 1.** Tras Q, R y el hueco 4 se llegó a 562 progresiones y 2663 condiciones. Añadir las listas de H104 produjo certificados para [564 progresiones](proofs/ternas.md) y [2678 condiciones](proofs/causas.md). [Dos verificadores por certificado y Lean](review/2026-12-21-564.md#prueba-formal) prueban las dos garantías, las 56 condiciones individuales y la contribución de R. Al usar filas completas se exigirían al menos 565 filas distintas, las 36 concretas y al menos una fila de cada una de dieciocho parejas disjuntas adicionales. Los ZIP de revisión se están comprobando desde cero. El caso libre sigue abierto y no sabemos si las garantías son óptimas.

@@ -1,4 +1,4 @@
-"""Ampliar y contrastar las componentes sexta a novena de longitud 77."""
+"""Ampliar y contrastar las componentes sexta a décima de longitud 77."""
 
 from collections import Counter
 from itertools import combinations
@@ -51,7 +51,12 @@ if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Ejecutar con aserciones habilitadas.')
     args = sys.argv[1:]
-    if args[:1] == ['nuevas']:
+    if args[:1] == ['decima']:
+        args = args[1:]
+        grupo = (base/'decima77.txt').read_text().split()
+        esperado, cantidades = [list(range(1, 25))], (576, 6431)
+        assert len(set(map(canon, anteriores+listas+nuevas+grupo))) == 49
+    elif args[:1] == ['nuevas']:
         args = args[1:]
         grupo, esperado, cantidades = nuevas, [[1, 2], [3, 4, 5], [6]], (288, 11623)
     else:

@@ -91,20 +91,20 @@ theorem exacto (r : Regla) : r ∈ universo ↔ Pertenece r := by
 open Pesos
 
 theorem verificadas :
-    (obligatorias.filter fun r => r.2.1 == r.2.2.1).length = 42 ∧
+    (obligatorias.filter fun r => r.2.1 == r.2.2.1).length = 48 ∧
     ∀ e ∈ ejemplos, e.1 ∈ universo ∧ ¬ Cumple (valor ⟨0,e.2,[],[]⟩) e.1 := by
   decide +kernel
 
 /-- La terna (a,a+d,a+2d) obliga a usar una de las filas (a-d,d) y (a,d). -/
 def compartidas : List Fila :=
-  [(30,9),(32,9),(33,5),(34,5),(36,5),(37,5),(31,8),(33,8),(26,13),(28,13),(20,17),(21,17),(25,17),(26,17)]
+  [(16,7),(50,7),(25,9),(37,9),(30,9),(32,9),(33,5),(34,5),(36,5),(37,5),(31,8),(33,8),(26,13),(28,13),(20,17),(21,17),(25,17),(26,17)]
 
 def opciones (r : Fila) : List Fila := [(r.1-r.2,r.2),r]
 
 def individuales : List Fila :=
   [(2,25),(3,25),(53,2),(21,2),(61,1),(16,1),(32,1),(45,1),(46,1),(31,1),
    (14,18),(12,18),(14,17),(15,17),(40,7),(19,7),(12,4),(56,4),(8,11),(39,11),
-   (10,10),(40,10),(14,15),(21,15),(17,7),(42,7),(3,13),(38,13),(5,6),(57,6),(14,20),(6,20)]
+   (10,10),(40,10),(14,15),(21,15),(17,7),(42,7),(3,13),(38,13),(5,6),(57,6),(14,20),(6,20),(28,12),(16,12)]
 
 def familias := individuales.map (fun r => [r]) ++ compartidas.map opciones
 
@@ -113,7 +113,7 @@ private def muestra (rs : List Fila) : Muestra :=
   ⟨1, (e.map Prod.snd).getD 0, rs.map numero⟩
 
 theorem separadas :
-    individuales.length = 32 ∧ compartidas.length = 14 ∧ familias.flatten.Nodup ∧
+    individuales.length = 34 ∧ compartidas.length = 18 ∧ familias.flatten.Nodup ∧
     ∀ r ∈ familias.flatten, 1 ≤ r.1 ∧ 1 ≤ r.2 ∧ r.1+3*r.2 ≤ 79 := by decide +kernel
 
 private theorem cubiertas : ∀ rs ∈ familias, Grupos.Comprobada (muestra rs) := by
@@ -152,6 +152,40 @@ theorem alternativas {P : Nat → Nat → Prop} (h : ¬ Admite P) :
   · intro r hr
     simpa [opciones] using corte h (opciones r) (List.mem_append_right _ (List.mem_map.mpr ⟨r,hr,rfl⟩))
 
+/-- Una fila monocroma invalida sus siete condiciones simultáneamente. -/
+def tinta19 : Nat → Nat :=
+  valor ⟨0, 121344564030626322051503564423241645253130115600313446046265422015431362516503, [], []⟩
+
+set_option maxRecDepth 24000 in
+set_option synthInstance.maxSize 512 in
+set_option maxHeartbeats 6000000 in
+theorem testigo19 :
+    (∀ i ∈ List.range 79, tinta19 (i+1) < 7) ∧
+    (∀ r ∈ universo, (Cumple tinta19 r ∨ r ∈ fila 12 19) ∧
+      (Cumple (fun i => tinta19 (80-i)) r ∨ r ∈ fila 11 19)) ∧
+    (obligatorias ++ fila 12 19 ++ fila 11 19).Nodup ∧
+    ((12,19) :: (11,19) :: familias.flatten).Nodup := by decide +kernel
+
+theorem dosFilas19 {rs : List Regla} (hr : ∀ r ∈ rs, Pertenece r) (no : ¬ Posible rs) :
+    (∃ r ∈ rs, r ∈ fila 12 19) ∧ (∃ r ∈ rs, r ∈ fila 11 19) := by
+  have hc : ∀ i, 1 ≤ i → i ≤ 79 → tinta19 i < 7 := by
+    intro i hi hj
+    have hu := testigo19.1 (i-1) (List.mem_range.mpr (by omega))
+    rwa [Nat.sub_add_cancel hi] at hu
+  constructor
+  · apply Classical.byContradiction
+    intro hn
+    refine no ⟨tinta19, hc, ?_⟩
+    intro r h
+    exact (testigo19.2.1 r ((exacto r).mpr (hr r h))).1.resolve_right fun he => hn ⟨r,h,he⟩
+  · apply Classical.byContradiction
+    intro hn
+    refine no ⟨fun i => tinta19 (80-i), fun i hi hj => hc _ (by omega) (by omega), ?_⟩
+    intro r h
+    exact (testigo19.2.1 r ((exacto r).mpr (hr r h))).2.resolve_right fun he => hn ⟨r,h,he⟩
+
+#print axioms testigo19
+#print axioms dosFilas19
 #print axioms verificadas
 #print axioms separadas
 #print axioms corte
