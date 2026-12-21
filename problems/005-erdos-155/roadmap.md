@@ -16,7 +16,7 @@
 - [x] 21 de diciembre de 2026 · [H4 y la cota de los dos huecos](proofs/arcos.md).
 - [x] 21 de diciembre de 2026 · [Revisar los siete órdenes y corregir el intervalo del lema](review/2026-12-21-arcos.md).
 - [x] 21 de diciembre de 2026 · [H5 para todos los cortes que dejan al menos dos marcas por lado](proofs/cortes.md).
-- [ ] Revisión de la cuenta de ternas y de los cortes de Singer.
+- [x] 21 de diciembre de 2026 · [Revisión de la cuenta de ternas y de los cortes de Singer](review/2026-12-21-cortes.md).
 - [ ] **Siguiente jugada** · Intentar bloquear los dos cortes de una marca a la vez en una sucesión de reglas densas.
 - [ ] Medir si los cortes y las restricciones del centro permiten avanzar más allá del control.
 - [ ] Estudiar [H3](hypotheses.md#h3--rigidez-en-reglas-densas) para desplazamientos libres y comprobar qué aporta la optimalidad exacta.

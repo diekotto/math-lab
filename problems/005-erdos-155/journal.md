@@ -69,3 +69,5 @@ La [revisión de c0cddf0](review/2026-12-21-arcos.md) encontró que el enunciado
 Una pareja de intervalos restringe los sumandos a un lado del corte. La involución excluye el caso de conjugados de orden tres. Se obtienen reglas con extremos 1 y 2 de longitud asintótica $m^2$ en las que ningún corte con al menos dos marcas por lado permite acortar en tres tras una baja. La cuenta cubre todos esos cortes simultáneamente. Aún podría funcionar uno de los de una sola marca.
 
 Python 3.15.3, [cortes.py](experiments/cortes.py) y [singer.py](experiments/singer.py). Contrastados 19346 cortes con sumas directas. Hay una salida de 51 en ocho marcas y ninguna de 29474 en el ejemplo de 121. Las cuatro inserciones periódicas del ejemplo continúan siendo posibles. Quedan la revisión adversarial y los dos cortes de los extremos en la sucesión infinita. No se ha comprobado optimalidad exacta.
+
+La [revisión de 03214db](review/2026-12-21-cortes.md) pidió justificar la estimación de caracteres en característica dos con una fuente que no fije característica impar. Se verificó el teorema 2.1(ii) de Wan y se corrigió la prueba. Se confirmaron por sumas los dos recuentos de cortes.

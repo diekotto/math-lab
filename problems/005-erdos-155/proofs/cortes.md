@@ -40,7 +40,7 @@ en las unidades módulo el producto de los dos polinomios mínimos, y cero en lo
 $$
 1+\sum_{t\in K}\psi(Z+t).
 $$
-El 1 procede del parámetro infinito. El [teorema 3.1 de Garefalakis y Kapetanakis](../literature.md#inserciones-y-cortes), con grado del módulo 6 y primer coeficiente, acota el módulo por $4\sqrt q$. El desarrollo de Fourier en los dos intervalos cuesta $O(\log^2 v)$ en suma de valores absolutos de coeficientes normalizados, como en [rigidez](rigidez.md). Esto prueba la segunda estimación.
+El 1 procede del parámetro infinito. El [teorema 2.1(ii) de Wan](../literature.md#inserciones-y-cortes), con grado del módulo 6 y suma de grado uno, acota el módulo por $4\sqrt q$. El desarrollo de Fourier en los dos intervalos cuesta $O(\log^2 v)$ en suma de valores absolutos de coeficientes normalizados, como en [rigidez](rigidez.md). Esto prueba la segunda estimación.
 
 ## 2. Un bloque impide mover el otro
 
