@@ -1669,3 +1669,7 @@ gtimeout -k 2 170 "$bin/con-ron" --verified --jobs=1 "$archivo"
 ~~~
 
 Para obtener las listas de ocho se compila [desigualdades](desigualdades.cpp) con `-std=c++20 -O3 -DCENTRAR -DTEST -DEQUILIBRAR` y se le pasa `79 8` junto a una plantilla por línea con las marcas de la primera línea de cada archivo [de 17](patron17.txt) y [de 26](patron26.txt) en el orden de `ubicaciones`. Los sitios libres se escriben como puntos. Las pruebas no dependen de recuperar la misma lista.
+
+## Patrones de cinco colores en 79
+
+[Traslados](traslados28.py) verifica las 5533 listas de la palabra de 28 y la cobertura de 1 760 092 pares de progresiones. [Cinco en 79](cinco79.py) comprueba los otros 81 testigos y reconstruye los vetos de los máximos 32, 30 y 28. [Comandos, formatos y alcance](../review/2026-12-21-traslados.md). El [último ensayo de búsqueda en 79](../review/2026-12-21-extremos.md) se reproduce por separado desde sus 5231 entradas.

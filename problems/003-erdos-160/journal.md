@@ -905,3 +905,7 @@ Para siete, el [doble recuento](review/2026-12-21-escalas.md#siete-colores) da m
 ## 21 de diciembre de 2026 · Elegir las puntas en cada movimiento
 
 **H131, tanteo y control local de las entradas.** [Comparación en 53 y 79](review/2026-12-21-extremos.md). Ninguna solución de 79 en 31 515 intentos. Tras quitar repeticiones quedaron [5231 entradas](experiments/extremos79.txt.gz) con uno a cuatro fallos. De sus 1 996 257 visitas mediante cambios y desplazamientos solo salieron dos clases de un fallo, ambas conocidas. Se conserva el buscador anterior. Recalcular siempre las puntas multiplicó por 4,4 el tiempo en 79. Este tanteo no es una exclusión del caso libre.
+
+## 21 de diciembre de 2026 · Escoger la ubicación o el patrón
+
+**H134, H135, H138 y H139, nivel 1.** Con ocho colores globales y cinco en la progresión, [los máximos son 32, 30 y 28](proofs/traslados.md), según qué se fije antes. Con nueve y paso dos se llega a 35. El patrón de 28 permite trasladar incluso una progresión de sus índices a otra del mismo tamaño en 79. [Reproducción](review/2026-12-21-traslados.md) de 5533 traslados, 81 testigos adicionales y 2881 vetos. Se comprobó la cobertura de los 1 760 092 pares. Los casos con hasta cuatro colores se apoyan en H124. Los cálculos de esta entrada son externos a Lean y falta revisar la novedad. La siguiente cuestión del hilo de siete colores es el extremo de H136 para paso cuatro.

@@ -663,3 +663,19 @@ En la muestra de 128 bloques con comienzo en 13 se proyectan unos 4330 y 5660 se
 ## Longitud del patrón común con cinco colores
 
 **H135.** Para cada longitud $m$ entre 1 y 79 se pide una palabra fija de a lo sumo cinco colores que, en cualquier progresión de $m$ posiciones dentro de 79, admita una extensión válida con ocho colores. ¿Es 28 la mayor longitud? Un ejemplo preliminar es `0112032344013412401123203440`. Para 29 y 30, descartar primero las palabras que fallan en alguna ubicación consecutiva. Comprobar todas las restantes en paso dos. Tratar cada tamaño mayor por separado, pues el acortamiento de una palabra por un extremo puede perder ubicaciones. Comparar con el máximo cuando se permite cambiar la palabra en función de la ubicación.
+
+## Extremo exacto para las marcas a distancia cuatro
+
+**H136.** Para el hueco que dejó H129, ¿se puede enumerar el mínimo geométrico de 65 posiciones con 17 marcas de paso cuatro, y luego prolongar por los dos extremos? Medir primero muestras de coste y de tamaño de salida. Si el tramo de 65 no cabe en una ejecución local, probar a simplificar la propagación usando que las marcas son fijas y que quedan menos de 64 posiciones variables. Comparar por nodo y por lista con los dos programas de H129. Una alternativa es una búsqueda directa en el tamaño frontera si se consigue reducir suficientemente el coste. No tomar una estimación por un certificado.
+
+## Separar las restricciones de los lugares fijos
+
+**H137.** Para cualesquiera marcas iniciales ya fijadas y hasta 64 posiciones variables, ¿cuánto se ahorra al eliminar las posiciones fijas antes de la búsqueda? Cada pareja de cifras iguales obliga a los otros dos lugares de la fila a evitar ese color y a distinguirse entre sí. Registrar de antemano los efectos que se activarán al elegir un color en un lugar, y el resto al asignarlo en dos. Comprobar la coincidencia de las clases y medir el tiempo frente a los recorridos de referencia en las mismas plantillas. El objetivo es acelerar las exclusiones certificables de la partida.
+
+## Todos los subtramos de la misma palabra
+
+**H138.** Una palabra útil en todas las ubicaciones de su tamaño puede fallar en un extremo al cortarla. ¿Se puede elegir una única palabra de 28 que también funcione en todas las ubicaciones de cada subtramo consecutivo? Para un paso dado, desplazar las 28 marcas por la recta y tomar su intersección con el intervalo. Un testigo para la intersección respalda todos sus subtramos. Si la intersección utiliza como máximo cuatro colores, aplicar el criterio de H124 previa permutación de nombres o comprobar los testigos directamente.
+
+## Trasladar cualquier progresión de la palabra
+
+**H139.** En H138, ¿se pueden leer las marcas de la palabra de 28 con un paso cualquiera y trasladarlas a una progresión de la misma longitud pero de otro paso en 79? Si se cumple para todos los pasos positivos, por inversión se obtiene también para la lectura en sentido contrario. La misma obstrucción de H135 impediría hacerlo con una palabra más larga. Contrastar todas las combinaciones de ambas progresiones, eliminando subtramos solo después de comprobar su cobertura.
