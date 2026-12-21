@@ -754,7 +754,14 @@ struct Busqueda {
     }
 };
 
+#ifdef MEZCLAR
+#include "mezclar.h"
+#endif
+
 int main(int argc, char **argv) {
+#ifdef MEZCLAR
+    return mezclar(argc,argv);
+#endif
 #if defined(ASPIRACION) && (!defined(IMPULSO) || defined(PAREJAS))
 #error "ASPIRACION requiere IMPULSO y desempata por fallos sin recargos"
 #endif

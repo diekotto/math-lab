@@ -1466,3 +1466,43 @@ for p in a b; do
   python3 uno77.py "$tmp/${p}m14" "$tmp/${p}m24" "$tmp/${p}extra"
 done
 ```
+
+## Cruzar particiones y reconstruir mitades
+
+Desde `experiments` con Python 3.13, C++20 y GNU timeout. Usar como `listas` las 70 600 palabras de [la muestra de 78](#buscar-en-78-y-reconstruir-77-y-79). [Cruce](mezclar.h) emite semilla al iniciar la búsqueda tabú, fallos, mejor palabra y estado inicial tras el cruce o un guion si el comienzo fue aleatorio. Para repetir una salida cruzada en 79, compilar el buscador con solo `-DIMPULSO -DFOCO=5` y pasar `semilla 1 pasos 0 17 desde estado 2 5`. El control con recálculo añade `-DAUDITAR` al binario de cruce. Las semillas dependen del generador de la biblioteca de C++ que se usó en el Mac.
+
+```bash
+set -euo pipefail
+export LC_ALL=C
+for n in 53 77 79; do
+  c++ -std=c++20 -O3 -Wall -Wextra -Werror -DCOBERTURA="$n" -DIMPULSO -DFOCO=5 -DMEZCLAR buscar.cpp -o "$tmp/cruce$n"
+done
+while read -r semilla n cantidad pasos; do
+  for modo in 0 1 2 3; do
+    gtimeout -k 2 450 "$tmp/cruce$n" "$semilla" "$cantidad" "$pasos" "$modo" > "$tmp/m-$n-$pasos-$modo"
+  done
+done <<'MUESTRAS'
+106122 53 2304 2100
+106122 77 4288 4000
+106122 79 4288 4000
+106122 79 1600 16000
+106509 77 4400 14920
+106509 79 12320 16530
+MUESTRAS
+awk '{print $3}' "$tmp"/m-7[79]-* > "$tmp/cruces"
+wc -l "$tmp/cruces" "$tmp/listas"
+gtimeout -k 2 220 "$tmp/recortes" 77 7 45 0 < "$tmp/cruces" > "$tmp/tramos"
+c++ -std=c++20 -O3 -Wall -Wextra -Werror mitad.cpp -o "$tmp/mitad"
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -DENUMERAR -DGRADO desigualdades.cpp -o "$tmp/estricto"
+python3 mitad.py "$tmp/mitad"
+python3 mitad.py "$tmp" "$tmp/listas" "$tmp/cruces"
+for n in 77 78 79; do
+  limite=0
+  if [[ "$n" = 79 ]]; then limite=1; fi
+  gtimeout -k 2 440 "$tmp/estricto" "$n" 7 < "$tmp/medias$n" > "$tmp/e$n"
+  gtimeout -k 2 1490 "$tmp/mitad" 7 "$limite" < "$tmp/medias$n" > "$tmp/r$n"
+  diff <(sort "$tmp/e$n") <(awk '$1==0 {print $2}' "$tmp/r$n" | sort)
+done
+```
+
+[El contraste de las mitades](mitad.py) se puede ejecutar por separado con el binario como único argumento. El [buscador por parejas](mitad.cpp) comprueba de nuevo todas las progresiones de cada salida por sus extremos. [Resultados y alcance](../review/2026-12-21-movimientos.md#reconstrucción-por-paridades).

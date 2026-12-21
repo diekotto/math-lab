@@ -561,3 +561,7 @@ En la muestra de 128 bloques con comienzo en 13 se proyectan unos 4330 y 5660 se
 ## Progresiones largas con pocos colores
 
 **H109.** ¿Contendría toda progresión de 19 términos de una solución de 79 al menos cinco colores? El caso de posiciones consecutivas ya figura en la bibliografía y las restricciones para clases completas módulo cuatro no cubren todos los comienzos. Probar los pasos 1 a 4, que son los únicos posibles. Enumerar primero los patrones de cuatro colores, eliminar los que ya fuerzan una terna monocroma en una progresión de cuatro términos y medir el coste de completar los demás. Contrastar la cobertura con otro generador y una búsqueda por extremos. Si el mismo método funciona en una longitud menor o permite determinar un máximo exacto, comprobar también un ejemplo del otro lado.
+
+## Cuánto cuesta resolver sin empezar por el centro
+
+**H110.** El cálculo de H25 estima el trabajo de fijar un bloque central y después completar el resto por dominios. ¿Cuánto cambia si escogemos la posición más restringida desde el primer paso y alteramos el desempate? Muestrear ramas con pesos inversos a su probabilidad y terminar subárboles pequeños. Comprobar el estimador en una longitud que se pueda agotar. Estimar por separado el número de nodos y el coste por nodo. Medir sin presuponer la simetría por inversión, que no todos los órdenes de variables respetan. Una reducción de la estimación nunca equivale a una exclusión.

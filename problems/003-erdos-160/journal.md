@@ -839,3 +839,7 @@ Se comprobarán dos cuestiones separadas. Para volver al caso libre, medir una p
 ## 21 de diciembre de 2026 · Cuatro soportes de un solo color
 
 **H105 y H108, nivel 1.** Al dejar seis colores libres en un tramo de 77, las [cuatro marcas](proofs/interiores77.md#un-solo-color) dan 2, 2, 24 y 24 clases. Las dos últimas listas de clases coinciden. Al permitir puntos adicionales del color marcado, se descartan sus ocho posibles ampliaciones. Ninguna de las 28 clases llega a 78. Los [dos programas](review/2026-12-20-interiores77.md#un-solo-color) coinciden sobre las doce plantillas. El resultado depende del cómputo y se limita a estas marcas. Comprobamos ahora si las progresiones largas con cuatro colores dan una condición para todas las listas.
+
+## 21 de diciembre de 2026 · Combinar particiones y reconstruir una paridad
+
+**H106 y H107, nivel 1 para los controles.** Los [cruces](review/2026-12-21-movimientos.md#cruzar-particiones) recuperaron dos listas de un fallo en 79 frente a una sin cruces. Las tres eran conocidas. Al [completar la otra mitad](review/2026-12-21-movimientos.md#reconstrucción-por-paridades) de 455 852 patrones de 79 se recuperaron 22 clases de un fallo y ninguna solución. Se contrastaron los controles pequeños con fuerza bruta y las salidas sin fallos con el propagador por desigualdades. No se han examinado todas las posibles paridades. Sigue en curso la clasificación de las progresiones de 19 términos y la medición del coste del caso libre.

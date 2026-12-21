@@ -107,3 +107,38 @@ El acierto de un fallo con mínimo no negativo es [R](../proofs/un-fallo.md#un-�
 Se redujeron 9346 listas con hasta cuatro fallos a 9330 clases. Por cambios y desplazamientos `uno 4 4` se alcanzaron 3 105 132 estados, distribuidos en 0, 16, 2282, 113 993 y 2 988 841 en 16,73 s. Solo R y su variante eran nuevas. En la componente por cambios de una posición con hasta cinco fallos, los dos programas coinciden en 0, 2, 119, 2810, 42 139 y 459 467 estados y en la distancia máxima de 21 desde R. Los únicos dos de un fallo son las dos clases indicadas.
 
 En el radio 17 sin límite de fallos intermedios los programas de distancia descartan toda solución. El primero recorrió 139 194 505 y 136 482 355 nodos. El segundo, 200 241 955 y 187 347 487. En conjunto tardaron 54,85 s. La afirmación de distancia es asistida por ordenador. Con Lean 4.37.1, `LEAN_NUM_THREADS=1 lake build Erdos160` terminó sus 97 tareas en 13,79 s aprovechando los módulos ya compilados. `monocroma19`, `treintaYSeisNecesarias` y `obstruccion` usan solo `propext`, `Classical.choice` y `Quot.sound` o subconjuntos de ellos. La deducción de las 36 progresiones utiliza los testigos independientemente de los algoritmos de búsqueda.
+
+## Cruzar particiones
+
+**H106.** Se guarda la mejor palabra de cada intento. Para generar una nueva se alternan los progenitores, eligiendo cada vez la clase con más posiciones que no se hayan copiado aún. Se sortea la orientación del segundo y se resuelven al azar los empates y los huecos finales. Si las dos particiones ya coinciden salvo inversión y renombrado, se reinicia al azar. Ninguna posición queda bloqueada después del cruce.
+
+| Modo | Válidas en 53 | Con un fallo en 77 | Con un fallo en 79 | Con dos en 79 | Con tres en 79 |
+|---|---:|---:|---:|---:|---:|
+| 0, sin cruce | 23 | 0 | 1 | 10 | 213 |
+| 1, parejas | 23 | 2 | 0 | 7 | 227 |
+| 2, al azar | 18 | 5 | 2 | 20 | 221 |
+| 3, torneos | 29 | 4 | 0 | 15 | 216 |
+
+En el modo 1 se mantiene una pareja durante veinte generaciones, contando la inicial. Los modos 2 y 3 conservan los doce últimos resultados. El 3 escoge cada progenitor entre dos aspirantes. Los conteos de la tabla son intentos, con posibles repeticiones. En 53 quedaron 19, 18, 12 y 22 clases de aciertos. En 79 se hicieron 0, 11 704, 11 292 y 10 983 cruces efectivos. En el modo 2 las veinte salidas de dos fallos son diecinueve clases. Las tres de un fallo entre todos los modos ya estaban en el catálogo. Cero soluciones en 77 y 79. La muestra no permite preferir un modo.
+
+[Reproducción](../experiments/README.md#cruzar-particiones-y-reconstruir-mitades). En la tabla se usaron el control de 53 del ensayo inicial y las muestras de 77 y 79 del segundo. Tiempos totales de reloj de los dos ensayos, 48,61 y 168,25 s, con cuatro procesos. Se contrastaron las cuatro variantes de 79 con recálculo y con la versión rápida en 53 intentos de 830 pasos desde la semilla 11106. Se repitieron aparte los 122 cruces efectivos desde la palabra y la semilla posteriores al cruce, con los mismos mínimos y palabras finales. El primer intento de repetición usó una compilación que no admitía la opción de inicio dado. Se corrigió usando el ejecutable ordinario de 79.
+
+A partir de las 107 584 salidas de 77 y 79 de ambas muestras se recuperaron cinco clases conocidas en 77. Los recortes de 45 dieron 600 520 tramos, 578 936 patrones, 2 481 539 859 visitas y 92 hojas en 54,64 s.
+
+## Reconstrucción por paridades
+
+**H107.** Se fijan las cifras de una paridad. Se conservan las progresiones de paso par de la paridad libre y se cuentan directamente los errores de la fija. Cada progresión de paso impar deja una pareja libre $i,j$ y una pareja fija $a,b$. Si $a=b$, se cobra un fallo si el primer extremo elegido usa $a$. En ese caso el segundo ya no paga nada. Si el primero usa $c$ distinto de $a$, el segundo paga un fallo por usar $a$ o $c$. Con $a$ y $b$ distintos solo se paga si ambas cifras libres pertenecen a $\{a,b\}$. Así cada fallo se cobra una sola vez. Las filas con cuatro cifras libres se cuentan cuando se completa la última.
+
+Los costes inevitables para una posición y un color solo pueden superar el presupuesto o dejar la rama abierta. No se suman los costes mínimos de dos posiciones que puedan corresponder al mismo fallo. El contador tiene un byte por color. Por posición como mucho hay $2\lfloor 78/3\rfloor$ filas como extremo y a lo sumo otras $2\lfloor 78/3\rfloor$ como término interior, en total menos de 128. Al restar el límite más uno, entre 1 y 4, se levanta primero el bit alto de cada byte para evitar préstamos.
+
+Se contrastaron por fuerza bruta las longitudes y paletas (6,3), (8,3), (9,3), (7,4) y (6,7), con cada paridad libre y presupuestos de cero a tres. Se compararon las palabras y los fallos con multiplicidades. A partir de las 54, 5 y 89 plantillas de los controles de 77, 78 y 79 se recuperaron exactamente dos veces las 49, 4 y 84 clases, permitiendo un fallo solo en 79. Con cero fallos coincidieron las palabras completas de ambos buscadores.
+
+**Muestra.** Del ensayo de 78 se toman 70 600 palabras. Del cruce y sus controles, 34 752 de 77 y 72 832 de 79. Los patrones alternos de 38, 39 y 40 cifras quedan en 734 572, 385 586 y 70 266 tras renombrar y reflejar. Para un intervalo par basta colocar la mitad en la primera paridad, pues la reflexión intercambia ambas. Para uno impar se prueban los dos tamaños.
+
+| Longitud | Plantillas | Nodos sin fallos por desigualdades | Nodos por parejas | Hojas por parejas | Clases recuperadas |
+|---:|---:|---:|---:|---:|---:|
+| 77 | 1 120 158 | 82 118 951 | 571 542 546 | 12 | 8 |
+| 78 | 385 586 | 23 057 371 | 150 143 667 | 0 | 0 |
+| 79 | 455 852 | 24 338 823 | 2 634 804 815 | 26 | 22 |
+
+El recorrido por parejas aceptaba hasta un fallo en 79. Las 26 salidas tenían uno y ya eran conocidas. En 77 se recuperaron las clases 20 a 24 y 46 a 48. En las tres longitudes coinciden las listas sin errores con sus multiplicidades. Tiempos por desigualdades, 39,71, 12,79 y 14,16 s. Por parejas, 139,67, 44,06 y 630,15 s. La declaración de cobertura se limita a estas mitades y sus reflejos y renombrados. No se deduce una cota para las demás.
