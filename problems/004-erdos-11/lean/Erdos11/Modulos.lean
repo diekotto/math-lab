@@ -7,7 +7,7 @@ namespace Erdos11
 
 def Primo (q : Nat) := 2 ≤ q ∧ ∀ d, d ∣ q → d = 1 ∨ d = q
 
-private theorem factor (n : Nat) (hn : 1 < n) : ∃ q, Primo q ∧ q ∣ n := by
+theorem factor (n : Nat) (hn : 1 < n) : ∃ q, Primo q ∧ q ∣ n := by
   by_cases h : Primo n
   · exact ⟨n, h, Nat.dvd_refl _⟩
   simp only [Primo, (show 2 ≤ n from hn), true_and, Classical.not_forall, not_or] at h

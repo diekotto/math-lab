@@ -146,13 +146,15 @@ theorem incluye26 {p : Nat} (hp : Primo p) (lo : 11 ≤ p) (hi : p ≤ 4000) :
   split <;> simp <;> omega
 
 /-- Redondeo al alza a milmillonésimas. 250000 corresponde a 1/4000. -/
-def cota26 : Nat → Nat
+def cotaConResto (resto : Nat) : Nat → Nat
   | 0 => 10^9
   | i+1 =>
-    let q := cota26 i
+    let q := cotaConResto resto i
     candidatos26.foldl (fun w p =>
       let d := p*p*q+i*(10^9-q)
-      w+(10^9*q+d-1)/d) 250000
+      w+(10^9*q+d-1)/d) resto
+
+def cota26 := cotaConResto 250000
 
 set_option maxHeartbeats 1500000 in
 theorem cocientes26 (m : Nat) (hm : m ≤ 26) :

@@ -10,9 +10,9 @@ open Std Lean.Grind OrderedRing
 def listaB : List Nat := [1,3,5,8,10,12,16,19,20,24,27,32,34,35,38,41,42,43,44,46,48,49,51,53,57,60]
 
 -- m es un residuo ficticio para los resultados que no eliminan ninguna etiqueta.
-def histograma26 (a : List Nat) : List Nat :=
+def histograma7 (n : Nat) (a : List Nat) : List Nat :=
   let v := a.map (2^·)
-  let cero := List.replicate 27 0
+  let cero := List.replicate (n+1) 0
   let suma (x y : List Nat) := x.zipWith (· + ·) y
   let residuos (m : Nat) :=
     let rs := (v.map (·%m)).eraseDups
@@ -23,7 +23,9 @@ def histograma26 (a : List Nat) : List Nat :=
       let y := x.filter fun t => t%25 != j
       suma g ((residuos 49).foldl (fun l (k,u) =>
         let m := y.countP fun t => t%49 != k
-        l.modify (26-m) (·+r*s*u)) cero)) cero)) cero
+        l.modify (n-m) (·+r*s*u)) cero)) cero)) cero
+
+def histograma26 := histograma7 26
 
 set_option maxHeartbeats 1500000 in
 theorem datosB : listaB.length = 26 ∧ listaB.Pairwise (· < ·) ∧

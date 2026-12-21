@@ -1,12 +1,22 @@
 module
 
+public import Erdos11.Amplitud
 public import Erdos11.Cola26
+public import Erdos11.Cola109
+public import Erdos11.Lucas
 public import Erdos11.Comparador
+public import Erdos11.Cruces
+public import Erdos11.Decision
 public import Erdos11.Digitos
+public import Erdos11.Elevacion
+public import Erdos11.Equilibrio
 public import Erdos11.Fallos
+public import Erdos11.Hueco
 public import Erdos11.Modulos
 public import Erdos11.Optimo26
 public import Erdos11.Periodos
+public import Erdos11.Puntos
+public import Erdos11.Realizacion
 
 @[expose] public section
 namespace Erdos11

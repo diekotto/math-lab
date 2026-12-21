@@ -9,14 +9,14 @@ private def libres (q : Nat) (s : List Nat) (g : Nat → Nat) :=
   (List.range q).filter fun d => d ∉ s.map g
 
 -- Si falta un dígito, separamos una etiqueta de un grupo repetido.
-private theorem repartir (q : Nat) (s : List Nat) (f : Nat → Nat) (cota : ∀ i, f i < q) :
-    ∃ g : Nat → Nat, (∀ i, g i < q) ∧
+private theorem repartir (mueve : Nat → Prop) (q : Nat) (s : List Nat) (f : Nat → Nat) (cota : ∀ i, f i < q) :
+    ∃ g : Nat → Nat, (∀ i, g i < q) ∧ (∀ i, ¬mueve i → g i = f i) ∧
       (∀ i ∈ s, ∀ j ∈ s, g i = g j → f i = f j) ∧
-      ((∀ i ∈ s, ∀ j ∈ s, g i = g j → i = j) ∨ ∀ d < q, d ∈ s.map g) := by
-  by_cases listo : (∀ i ∈ s, ∀ j ∈ s, f i = f j → i = j) ∨ ∀ d < q, d ∈ s.map f
-  · exact ⟨f, cota, fun _ _ _ _ h => h, listo⟩
+      ((∀ i ∈ s, mueve i → ∀ j ∈ s, g i = g j → i = j) ∨ ∀ d < q, d ∈ s.map g) := by
+  by_cases listo : (∀ i ∈ s, mueve i → ∀ j ∈ s, f i = f j → i = j) ∨ ∀ d < q, d ∈ s.map f
+  · exact ⟨f, cota, fun _ _ => rfl, fun _ _ _ _ h => h, listo⟩
   simp only [not_or, Classical.not_forall] at listo
-  obtain ⟨⟨i, hi, j, hj, igual, ne⟩, d, hd, libre⟩ := listo
+  obtain ⟨⟨i, hi, movil, j, hj, igual, ne⟩, d, hd, libre⟩ := listo
   let g x := if x = i then d else f x
   have antes (x : Nat) (hx : x ∈ s) : f x ≠ d := by
     intro eq
@@ -49,29 +49,27 @@ private theorem repartir (q : Nat) (s : List Nat) (f : Nat → Nat) (cota : ∀ 
       simp [imagen, not_or]
     rw [eq]
     exact List.length_filter_lt_length_iff_exists.mpr ⟨d, List.mem_filter.mpr ⟨List.mem_range.mpr hd, decide_eq_true libre⟩, by simp⟩
-  obtain ⟨h, bh, rh, ok⟩ := repartir q s g (by intro a; unfold g; split; exact hd; exact cota a)
-  exact ⟨h, bh, fun a ha b hb eq => conserva a ha b hb (rh a ha b hb eq), ok⟩
+  obtain ⟨h, bh, fija, rh, ok⟩ := repartir mueve q s g (by intro a; unfold g; split; exact hd; exact cota a)
+  exact ⟨h, bh, fun a ha => (fija a ha).trans (ite_eq_right (fun (e : a = i) => ha (e.symm ▸ movil))),
+    fun a ha b hb eq => conserva a ha b hb (rh a ha b hb eq), ok⟩
 termination_by (libres q s f).length
 
 private def grupo (s : List Nat) (g : Nat → Nat) (d : Nat) :=
   s.filter (fun i => g i == d)
 
 private theorem ancho {s : List Nat} (hs : s.Nodup) {g : Nat → Nat} {q : Nat}
-    (ok : (∀ i ∈ s, ∀ j ∈ s, g i = g j → i = j) ∨ ∀ d < q, d ∈ s.map g) (d : Nat) :
+    {mueve : Nat → Prop}
+    (ok : (∀ i ∈ s, mueve i → ∀ j ∈ s, g i = g j → i = j) ∨ ∀ d < q, d ∈ s.map g)
+    (d i : Nat) (hi : i ∈ grupo s g d) (mi : mueve i) :
     (grupo s g d).length ≤ 1 ∨ (grupo s g d).length + (q-1) ≤ s.length := by
   rcases ok with inj | todos
   · left
-    by_cases h : ∃ i ∈ s, g i = d
-    · obtain ⟨i, hi, rfl⟩ := h
-      have sub : grupo s g (g i) ⊆ [i] := by
-        intro j hj
-        obtain ⟨mem, eq⟩ := List.mem_filter.mp hj
-        exact List.mem_singleton.mpr (inj j mem i hi (eq_of_beq eq))
-      exact (hs.sublist List.filter_sublist).length_le_of_subset sub
-    · have vacio : grupo s g d = [] := by
-        apply List.filter_eq_nil_iff.mpr
-        exact fun i hi e => h ⟨i, hi, eq_of_beq e⟩
-      simp [vacio]
+    obtain ⟨mem, eq⟩ := List.mem_filter.mp hi
+    have sub : grupo s g d ⊆ [i] := by
+      intro j hj
+      obtain ⟨m, e⟩ := List.mem_filter.mp hj
+      exact List.mem_singleton.mpr (inj i mem mi j m ((eq_of_beq eq).trans (eq_of_beq e).symm)).symm
+    exact (hs.sublist List.filter_sublist).length_le_of_subset sub
   · right
     let otros := s.filter (fun i => decide ¬(g i == d) = true)
     have sub : (List.range q).erase d ⊆ otros.map g := by
@@ -92,29 +90,40 @@ private theorem cociente {u v q n : Nat} (e : u % (q*n) = v % (q*n)) :
   · simpa only [Nat.mod_mul_right_mod] using congrArg (· % q) e
   · simpa only [Nat.mod_mul_right_div_self] using congrArg (· / q) e
 
-private theorem comprimir {q : Nat} (hq : 2 ≤ q) (h : Nat) (s : List Nat)
-    (hs : s.Nodup) (tam : s.length ≤ 1 + h * (q-1)) (a : Nat → Nat) :
-    ∃ c : Nat → Nat, (∀ i ∈ s, c i < q^h) ∧
-      (∀ i ∈ s, ∀ j ∈ s, c i = c j → i = j) ∧
+private theorem comprimir (mueve : Nat → Prop) {q : Nat} (hq : 2 ≤ q) (h : Nat) (s : List Nat)
+    (hs : s.Nodup) (tam : ∀ i ∈ s, mueve i → s.length ≤ 1 + h * (q-1)) (a : Nat → Nat) :
+    ∃ c : Nat → Nat, (∀ i ∈ s, mueve i → c i < q^h) ∧
+      (∀ i ∈ s, ¬mueve i → c i = a i) ∧
+      (∀ i ∈ s, mueve i → ∀ j ∈ s, c i % q^h = c j % q^h → i = j) ∧
       (∀ i ∈ s, ∀ j ∈ s, ∀ t, c i % q^t = c j % q^t → a i % q^t = a j % q^t) := by
+  classical
   induction h generalizing s a with
   | zero =>
-    have uno (i : Nat) (hi : i ∈ s) (j : Nat) (hj : j ∈ s) : i = j := by
+    have uno (i : Nat) (hi : i ∈ s) (mi : mueve i) (j : Nat) (hj : j ∈ s) : i = j := by
+      have le := tam i hi mi
       cases s with
       | nil => simp at hi
       | cons x xs =>
-        have : xs = [] := by apply List.eq_nil_of_length_eq_zero; simpa using tam
+        have : xs = [] := by apply List.eq_nil_of_length_eq_zero; simpa using le
         subst xs
         exact (List.eq_of_mem_singleton hi).trans (List.eq_of_mem_singleton hj).symm
-    exact ⟨fun _ => 0, by simp, fun i hi j hj _ => uno i hi j hj,
-      fun i hi j hj _ _ => by rw [uno i hi j hj]⟩
+    refine ⟨fun i => if mueve i then 0 else a i, fun _ _ m => by simp [m],
+      fun _ _ m => ite_eq_right m, fun i hi mi j hj _ => uno i hi mi j hj, ?_⟩
+    intro i hi j hj t e
+    by_cases mi : mueve i
+    · rw [uno i hi mi j hj]
+    by_cases mj : mueve j
+    · rw [uno j hj mj i hi]
+    simpa [mi, mj] using e
   | succ h ih =>
     have pos : 0 < q := by omega
-    obtain ⟨g, cot, refina, completo⟩ :=
-      repartir q s (fun i => a i % q) (fun _ => Nat.mod_lt _ pos)
-    have cabe (d : Nat) : (grupo s g d).length ≤ 1 + h * (q-1) := by
-      have := ancho hs completo d
-      rw [Nat.succ_mul] at tam
+    obtain ⟨g, cot, fija, refina, completo⟩ :=
+      repartir mueve q s (fun i => a i % q) (fun _ => Nat.mod_lt _ pos)
+    have cabe (d : Nat) (i : Nat) (hi : i ∈ grupo s g d) (mi : mueve i) :
+        (grupo s g d).length ≤ 1 + h * (q-1) := by
+      have bound := tam i (List.mem_filter.mp hi).1 mi
+      have := ancho hs completo d i hi mi
+      rw [Nat.succ_mul] at bound
       omega
     obtain ⟨b, hb⟩ := Classical.axiomOfChoice (fun d =>
       ih (grupo s g d) (hs.sublist List.filter_sublist) (cabe d) (fun i => a i / q))
@@ -125,16 +134,20 @@ private theorem comprimir {q : Nat} (hq : 2 ≤ q) (h : Nat) (s : List Nat)
       simp [c, Nat.mod_eq_of_lt (cot i)]
     have divc (i : Nat) : c i / q = b (g i) i := by
       simp [c, Nat.add_mul_div_left _ _ pos, Nat.div_eq_of_lt (cot i)]
-    refine ⟨c, ?_, ?_, ?_⟩
-    · intro i hi
+    refine ⟨c, ?_, ?_, ?_, ?_⟩
+    · intro i hi mi
       apply (Nat.div_lt_iff_lt_mul pos).mp
       rw [divc]
-      exact (hb _).1 i (mem i hi)
-    · intro i hi j hj eq
-      have same : g i = g j := by rw [← modc, ← modc, eq]
-      have e := congrArg (· / q) eq
+      exact (hb _).1 i (mem i hi) mi
+    · intro i hi fijo
+      unfold c
+      rw [(hb _).2.1 i (mem i hi) fijo, fija i fijo, Nat.mod_add_div]
+    · intro i hi mi j hj eq
+      rw [Nat.pow_succ'] at eq
+      obtain ⟨same, e⟩ := cociente eq
+      rw [modc, modc] at same
       rw [divc, divc, same] at e
-      exact (hb _).2.1 i (same ▸ mem i hi) j (mem j hj) e
+      exact (hb _).2.2.1 i (same ▸ mem i hi) mi j (mem j hj) e
     · intro i hi j hj t e
       cases t with
       | zero => simp [Nat.mod_one]
@@ -143,10 +156,25 @@ private theorem comprimir {q : Nat} (hq : 2 ≤ q) (h : Nat) (s : List Nat)
         obtain ⟨same, eq⟩ := cociente e
         rw [modc, modc] at same
         rw [divc, divc, same] at eq
-        have rest := (hb _).2.2 i (same ▸ mem i hi) j (mem j hj) t eq
+        have rest := (hb _).2.2.2 i (same ▸ mem i hi) j (mem j hj) t eq
         rw [Nat.mod_mul, Nat.mod_mul (x := a j), rest, refina i hi j hj same]
 
 def altura (k q : Nat) := if k ≤ 1 then 0 else (k-2)/(q-1) + 1
+
+/-- En cada base los exponentes fijos se conservan literalmente. Cada etiqueta
+    móvil se separa de todas las demás a la altura de A2. -/
+theorem reduccionFijas (mueve : Nat → Prop) (k q : Nat) (hq : 2 ≤ q) (a : Nat → Nat) :
+    ∃ c : Nat → Nat, (∀ i < k, mueve i → c i < q ^ altura k q) ∧
+      (∀ i < k, ¬mueve i → c i = a i) ∧
+      (∀ i < k, mueve i → ∀ j < k, c i % q ^ altura k q = c j % q ^ altura k q → i = j) ∧
+      (∀ i < k, ∀ j < k, ∀ t, c i % q^t = c j % q^t → a i % q^t = a j % q^t) := by
+  have tam : (List.range k).length ≤ 1 + altura k q * (q-1) := by
+    have : k-2 < ((k-2)/(q-1)+1)*(q-1) := (Nat.div_lt_iff_lt_mul (by omega : 0 < q-1)).mp
+      (Nat.lt_succ_self ((k-2)/(q-1)))
+    simp only [altura, List.length_range]
+    split <;> omega
+  simpa only [List.mem_range] using
+    comprimir mueve hq (altura k q) (List.range k) List.nodup_range (fun _ _ _ => tam) a
 
 def Perfil (k : Nat) (c : Nat → Nat → Nat) : Prop :=
   ∀ q, 2 ≤ q →
@@ -181,18 +209,15 @@ theorem reduccion (k : Nat) (a : Nat → Nat) :
             simp only [id, Nat.mod_eq_of_lt (Nat.lt_of_lt_of_le hi grande),
               Nat.mod_eq_of_lt (Nat.lt_of_lt_of_le hj grande)] at eq
             rw [eq]
-      · have tam : (List.range k).length ≤ 1 + altura k q * (q-1) := by
-          have : k-2 < ((k-2)/(q-1)+1)*(q-1) := (Nat.div_lt_iff_lt_mul (by omega : 0 < q-1)).mp
-            (Nat.lt_succ_self ((k-2)/(q-1)))
-          simp only [altura, List.length_range, ite_eq_right (by omega : ¬k ≤ 1)]
-          omega
-        obtain ⟨f, cota, inj, refina⟩ := comprimir hq _ _ List.nodup_range tam a
-        simp only [List.mem_range] at cota inj refina
-        exact ⟨f, fun _ => ⟨cota, inj, fun h => (grande h).elim, refina⟩⟩
+      · obtain ⟨f, cota, _, inj, refina⟩ := reduccionFijas (fun _ => True) k q hq a
+        exact ⟨f, fun _ => ⟨fun i hi => cota i hi trivial,
+          fun i hi j hj e => inj i hi trivial j hj (congrArg (· % q ^ altura k q) e),
+          fun h => (grande h).elim, refina⟩⟩
     · exact ⟨id, fun h => (hq h).elim⟩
   obtain ⟨c, hc⟩ := Classical.axiomOfChoice localiza
   exact ⟨c, fun q h => ⟨(hc q h).1, (hc q h).2.1, (hc q h).2.2.1⟩,
     fun q h => (hc q h).2.2.2⟩
 
+#print axioms reduccionFijas
 #print axioms reduccion
 end Erdos11
