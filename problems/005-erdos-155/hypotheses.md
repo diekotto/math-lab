@@ -19,3 +19,7 @@ Si hay fallo de diámetro $L$, al borrar una marca interior y desplazar todas la
 ## H5 · Colisiones en cortes de reglas de Singer
 
 ¿La densidad asintótica y los huecos 1 y 2 fuerzan la existencia de un corte que funcione? Probar si en una regla de Singer podemos obstruir a la vez todos los cortes que dejan al menos dos marcas por cada lado. Una posible vía es contar las representaciones enteras $a+b-c=x$ restringidas a un subintervalo. Una permutación proyectiva podría dar dependencia excepcional entre $a$ y $b$. Hay que clasificarla y tratarla aparte. Quedarían fuera los cortes de una sola marca y los cambios de ventana de periodo exacto.
+
+## H6 · Permitir traslaciones
+
+Un desplazamiento pequeño de la ventana podría evitar la cota interior de H3. Para intentar impedirlo, escoger el multiplicador de Singer de forma que las marcas cercanas a los extremos estén prescritas. La predicción es que existan reglas asintóticamente óptimas en razón en las que quepan tan pocos puntos nuevos en la extensión periódica que cualquier ventana desplazada como mucho $\lfloor\sqrt q/\log_2 q\rfloor$ obligue a perder una fracción positiva de las marcas. Refutaría este argumento hallar $m-1$ puntos de la extensión periódica en el dominio propuesto y diámetro $L-3$. Para desplazamientos libres hay que comparar, en ambos sentidos, los puntos que se ganan y los que se pierden.

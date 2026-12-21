@@ -71,3 +71,9 @@ Una pareja de intervalos restringe los sumandos a un lado del corte. La involuci
 Python 3.15.3, [cortes.py](experiments/cortes.py) y [singer.py](experiments/singer.py). Contrastados 19346 cortes con sumas directas. Hay una salida de 51 en ocho marcas y ninguna de 29474 en el ejemplo de 121. Las cuatro inserciones periódicas del ejemplo continúan siendo posibles. Quedan la revisión adversarial y los dos cortes de los extremos en la sucesión infinita. No se ha comprobado optimalidad exacta.
 
 La [revisión de 03214db](review/2026-12-21-cortes.md) pidió justificar la estimación de caracteres en característica dos con una fuente que no fije característica impar. Se verificó el teorema 2.1(ii) de Wan y se corrigió la prueba. Se confirmaron por sumas los dos recuentos de cortes.
+
+## 21 de diciembre de 2026 · Desplazamientos en ambas direcciones
+
+**Nivel 1 · [ventana ampliada](proofs/ventana.md).** Para H6 se han separado las marcas que se fuerzan por Frobenius y las que aparecen por accidente. La cuenta de raíces permite prescribir todas las marcas cercanas en la extensión periódica, hasta una distancia asintótica $\sqrt m/\log_2 m$. Se mantiene la cota de un octavo menos un error que tiende a cero en la fracción de marcas perdidas. Para cambios de hasta unas $\log_2 m/(2\log_2\log_2 m)$ marcas solo puede servir una salida por la izquierda más allá de ese margen. Se excluye así otro corte.
+
+Con Python 3.15.3, [singer.py](experiments/singer.py) verifica el radio crítico 458 para bajar de doce pérdidas en el ejemplo independiente. La cuenta asintótica no depende de la enumeración. El método de raíces evita coincidencias en intervalos cortos y no da una marca por la derecha antes de la primera exterior por la izquierda. Falta revisar el argumento y tratar la única dirección que aún podría dar un corte válido. No se presupone que los ejemplos sean óptimos.

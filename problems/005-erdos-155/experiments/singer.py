@@ -40,8 +40,16 @@ def comprobar():
     assert len(B) == 120 and B[-1] - B[0] <= L - 3
     assert len(set(A) - set(B)) == 5
     assert len({y - x for x, y in combinations(B, 2)}) == 120 * 119 // 2
-    print(lo, hi, minimo, B[0], B[-1], B[-1] - B[0])
+    radio = B[-1] - L
+    assert radio == 458
+    mayor = range(1-radio, L+radio)
+    restantes = [x for x in mayor if x % V in D]
+    assert min((conteo[x], x) for x in mayor if x % V not in D) == minimo
+    assert min(y-x for x, y in zip(restantes, restantes[119:])) > L-3
+    print(lo, hi, minimo, B[0], B[-1], B[-1] - B[0], radio)
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Ejecutar sin -O.")
     comprobar()
