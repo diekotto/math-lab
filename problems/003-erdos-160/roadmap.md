@@ -109,6 +109,7 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-21 · [Distinguir las ocho lecturas de 65 con tres consultas adaptativas o cuatro fijas](proofs/solitarias.md#tres-preguntas-adaptativas-o-cuatro-fijas). [Verificación en Lean](lean/Erdos160/Comparaciones.lean).
 - [x] 2026-12-21 · [Comprobar el cierre de la sexta componente en 77](proofs/interiores77.md#sexta-componente). [3577 plantillas agotadas por dos métodos](review/2026-12-20-interiores77.md#sexta-componente).
 - [x] 2026-12-21 · [Reproducir L y M al reponer una marca](review/2026-12-21-reponer.md). [67 clases de un fallo](proofs/un-fallo.md#dos-familias-al-reponer-una-marca) y [26 filas imprescindibles](lean/Erdos160/Obstruccion.lean). [Comparación por frecuencias](review/2026-12-20-alternativas.md#desempatar-por-frecuencias).
+- [x] 2026-12-21 · [Reproducir ambos paquetes de 551 y 2623 en limpio](review/2026-12-21-551.md#reproducción-de-los-paquetes). Dos verificadores por exportación.
 - [x] 2026-12-21 · [Confirmar la familia N](review/2026-12-21-reponer.md#el-hueco-sin-marca). [73 clases y 28 fallos distintos contando inversas](proofs/un-fallo.md#la-familia-de-paso-trece).
 - [x] 2026-12-21 · [Subir a 64 los puntos y a 3157 las parejas en 80](review/2026-12-20-ochenta.md#tres-parejas-pendientes). La comprobación en limpio duró 283,18 s.
 - [x] 2026-12-21 · [Incorporar seis clases más de 77](proofs/interiores77.md#seis-clases-más). Los [dos programas](review/2026-12-20-interiores77.md#seis-clases-más) rechazan 11 911 plantillas en 79.

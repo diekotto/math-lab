@@ -769,3 +769,7 @@ En cualquier intervalo válido de longitud al menos 66 con siete colores, todos 
 **H10, H85 y H91, nivel 1 con cálculo externo.** En 77 puntos se pueden conservar cuatro filas incidentes cualesquiera además de todas las que los evitan. En 27 y 53 se pueden conservar 25. [Tabla y prueba](proofs/incidencias.md#grados-mínimos-por-un-punto). La redistribución de colores mejoró la cota del 23 y el 57 de 21 a 22. [Dos comprobaciones](review/2026-12-21-grados.md) certifican los umbrales exactos de las palabras de cada bloque. No se suponen óptimos para todas las listas posibles.
 
 **Siguiente comprobación.** En 4 y 76 solo se consiguió una partición por punto. Determinar qué parte de la palabra obliga a conservarla entera y buscar otra que evite el trío de igualdades.
+
+## 21 de diciembre de 2026 · Reproducción de 551 y 2623
+
+**Nivel 1.** Se extrajeron y comprobaron por separado la [nota de 551 filas y la de 2623 condiciones](review/2026-12-21-551.md#reproducción-de-los-paquetes) en 997,86 y 1158,65 segundos. Los dos núcleos aceptaron cada exportación. La primera incluye 28 filas concretas obligatorias en esa versión. La segunda incluye 44 condiciones concretas. Sigue pendiente determinar si la elección de colores puede ser la misma para todas las restricciones.
