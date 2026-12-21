@@ -20,4 +20,6 @@ Sea $F(N)$ el máximo tamaño de un conjunto de Sidon en $\{1,\ldots,N\}$. Para 
 
 **Fallos aislados.** [Los cortes circulares](proofs/arcos.md) imponen un intervalo de sumas de dos diferencias y precisan la posición de las colisiones. Para reglas arbitrarias, se obtiene una fracción positiva explícita de marcas interiores cuyos dos huecos suman más de $2{,}5001m$. La cota es analítica.
 
-**Bloques de longitud variable.** La [cota del diámetro medio](proofs/energia.md) da una corrección lineal de $16/9$ para una sola regla tras la resta de $(4\sqrt2/3)n^{3/2}$. Cintioli da $8/9$ con control explícito del resto. Para $t$ fallos con $F(N_1)\ge2t-1$ se obtiene $N_t-N_1\ge8t^2-(32/3)t^{3/2}+(64/9-o(1))t$. [Revisión interna](review/2026-12-21-energia.md). Prioridad pendiente.
+**Bloques de longitud variable.** La [cota del diámetro medio](proofs/energia.md) da una corrección lineal de $16/9$ para una sola regla tras la resta de $(4\sqrt2/3)n^{3/2}$. Cintioli da $8/9$ con control explícito del resto. Para $t$ fallos con $F(N_1)\ge2t-1$ la [segunda prueba](proofs/traslaciones.md) da $N_t-N_1\ge8t^2-(32/3)t^{3/2}+(64/9)t-O(t^{5/6})$. [Primera revisión](review/2026-12-21-energia.md) y [revisión de la segunda prueba](review/2026-12-21-traslaciones.md). Prioridad pendiente.
+
+**Cardinalidad.** La [inversión](proofs/incrementos.md) da $F(N)\le\sqrt N+(2\sqrt2/3)N^{1/4}+O(N^{-1/12})$. Para $h\le N+1$ se aplica el mismo lado derecho con argumento $h/2$ al incremento $F(N+h)-F(N)$.

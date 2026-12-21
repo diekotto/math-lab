@@ -1,11 +1,11 @@
 # Una prueba cuantitativa del término lineal
 
-**Proposición.** Sean $A_1,\ldots,A_p$ reglas de $n$ marcas reales cada una. Contando las diferencias positivas internas en toda la familia con sus multiplicidades, todo intervalo $[a,a+1)$ contiene a lo sumo $\gamma$ de ellas. Escribamos $D$ para la media de los diámetros y $b=\gamma/p$. Entonces
+**Teorema.** Sean $n,p$ enteros positivos, $\gamma>0$ y $A_1,\ldots,A_p$ reglas de $n$ marcas reales distintas cada una. Contando las diferencias positivas internas en toda la familia con sus multiplicidades, todo intervalo $[a,a+1)$ contiene a lo sumo $\gamma$ de ellas. Escribamos $D$ para la media de los diámetros y $b=\gamma/p$. Entonces
 $$
  bD\ \ge\ n^2-\frac{4\sqrt2}{3}n^{3/2}+\frac{16}{9}n
  -O\big(n^{5/6}+b\sqrt n\big). \tag{1}
 $$
-La constante implícita es absoluta. No se fija aquí su valor numérico. Esta prueba solo comparte la ventana y la tabla de Cintioli con la [prueba de los perfiles](energia.md). No necesita un paso al límite de las distribuciones ni exige que $p$ y $\gamma$ estén fijos.
+La constante implícita es absoluta. El término lineal queda separado del resto si $b=o(\sqrt n)$. No se fija aquí su valor numérico. Esta prueba solo comparte la ventana y la tabla de Cintioli con la [prueba de los perfiles](energia.md). No necesita un paso al límite de las distribuciones ni exige que $p$ y $\gamma$ estén fijos.
 
 ## 1. Escalas y tabla
 
@@ -32,7 +32,7 @@ $$
  1&u\ge0 .
  \end{cases}
 $$
-$L$ es acotada, nula por debajo de $-1$ y $L(u)=1+O(\exp(-cu))$ para $u>0$ con $c>0$ absoluto. Además $\int_{-1}^z L^2=z+2/3+O(\exp(-cz))$ para $z\ge1$. En lo sucesivo $c$ puede disminuir.
+Usamos el mismo representante de $L$ que en la [primera prueba](energia.md#1-la-identidad-de-energía). Es una función acotada, nula por debajo de $-1$ y $L(u)=1+O(\exp(-cu))$ para $u>0$ con $c>0$ absoluto. Además $\int_{-1}^z L^2=z+2/3+O(\exp(-cz))$ para $z\ge1$. En lo sucesivo $c$ puede disminuir.
 
 Usaremos la siguiente consecuencia para $0\le h\le W/2$ y reglas largas,
 $$
@@ -57,7 +57,7 @@ $$
  \frac{P(Ht)}H=(1+2d)\frac{(1-t)^3}{3}-2d(2-t)
  =\frac aH-t+(1+2d)(t^2-t^3/3).
 $$
-El primer término de la primera expresión viene de dos uniformes del mismo bloque. En bloques distintos, la distancia normalizada tiene media 2 y es al menos 1. Para $x\le2$ se obtiene (4) directamente. La expresión es convexa entre $2/H$ y 1 y es no positiva en ambos extremos para $H$ grande. A partir de 1 solo quedan términos no positivos. El signo de la combinación impide que las marcas lejanas aumenten el déficit de cobertura.
+El primer término de la primera expresión viene de dos uniformes del mismo bloque. En bloques distintos, la distancia normalizada tiene media 2 y es al menos 1. Para $x\le2$ se obtiene (4) directamente. La expresión es convexa entre $2/H$ y 1 y es no positiva en ambos extremos para $H\ge8$, pues $P(2)\le-2/3+24/(5H)$. A partir de 1 solo quedan términos no positivos. El signo de la combinación impide que las marcas lejanas aumenten el déficit de cobertura.
 
 ## 3. Una ventana no negativa
 
@@ -102,7 +102,7 @@ $$
 $$
 El número total de marcas consideradas es $O(pW)$ por la primera cuenta. Como los dos extremos son disjuntos, las distancias entre marcas del mismo extremo usan pares distintos dentro de cada regla. Por (2) con $(\delta-u)_+$,
 $$
- \sum_e\int m_e^2\ \le\ pn+O\big((pW+\gamma)/\delta\big).
+ \sum_e\int m_e^2\ \le\ pn+\frac{\sum_e |\{d:d\le a\}|+2\gamma}{\delta}\le pn+O\big((pW+\gamma)/\delta\big).
 $$
 El término de error incluye las diagonales. Como $(a-d)_+$ para $d\le a$ es a lo sumo la media de $a-x$ en $[d-\delta,d]$, Cauchy da como cota en (8)
 $$
