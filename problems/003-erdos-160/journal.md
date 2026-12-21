@@ -909,3 +909,7 @@ Para siete, el [doble recuento](review/2026-12-21-escalas.md#siete-colores) da m
 ## 21 de diciembre de 2026 · Escoger la ubicación o el patrón
 
 **H134, H135, H138 y H139, nivel 1.** Con ocho colores globales y cinco en la progresión, [los máximos son 32, 30 y 28](proofs/traslados.md), según qué se fije antes. Con nueve y paso dos se llega a 35. El patrón de 28 permite trasladar incluso una progresión de sus índices a otra del mismo tamaño en 79. [Reproducción](review/2026-12-21-traslados.md) de 5533 traslados, 81 testigos adicionales y 2881 vetos. Se comprobó la cobertura de los 1 760 092 pares. Los casos con hasta cuatro colores se apoyan en H124. Los cálculos de esta entrada son externos a Lean y falta revisar la novedad. La siguiente cuestión del hilo de siete colores es el extremo de H136 para paso cuatro.
+
+## 21 de diciembre de 2026 · Por qué volver a 65
+
+**H136 y H137, control de la muestra.** Para precisar el máximo de 17 términos de paso cuatro con cuatro colores locales y siete globales, se puede recortar cualquier ejemplo a sus 65 lugares entre primera y última marca. [Los dos programas de la muestra](review/2026-12-21-paso4.md#control-previo) coincidieron en 45 828 listas de las nueve plantillas y 32 933 clases. El prototipo que separaba los 48 lugares libres fue más lento. Se conserva [la comparación por huellas](experiments/paso4.py) para que el contraste completo sea independiente del orden de ramificación. El control de nueve plantillas no mueve la cota de 72 a 78.

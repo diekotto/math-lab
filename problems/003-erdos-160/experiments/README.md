@@ -1673,3 +1673,7 @@ Para obtener las listas de ocho se compila [desigualdades](desigualdades.cpp) co
 ## Patrones de cinco colores en 79
 
 [Traslados](traslados28.py) verifica las 5533 listas de la palabra de 28 y la cobertura de 1 760 092 pares de progresiones. [Cinco en 79](cinco79.py) comprueba los otros 81 testigos y reconstruye los vetos de los máximos 32, 30 y 28. [Comandos, formatos y alcance](../review/2026-12-21-traslados.md). El [último ensayo de búsqueda en 79](../review/2026-12-21-extremos.md) se reproduce por separado desde sus 5231 entradas.
+
+## Diecisiete marcas de paso cuatro en 65
+
+[paso4.py](paso4.py) genera las 970 plantillas de [H136](../hypotheses.md#extremo-exacto-para-las-marcas-a-distancia-cuatro). Los modos `desigualdades` y `opuestos` escriben las listas de 65 en la salida estándar y el progreso por el canal de diagnóstico. El modo `resumen` agrupa por plantilla, normaliza los nombres libres y emite una huella por grupo. [Control con nueve plantillas, significado de las huellas y paso posterior](../review/2026-12-21-paso4.md).
