@@ -8,4 +8,16 @@ Para un conjunto A de 25 enteros positivos distintos, D(A) es la densidad relati
 
 **Resultado local · nivel 1.** La [prueba de optimalidad](proofs/optimo.md) da una lista que reduce en más de un 52 % la densidad de fallos respecto a la propuesta del revisor. [Cómo reproducirlo](journal.md) · [Hipótesis](hypotheses.md) · [Revisión y límites](review/2026-12-21.md). Pendientes lectura humana y evaluación de novedad.
 
+## Tres rutas a partir de 25
+
+| Ruta | Qué resolvería | Dificultad |
+|---|---|---|
+| [A · Óptimos para cualquier k](rutas/optimos.md) | Obtener y certificar una lista óptima para cada tamaño. Es la línea prioritaria. | 68/100 |
+| [B · Crecimiento del primer fallo](rutas/crecimiento.md) | Probar que todo impar suficientemente grande tiene alguna representación. | 87/100 |
+| [C · Coberturas de exponentes](rutas/coberturas.md) | Refutar la conjetura mediante una progresión infinita de excepciones. | 82/100 |
+
+Las tres preguntas son independientes del dictamen sobre 25. Una lista fija siempre deja infinitos fallos. Resolver A por sí sola no cerraría B ni C.
+
+## Ficha inicial
+
 **48/100 · 👤 Defensa humana.** La [revisión de Rakhmanov](https://erdosproblemaday.com/submission/xrfmpb) da un candidato mejor que cambiar 25 por 27. El reto es controlar todos los repartos de residuos y justificar el paso de la criba a la densidad. Primera jugada, reproducir los histogramas y probar si los momentos del candidato son mínimos simultáneos. [Erdős Problem a Day](https://erdosproblemaday.com/submit) revisa el material y ofrece publicar el dictamen con consentimiento.

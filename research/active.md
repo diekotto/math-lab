@@ -6,6 +6,8 @@
 
 **Óptimo para 25 exponentes positivos comprobado localmente.** [Prueba](../problems/004-erdos-11/proofs/optimo.md) y [contrastes](../problems/004-erdos-11/review/2026-12-21.md). Pendientes revisión humana y novedad. La conjetura general sigue abierta. No se ha enviado nada de la 004.
 
+**[Ruta A · Plan para cualquier k](../problems/004-erdos-11/rutas/optimos.md).** Empezar por el [control de la criba](../problems/004-erdos-11/rutas/optimos.md#primer-control). Faltan una comparación exacta que siempre termine y una construcción que alcance el supremo. También quedan definidas [B · crecimiento](../problems/004-erdos-11/rutas/crecimiento.md) y [C · coberturas](../problems/004-erdos-11/rutas/coberturas.md).
+
 ## En pausa · 003 · Siete colores para 79
 
 21 de diciembre de 2026 · [Erdős 160](../problems/003-erdos-160/README.md) · [Hoja de ruta](../problems/003-erdos-160/roadmap.md) · [Diario](../problems/003-erdos-160/journal.md) · [Antecedentes](../problems/003-erdos-160/literature.md) · [Otros candidatos](candidates.md)
