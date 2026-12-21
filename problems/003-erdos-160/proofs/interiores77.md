@@ -124,3 +124,22 @@ Las posibilidades para $abc$ son $313,316,345,346,413,416$. Al escoger $def$ que
 Los colores 0 y 2 no cambian en esta escritura. Las posiciones de ambos permiten pasar entre cualesquiera dos de las palabras redistribuyendo los otros cinco. Para el reparto en 3 y 4 la conexidad se comprueba por las marcas comunes. [Dos enumeradores](../review/2026-12-20-interiores77.md#décima-componente) dan 162 marcas de tamaño dos y 333 de tamaño tres. Todas las palabras de cada marca pertenecen a la componente. Por inducción sobre el número de pasos no se sale de ella. Ninguna permite añadir una cifra por un extremo.
 
 Para 79 se excluyeron 576 colocaciones de 192 patrones de dos colores y 6431 colocaciones de 109 patrones de longitud 21. Esos patrones son distintos de los anteriores. En total quedan 556 patrones de dos colores y 654 de 21 posiciones que una solución tendría que evitar.
+
+## Un solo color
+
+Se marcan las posiciones de una fila de la tabla dentro de cualquier tramo de 77. También vale leer el tramo de derecha a izquierda. En una lista válida con siete colores, si **todos los puntos de esa marca son del mismo color**, la lista completa tiene longitud 77. Ese color ocupa exactamente las posiciones indicadas. Las posibilidades para el tramo son las clases de la última columna, con la numeración de [este catálogo](../experiments/uno77.py).
+
+| Marca | Posiciones desde uno | Clases de 77 |
+|---|---|---|
+| I | 1, 2, 5, 6, 17, 36, 38, 44, 45, 57, 61, 68, 72, 73 | 2 y 3 |
+| II | 1, 4, 6, 15, 19, 31, 38, 40, 48, 59, 66, 67, 74, 77 | 22 y 24 |
+| III | 4, 6, 13, 21, 34, 39, 40, 61, 62, 68, 69 | 26 a 49 |
+| IV | 4, 7, 12, 24, 25, 29, 32, 47, 53, 55, 60, 66 | 26 a 49 |
+
+**Demostración asistida por ordenador.** La clase de un color solo puede cortar cada una de las 950 progresiones del tramo en cero, uno o dos puntos. Si se añade un conjunto de puntos a una marca, cada punto tiene que pasar esta prueba por separado. Se forman todos los subconjuntos de los puntos que la pasan y se vuelve a aplicar el test sobre la unión. A I solo se puede añadir el 15 y a II nada. Para III las adiciones no vacías son los puntos 15, 18, 32 o 35 por separado y las parejas 15 con 32 o 35. Para IV solo queda el 75.
+
+Ahora se llama 0 al color marcado. Para cada uno de los doce soportes posibles, el resto del tramo recibe cualquier valor de 1 a 6. Por la [cobertura de los buscadores](#cobertura-de-los-buscadores), las [dos enumeraciones](../review/2026-12-20-interiores77.md#un-solo-color) bastan para recuperar todas las clases. Ninguno de los ocho soportes ampliados tiene solución. Para los cuatro originales se obtiene exactamente la tabla.
+
+En cada una de las 28 clases distintas de la tabla se han ensayado los siete colores a izquierda y a derecha. En cada prolongación falla una progresión que toca el nuevo extremo. Si hubiese un tramo así dentro de una lista más larga, tendría al menos un punto contiguo en la lista, lo que contradice este último cálculo. En particular las cuatro marcas están prohibidas tanto en 78 como en 79.
+
+El resultado solo usa cuatro de los soportes del catálogo. No implica que redistribuir seis colores desde cualquier otra marca deje la lista en su componente.

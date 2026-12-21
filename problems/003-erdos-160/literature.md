@@ -318,3 +318,7 @@ Se reduce de ocho a seis el umbral de la nota local anterior y se clasifican las
 ## Otra componente de 77
 
 21 de diciembre de 2026. Además de los [antecedentes sobre redistribuciones en 77](#redistribuciones-en-77), se buscó `"Erdős problem 160" "77" 49 colourings classes 79 78 seven colouring rigidity extension`. El carácter adicional de las 24 clases se refiere a las 25 del laboratorio tras identificar inversión y permutación. No se afirma que la muestra cubra todas las posibilidades ni que otros buscadores hayan dejado de encontrarlas.
+
+## Cuatro marcas en 77
+
+21 de diciembre de 2026. Consultas de `"Erdős" 160 forced completion class 77 "seven" arithmetic progression extension fixing one colour palette single classes sharp cutoffs` y `site:isitsolved.com "Erdős" "160" palette 19 modulo three four residue even odd step 4`. Los antecedentes próximos son las [recoloraciones de la construcción de 77 y sus inserciones](https://isitsolved.com/journal/2612.00651/recolouring-the-77-site-construction-for-erdos-problem-160) y las [restricciones de tamaño para una clase de color](https://isitsolved.com/journal/2612.00614/seven-colour-extension-bounds-and-maximal-colour-classes). Aquí se prescriben solo las igualdades de una marca dentro de 77, sin fijar las cifras restantes ni exigir que la marca sea máxima a priori. No hemos localizado la tabla de cuatro marcas en los enunciados consultados. Es una exclusión concreta de la búsqueda, sin pretensión de prioridad.

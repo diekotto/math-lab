@@ -116,6 +116,8 @@ struct Rellenar {
             bool elegir=t<mejor;
 #ifdef DOS_MARCAS
             if (t==mejor) elegir=abs(2*i+1-n)<abs(2*pos+1-n);
+#elif defined(GRADO_FIJO)
+            if (t==mejor) elegir=grado[i]>grado[pos];
 #elif defined(GRADO)
             if (t==mejor) elegir=grado[i]+3*s.n[i]>grado[pos]+3*s.n[pos];
 #endif
@@ -156,11 +158,12 @@ struct Rellenar {
         assert(n==77 && k==7);
         bool fijos=w.find('.')!=string::npos;
         bool dos=w.find('C')!=string::npos;
-        unsigned grupo=(1u<<(dos ? 2 : 3))-1;
-        assert(w.find_first_not_of(fijos ? ".56" : dos ? "CD" : "AB")==string::npos);
+        bool uno=w.find('E')!=string::npos;
+        unsigned grupo=(1u<<(uno ? 1 : dos ? 2 : 3))-1;
+        assert(w.find_first_not_of(fijos ? ".56" : uno ? "EF" : dos ? "CD" : "AB")==string::npos);
         for (int i=0; i<n; ++i) {
             if (fijos) s.dom[i]=w[i]=='.' ? 31 : 1u<<(w[i]-'0');
-            else s.dom[i]=w[i]=='A' || w[i]=='C' ? grupo : 127^grupo;
+            else s.dom[i]=w[i]=='A' || w[i]=='C' || w[i]=='E' ? grupo : 127^grupo;
         }
 #else
         unsigned permitidos=(1u<<k)-1;

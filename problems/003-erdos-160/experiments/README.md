@@ -1440,3 +1440,29 @@ PY
 c++ -std=c++20 -O3 -Wall -Wextra -Werror desplazar.cpp -o "$tmp/desplazar"
 gtimeout -k 2 225 "$tmp/desplazar" uno 4 4 < "$tmp/entrada" > "$tmp/alcanzadas"
 ```
+
+## Un solo color en 77
+
+Desde `experiments` con Python 3.13 y C++20. [Uno77](uno77.py) emite cuatro soportes y sus ocho ampliaciones. E obliga al color 0 y F permite cualquiera de los seis restantes. La última comprobación falla si faltan listas de las marcas originales o si hay una solución de una ampliación. Comprobar también la terminación de cada enumeración, que debe emitir por el canal de diagnóstico 2, 2 y 8 plantillas, respectivamente. [Recuentos completos](../review/2026-12-20-interiores77.md#un-solo-color). Para las ampliaciones se pueden procesar las ocho líneas por separado y concatenar la salida, como en la prueba registrada.
+
+```bash
+set -euo pipefail
+tmp=$(mktemp -d)
+python3 uno77.py > "$tmp/marcas"
+sed -n '1,2p' "$tmp/marcas" > "$tmp/m14"
+sed -n '3,4p' "$tmp/marcas" > "$tmp/m24"
+sed -n '5,12p' "$tmp/marcas" > "$tmp/extra"
+for modo in GRADO GRADO_FIJO; do
+  c++ -O3 -std=c++20 -Wall -Wextra -Werror -DREPARTOS_77 -D"$modo" desigualdades.cpp -o "$tmp/$modo"
+done
+c++ -O3 -std=c++20 -Wall -Wextra -Werror -DREPARTOS_77 independiente.cpp -o "$tmp/extremos"
+for grupo in m14 m24 extra; do
+  modo=GRADO_FIJO
+  if [[ "$grupo" == m14 ]]; then modo=GRADO; fi
+  gtimeout -k 2 1700 "$tmp/$modo" 77 7 < "$tmp/$grupo" > "$tmp/a$grupo"
+  gtimeout -k 2 1700 "$tmp/extremos" "$tmp/$grupo" > "$tmp/b$grupo"
+done
+for p in a b; do
+  python3 uno77.py "$tmp/${p}m14" "$tmp/${p}m24" "$tmp/${p}extra"
+done
+```

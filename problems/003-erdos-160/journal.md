@@ -835,3 +835,7 @@ Se comprobarán dos cuestiones separadas. Para volver al caso libre, medir una p
 ## 21 de diciembre de 2026 · Reproducción de 564 y 2678
 
 **H103, nivel 1.** Ambos [paquetes limpios](review/2026-12-21-564.md#reproducción-de-los-paquetes) pasaron los dos controles de los datos y los dos de las pruebas formales. El primero tardó 1020,60 s y el segundo 842,12 s. Las exportaciones incluyen las dos progresiones monocromas para las que se necesita una condición de cada fila. No se ha enviado ninguna versión. Sigue en curso la búsqueda de una lista con siete colores para las 1001 progresiones juntas.
+
+## 21 de diciembre de 2026 · Cuatro soportes de un solo color
+
+**H105 y H108, nivel 1.** Al dejar seis colores libres en un tramo de 77, las [cuatro marcas](proofs/interiores77.md#un-solo-color) dan 2, 2, 24 y 24 clases. Las dos últimas listas de clases coinciden. Al permitir puntos adicionales del color marcado, se descartan sus ocho posibles ampliaciones. Ninguna de las 28 clases llega a 78. Los [dos programas](review/2026-12-20-interiores77.md#un-solo-color) coinciden sobre las doce plantillas. El resultado depende del cómputo y se limita a estas marcas. Comprobamos ahora si las progresiones largas con cuatro colores dan una condición para todas las listas.

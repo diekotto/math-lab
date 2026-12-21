@@ -549,3 +549,15 @@ En la muestra de 128 bloques con comienzo en 13 se proyectan unos 4330 y 5660 se
 ## Combinar dos listas y liberar el resultado
 
 **H106.** H23 exigía que cada punto tomara una de dos cifras dadas o un mismo color adicional. Probar en su lugar un cruce de particiones como estado inicial del buscador tabú. En cada cruce alternar los progenitores, copiar una clase con el máximo número de puntos aún libres y quitarla de ambos. Comparar frente a reinicios independientes con el mismo límite de cambios, sin fijar después ninguna posición. Medir clases distintas de pocos fallos, recuperación de listas válidas de control y tiempo. Guardar la semilla y el estado inicial de cualquier mejora para poder reproducirla sin repetir la evolución.
+
+## Conservar una paridad y permitir un fallo
+
+**H107.** Al fijar las posiciones pares, toda progresión de paso impar tiene dos cifras fijas y dos libres. Se convierte en una condición sobre una pareja de posiciones impares. Lo mismo al intercambiar las dos paridades. ¿Se puede reconstruir el resto con cero o un fallo y obtener listas fuera del catálogo? Tomar mitades de los casos de control, de las clases de 77 y de las búsquedas en 77, 78 y 79. Verificar por fuerza bruta la cuenta de los fallos inevitables en longitudes pequeñas y contrastar el caso sin fallos con el propagador de desigualdades. Conservar una sola copia de cada mitad hasta renombrado y reflexión. Si solo se agota una muestra, especificar exactamente cuál.
+
+## Permitir que gane puntos el color fijado
+
+**H108.** La condición de H105 exige una clase exacta. Para las cuatro marcas ensayadas, sustituirla por la condición de que las posiciones marcadas tengan el mismo color. Su soporte completo nunca puede contener tres posiciones de una progresión. Enumerar los superconjuntos que respetan esa condición y completar los que se añaden al ensayo de H105. Si no hay soluciones nuevas, se puede formular la exclusión para el intervalo de 79 sin prohibir que el color gane puntos.
+
+## Progresiones largas con pocos colores
+
+**H109.** ¿Contendría toda progresión de 19 términos de una solución de 79 al menos cinco colores? El caso de posiciones consecutivas ya figura en la bibliografía y las restricciones para clases completas módulo cuatro no cubren todos los comienzos. Probar los pasos 1 a 4, que son los únicos posibles. Enumerar primero los patrones de cuatro colores, eliminar los que ya fuerzan una terna monocroma en una progresión de cuatro términos y medir el coste de completar los demás. Contrastar la cobertura con otro generador y una búsqueda por extremos. Si el mismo método funciona en una longitud menor o permite determinar un máximo exacto, comprobar también un ejemplo del otro lado.

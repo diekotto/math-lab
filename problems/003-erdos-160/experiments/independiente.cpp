@@ -115,10 +115,11 @@ int main(int argc, char **argv) {
         Estado inicial;
 #ifdef REPARTOS_77
         assert(linea.find_first_not_of("AB")==string::npos ||
-               linea.find_first_not_of("CD")==string::npos);
+               linea.find_first_not_of("CD")==string::npos ||
+               linea.find_first_not_of("EF")==string::npos);
         for (int i=0; i<N; ++i) {
             char c=linea[i];
-            inicial[i]=c=='A' ? 7u : c=='B' ? 120u : c=='C' ? 3u : 124u;
+            inicial[i]=c=='A' ? 7u : c=='B' ? 120u : c=='C' ? 3u : c=='D' ? 124u : c=='E' ? 1u : 126u;
         }
 #else
         bool grupos=linea.find_first_of("AB")!=string::npos;
