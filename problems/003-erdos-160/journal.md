@@ -918,6 +918,10 @@ Para siete, el [doble recuento](review/2026-12-21-escalas.md#siete-colores) da m
 
 Pausa solicitada para atender otras prioridades. [Resumen para volver](reanudar.md), [registro del cálculo](review/2026-12-21-paso4.md) y [hoja de ruta](roadmap.md). El objetivo original sigue abierto. Los 84 casos a un fallo y la distancia mínima de 18 están documentados. Antes de pausar se había lanzado el recorrido A de los intervalos de 65 para las 17 marcas de paso cuatro. A terminó en 23 min 20 s. Las [970 huellas](experiments/paso4-65.txt) suman 9 671 545 listas de 65. Se verificaron la copia comprimida y los nueve controles. B y las ampliaciones quedan pendientes para la reanudación. El máximo con esas marcas sigue entre 72 y 78. Los borradores son locales, sin envío a terceros ni revisión especializada.
 
+## 21 de diciembre de 2026 · Revisión de la entrega parcial
+
+Partida en pausa. [Revisión adversarial](review/2026-12-21-revision-entrega.md) del [borrador de envío](review/2026-12-21-problemaday.md) con Claude Fable 5.2. **Nivel 1 confirmado** para las 564 filas, las 36 obligatorias y las 79 omisiones con un [tercer contraste](experiments/contraste-564.py) y una compilación limpia de `Erdos160.Obstruccion`. El catálogo actual no puede pasar de 642. No se encontró una respuesta publicada para 79. Quedan seis objeciones sobre el alcance, el precedente de 78, la redacción propia y el registro. Sin envío. La decisión de enviar es humana.
+
 ## 21 de diciembre de 2026 · Demostración parcial entregada y partida en pausa
 
 Tras la preparación del borrador, el participante confirmó la [entrega a Erdős Problem a Day](review/2026-12-21-problemaday.md). **Nivel 1, comprobada** según la [verificación local](review/2026-12-21-564.md). Para cualquier selección de hasta 564 progresiones se pueden usar siete colores, con una coloración que puede depender de la selección. La prueba también cubre los subconjuntos propios de los 79 puntos e identifica 36 progresiones obligatorias en cualquier obstrucción. Sigue abierto si una misma coloración satisface las 1001 progresiones.
