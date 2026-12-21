@@ -1,10 +1,10 @@
-# Treinta y dos restricciones necesarias y dieciséis listas con un fallo
+# Treinta y cuatro restricciones necesarias y diecisiete listas con un fallo
 
 Numeramos las posiciones del 1 al 79. Una fila es una progresión aritmética de cuatro términos con salto positivo. Falla si sus cuatro términos usan menos de tres colores.
 
-## Treinta y dos maneras de acertar 1000 de 1001
+## Treinta y cuatro maneras de acertar 1000 de 1001
 
-Estas son las [ocho listas iniciales](../experiments/casos.json), más [las ocho de saltos 4, 11, 10, 15, 7, 13, 6 y 20](../experiments/saltos.txt), leídas de izquierda a derecha.
+Estas son las [ocho listas iniciales](../experiments/casos.json), más [las nueve de saltos 4, 11, 10, 15, 7, 13, 6, 20 y 12](../experiments/saltos.txt), leídas de izquierda a derecha.
 
 ```text
 A  3402321521256604035614540113432240552023653561464011303224660252346361440552155
@@ -23,6 +23,7 @@ M  01023245432251140334656156062513500210432344566433166021021235510504465623413
 N  0121340056056512343054225636236540105113404362251102126635450401342661265052643
 O  0012342151454611320266353054030446534521266013246310605241541232460502605135613
 P  0121033453252661514064453010260205523315531434604642166322500121540335014642316
+Q  0012301405465223134452563624616005113544024521652331603056546344161201405022162
 ```
 
 **Procedencia de A.** A es la [lista de Canli de 77](../literature.md#resultados-finitos) seguida de `45`, leída al revés y con las etiquetas `0123456` sustituidas por `0526431`, en ese orden. El [control directo](../experiments/omisiones.mjs) comprueba que, de las 49 parejas que se pueden añadir a la derecha de Canli, solo `45` deja a lo sumo un fallo. Es distinto de añadir un extremo por cada lado. El buscador recuperó así una construcción anterior dentro de A.
@@ -61,12 +62,14 @@ P  01210334532526615140644530102602055233155314346046421663225001215403350146423
 | O invertida | 57, 63, 69, 75 | 3, 3, 4, 3 | 668 | 332 |
 | P | 14, 34, 54, 74 | 6, 5, 6, 6 | 670 | 330 |
 | P invertida | 6, 26, 46, 66 | 6, 6, 5, 6 | 670 | 330 |
+| Q | 28, 40, 52, 64 | 4, 4, 1, 4 | 684 | 316 |
+| Q invertida | 16, 28, 40, 52 | 4, 1, 4, 4 | 684 | 316 |
 
-**Proposición.** Toda colección de filas de este intervalo que impida una coloración válida con siete colores debe contener las treinta y dos filas de la tabla.
+**Proposición.** Toda colección de filas de este intervalo que impida una coloración válida con siete colores debe contener las treinta y cuatro filas de la tabla.
 
-**Prueba.** Si falta alguna, su lista correspondiente sirve para toda la colección. Para verificar cada lista se recorren los comienzos $1\le a\le79-3d$ para $1\le d\le26$, contando los colores distintos en los cuatro términos. Invertir las posiciones mediante $i\mapsto80-i$ conserva el salto y cambia el comienzo a $80-a-3d$. El [control independiente](../experiments/extremos.mjs) comprueba las treinta y dos lecturas y el teorema [`treintaYDosNecesarias`](../lean/Erdos160/Obstruccion.lean) verifica la proposición en Lean.
+**Prueba.** Si falta alguna, su lista correspondiente sirve para toda la colección. Para verificar cada lista se recorren los comienzos $1\le a\le79-3d$ para $1\le d\le26$, contando los colores distintos en los cuatro términos. Invertir las posiciones mediante $i\mapsto80-i$ conserva el salto y cambia el comienzo a $80-a-3d$. El [control independiente](../experiments/extremos.mjs) comprueba las treinta y cuatro lecturas y el teorema [`treintaYCuatroNecesarias`](../lean/Erdos160/Obstruccion.lean) verifica la proposición en Lean.
 
-**Alcance.** El mínimo número de fallos es cero o uno. Si se quita cualquiera de esas treinta y dos filas, el mínimo baja o se mantiene en cero. Aún podría existir una lista que satisfaga todas las filas. Las dieciséis listas son inequivalentes incluso renombrando colores e invirtiendo el intervalo. Ninguna de sus filas fallidas coincide con la de otra lista en ninguno de los dos sentidos.
+**Alcance.** El mínimo número de fallos es cero o uno. Si se quita cualquiera de esas treinta y cuatro filas, el mínimo baja o se mantiene en cero. Aún podría existir una lista que satisfaga todas las filas. Las diecisiete listas son inequivalentes incluso renombrando colores e invirtiendo el intervalo. Ninguna de sus filas fallidas coincide con la de otra lista en ninguno de los dos sentidos.
 
 **Procedencia de C.** Se obtuvo al buscar listas que fallan en progresiones diferentes. Para reproducirla, ejecutar `buscar 9201227421644156211 1 700000 1 8191 sin 10` y cambiar las posiciones 2 y 10 por 3 y 1 respectivamente. La [lista guardada](../experiments/casos.json) se llama `consecutiva`.
 
@@ -110,7 +113,15 @@ En N podemos escribir `05`, `40` o `45` en los puntos 7 y 73, y elegir 0 o 3 en 
 
 En O se puede poner 0 o 1 en la posición 2 y escribir `21`, `26` o `36` en la pareja de posiciones 7 y 34. En P se puede poner 1 o 4 en la posición 78. Las seis opciones de O tienen el mismo fallo de paso 6 y las dos de P tienen el mismo fallo de paso 20. Surgen de [dos tramos en intervalos de 80 con huecos](../review/2026-12-21-tramos.md). Ninguna coincide con una de las 73 anteriores, ni siquiera invirtiendo el intervalo y permutando los colores.
 
-Cada grupo está conectado por cambios de una posición y es cerrado bajo esos cambios si se permite como máximo un fallo. Dos enumeraciones independientes por restricción comprueban que toda solución necesitaría cambiar al menos 18 posiciones de cualquiera de estas ocho listas y que todo camino de cambios unitarios a una solución sobrepasaría cinco fallos en algún paso. [Detalle y límites](../review/2026-12-21-tramos.md#exclusiones). El recuento formal de las 32 filas necesarias no depende de la búsqueda.
+Cada grupo está conectado por cambios de una posición y es cerrado bajo esos cambios si se permite como máximo un fallo. Dos enumeraciones independientes por restricción comprueban que toda solución necesitaría cambiar al menos 18 posiciones de cualquiera de estas ocho listas y que todo camino de cambios unitarios a una solución sobrepasaría cinco fallos en algún paso. [Detalle y límites](../review/2026-12-21-tramos.md#exclusiones). El recuento formal de estas 32 filas necesarias no depende de la búsqueda.
+
+## El paso doce
+
+La lista Q se obtiene de una salida con tres fallos. Se renombra por primer uso, se toma la menor de las dos orientaciones renombradas, se elimina la primera cifra y se añade un 3 a la derecha. Se vuelve a normalizar. El [control por semilla](../experiments/saltos.py) comprueba la lista exacta.
+
+La fila fallida es $(28,40,52,64)$. Su reflejo $(16,28,40,52)$ comparte tres puntos con ella. Los tres colores iguales de la primera infracción están en 28, 40 y 64, por lo que su terna no es la intersección. De hecho el reflejo es válido en Q y la fila original es válida en la inversa. [La verificación en Lean](../lean/Erdos160/Obstruccion.lean) llega así a 34 progresiones necesarias.
+
+Q no tiene vecinos de un fallo por cambio de una cifra. [Dos recorridos](../review/2026-12-21-movimientos.md#la-lista-q) dan el mismo límite de al menos seis fallos intermedios que las listas anteriores, y dos búsquedas de correcciones exigen al menos 18 cambios para llegar a una solución. Estas últimas restricciones son asistidas por ordenador.
 
 ## Cambiar una posición cada vez
 

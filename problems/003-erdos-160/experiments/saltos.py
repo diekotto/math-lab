@@ -1,4 +1,4 @@
-"""Reproducir las listas I a P y comprobar sus variantes de un fallo."""
+"""Reproducir las listas I a Q y comprobar sus variantes de un fallo."""
 
 import sys
 from itertools import product
@@ -9,7 +9,7 @@ from seis import canon
 from variantes import capas, caminos
 from vecinas import distancia, errores
 
-i, j, k, ele, eme, ene, o, p = (base/'saltos.txt').read_text().split()
+i, j, k, ele, eme, ene, o, p, q = (base/'saltos.txt').read_text().split()
 
 
 def sustituir(w, puntos, cifras):
@@ -41,6 +41,12 @@ def desde80():
     unas = {sustituir(o, (2, 7, 34), x+v) for x in '01' for v in ('21', '26', '36')}
     otras = {sustituir(p, [78], x) for x in '14'}
     return unas, otras
+
+
+def catalogo():
+    previas = (base/'variantes79.txt').read_text().split()
+    formas = set(previas).union(*variantes(), {k, q}, *repuestas(), paso13(), *desde80())
+    return set(map(canon, formas))
 
 
 def reproducir():
@@ -84,7 +90,11 @@ def reproducir():
         salida = ejecutar(exe, '79', '7', '48', '1', entrada='\n'.join(entradas)+'\n')
         unas, otras = desde80()
         assert set(salida.splitlines()) == {'1 '+w for w in unas | otras if w in otras or w[33] == '6'}
-        print('I a P reproducidas')
+        exe = compilar(carpeta, 'buscar', '-DCOBERTURA=79', '-DIMPULSO', '-DFOCO=5', '-DINTERVALO_GLOBAL=16')
+        _, n, v = ejecutar(exe, '12174487450359556396', '1', '19500', '0', '17', '0', '0', '2', '5').split()
+        assert int(n) == len(errores(v)) == 3
+        assert canon(canon(v)[1:]+'3') == q
+        print('I a Q reproducidas')
 
 
 def comprobar(formas, fallo):
@@ -121,9 +131,8 @@ if __name__ == '__main__':
         assert comprobar(paso13(), (3, 13, '0001')) == 7
         assert comprobar(grupo_o, (5, 6, '0100')) == 7
         assert comprobar(grupo_p, (14, 20, '0100')) == 1
-        previas = set((base/'variantes79.txt').read_text().split())
-        nuevas = una | otra | {k} | cuatro | dos | paso13() | grupo_o | grupo_p
-        assert len(previas | set(map(canon, nuevas))) == 81
+        assert comprobar({q}, (28, 12, '0010')) == 0
+        assert len(catalogo()) == 82
     elif sys.argv[1] in ('cpp', 'js'):
         recorrer = capas if sys.argv[1] == 'cpp' else caminos
         registros = list(recorrer([canon(i), canon(j)]))

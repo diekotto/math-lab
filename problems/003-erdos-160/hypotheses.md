@@ -513,3 +513,7 @@ En la muestra de 128 bloques con comienzo en 13 se proyectan unos 4330 y 5660 se
 ## Cambiar cifras que no están en conflicto
 
 **H97.** El buscador suele elegir solo posiciones que participan en un fallo. Al empatar o empeorar la mejor jugada, permitir ocasionalmente cambios en posiciones sin conflicto, con el mismo coste o mejor. Probar también el caso límite de admitir cualquier posición. Comparar por semilla y número de movimientos, empezando por 53 con seis colores. Guardar la calidad de las salidas, el tiempo de reloj y el número de clases distintas. Reservar semillas para comprobar la variante seleccionada en 79, incluido el punto 4 como caso con hueco.
+
+## Dos copias de siete
+
+**H98.** Si una lista válida de 79 contiene dos copias contiguas idénticas de siete cifras, el bloque pertenece a una de las 78 particiones del círculo de orden 7. H18 solo probó una colocación central de cada partición. Medir los extremos y el centro con dos órdenes de variables. Comprobar si el coste permite completar la tabla en 79 y si se puede reforzar el umbral de ocho de H18. Probar como control positivo que el método recupera las copias de 23 de una lista de 72. Si una colocación es costosa, aprovechar que todas las filas que empiezan en ella se preservan al quitar extremos. Una exclusión parcial debe indicar exactamente los comienzos y los patrones cubiertos.

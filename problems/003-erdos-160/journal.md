@@ -795,3 +795,11 @@ Para buscar listas distintas vamos a comparar movimientos en posiciones sin conf
 ## 21 de diciembre de 2026 · Reproducción de 554 y 2635
 
 **H95, nivel 1.** Los [dos paquetes de 30838df](review/2026-12-21-554.md#reproducción-de-los-paquetes) pasaron los controles de los pesos y ambas verificaciones de cada exportación desde extracciones limpias. Se acreditan coloraciones que pueden depender del subconjunto elegido. Sigue abierta la existencia de una que sirva para las 1001 progresiones.
+
+## 21 de diciembre de 2026 · Cambios en cifras sin conflictos
+
+**H87, H89 y H94.** Las pruebas con [marcas fijas y móviles](review/2026-12-21-movimientos.md#una-marca-fija-o-móvil) y [tramos de 48 sin filtro](review/2026-12-21-tramos.md#tramos-sin-filtro-previo) recuperaron clases conocidas. Tras identificar tres duplicados se unificó la comparación por renombrado e inversión.
+
+**H97, nivel 1.** Una jugada periódica sin restringir a cifras en conflicto dio una lista de tres fallos que se convierte en [Q](proofs/un-fallo.md#el-paso-doce) al desplazar. Ya son **82 clases de un fallo** y **34 progresiones necesarias**. Q y su inversa están comprobadas en [Lean](lean/Erdos160/Obstruccion.lean). La separación de al menos 18 cambios y el coste intermedio de al menos seis fallos dependen de [dos enumeraciones por prueba](review/2026-12-21-movimientos.md#la-lista-q). El control con el hueco 4 no mejoró la muestra. Las notas archivadas de H95 recogen las 32 filas anteriores.
+
+Sigue abierto el objetivo de las 79 cifras. Próxima comprobación, [dos copias de siete](hypotheses.md#dos-copias-de-siete) en intervalos más cortos extensibles por ambos lados.

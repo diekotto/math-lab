@@ -599,6 +599,11 @@ struct Busqueda {
 #else
             constexpr int foco=-1;
 #endif
+            bool todas = global;
+#ifdef INTERVALO_GLOBAL
+            static_assert(INTERVALO_GLOBAL>0);
+            todas = todas || t%INTERVALO_GLOBAL==0;
+#endif
             for (int u=0; u<(foco<0 ? N : 4); ++u) {
                 int i=foco<0 ? u : filas[foco][u];
                 if (i==omitido || i==otro || ((libre || !columna.empty()) && i%13==0)) continue;
@@ -606,7 +611,7 @@ struct Busqueda {
                 if (simetria && i<longitud && i>=j) continue;
                 U p = puntos[i] + extra[i];
                 int antes = coste(p,w[i]);
-                if (!global && antes == 0 && (i==j || !coste(puntos[j],w[j]))) continue;
+                if (!todas && antes == 0 && (i==j || !coste(puntos[j],w[j]))) continue;
                 // El bit alto de cada campo marca los costes que aún pueden empatar.
                 constexpr U unos=((U(1)<<(bits*K))-1)/mascara, altos=unos<<(bits-1);
                 U candidatos=altos;

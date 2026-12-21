@@ -1334,3 +1334,23 @@ done
 ```
 
 [Resultado y alcance](../proofs/incidencias.md#rigidez-de-la-lista-sin-el-4) · [Recuentos](../review/2026-12-21-grados.md#la-lista-sin-el-4)
+
+## Movimientos sin conflicto
+
+[Control de H97](../review/2026-12-21-movimientos.md). La lista Q se reproduce con `-DINTERVALO_GLOBAL=16`, argumentos `12174487450359556396 1 19500 0 17 0 0 2 5` y un desplazamiento que hace [saltos.py](saltos.py). Desde `experiments/` con Python 3.13, C++20, Node y GNU timeout.
+
+```bash
+gtimeout -k 2 120 python3 saltos.py
+node extremos.mjs
+gtimeout -k 2 240 python3 - <<'PY'
+from saltos import q, canon, capas, caminos, distancia
+for recorrido in (capas, caminos):
+    (_, radio, hist, formas), = recorrido([q])
+    assert radio == 26 and hist == [0, 1, 44, 588, 7397, 84298]
+    assert set(map(canon, formas)) == {q}
+for verificador in ('distancia', 'contrastar-distancia'):
+    distancia({q}, verificador)
+PY
+```
+
+Para las demás semillas se compila [buscar.cpp](buscar.cpp) con `-std=c++20 -O3 -DCOBERTURA=79 -DIMPULSO -DFOCO=5` más la opción del periodo, si procede. El control de 53 usa `-DCOBERTURA=53`. [Protocolo, semillas y límites](../review/2026-12-21-movimientos.md#posiciones-que-cumplen-todas-sus-filas). El [catálogo](saltos.py) identifica por renombrado e inversión las 82 clases conocidas hasta Q.
