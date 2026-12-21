@@ -1,6 +1,6 @@
 # A · Elegir las mejores k potencias
 
-[Partida 004](../README.md) · [Hoja de ruta](../roadmap.md) · 68/100 · En planificación
+[Partida 004](../README.md) · [Hoja de ruta](../roadmap.md) · 68/100 · [A1 comprobado](../review/2026-12-21-a1.md) · A2 pendiente
 
 **Pregunta.** Dado cualquier entero $k\ge1$, ¿podemos producir un conjunto $A$ de $k$ exponentes positivos distintos que maximice $D(A)$ entre todos los conjuntos de ese tamaño? $D(A)$ es la densidad relativa entre impares positivos de los $n$ para los que algún $n-2^a$, con $a\in A$, es positivo y libre de cuadrados.
 
@@ -48,4 +48,6 @@ Para cualquier tolerancia racional positiva basta tomar $Y\ge k/\varepsilon$. Es
 
 **Primer control.** Para $k=1$ hay 9216 resultados sin eliminación y 1809 con una. Comparar después $\{1,2\}$ con $\{1,421\}$. La segunda lista repite un residuo módulo 420 y debe eliminar sus dos etiquetas juntas o ninguna. Concluir con las cuatro listas del [verificador de 25](../experiments/verifica.py), incluyendo los 106 casos de ocho eliminaciones y ninguno de nueve del óptimo. Comprobar también las clases de pares por las 420 diferencias módulo 420, fijando el primer exponente en 1 por traslación. Es una prueba del modelo truncado.
 
-**Presupuesto.** Empezar con los controles locales de A1, sin dependencias ni nube. Antes de enumerar familias para 26, medir tiempo y memoria de una muestra reproducible, estimar el coste total y proponer un límite de parada. Si la cota relajada se separa del testigo, identificar el primer supuesto que permite la ventaja antes de ampliar el cálculo.
+**A1 · 21 de diciembre de 2026.** [Los dos recorridos](../experiments/criba7.py) coinciden en todos los [controles](../review/2026-12-21-a1.md). Con este corte, desde cuatro exponentes ya es posible eliminar todos los fallos completos. Para comparar candidatos hay que conservar [el histograma entero](../proofs/criba7.md#límite-del-modelo).
+
+**Presupuesto.** A1 se ejecutó en local, sin dependencias ni nube. Antes de enumerar familias para 26, medir tiempo y memoria de una muestra reproducible, estimar el coste total y proponer un límite de parada. Si la cota relajada se separa del testigo, identificar el primer supuesto que permite la ventaja antes de ampliar el cálculo.

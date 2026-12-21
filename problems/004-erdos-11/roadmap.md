@@ -9,8 +9,9 @@
 ## Generalización
 
 - [x] 21 de diciembre de 2026 · [Definir A, B y C y comprobar los ejemplos iniciales](journal.md#rutas).
-- [ ] **Siguiente jugada** · [A1 · Contrastar la criba hasta 7](rutas/optimos.md#primer-control) por dos métodos en las 420 diferencias y las cuatro listas de 25.
-- [ ] [A2 y A3](rutas/optimos.md#plan-de-ejecución) · Revisar la reducción por dígitos y certificar las comparaciones de densidad.
+- [x] 21 de diciembre de 2026 · [A1 · Contrastar la criba hasta 7](review/2026-12-21-a1.md). Coinciden los 425 controles y los cuatro casos adicionales. [Justificación](proofs/criba7.md).
+- [ ] **Siguiente jugada** · [A2 · Revisar la reducción por dígitos](rutas/optimos.md#idea-para-la-comparación-exacta). Comprobar qué ocurre cuando dos ramas saltan niveles diferentes y si las particiones se pueden realizar simultáneamente para cada corte finito.
+- [ ] [A3 · Comparador](rutas/optimos.md#plan-de-ejecución) · Certificar las comparaciones de densidad y reconocer cuándo las cotas no bastan.
 - [ ] [A4](rutas/optimos.md#plan-de-ejecución) · Buscar el óptimo en 26 tras actualizar antecedentes y estimar el coste.
 - [ ] [A5 y A6](rutas/optimos.md#plan-de-ejecución) · Resolver la realización exacta y la terminación para k arbitrario. Auditar el certificado.
 

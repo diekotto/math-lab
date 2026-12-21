@@ -6,7 +6,7 @@
 
 **Óptimo para 25 exponentes positivos comprobado localmente.** [Prueba](../problems/004-erdos-11/proofs/optimo.md) y [contrastes](../problems/004-erdos-11/review/2026-12-21.md). Pendientes revisión humana y novedad. La conjetura general sigue abierta. No se ha enviado nada de la 004.
 
-**[Ruta A · Plan para cualquier k](../problems/004-erdos-11/rutas/optimos.md).** Empezar por el [control de la criba](../problems/004-erdos-11/rutas/optimos.md#primer-control). Faltan una comparación exacta que siempre termine y una construcción que alcance el supremo. También quedan definidas [B · crecimiento](../problems/004-erdos-11/rutas/crecimiento.md) y [C · coberturas](../problems/004-erdos-11/rutas/coberturas.md).
+**Ruta A · [A1 comprobado](../problems/004-erdos-11/review/2026-12-21-a1.md).** Los dos recorridos coinciden en la criba hasta 7. Al retomar, [A2 · revisar la reducción por dígitos](../problems/004-erdos-11/rutas/optimos.md#idea-para-la-comparación-exacta) cuando las ramas saltan niveles diferentes. Faltan una comparación exacta que siempre termine y una construcción que alcance el supremo. También quedan definidas [B · crecimiento](../problems/004-erdos-11/rutas/crecimiento.md) y [C · coberturas](../problems/004-erdos-11/rutas/coberturas.md).
 
 ## En pausa · 003 · Siete colores para 79
 

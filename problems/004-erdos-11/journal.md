@@ -48,3 +48,11 @@ PY
 ```
 
 **Pendiente.** [Contrastar los dos recorridos de A1](rutas/optimos.md#primer-control) antes de usar la criba para descartar rivales.
+
+## 21 de diciembre de 2026 · A1 · Criba hasta 7
+
+**Pregunta.** ¿Las uniones de bloques reproducen, con todas sus multiplicidades, el recuento directo módulo 11025? Los programas de 25 tienen límites propios de ese caso. El primero exige 25 exponentes y el segundo reserva diez posiciones. Los conservamos intactos y escribimos [dos recorridos para cualquier tamaño positivo](experiments/criba7.py).
+
+**Nivel 1 · comprobación local.** Coinciden los 425 controles previstos y cuatro casos adicionales. Las 420 diferencias dan [siete histogramas de pares](proofs/criba7.md#los-420-pares). El testigo de 25 reproduce 106 ternas de ocho eliminaciones y ninguna de nueve. Las pruebas detectaron cinco alteraciones deliberadas. [Comandos, versiones, resultados y revisión](review/2026-12-21-a1.md).
+
+La aportación de A1 es un control reutilizable del modelo truncado. Incluso con cobertura completa en ese modelo pueden quedar impares sin representar por efecto de otros primos. Falta [A2 · comprobar la reducción por dígitos](rutas/optimos.md#idea-para-la-comparación-exacta), en particular la compatibilidad de las ramas que omiten niveles diferentes.
