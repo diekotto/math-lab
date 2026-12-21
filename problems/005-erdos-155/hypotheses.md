@@ -32,3 +32,7 @@ $$
 \frac{(\gamma/p) D-n^2+(4\sqrt2/3)n^{3/2}}{n}\ge16/9.
 $$
 Para $p=\gamma=1$, Cintioli obtiene $8/9$ mediante una ventana triangular. Estudiaremos el resto de la desigualdad de Cauchy en dos zonas disjuntas. En los extremos la densidad de marcas necesaria para aproximar la tabla queda limitada por las diferencias cortas. En el centro las mismas diferencias dejan menos posibilidades para los pares. Un resto de norma cuadrática inferior a $8/9$ en una sucesión crítica refutaría la mejora por esta vía. Comprobar la normalización, las pérdidas al cortar el centro y la saturación del recuento en el límite. Con $p=2$, $\gamma=1$ la cota se aplicaría a los dos extremos del último fallo.
+
+## H8 · Resto cuantitativo
+
+Objetivo, obtener $-O(n^{5/6})$ en lugar de $-o(n)$ en la corrección lineal de H7. Al promediar traslaciones con pesos positivos aparece una pérdida por las distancias entre traslaciones. Probar una combinación con signos cuyo efecto sobre las marcas lejanas sea no positivo en el déficit de cobertura. Refutaría el argumento una parte negativa sin controlar en la autocorrelación, o una corrección de masa que altere la energía en más de $O(n^{-1/6})$ en la escala de la separación media. Contrastar el caso de reglas individuales, familias con diámetros desiguales y diferencias no enteras.
