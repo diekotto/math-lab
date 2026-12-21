@@ -1,4 +1,4 @@
-"""Clasifica las listas de 72 con dos copias contiguas de un bloque de al menos seis."""
+"""Clasifica las listas máximas con dos copias contiguas de un bloque de 7 a 23."""
 
 import subprocess
 import sys
@@ -10,6 +10,9 @@ from tempfile import TemporaryDirectory
 
 from dobles import compilar, comprobar, ejecutar, ejemplo, listas
 from seis import ampliar, canon, colores, normal, valida
+
+
+cotas = {7: 72, 9: 72, 11: 69, 13: 66, 15: 66, 17: 64, 19: 66, 21: 68, 23: 72}
 
 
 def prolongar(w):
@@ -111,16 +114,19 @@ def mayores(pool, lote, metodo, carpeta):
             _, patrones = listas(p)
         assert patrones and len(set(patrones)) == len(patrones)
 
+        n = cotas[p]
+        comienzos = n//2-p+1
+
         def probar(j):
-            filas = ['.'*i+w+w+'.'*(72-2*p-i) for w in patrones[j::96] for i in range(37-p)]
-            return lote(j, 72, filas)
+            filas = ['.'*i+w+w+'.'*(n-2*p-i) for w in patrones[j::96] for i in range(comienzos)]
+            return lote(j, n, filas)
 
         palabras = []
         total = 0
         for salida, nodos in pool.map(probar, range(96)):
             total += nodos
             palabras.extend(salida)
-        print('periodo', p, len(patrones)*(37-p), total, len(palabras), flush=True)
+        print('periodo', p, n, len(patrones)*comienzos, total, len(palabras), flush=True)
         yield p, set(map(canon, palabras))
 
 
@@ -130,8 +136,8 @@ def catalogo():
     clases = {p: set() for p in range(7, 24, 2)}
     for linea in datos.splitlines():
         cifras, p, a = map(int, linea.strip(' (),').split(','))
-        w, i = str(cifras).zfill(72), a-1
-        assert 0 <= i <= 72-2*p and w[i:i+p] == w[i+p:i+2*p]
+        w, i = str(cifras).zfill(cotas[p]), a-1
+        assert 0 <= i <= cotas[p]-2*p and w[i:i+p] == w[i+p:i+2*p]
         assert w == canon(w) and w not in clases[p]
         comprobar(w)
         clases[p].add(w)
@@ -141,7 +147,7 @@ def catalogo():
 def contrastar(p, clases, metodo, referencia):
     print('clases', p, len(clases), huella(clases), flush=True)
     for w in sorted(clases):
-        assert len(w) == 72 and any(w[i:i+p] == w[i+p:i+2*p] for i in range(73-2*p))
+        assert len(w) == cotas[p] and any(w[i:i+p] == w[i+p:i+2*p] for i in range(len(w)-2*p+1))
         comprobar(w)
     assert clases == referencia[p]
     assert not extender(clases, metodo)

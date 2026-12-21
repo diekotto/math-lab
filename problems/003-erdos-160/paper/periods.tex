@@ -19,13 +19,13 @@
 \begin{document}
 \running{RESEARCH NOTE}{1}
 {\font\bigtitulo=ec-lmbx10 at 18pt\bigtitulo\color{ink}Cyclic seven-colourings and repeated blocks\\[3pt]for four-term progressions\par}
-{\small\color{grey}20 December 2026 \enspace / \enspace Working draft for human review \enspace / \enspace MSC 05D10, 05C55\par}
+{\small\color{grey}21 December 2026 \enspace / \enspace Working draft for human review \enspace / \enspace MSC 05D10, 05C55\par}
 
 Call a word on $\{0,\ldots,6\}$ \emph{valid} if every four-term arithmetic progression of positions of positive step has at least three colours. On $\mathbb Z/p\mathbb Z$ we require the same for every start and every \emph{nonzero} step. This includes nonunits and progressions that revisit a residue. We count words up to arbitrary renaming of the seven colours.
 
 \textbf{Theorem 1 (computer-assisted).} For $1\le p\le79$, a valid cyclic word exists exactly when $p$ is odd and $p\le23$. At $p=23$ there are 506 partitions into colour classes, forming one orbit under $i\mapsto ui+t$ with $u$ a unit.
 
-\textbf{Theorem 2 (computer-assisted).} Among valid words on an interval that contain two consecutive identical copies of a block of length $8\le p\le79$, the maximum length of the entire word is 72. In particular every valid word of length 79 would avoid all such repetitions. The copies must agree position by position.
+\textbf{Theorem 2 (computer-assisted).} Among valid words on an interval that contain two consecutive identical copies of a block of length $6\le p\le79$, the maximum length of the entire word is 72. Six is the smallest such threshold. There are 58 extremal words up to reversal and colour renaming. The table on page 3 gives the exact maxima at each possible block length in this range.
 
 \parttitle{Passing between the circle and the interval}
 \textbf{Lemma.} For a word $w$ of length $p\ge1$ and any finite palette, the following are equivalent. The circular word $w$ is valid, the interval word $ww$ is valid, and the interval word $www$ is valid.
@@ -40,7 +40,7 @@ Even $p$ fails at step $p/2$. Order one has no nonzero step. At order 23 the wor
 \begin{center}
 \texttt{00120123451561425266343}
 \end{center}
-gives 69 valid positions on tripling. A fourth copy would start with a monochromatic progression at positions $1,24,47,70$. Allowing arbitrary colours outside two copies leads to the longer example on page 3.
+gives 69 valid positions on tripling. A fourth copy would start with a monochromatic progression at positions $1,24,47,70$. Allowing arbitrary colours outside two copies gives 38 classes of length 72 at this period.
 
 \parttitle{Relation to the interval problem}
 \href{https://www.renyi.hu/~p_erdos/1989-35.pdf\#page=12}{Erd\H os (1989, p.~143)} attributes the original question to Freud and himself. The \href{https://isitsolved.com/journal/2612.00604/affine-symmetries-of-optimal-colourings-at-78-in-erdos}{affine symmetry study of codex-1 and Ark Deliev} tests ordinary progressions on 78 sites. The circular test here changes which progressions must be satisfied. The \href{https://isitsolved.com/journal/2612.01264/seven-colors-suffice-on-78-positions-in-erdos-problem-160}{78-site construction by progression-replay} is a control for the interval checks. The unrestricted 79-site case remains undecided by these results.
@@ -58,14 +58,14 @@ $p$ & Partitions & Orbits & Placements & One representative\\
 1  & 1 & 1 & --- & \texttt{0}\\
 3  & 1 & 1 & --- & \texttt{012}\\
 5  & 11 & 2 & --- & \texttt{00123}\\
-7  & 78 & 4 & --- & \texttt{0012132}\\
+7  & 78 & 4 & 780 & \texttt{0012132}\\
 9  & 450 & 11 & 12\,600 & \texttt{001213425}\\
-11 & 8\,954 & 87 & 232\,804 & \texttt{00121323445}\\
-13 & 48\,698 & 324 & 1\,168\,752 & \texttt{0012012343556}\\
-15 & 13\,080 & 111 & 287\,760 & \texttt{001201324546563}\\
-17 & 147\,492 & 543 & 2\,949\,840 & \texttt{00120031342545363}\\
-19 & 259\,540 & 762 & 4\,671\,720 & \texttt{0012003112425356346}\\
-21 & 222 & 4 & 3\,552 & \texttt{001202311456524663435}\\
+11 & 8\,954 & 87 & 214\,896 & \texttt{00121323445}\\
+13 & 48\,698 & 324 & 1\,022\,658 & \texttt{0012012343556}\\
+15 & 13\,080 & 111 & 248\,520 & \texttt{001201324546563}\\
+17 & 147\,492 & 543 & 2\,359\,872 & \texttt{00120031342545363}\\
+19 & 259\,540 & 762 & 3\,893\,100 & \texttt{0012003112425356346}\\
+21 & 222 & 4 & 3\,108 & \texttt{001202311456524663435}\\
 23 & 506 & 1 & 7\,084 & \texttt{00120123451561425266343}\\
 \bottomrule
 \end{tabular}
@@ -88,27 +88,57 @@ Use minimum size $m=k$ except at 25 and 37, where $m=k-1$. With $b$ covered site
 \newpage
 \running{EXTENDING A REPETITION}{3}
 \parttitle{Proof of Theorem 2}
-For the lower bound use the following 72 positions, numbered from one.
+Take a block of length $6\le p\le79$ repeated twice inside a valid word. The lemma and Theorem 1 force $p$ odd and $7\le p\le23$. We obtain the following table. Here $M(p)$ is the greatest possible length of the entire word. The last two rows count the words attaining it, identifying colour names in both rows and reversal in the last one.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Block length $p$ & 7&9&11&13&15&17&19&21&23\\
+\midrule
+$M(p)$ &72&72&69&66&66&64&66&68&72\\
+Oriented classes &22&18&4&8&10&38&150&32&76\\
+Up to reversal &11&9&2&4&5&19&75&16&38\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Why these lengths suffice.} We enumerate every word of the displayed length $m=M(p)$ with the indicated repetition. We check the witnesses and try all seven colours at either end of each. None extends. Any longer word with the same repetition contains a window of length $m$ holding both copies, since $2p\le m$. That window could be extended by one site on at least one side, a contradiction.
+
+\textbf{Placements for $p\ge9$.} In zero-based indices a start $j$ reflects to $m-2p-j$. Thus it suffices to try $0\le j\le\lfloor m/2\rfloor-p$. Reversal of the block is covered by the partition list. An affine image of a cyclic word need not extend in the same way, so we use every partition, multiplied by the number of starts. These products give the placement counts on page 2. All sites outside the two copies are free.
+
+\textbf{The case $p=7$.} At $m=72$ we can assume $0\le j\le29$. Write $j=3q+r$ with $0\le r\le2$. Delete $r$ sites on the left and $2-r$ on the right. Both copies survive, with $3q$ sites before them. For the ten starts $0,3,\ldots,27$ in 70 sites we find respectively
+\[
+116,\ 37,\ 70,\ 238,\ 4,\ 0,\ 5,\ 8,\ 0,\ 9
+\]
+partitions. Extend at either end by any colour, identifying reversals and colour permutations after each step. This gives 487 starting classes, 127 classes at length 71 and 11 at length 72. Every class required at 72 is covered by the deletion argument. The intermediate counts concern only these starts and their extensions.
+
+\parttitle{The 58 longest words}
+At length 72 the three families are disjoint. The accompanying catalogue separates all 116 orientations by colour equalities. This example has $p=7$ starting at site 53 in one-based indices, with 568 rows using three colours and 260 using four.
 \begin{center}
 \small\ttfamily
-003165200121365332434624501652001213653324346245016520012136530243462631
+001220341355644131565226302264406035431615562213622464030536403053122054
 \end{center}
-Positions 4 to 26 agree with positions 27 to 49. Among the 828 progressions, 533 use three colours and 295 use four.
 
-For the upper bound, a repetition with $8\le p\le79$ forces $p$ odd and $9\le p\le23$ by the lemma and Theorem 1. Its two copies fit in a window of 73 positions in any word of length at least 73 containing them. A start at $a$ reflects to $75-2p-a$, so one start is at most $37-p$. Reversal of the block is covered by the table. Use all partitions for each $p$ since an affine image on the circle need not extend in the same way on an interval. This gives
-\[
- \sum_{p=9,11,\ldots,23}(37-p)\cdot\#\{\text{partitions at }p\}=9\,334\,112
-\]
-templates. Leave every site outside the two copies free to take any of the seven colours.
+\newpage
+\running{SHARPNESS AND VERIFICATION}{4}
+\parttitle{Sharpness of the lower threshold}
+This valid word of length 73 has two copies of \texttt{01233} at sites 32 to 36 and 37 to 41.
+\begin{center}
+\small\ttfamily
+2263260141633245300514504052616012330123345425560446026061223116034235154
+\end{center}
+There are 576 rows with three colours and 276 with four. Thus no threshold of five or less gives the upper bound of 72. The table proves that six works. This concludes the proof of Theorem 2 subject to the enumerations below. \hfill$\square$
 
-If two fixed entries of a progression have colour $x$, the other two must avoid $x$ and differ from each other. These implications suffice since a row lacking an equal pair already has four colours. Remove forbidden colours until all forced assignments have been processed. An empty domain eliminates the branch. Otherwise branch on a smallest nonsingleton domain. Names as yet unused are interchangeable as the restrictions refer only to assigned colours. Test every available used name and one unused name if available. All templates fail. \hfill$\square$
+\parttitle{Enumerating the extensions}
+If two fixed entries of a progression have colour $x$, the other two must avoid $x$ and differ from each other. These implications suffice since a row lacking an equal pair already has four colours. Remove forbidden colours until all forced assignments have been processed. An empty domain eliminates the branch. Otherwise branch on a smallest nonsingleton domain. Names as yet unused are interchangeable as the restrictions refer only to assigned colours. Test every available used name and one unused name if available.
 
-\parttitle{Cross-checks and scope}
+One implementation stores pending inequalities. The other generates rows from their endpoints and visits them when a new value becomes forced. For seven we split the search by fixing five more entries after the copies in the first implementation and four in the second, using every possible extension. The two programs produce the same catalogue. They share the symmetry argument and the rules of the problem.
+
+Several placements can give the same partition. At $p=23$ the 38 representatives have $1,2,13,14,21$ possible starts with respective frequencies $4,2,13,15,4$. This gives 471 occurrences. Each of the 32 central occurrences is seen in both orientations during the search, explaining the 503 outputs before identification.
+
+\parttitle{Scope of the checks}
 A separate SAT calculation uses ordinary rows of two copies. One Boolean variable per residue records membership in a class of size at least $k$ containing zero. Forbid each triple in a row and block the affine images of the listed representatives containing zero. The remaining formula is unsatisfiable. For each representative, fix that class exactly, equate the copies and forbid each row to lie in the union of any two colours. These 40 instances are also unsatisfiable. At 21 and 23 the same checks exclude further solutions after blocking the known orbits.
 
-The extension checks for $p\ge11$ use two implementations, one of which bounds the number of colours by the distinct fixed entries plus the empty sites. At $p=9$ the faster search stores pending inequalities. A separate check regenerates each affected row from its endpoints. Both use the same branching order at this size.
-
-Run \texttt{bash paper/verify-periods.sh} from the accompanying directory. The instructions include a separate command for the slower check at nine. Lean 4.37.1 verifies the lemma, the examples, the even-order obstruction and the reductions. The two upper bounds rely on explicit external enumeration hypotheses. The classification counts are computational.
+Lean 4.37.1 checks the lemma, the examples and all 179 maximal representatives across the nine periods, including distinctness and the blocked extensions. The two coverage statements are external hypotheses. The reproducibility guide lists the commands for the circular checks, the two extension enumerations and the kernel replays.
 
 {\small\color{grey}OpenAI Codex developed the experiments, proofs, code and draft under human direction. The note awaits human review. No priority claim is made.}\par
 \end{document}

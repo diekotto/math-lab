@@ -148,7 +148,21 @@ Para cada $p$ impar de 9 a 23, al reflejar una lista de 72 se cambia el comienzo
 | 23 | 38 | 76 |
 | **Total** | **58** | **116** |
 
-Son clases disjuntas. Se distinguen las 116 lecturas por las respuestas a las [22 comparaciones de igualdad](../lean/Erdos160/Dobles.lean) entre pares de posiciones. Se comprueba que las 58 listas cumplen todas las progresiones, contienen las copias indicadas y no admiten ninguno de los siete colores en ninguno de los extremos. Si una lista más larga contuviera un bloque doble de los considerados, alguna ventana de 72 que lo contiene se podría prolongar a un lado. Eso contradice la última comprobación. [Revisión y cobertura](../review/2026-12-21-dobles.md).
+Son clases disjuntas. Se distinguen las 116 lecturas por las respuestas a las [40 comparaciones de igualdad](../lean/Erdos160/Dobles.lean) entre pares de posiciones. Se comprueba que las 58 listas cumplen todas las progresiones, contienen las copias indicadas y no admiten ninguno de los siete colores en ninguno de los extremos. Si una lista más larga contuviera un bloque doble de los considerados, alguna ventana de 72 que lo contiene se podría prolongar a un lado. Eso contradice la última comprobación. [Revisión y cobertura](../review/2026-12-21-dobles.md).
+
+### Máximo por tamaño de bloque
+
+Si el periodo individual $p$ está fijado de antemano, el máximo $M(p)$ se puede precisar. En esta tabla pedimos que haya dos copias contiguas de longitud $p$. No exigimos que todo el intervalo sea periódico, ni que $p$ sea un periodo mínimo.
+
+| $p$ | 7 | 9 | 11 | 13 | 15 | 17 | 19 | 21 | 23 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| $M(p)$ | 72 | 72 | 69 | 66 | 66 | 64 | 66 | 68 | 72 |
+| Clases salvo renombrado | 22 | 18 | 4 | 8 | 10 | 38 | 150 | 32 | 76 |
+| Además salvo inversión | 11 | 9 | 2 | 4 | 5 | 19 | 75 | 16 | 38 |
+
+Para $p$ de 11 a 21 se procede como antes, esta vez en $m=M(p)$. Los comienzos posibles hasta el centro, numerados desde cero, van de 0 a $\lfloor m/2\rfloor-p$. Al reflejar se cambia $j$ por $m-2p-j$. Se enumeran todas las soluciones en las posiciones de la primera mitad, tras identificar nombres. Cada lista de la [tabla de testigos](../lean/Erdos160/Dobles.lean) se prolonga por uno y otro extremo con cada color. Ninguna prolongación sirve. Una lista más larga daría una ventana de $m$ que contiene ambas copias y admite una prolongación. Es imposible, así que las nueve cotas son exactas bajo la [comprobación de cobertura](../review/2026-12-21-dobles.md#los-seis-tamaños-intermedios).
+
+Para distinguir las 358 lecturas se toman las 32 primeras y las 32 últimas cifras. Se codifica la longitud seguida de 40 bits de igualdad entre pares de estas cifras. Cada comparación se conserva por renombrado. Las 358 respuestas completas son distintas. Esto no es una afirmación de minimalidad del número de comparaciones.
 
 ### Por qué no se puede bajar a cinco
 
@@ -166,4 +180,4 @@ En [Ciclos.lean](../lean/Erdos160/Ciclos.lean), `dosCopias` prueba la equivalenc
 
 `maximoCircular` y `clasificacionCircular` utilizan la hipótesis `ExclusionCircular` para los órdenes impares de 25 a 79. `maximoDoble` usa además `Exclusion73`, con los ocho tamaños impares de 9 a 23 y los comienzos hasta el centro. Lean justifica el recorte de la lista y la inversión que permite comprobar solo esos comienzos. La última conclusión vale de hecho para cualquier longitud si se especifica $8\le p\le79$. Ambas premisas dependen de la [comprobación externa](../review/2026-12-20-ciclos.md).
 
-[Dobles.lean](../lean/Erdos160/Dobles.lean) añade el catálogo de 72. `cinco`, `ejemplos`, `invariantes`, `distintas` y `controles` comprueban sin hipótesis de búsqueda el contraejemplo en 73 y los testigos del máximo con sus distinciones y bloqueos. `maximo` y `umbral` usan `ExclusionCircular` y `Dobles.Catalogo`. Esta segunda premisa precisa que toda lista válida de 72 con el periodo impar correspondiente entre 7 y 23 es una de las de la tabla, con posible inversión y un cambio de nombres. La prueba formal reduce así el umbral exacto al [cálculo de cobertura](../review/2026-12-21-dobles.md). Esta vía es independiente de la premisa anterior `Exclusion73`.
+[Dobles.lean](../lean/Erdos160/Dobles.lean) contiene los nueve catálogos. `cinco`, `ejemplos`, `invariantes`, `distintas`, `alcanza` y `controles` comprueban sin hipótesis de búsqueda el contraejemplo en 73 y los testigos del máximo con sus distinciones y bloqueos. `maximo` y `umbral` usan `ExclusionCircular` y `Dobles.Catalogo`. Esta segunda premisa precisa que toda lista válida en $M(p)$ con el periodo impar correspondiente entre 7 y 23 es una de las de la tabla, con posible inversión y un cambio de nombres. Para la cota individual `porPeriodo` basta esta segunda premisa. La prueba formal reduce así el umbral exacto al [cálculo de cobertura](../review/2026-12-21-dobles.md). Esta vía es independiente de la premisa anterior `Exclusion73`.

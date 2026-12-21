@@ -1357,14 +1357,14 @@ Para las demás semillas se compila [buscar.cpp](buscar.cpp) con `-std=c++20 -O3
 
 ## Clasificación de bloques dobles en 72
 
-Desde `experiments/` con Python 3.13, C++20 y GNU timeout. Cada orden ejecuta un programa completo, incluido el contraste con [las 58 listas de Lean](../lean/Erdos160/Dobles.lean). Cada programa usa hasta ocho trabajadores locales. Ejecutar por separado.
+Desde `experiments/` con Python 3.13, C++20 y GNU timeout. Cada orden ejecuta un programa completo, incluido el contraste con [los 179 representantes de Lean](../lean/Erdos160/Dobles.lean). Cada programa usa hasta ocho trabajadores locales. Ejecutar por separado.
 
 ```bash
 gtimeout -k 2 1700 python3 dobles72.py desigualdades
 gtimeout -k 2 1700 python3 dobles72.py independiente
 ```
 
-[Tablas, controles y cobertura](../review/2026-12-21-dobles.md). Los dos deben dar 11 clases en el periodo 7, nueve en 9, ninguna en 11 a 21 y 38 en 23. Una parada anticipada no acredita cobertura. Para reproducir la búsqueda concreta del ejemplo de longitud 73 con dos copias de cinco basta el patrón 01233 tras 31 posiciones.
+[Tablas, controles y cobertura](../review/2026-12-21-dobles.md). Los dos deben dar 11, 9, 2, 4, 5, 19, 75, 16 y 38 clases en las [nueve longitudes máximas](../proofs/ciclos.md#máximo-por-tamaño-de-bloque). De ellas, 58 alcanzan las 72 posiciones. Una parada anticipada no acredita cobertura. Para reproducir la búsqueda concreta del ejemplo de longitud 73 con dos copias de cinco basta el patrón 01233 tras 31 posiciones.
 
 ```bash
 gtimeout -k 2 120 python3 - <<'PY'

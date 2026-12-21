@@ -28,7 +28,7 @@
 
 **Omisiones en 80.** Se ha probado la garantía de [77 puntos cualesquiera, 3157 pares de huecos y 64 huecos individuales](../problems/003-erdos-160/proofs/ochenta.md). Faltan las parejas $(2,3)$, $(3,78)$ y $(78,79)$. Las dos ventanas de 79 consecutivos siguen pendientes. [Revisión en limpio](../problems/003-erdos-160/review/2026-12-20-ochenta.md#tres-parejas-pendientes).
 
-**Repeticiones.** Una solución tendría [20 ventanas distintas de longitud 60](../problems/003-erdos-160/proofs/ventanas60.md). El [máximo con dos bloques idénticos contiguos de al menos seis cifras cada uno](../problems/003-erdos-160/proofs/ciclos.md#el-umbral-exacto) es 72. Hay [58 clases máximas y un ejemplo con dos copias de cinco en 73](../problems/003-erdos-160/review/2026-12-21-dobles.md).
+**Repeticiones.** Una solución tendría [20 ventanas distintas de longitud 60](../problems/003-erdos-160/proofs/ventanas60.md). El [máximo con dos bloques idénticos contiguos de al menos seis cifras cada uno](../problems/003-erdos-160/proofs/ciclos.md#el-umbral-exacto) es 72. Hay [58 clases máximas y un ejemplo con dos copias de cinco en 73](../problems/003-erdos-160/review/2026-12-21-dobles.md). Se conocen los [nueve máximos por periodo](../problems/003-erdos-160/proofs/ciclos.md#máximo-por-tamaño-de-bloque).
 
 ## En pausa · 002 · Romper todos los cuadrados
 
