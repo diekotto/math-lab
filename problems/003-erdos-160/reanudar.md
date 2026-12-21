@@ -20,7 +20,7 @@ Queda una frontera concreta. Con siete colores globales y solo cuatro en 17 tér
 
 El participante confirmó la [entrega del parcial de 564 progresiones](review/2026-12-21-problemaday.md). Pendiente de dictamen. La [medición de paralelismo](review/2026-12-21-paralelismo.md) cubre el M4 local y permite comparar el MacBook Pro de 14 núcleos.
 
-El [reparto por ramas y Terraform para Irlanda](ec2/README.md) pasó los controles locales de 33, 34 y 53, incluida la reanudación. AWS solo se ha simulado. Faltan medir el rendimiento real de las Hpc7g y comprobar los apagados en la nube si se autoriza el ensayo.
+El [reparto por ramas y Terraform para Irlanda](terraform/README.md) pasó los controles locales de 33, 34 y 53, incluida la reanudación. AWS solo se ha simulado. Faltan medir el rendimiento real de las Hpc7g y comprobar los apagados en la nube si se autoriza el ensayo.
 
 **Empezar por el [registro del paso cuatro](review/2026-12-21-paso4.md).** A terminó las 970 plantillas y produjo 9 671 545 listas de 65. Ejecutar B y comparar las [970 huellas de A](experiments/paso4-65.txt) antes de ampliar. Se conserva la salida de A en el Mac. En 72 se deben recuperar al menos las 47 clases conocidas. El resultado solo cerraría este caso con marcas.
 

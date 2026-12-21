@@ -1,4 +1,4 @@
-"""Desde ec2, con el ejecutable ramas compilado en runs/."""
+"""Ejecutar desde terraform/ con el binario runs/ramas ya compilado."""
 from pathlib import Path
 from time import monotonic
 import json

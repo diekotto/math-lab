@@ -1,4 +1,6 @@
-# Barrido de 79 en EC2
+# Infraestructura de la partida 003
+
+La carpeta `terraform/` reúne la infraestructura de la partida y los scripts para operarla. El barrido de 79 usa EC2, VPC, S3, IAM, SSM y EventBridge Scheduler.
 
 Preparado en local el 21 de diciembre de 2026. La partida sigue en pausa. Sin despliegue ni gastos autorizados. [Presupuesto y límites](../review/2026-12-21-ec2.md).
 
