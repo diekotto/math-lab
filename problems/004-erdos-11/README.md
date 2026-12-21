@@ -6,7 +6,11 @@ Para un conjunto A de 25 enteros positivos distintos, D(A) es la densidad relati
 
 **Victoria.** Exhibir A y demostrar D(B) ≤ D(A) para todo B admisible, con verificación reproducible. Basta un óptimo. La pregunta original pide representar todo impar suficientemente grande permitiendo que el exponente dependa de n y queda abierta por separado.
 
-**Resultado local · nivel 1.** La [prueba de optimalidad](proofs/optimo.md) da una lista que reduce en más de un 52 % la densidad de fallos respecto a la propuesta del revisor. [Cómo reproducirlo](journal.md) · [Hipótesis](hypotheses.md) · [Revisión y límites](review/2026-12-21.md). Pendientes lectura humana y evaluación de novedad.
+**Mejora para 25 · nivel 2.** El [dictamen público de 25](https://erdosproblemaday.com/submission/7fa8wy) confirma una reducción de más del 52 % en la densidad de fallos respecto a la propuesta del revisor. La [prueba de optimalidad global](proofs/optimo.md) sigue en nivel 1. [Cómo reproducirlo](journal.md) · [Hipótesis](hypotheses.md) · [Revisión y límites](review/2026-12-21.md). Pendientes lectura humana y evaluación de novedad.
+
+**También para 26 · nivel 1.** La [lista óptima B](proofs/optimo26.md) reduce la densidad de fallos un 52,77413245 % frente a las 26 consecutivas. Para empatar hay que igualar el histograma de B en 9, 25 y 49 y evitar todas las colisiones desde 11. [Reproducción, controles y alcance de Lean](review/2026-12-21-a4.md).
+
+**[Nota conjunta en inglés](paper/fixed-exponents.md) · [Verificador autónomo](experiments/global_check.py).** La enumeración cubre los dos tamaños sin presuponer la clasificación de los finalistas.
 
 ## Tres rutas a partir de 25
 

@@ -1,10 +1,10 @@
 # A · Elegir las mejores k potencias
 
-[Partida 004](../README.md) · [Hoja de ruta](../roadmap.md) · 68/100 · [A1](../review/2026-12-21-a1.md), [A2](../review/2026-12-21-a2.md) y [A3](../review/2026-12-21-a3.md) comprobados · A4 pendiente
+[Partida 004](../README.md) · [Hoja de ruta](../roadmap.md) · 68/100 · [A1](../review/2026-12-21-a1.md), [A2](../review/2026-12-21-a2.md), [A3](../review/2026-12-21-a3.md) y [A4](../review/2026-12-21-a4.md) comprobados · A5 pendiente
 
 **Pregunta.** Dado cualquier entero $k\ge1$, ¿podemos producir un conjunto $A$ de $k$ exponentes positivos distintos que maximice $D(A)$ entre todos los conjuntos de ese tamaño? $D(A)$ es la densidad relativa entre impares positivos de los $n$ para los que algún $n-2^a$, con $a\in A$, es positivo y libre de cuadrados.
 
-**Victoria.** Un algoritmo con prueba de terminación para todo $k$, que entregue los exponentes y una prueba comprobable de que ningún rival, por grande que sea, tiene mayor densidad. Se admite cualquier empate. Si para algún $k$ el supremo nunca se alcanza, demostrarlo refutaría la existencia de ese algoritmo. Obtener un óptimo en 26 sería un avance parcial.
+**Victoria.** Un algoritmo con prueba de terminación para todo $k$, que entregue los exponentes y una prueba comprobable de que ningún rival, por grande que sea, tiene mayor densidad. Se admite cualquier empate. Si para algún $k$ el supremo nunca se alcanza, demostrarlo refutaría la existencia de ese algoritmo. El óptimo en 26 es un avance parcial.
 
 **Por qué 68.** Podemos comparar configuraciones sin recorrer todos los enteros. Quedan dos dificultades distintas, decidir comparaciones exactas y realizar el mejor patrón con exponentes enteros. La [ruta B](crecimiento.md) pregunta por cada impar individual y necesita un argumento adicional incluso si resolvemos A.
 
@@ -38,7 +38,17 @@ Cada pareja queda descrita por un entero $g_{ij}$ divisor de $M_k=\prod_{q<k,\ q
 
 **21 de diciembre de 2026.** El [comparador](../experiments/comparador.py) acepta listas o patrones de A2. Para contrastar un testigo con rivales relajados hay que certificar la tabla y la cola del testigo. Los [tres pasos](../proofs/comparador.md) son dominación por momentos, acotación de la diferencia con los cocientes y comparación de intervalos de fallo. Si ninguna prueba decide se devuelve «indeterminado».
 
-Se recuperó la [optimalidad de 25](../proofs/optimo.md) usando su clasificación previa. [Dos cálculos](../review/2026-12-21-a3.md) sitúan la reducción de fallos de A frente a R cerca del 58,613829 %. Para A4 falta construir el candidato y cubrir todos los rivales de 26. La terminación en todos los empates sigue en A5.
+Se recuperó la [optimalidad de 25](../proofs/optimo.md) usando su clasificación previa. [Dos cálculos](../review/2026-12-21-a3.md) sitúan la reducción de fallos de A frente a R cerca del 58,613829 %.
+
+## A4 · Óptimo de 26 comprobado
+
+**21 de diciembre de 2026.** La [prueba](../proofs/optimo26.md) fuerza dos celdas de cinco en la misma fila y seis ternas de nueve eliminaciones en todo candidato que pueda empatar. La [lista B](../experiments/certifica26.py) alcanza los mínimos de todos los momentos tras esos descartes. Se comprueba su cola sin presuponer una cota para los rivales. [Auditoría, contraste en 685 casos y alcance de Lean](../review/2026-12-21-a4.md).
+
+## De A4 a A5
+
+El [criterio de empate en 26](../proofs/optimo26.md#7-cuándo-hay-empate) separa dos problemas. Uno es realizar el histograma ganador sin colisiones adicionales. El otro es justificar que la igualdad de densidades exige la misma tabla. En 26 lo segundo funciona porque al final hay dominación simultánea de momentos. Con momentos cruzados ese argumento ya no decide.
+
+Primero estudiar una condición suficiente para levantar un patrón de A2 a exponentes enteros preservando solo los periodos $d_p$. Para cada pareja, las congruencias exigidas fuerzan que la diferencia sea múltiplo del mínimo común múltiplo de los periodos en que debe chocar. Hay que evitar que entre un periodo nuevo al satisfacer todas las parejas a la vez. Comprobar la condición con B y con la [falsa igualdad al cambiar 44 por 464](../review/2026-12-21-a4.md#objeciones-y-controles). Después quedará probar la terminación en general, incluidos los empates. No se presupone que baste con repetir la clasificación de seis celdas.
 
 ## Plan de ejecución
 
@@ -57,4 +67,4 @@ Se recuperó la [optimalidad de 25](../proofs/optimo.md) usando su clasificació
 
 **A1 · 21 de diciembre de 2026.** [Los dos recorridos](../experiments/criba7.py) coinciden en todos los [controles](../review/2026-12-21-a1.md). Con este corte, desde cuatro exponentes ya es posible eliminar todos los fallos completos. Para comparar candidatos hay que conservar [el histograma entero](../proofs/criba7.md#límite-del-modelo).
 
-**Presupuesto.** A1 se ejecutó en local, sin dependencias ni nube. Antes de enumerar familias para 26, medir tiempo y memoria de una muestra reproducible, estimar el coste total y proponer un límite de parada. Si la cota relajada se separa del testigo, identificar el primer supuesto que permite la ventaja antes de ampliar el cálculo.
+**Presupuesto.** A1 y A4 se ejecutaron en local, sin dependencias ni nube. En A4 se [midió una muestra antes de la búsqueda](../review/2026-12-21-a4.md#tamaño-del-cálculo). Se alcanzó la cota relajada sin ampliar el cálculo. El límite de ese ensayo no fija un presupuesto para A5.

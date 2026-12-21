@@ -1,4 +1,4 @@
-"""Control de 25 por productos de Euler e inclusión y exclusión, sin propagar histogramas."""
+"""Control de 25 y 26 por productos de Euler, sin propagar histogramas."""
 from fractions import Fraction
 from math import ceil, comb, floor, lcm, prod
 
@@ -48,19 +48,21 @@ def producto(r, cuadrados, base, superior):
     return v
 
 
-def productos():
+def productos(k=25):
+    if k not in (25, 26):
+        raise ValueError("El contraste es para 25 o 26 etiquetas")
     ps = list(primos(N))
     base = tuple(factores(ps))
     cuadrados = [p*p for p in ps if p > 7]
     return [(producto(r, cuadrados, base, False), producto(r, cuadrados, base, True))
-            for r in range(26)]
+            for r in range(k+1)]
 
 
 def por_productos(h, tabla):
     """Fallo del modelo con bloques individuales a partir de 11."""
     k = len(h)-1
-    if k != 25 or len(tabla) != k+1:
-        raise ValueError("El contraste es para 25 etiquetas")
+    if k not in (25, 26) or len(tabla) != k+1:
+        raise ValueError("La tabla no corresponde a 25 o 26 etiquetas")
     lo = hi = 0
     for r, (p, q) in enumerate(tabla):
         peso = sum(x*comb(k-i, r) for i, x in enumerate(h))

@@ -37,18 +37,20 @@ def factores():
             assert any(all(i*i % m != n % m for i in range(m)) for m in range(3, 150))
 
 
-def razon():
+def razon(k=25):
     getcontext().prec = 24
     getcontext().rounding = ROUND_CEILING
     ps = [p for p in primos(5000) if p > 7]
     q = Decimal(1)
-    for i in range(25):
+    for i in range(k):
         # q / (i + (p²-i)q) crece con q. Evaluamos la fracción
         # como cociente de enteros para que solo se redondee la división.
         a, b = q.as_integer_ratio()
         q = sum(Decimal(a)/(i*b+(p*p-i)*a) for p in ps) + Decimal(1)/5000
         if i >= 16:
             assert 140*q < 1
+        if i >= 17:
+            assert 149*q < 1
         if i == 16:
             print("Cota alternativa en 17", q)
 

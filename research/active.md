@@ -4,9 +4,9 @@
 
 21 de diciembre de 2026 · [Erdős 11](../problems/004-erdos-11/README.md) · [Hoja de ruta](../problems/004-erdos-11/roadmap.md) · [Diario](../problems/004-erdos-11/journal.md)
 
-**Óptimo para 25 exponentes positivos comprobado localmente.** [Prueba](../problems/004-erdos-11/proofs/optimo.md) y [contrastes](../problems/004-erdos-11/review/2026-12-21.md). Pendientes revisión humana y novedad. La conjetura general sigue abierta. No se ha enviado nada de la 004.
+**[Entrega de 25 · PARTIAL](https://erdosproblemaday.com/submission/7fa8wy).** El dictamen del 21 de diciembre confirma la mejora frente a R y deja sin verificar la optimalidad global. La [nota conjunta](../problems/004-erdos-11/paper/fixed-exponents.md) añade una comprobación exhaustiva para 25 y 26. Pendientes revisión humana y novedad. La conjetura general sigue abierta.
 
-**Ruta A · [A3 comprobado](../problems/004-erdos-11/review/2026-12-21-a3.md).** El [comparador](../problems/004-erdos-11/proofs/comparador.md) recupera el certificado de 25 y detecta cuándo las cotas no deciden. Al retomar, [A4 · óptimo en 26](../problems/004-erdos-11/roadmap.md#generalización). Actualizar antecedentes y estimar el coste antes de ampliar el cálculo. Siguen abiertas la terminación en todos los empates y la realización del [máximo entre patrones](../problems/004-erdos-11/proofs/digitos.md) con una lista fija. También quedan [B · crecimiento](../problems/004-erdos-11/rutas/crecimiento.md) y [C · coberturas](../problems/004-erdos-11/rutas/coberturas.md).
+**Ruta A · [A4 comprobado](../problems/004-erdos-11/review/2026-12-21-a4.md).** [Óptimo global para 26 y criterio de empate](../problems/004-erdos-11/proofs/optimo26.md). La lista B reduce los fallos un 52,77413245 % frente a las 26 consecutivas. Al retomar, [A5 · generalidad](../problems/004-erdos-11/rutas/optimos.md#de-a4-a-a5). Siguen abiertas la realización de un patrón ganador con una lista fija para cada tamaño y la terminación del [comparador](../problems/004-erdos-11/proofs/comparador.md) en todos los empates. También quedan [B · crecimiento](../problems/004-erdos-11/rutas/crecimiento.md) y [C · coberturas](../problems/004-erdos-11/rutas/coberturas.md).
 
 ## En pausa · 003 · Siete colores para 79
 

@@ -19,3 +19,11 @@
 **Criterio.** Reproducir la [prueba de 25](proofs/optimo.md), detectar una alteración aun si conserva masa y primer momento y responder «indeterminado» ante un cruce sin resolver. Comprobar también la capacidad, una colisión fuera de 7 y un empate genuino. Pruebas locales pequeñas, con parada en los controles fijados y sin buscar familias de 26.
 
 **Resultado.** [A3 comprobado](review/2026-12-21-a3.md). Hay pares que se deciden por momentos, otros por cocientes y otros que requieren acotar directamente los fallos. En el control de nueve etiquetas, con el mismo histograma inicial, 17 no basta y 19 sí. Una igualdad en el modelo relajado no permite declarar un empate entre listas si no se han acreditado sus colas.
+
+## A4 · El primer óptimo después de 25
+
+**Pregunta.** ¿Qué lista de 26 exponentes positivos distintos maximiza la densidad relativa entre impares sin cota de tamaño? Para cerrar el caso exigimos una cota sobre todos los rivales y una lista que la alcance también en la cola de primos desde 11.
+
+**Intento de refutación.** En las seis clases módulo 6 hay como mínimo dos cincos si ninguna supera cinco. Intentar que ninguna terna de residuos elimine nueve etiquetas. Si resulta imposible, contar las ternas de nueve, controlar las de ocho y buscar un rival con mejor distribución en el resto. Contrastar la cota relajada con una lista explícita y comprobar todas sus diferencias.
+
+**Resultado.** [A4 comprobado](review/2026-12-21-a4.md). Si se aspira a igualar el testigo, las seis ternas de nueve son inevitables. Tres histogramas sobreviven incluso al empate en las 216 ternas de ocho. El [desempate por momentos](proofs/optimo26.md#6-el-desempate-por-momentos) resuelve la familia restante. El cambio de 44 por 464 conserva todo el histograma y empeora el fallo por una colisión en 11. Con una cola de individuales, igualar esa tabla sí es necesario y suficiente para ser óptimo en 26.

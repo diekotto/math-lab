@@ -82,3 +82,42 @@ bash problems/004-erdos-11/review/verifica-a3.sh
 ~~~
 
 **Al retomar.** [A4 · óptimo en 26](roadmap.md#generalización). Verificar antecedentes, medir una muestra pequeña y proponer límite de parada antes de ampliar el cálculo. No se ha iniciado la búsqueda de 26. Siguen abiertos los empates generales y la realización exacta. Sin envío ni afirmación de prioridad.
+
+## 21 de diciembre de 2026 · A4 · Óptimo en 26
+
+**Pregunta.** ¿Se puede dar una lista de 26 exponentes positivos y probar que ningún rival, por grande que sea, tiene mayor densidad? Se revisaron [los antecedentes](literature.md#óptimo-de-26--21-de-diciembre-de-2026) y se reprodujo el control de 25. [Muestra y límites de exploración](review/2026-12-21-a4.md#tamaño-del-cálculo).
+
+**Intento.** Las 26 consecutivas dan 14 ternas de nueve eliminaciones. El intento de evitar las nueve, como en 25, falla. Para que un rival pueda empatar hay que dejar dos celdas de cinco en la misma fila. Las parejas comunes y las exteriores obligan a seis ternas de nueve. Se consiguió una [realización en 1 a 60](experiments/construye26.py) de los cruces de igualdad. El desempate aún exige comparar tres histogramas con 216 ternas de ocho. Los momentos se cruzan si se intenta usarlos antes de descartar.
+
+**Nivel 1 · comprobación local.** La [prueba de optimalidad de B](proofs/optimo26.md) cubre los exponentes sin límite. Para empatar es necesario y suficiente el mismo histograma módulo 9, 25 y 49 y ausencia de colisiones para todos los primos desde 11. El [certificado](experiments/certifica26.py) reproduce los mínimos en 685 configuraciones con 47 histogramas. La propagación y los productos de Euler acotan la reducción de fallos frente a las 26 consecutivas en torno al 52,77413245 %. Son fallos del orden de $10^{-36}$.
+
+**Verificación.** Se corrigió una repetición de 524287 en el múltiplo auxiliar y se distinguieron los 40 repartos etiquetados de los 35 tras renombrar en una columna con dos marcas. El control de 44 por 464 conserva el histograma e introduce una colisión en 11. Hay además un empate real. Pasaron 33 pruebas y dos verificadores de la exportación de doce resultados de Lean. La reducción combinatoria y el paso al límite cuentan con demostración escrita. [Reproducción, cifras y alcance](review/2026-12-21-a4.md).
+
+~~~bash
+bash problems/004-erdos-11/review/verifica-a4.sh
+~~~
+
+**Al retomar.** [A5 · generalidad](rutas/optimos.md#de-a4-a-a5). Empezar por la realización simultánea en los periodos efectivos. El criterio de los empates depende aquí de la dominación de momentos entre finalistas. Falta resolver los empates para tamaños arbitrarios. Sin envío, revisión humana ni afirmación de prioridad.
+
+## 21 de diciembre de 2026 · Auditoría antes de una entrega parcial
+
+**Pregunta.** ¿Resisten A1–A4 una revisión hostil y un contraste independiente antes de enviar el óptimo de 26?
+
+**Resultado.** Sin errores. Se ha reproducido el paquete completo y un [contraste escrito desde cero](experiments/auditoria_a4.py) coincide en histogramas, colisiones, cocientes y densidades hasta la sexta cifra. A y B son mínimos locales y 67 recocidos no los mejoran. La reducción de cualquier rival a la familia final sigue comprobada solo a mano, y es lo que el árbitro de 7fa8wy no verificó en 25. [Objeciones y alcance](review/2026-12-21-a4-auditoria.md).
+
+**Discrepancia.** La web muestra el envío [7fa8wy](https://erdosproblemaday.com/submission/7fa8wy) del resultado de 25, con dictamen PARTIAL, mientras que `research/active.md` dice que no se ha enviado nada. Pendiente de confirmar con el jugador.
+
+## 21 de diciembre de 2026 · Certificado conjunto de 25 y 26
+
+**Nivel 2 para la mejora sobre R.** Comprobada la [entrega pública de 25](https://erdosproblemaday.com/submission/7fa8wy) de la versión `2361c94`. El dictamen PARTIAL confirma $1-D(A)<0{,}48(1-D(R))$. La optimalidad global quedó sin verificar. No consta arbitraje por especialistas.
+
+**Nivel 1 para los óptimos.** ¿Se puede verificar la cobertura sin confiar en la clasificación manual? El [programa autónomo](experiments/global_check.py) aplica la exclusión inicial de la [nota inglesa](paper/fixed-exponents.md) y recorre 322 y 248 distribuciones. Quedan perfiles en todas las líneas para 28 y 16 respectivamente. Los dos testigos alcanzan simultáneamente los mínimos de todos los coeficientes comparados. El argumento de cobertura y el límite de densidades siguen fuera de Lean.
+
+Las tres muestras locales tardaron 0,163, 0,236 y 0,091 s. Con un límite de 10 s la reproducción conjunta tardó 5,32 s y usó unos 22 MB. En copia limpia pasaron 35 pruebas, los dos verificadores de Lean y el control negativo con histograma alterado. La [auditoría previa](review/2026-12-21-a4-auditoria.md) precede al nuevo programa.
+
+~~~bash
+python3 -B problems/004-erdos-11/experiments/global_check.py
+bash problems/004-erdos-11/review/verifica-a4.sh
+~~~
+
+Autorizada la entrega conjunta con publicación nominal. La siguiente jugada matemática sigue siendo [A5](rutas/optimos.md#de-a4-a-a5).

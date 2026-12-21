@@ -1,9 +1,11 @@
 module
 
+public import Erdos11.Cola26
 public import Erdos11.Comparador
 public import Erdos11.Digitos
 public import Erdos11.Fallos
 public import Erdos11.Modulos
+public import Erdos11.Optimo26
 public import Erdos11.Periodos
 
 @[expose] public section
