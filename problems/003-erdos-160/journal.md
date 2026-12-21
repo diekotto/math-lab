@@ -729,3 +729,11 @@ En cualquier intervalo válido de longitud al menos 66 con siete colores, todos 
 **H82, nivel 1.** La semilla `14926312300427425265` del control sin anticipación dio un acierto fuera del catálogo de 17 clases. Al cambiar una sola posición se obtuvo otra clase. [Estas dos](proofs/interiores77.md#sexta-componente) forman por sí solas una componente para los repartos de dos y cinco y de tres y cuatro colores. Los programas coinciden en todas las soluciones de sus 86 marcas. Coinciden también en que no se puede conservar ningún bloque de 21 ni dos clases de color al pasar a 79. [Controles y alcance](review/2026-12-20-interiores77.md#sexta-componente). La familia ya cuenta 19 clases en seis componentes. No se afirma exhaustividad en 77. Los cálculos de cierre son externos a Lean.
 
 **Siguiente comprobación.** Revisar las listas de 80 con uno o dos puntos omitidos, en particular las recuperadas con los cambios de H75. Probar también el efecto de las frecuencias como desempate.
+
+## 21 de diciembre de 2026 · Reponer una marca
+
+**H83, experimento.** [Desequilibrar las frecuencias](review/2026-12-20-alternativas.md#desempatar-por-frecuencias) dio unas pocas salidas más con tres fallos o menos en 79, pero costó más por acierto. Los cierres devolvieron clases conocidas en 77 y 79. Se mantuvo la referencia.
+
+**H79, H84 y H85, nivel 1 para las listas.** [Un octavo color en 9](review/2026-12-21-reponer.md#cómo-aparecieron) unido al de 8 cubre cuatro puntos más contando inversos. Dos intentos fallidos de pintar 4 y 9 con esa marca dieron al reponer el color [las seis variantes de L y M](proofs/un-fallo.md#dos-familias-al-reponer-una-marca). Por dos métodos se acreditan 67 particiones de un fallo con radio 17 sin solución. [Lean](lean/Erdos160/Obstruccion.lean) comprueba las 26 filas imprescindibles sin presuponer la corrección del buscador. [Controles](review/2026-12-21-reponer.md#correcciones). No hay exclusión general ni publicación.
+
+**Siguiente comprobación.** En paralelo a la revisión de 80, probar con la posición 4 totalmente libre y con marcas repartidas por 79. Contrastar las familias nuevas, recalcular las cotas y repetir las verificaciones afectadas.

@@ -461,3 +461,15 @@ En la muestra de 128 bloques con comienzo en 13 se proyectan unos 4330 y 5660 se
 ## Las parejas más resistentes de 80
 
 **H84.** Desde los intentos dirigidos a 80 y dos huecos, ¿se pueden completar más parejas cambiando cifras con un límite de tres fallos intermedios? Fijar exactamente las dos posiciones omitidas. En una segunda prueba eliminar un punto, comprimir los índices y completar las posiciones restantes en 79. La compresión requiere volver a comprobar todas las filas. Probar también desplazamientos del tramo entre los huecos. Guardar todo acierto para comprobarlo por separado.
+
+## Muchas listas para una posición
+
+**H85.** Para cada posición de 79, partir de todas las listas que funcionan al quitarla. Probar a mover el hueco, cambiar otra cifra o desplazar la lista. Reponer cada uno de los siete colores y guardar el conjunto exacto de filas que falla cada variante. ¿Cuántas filas por el punto necesitaría una obstrucción para tocar todos esos conjuntos? Comparar la cota de grupos disjuntos con la obtenida por ramificación exacta. La misma comprobación debe avisar si aparece una lista que no falla en ninguna fila.
+
+## Desplazar uno de los dos huecos en 80
+
+**H86.** Mantener un punto fijo y mover la segunda omisión a otro punto que toque todos los fallos al rellenarla, permitiendo también cambiar otra cifra. Probarlo en los cinco puntos que intervienen en parejas pendientes salvo inversión. Comparar la búsqueda de H79 con el desempate aleatorio en las parejas cercanas. Para el punto 4 de 79, ensayar ignorar por completo sus filas y después medir cuántas sobrevive al reponer una marca nueva.
+
+## Buscar en 79 con una marca provisional
+
+**H87.** Al estudiar las posiciones 4 y 9 aparecieron L y M. ¿Las marcas sirven para encontrar otras listas mejores, incluso lejos de los extremos? Usar la misma colección de semillas en varias posiciones, con una marca o sin ella. Conservar también los estados intermedios que tienen tres fallos o menos. Reponer los siete colores, probar cambios y desplazamientos y comparar por tiempo y por número de inicios los finales en siete colores. Separar las mejoras por tratar más candidatas de las debidas a la marca.

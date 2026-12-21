@@ -1217,3 +1217,42 @@ gtimeout -k 2 105 "$tmp/m79" uno 4 1 < "$tmp/b79"
 ```
 
 El control de cada desempate en 53 y 79 usó `-DAUDITAR -fsanitize=address,undefined` con los parámetros `756605 2 202 0 17 0 0 2 5`. El piloto para el criterio elegido empleó `781354 870 3200` y `781380 990 9600` como los tres primeros argumentos.
+
+## Desempates por frecuencias
+
+Desde `experiments/`. Para las frecuencias actual $a$ y de destino $b$, compilar [buscar.cpp](buscar.cpp) con `-DFRECUENCIA=i` minimiza respectivamente $b-a+1$, $a-b-1$, $b$, $-b$, $-a$ o $a$ para $i=1,\ldots,6$. Sin esa opción se elige al azar. Los contadores se vuelven a contrastar cuando se recalculan los costes. [Resultados](../review/2026-12-20-alternativas.md#desempatar-por-frecuencias).
+
+Para reproducir cada ensayo se indica `n`, `r` y `pasos` en la tabla. Usar cada opción por separado. La semilla es $836221+n$ para el piloto y $836902+n$ para la comparación.
+
+| Ensayo | n | r | Pasos | Frecuencia |
+|---|---:|---:|---:|---|
+| Piloto | 53 | 1950 | 3200 | Sin opción y 1 a 6 |
+| Piloto | 79 | 1540 | 8750 | Sin opción y 1 a 6 |
+| Comparación | 53 | 6800 | 3200 | Sin opción, 1, 2 y 6 |
+| Comparación | 77 | 19 800 | 13 300 | Sin opción, 2 y 6 |
+| Comparación | 79 | 24 600 | 18 400 | Sin opción, 1, 2 y 6 |
+
+```bash
+tmp=$(mktemp -d)
+n=79
+c++ -std=c++20 -O3 -Wall -Wextra -DIMPULSO -DFOCO=5 -DCOBERTURA="$n" \
+    -DFRECUENCIA=2 buscar.cpp -o "$tmp/b"
+gtimeout -k 2 650 "$tmp/b" "$((836902+n))" 24600 18400 0 17 0 0 2 5 > "$tmp/parcial"
+```
+
+Para los cierres, concatenar las salidas de la comparación por longitud. Usar el último bloque de la sección anterior con las cantidades iniciales 9828 y 14 482.
+
+## Dos familias a partir de una marca
+
+[El control](saltos.py) comprueba las cinco semillas de I a M, las variantes de cada familia y los cambios de una posición. [El segundo verificador](extremos.mjs) usa los extremos de la progresión para comprobar las trece representantes en los dos sentidos.
+
+```bash
+gtimeout -k 2 60 python3 saltos.py
+gtimeout -k 2 30 node --single-threaded extremos.mjs
+gtimeout -k 2 70 python3 -c 'from saltos import ele, eme, capas; print(list(capas([ele, eme])))'
+gtimeout -k 2 70 python3 -c 'from saltos import ele, eme, caminos; print(list(caminos([ele, eme])))'
+gtimeout -k 2 850 python3 -c 'from saltos import repuestas, canon, distancia; distancia(set(map(canon, set.union(*repuestas()))), "distancia")'
+gtimeout -k 2 850 python3 -c 'from saltos import repuestas, canon, distancia; distancia(set(map(canon, set.union(*repuestas()))), "contrastar-distancia")'
+```
+
+El modo `marca t` en 79 mantiene un octavo color único en un punto interior y sigue contando las 1001 filas. En `sin t` ignora las filas incidentes. Para 80 se puede usar `sin a,b` con dos posiciones interiores en orden creciente. En todos los casos los índices empiezan en uno y las posiciones fijas quedan fuera de los cambios. [Parámetros, recuperación de L y M y auditoría](../review/2026-12-21-reponer.md).

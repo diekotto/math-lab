@@ -16,7 +16,7 @@ using namespace std;
 using U = uint64_t;
 #if defined(COBERTURA)
 constexpr int N = COBERTURA;
-static_assert(N==53 || N==76 || N==77 || N==79);
+static_assert(N==53 || N==76 || N==77 || N==79 || N==80);
 #elif defined(CONTROL_78)
 constexpr int N = 78;
 #else
@@ -28,7 +28,8 @@ struct Vecinos { int b, c, d, fila; };
 vector<Fila> filas;
 vector<Vecinos> incide[N];
 vector<array<int,3>> comun[N];
-U tabla[K][K][K], cambio[K][K][K][K];
+// La marca puede estar entre los vecinos pero nunca es un color de destino.
+U tabla[K+1][K+1][K+1], cambio[K][K][K+1][K+1];
 #ifdef SESGO
 U sesgo[K][K][K], ajuste[K][K][K][K];
 int peso31, peso22;
@@ -36,7 +37,8 @@ int peso31, peso22;
 U semilla;
 int longitud=0, pares=0;
 int plazo=5, intervalo=10;
-int omitido=-1;
+int omitido=-1, otro=-1;
+bool marca=false;
 bool libre=false;
 Huecos huecos(N,13,K);
 string columna, inicial;
@@ -83,7 +85,8 @@ void preparar() {
     for (int d = 1; 3*d < N; ++d)
         for (int i = 0; i + 3*d < N; ++i) {
             Fila f{i, i+d, i+2*d, i+3*d};
-            if (find(f.begin(),f.end(),omitido)!=f.end()) continue;
+            if (!marca && find(f.begin(),f.end(),omitido)!=f.end()) continue;
+            if (otro>=0 && find(f.begin(),f.end(),otro)!=f.end()) continue;
             if (libre && i%13==0 && d%13==0) continue;
             for (int j = 0; j < 4; ++j) {
                 incide[f[j]].push_back({f[(j+1)%4], f[(j+2)%4], f[(j+3)%4], int(filas.size())});
@@ -101,7 +104,8 @@ void preparar() {
     limite+=max(peso31,peso22);
 #endif
     for (auto &v : incide) assert(v.size()*limite <= mascara);
-    for (int a=0; a<K; ++a) for (int b=0; b<K; ++b) for (int c=0; c<K; ++c)
+    int colores=K+marca;
+    for (int a=0; a<colores; ++a) for (int b=0; b<colores; ++b) for (int c=0; c<colores; ++c)
         for (int x=0; x<K; ++x)
             if (popcount(unsigned(bit(a)|bit(b)|bit(c)|bit(x))) < 3) {
                 tabla[a][b][c] |= unidad(x);
@@ -111,7 +115,7 @@ void preparar() {
 #endif
             }
     for (int a=0; a<K; ++a) for (int x=0; x<K; ++x)
-        for (int b=0; b<K; ++b) for (int c=0; c<K; ++c) {
+        for (int b=0; b<colores; ++b) for (int c=0; c<colores; ++c) {
             cambio[a][x][b][c] = tabla[x][b][c] - tabla[a][b][c];
 #ifdef SESGO
             ajuste[a][x][b][c] = sesgo[x][b][c] - sesgo[a][b][c];
@@ -120,6 +124,9 @@ void preparar() {
 }
 
 struct Busqueda {
+#ifdef FRECUENCIA
+    int veces[K]{};
+#endif
     int w[N], tabu[N][K]{}, fallos = 0, mejor = total+1;
     U puntos[N]{}, extra[N]{}, parejas[N]{};
     int peso[total]{};
@@ -176,6 +183,9 @@ struct Busqueda {
     }
 
     void recalcular(bool penalizar) {
+#ifdef FRECUENCIA
+        for (int x=0; x<K; ++x) assert(veces[x]==count(w,w+N,x));
+#endif
         int suma = 0;
         for (int j=0; j<int(filas.size()); ++j) {
             bool fallo = mala(filas[j]);
@@ -240,7 +250,7 @@ struct Busqueda {
         int primer=coste(p[i],x)-coste(p[i],w[i]);
         if(anticipar && fallos+primer==0) return 1024*total;
         for(int j=0;j<N;++j) {
-            if(anticipar && j==i) continue;
+            if((anticipar && j==i) || j==omitido || j==otro) continue;
             U libres=~((p[j]|altos)-unos*ALTERNATIVAS)&altos;
             n+=popcount(libres & ~(unidad(j==i ? x : w[j])<<(bits-1)));
             if(!anticipar) continue;
@@ -257,7 +267,7 @@ struct Busqueda {
 #ifdef AUDITAR
         int directo=0, exacto=0;
         for(int j=0;j<N;++j) {
-            if(anticipar && j==i) continue;
+            if((anticipar && j==i) || j==omitido || j==otro) continue;
             auto leer=[&](int v){return v==i ? x : w[v];};
             int q[K]{};
             for(int y=0;y<K;++y)
@@ -290,6 +300,10 @@ struct Busqueda {
 
     void cambiar(int i, int x) {
         int a = w[i];
+#ifdef FRECUENCIA
+        --veces[a];
+        ++veces[x];
+#endif
         fallos += coste(puntos[i],x) - coste(puntos[i],a);
         auto &delta = cambio[a][x];
         for (auto [b,c,d,j] : incide[i]) {
@@ -394,7 +408,7 @@ struct Busqueda {
             for (int c:w) lista += char('0'+c);
             return;
         }
-        bool juntos = (N-1)%3==0 && omitido!=saltos && omitido!=2*saltos;
+        bool juntos = (N-1)%3==0 && (marca || (omitido!=saltos && omitido!=2*saltos));
         int a=w[0], b=w[N-1], u=w[saltos], v=w[2*saltos];
 #ifndef SIN_DESPLAZAR
         if (omitido<0 && fallos && fallos==coste(puntos[0],a) && desplazar(1)) return;
@@ -544,11 +558,15 @@ struct Busqueda {
 #endif
         for (int i=0; i<N; ++i)
             w[i]=inicial.empty() || inicial[i]=='.' ? azar(K) : inicial[i]-'0';
+        if (marca) w[omitido]=K;
         for (size_t j=0; j<columna.size(); ++j) w[13*j]=columna[j]-'0';
         for (int i=0; i<longitud; ++i) {
             if (i==espejo(i)) w[i]=0;
             if (i>espejo(i)) w[i]=permuta(w[espejo(i)]);
         }
+#ifdef FRECUENCIA
+        for (int x:w) ++veces[x];
+#endif
         if constexpr (contarPares) copy_n(basePeso,total,peso);
         recalcular(false);
         extremos();
@@ -583,7 +601,7 @@ struct Busqueda {
 #endif
             for (int u=0; u<(foco<0 ? N : 4); ++u) {
                 int i=foco<0 ? u : filas[foco][u];
-                if (i==omitido || ((libre || !columna.empty()) && i%13==0)) continue;
+                if (i==omitido || i==otro || ((libre || !columna.empty()) && i%13==0)) continue;
                 int j=simetria ? espejo(i) : i;
                 if (simetria && i<longitud && i>=j) continue;
                 U p = puntos[i] + extra[i];
@@ -619,6 +637,10 @@ struct Busqueda {
                     if (delta > minimo) continue;
 #ifdef ASPIRACION
                     int criterio=cambio;
+#elif defined(FRECUENCIA)
+                    static_assert(1<=FRECUENCIA && FRECUENCIA<=6);
+                    int a=veces[w[i]], b=veces[c], d=b-a+1;
+                    int criterio=array{d,-d,b,-b,-a,a}[FRECUENCIA-1];
 #else
                     int criterio=0;
                     if constexpr (contarPares && !simetria)
@@ -717,6 +739,9 @@ int main(int argc, char **argv) {
 #if (defined(COMPONENTE)+defined(SESGO)+defined(INTERCAMBIO)+defined(ASPIRACION)) > 1
 #error "Elegir una sola variante de movimiento o coste"
 #endif
+#if defined(FRECUENCIA) && (defined(DESLIZAR) || defined(ASPIRACION) || defined(PAREJAS))
+#error "FRECUENCIA requiere cambios puntuales y un único desempate"
+#endif
 #ifdef SESGO
     assert(argc==12);
     peso22=stoi(argv[--argc]);
@@ -746,9 +771,17 @@ int main(int argc, char **argv) {
     if (!libre && argc>=8 && string(argv[6])=="desde") {
         inicial=argv[7];
         assert(inicial.size()==N && inicial.find_first_not_of("0123456.")==string::npos);
+    } else if (!libre && argc>=8 && string(argv[6])=="marca") {
+        marca=true;
+        omitido=stoi(argv[7])-1;
+        assert(N==79 && omitido>0 && omitido<N-1);
     } else if (!libre && argc>=8 && string(argv[6])=="sin") {
         omitido=stoi(argv[7])-1;
-        assert(N==79 && omitido>=0 && omitido<N);
+        auto p=string(argv[7]).find(',');
+        if (p!=string::npos) {
+            otro=stoi(argv[7]+p+1)-1;
+            assert(N==80 && omitido>0 && omitido<otro && otro<N-1);
+        } else assert((N==79 || N==80) && omitido>=0 && omitido<N);
     } else if (!libre && argc>=8) {
         longitud=stoi(argv[6]);
         pares=stoi(argv[7]);
@@ -759,20 +792,26 @@ int main(int argc, char **argv) {
         intervalo=stoi(argv[argc-1]);
         assert(plazo>0 && intervalo>0);
     }
+#if defined(COMPONENTE) || defined(SESGO) || defined(ASPIRACION) || defined(INTERCAMBIO)
+    assert(omitido<0);
+#endif
+#if defined(PAREJAS) || defined(FRECUENCIA) || defined(TRAMOS)
+    assert(!marca);
+#endif
     preparar();
     semilla = stoull(argv[1]);
     int repeticiones = stoi(argv[2]), pasos = stoi(argv[3]);
     bool global = argc >= 6 && stoi(argv[4]) != 0;
 #if defined(COMPONENTE) || defined(SESGO) || defined(FOCO) || defined(ASPIRACION) || defined(ALTERNATIVAS)
-    assert(!longitud && !libre && columna.empty() && omitido<0 && !global);
+    assert(!longitud && !libre && columna.empty() && !global);
 #endif
     int periodo = argc >= 6 ? stoi(argv[5]) : 257;
     assert(periodo > 0);
     assert(semilla && repeticiones > 0 && pasos > 0);
     if (libre) assert(filas.size()==total-(N==79?5:3));
-    else assert(omitido<0 ? filas.size()==total : filas.size()<total);
+    else assert(omitido<0 || marca ? filas.size()==total : filas.size()<total);
 #ifdef COBERTURA
-    assert(!longitud && !libre && columna.empty() && inicial.empty() && omitido<0);
+    assert(!longitud && !libre && columna.empty() && inicial.empty());
     U base = semilla;
 #endif
     for (int r=0; r<repeticiones; ++r) {
@@ -785,7 +824,7 @@ int main(int argc, char **argv) {
         else b.buscar<false>(pasos,global,periodo);
         cout << inicio << " " << b.mejor << " " << b.lista << endl;
 #ifdef COBERTURA
-        if (!b.mejor && N==79) break;
+        if (!b.mejor && ((N==79 && (omitido<0 || marca)) || N==80)) break;
 #else
         if (!b.mejor) break;
 #endif

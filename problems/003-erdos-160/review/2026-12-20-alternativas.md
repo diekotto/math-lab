@@ -90,3 +90,30 @@ Las columnas 0 a 4 cuentan inicios que terminan con el número indicado de fallo
 | 79 | 9201 | 0 | 15 | 2461 | 118 136 | 3 005 482 | 3 126 094 | 886 884 |
 
 En 77 aparecen exactamente los dos ejemplos de la sexta componente. Las quince clases de 79 con un solo fallo están entre las 61 anteriores. La segunda ejecución de cada cierre duró 20,87 y 22,88 s. También se reprodujeron las tres semillas de [I, J y K](../experiments/saltos.py).
+
+## Desempatar por frecuencias
+
+21 de diciembre de 2026. Si el color actual tiene tamaño $a$ y el nuevo tiene tamaño $b$, la suma de cuadrados cambia en $2(b-a+1)$. Se compararon el criterio aleatorio y seis maneras de desempatar. En el [piloto](../experiments/README.md#desempates-por-frecuencias) para 53, maximizar $b-a+1$ dio 38 aciertos y minimizar $a$ dio 31, frente a 24 del control. En 79 dieron 16 y 14 finales de hasta tres fallos, frente a nueve del control. Se conservaron ambas variantes y la dirección contraria en 53 y 79. Se usaron semillas distintas en la comparación posterior.
+
+| Longitud | Preferencia | Media de fallos | 0 | 1 | 2 | 3 | 4 | Segundos de reloj |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 53 | Aleatoria | 2,46735 | 90 | 507 | 2785 | 2975 | 439 | 8,30 |
+| 53 | Equilibrar | 2,51647 | 76 | 458 | 2669 | 3079 | 511 | 7,99 |
+| 53 | Desequilibrar | 2,40721 | 84 | 540 | 3018 | 2839 | 319 | 7,92 |
+| 53 | Origen pequeño | 2,41897 | 108 | 577 | 2850 | 2890 | 373 | 7,94 |
+| 77 | Aleatoria | 4,29813 | 1 | 18 | 383 | 2745 | 8304 | 113,99 |
+| 77 | Desequilibrar | 4,24576 | 0 | 20 | 389 | 2925 | 8696 | 149,03 |
+| 77 | Origen pequeño | 4,25793 | 0 | 23 | 432 | 2899 | 8429 | 151,54 |
+| 79 | Aleatoria | 5,37268 | 0 | 1 | 27 | 466 | 3092 | 230,40 |
+| 79 | Equilibrar | 5,44049 | 0 | 0 | 25 | 418 | 2769 | 276,08 |
+| 79 | Desequilibrar | 5,31443 | 0 | 1 | 25 | 481 | 3384 | 253,79 |
+| 79 | Origen pequeño | 5,32581 | 0 | 0 | 27 | 471 | 3326 | 268,70 |
+
+En 53 las clases válidas distintas fueron 42, 31, 33 y 33. Al usar 79, desequilibrar produjo 507 finales de hasta tres fallos y la referencia 494, unos 2,00 y 2,14 por segundo. Con estas semillas y tiempos no hay motivo para cambiar la preferencia predeterminada. Se recalculó cada resultado por comienzo y paso y se contrastaron los contadores por color durante los recorridos. Al integrar el código se compararon las primeras 23 salidas de cada método retenido con las del prototipo.
+
+| Longitud | Inicio | 0 | 1 | 2 | 3 | 4 | Total | Máximo guardado |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 77 | 9828 | 10 | 2410 | 145 219 | 4 207 163 | | 4 354 802 | 985 601 |
+| 79 | 14 482 | 0 | 8 | 2824 | 147 451 | 3 833 197 | 3 983 480 | 1 131 109 |
+
+Se usaron los mismos movimientos y umbrales de la comparación anterior. Los dos cierres duraron 32,69 y 29,90 s. Las diez particiones de 77 ya se conocían. Sus ampliaciones válidas en ambos extremos dan las cuatro clases de 78 y ninguna de 79. Las ocho listas de 79 con un fallo ya figuraban entre las 61 anteriores.
