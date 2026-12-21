@@ -1316,3 +1316,21 @@ gtimeout -k 2 950 python3 -c 'from saltos import desde80, distancia; distancia(s
 ```
 
 Para H93 compilar `buscar.cpp` con `-std=c++20 -O3 -DCOBERTURA=80 -DIMPULSO -DFOCO=5`. Para cada $(a,b)$ en $(2,3),(3,78),(2,4),(4,77)$ ejecutar con semilla $9\,313\,793+100a+b$ y el resto de argumentos `24610 21800 0 17 sin a,b 2 5`, sustituyendo `a,b` por los números. El primer acierto en 80 con huecos detiene esa ejecución. Del tercer campo de cada línea se conserva el intervalo más largo que evite ambos huecos. A esas líneas se añaden los dos tramos de control de H90 y se pasan por la entrada estándar a [recortes](recortes.cpp) con `79 7 52 1`.
+
+## Dos clases fijadas sin el punto 4
+
+Desde `experiments/`. [rigidez.py](rigidez.py) compila cada enumerador y exige una única partición igual a la conocida por plantilla, respetando todas las marcas. El control de distancia parte de la misma lista con un 3 en el 4. Las órdenes están pensadas para Python 3.13 y un compilador C++20.
+
+```bash
+gtimeout -k 2 1560 python3 rigidez.py desigualdades
+gtimeout -k 2 1560 python3 rigidez.py independiente
+v=$(awk 'length($0)==79 && substr($0,4,1)=="."{sub(/\./,"3");print}' grados.txt)
+test "${#v}" -eq 79
+dir=$(mktemp -d)
+for prog in distancia contrastar-distancia; do
+  c++ -std=c++20 -O3 -Wall -Wextra "$prog.cpp" -o "$dir/$prog"
+  gtimeout -k 2 660 "$dir/$prog" 18 "$v"
+done
+```
+
+[Resultado y alcance](../proofs/incidencias.md#rigidez-de-la-lista-sin-el-4) · [Recuentos](../review/2026-12-21-grados.md#la-lista-sin-el-4)

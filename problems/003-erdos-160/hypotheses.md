@@ -509,3 +509,7 @@ En la muestra de 128 bloques con comienzo en 13 se proyectan unos 4330 y 5660 se
 ## Distancia al ejemplo del hueco 4
 
 **H96.** La rigidez de H92 restringe una segunda partición de los 78 puntos incluso sin reponer el hueco. Para la extensión a 79 se puede obtener una distancia mayor. Elegir una de las siete reposiciones, contar sus fallos y buscar todas las correcciones de radio 18 con los dos algoritmos. Si ambas descartan ese radio, toda solución difiere de la lista parcial en al menos 18 puntos, descontando el único hueco. Medir primero el coste con radio 14. Una respuesta positiva se comprueba sobre las 1001 progresiones.
+
+## Cambiar cifras que no están en conflicto
+
+**H97.** El buscador suele elegir solo posiciones que participan en un fallo. Al empatar o empeorar la mejor jugada, permitir ocasionalmente cambios en posiciones sin conflicto, con el mismo coste o mejor. Probar también el caso límite de admitir cualquier posición. Comparar por semilla y número de movimientos, empezando por 53 con seis colores. Guardar la calidad de las salidas, el tiempo de reloj y el número de clases distintas. Reservar semillas para comprobar la variante seleccionada en 79, incluido el punto 4 como caso con hueco.

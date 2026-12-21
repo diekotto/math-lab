@@ -67,7 +67,11 @@ bool completar(Estado s, int nuevo = -1) {
     if (pos<0) {
         for (unsigned x : s) cout << (x ? char('0'+countr_zero(x)) : '-');
         cout << endl;
+#ifdef ENUMERAR
+        return false;
+#else
         return N!=77 && N!=76;
+#endif
     }
     // Los colores nuevos del mismo dominio inicial son intercambiables.
 #ifdef CRUCES
@@ -137,7 +141,11 @@ int main(int argc, char **argv) {
         ++casos;
     }
     assert(in.eof() && casos);
+#ifdef ENUMERAR
+    cerr << casos << " plantillas, " << nodos << " nodos" << endl;
+#else
     if (N==77 || N==76) cerr << casos << " plantillas, " << nodos << " nodos" << endl;
     else cout << casos << " plantillas sin solución, " << nodos << " nodos" << endl;
+#endif
 #endif
 }

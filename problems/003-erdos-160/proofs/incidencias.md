@@ -73,3 +73,23 @@ La [comprobación en Python](../experiments/grados.py) da respuesta negativa par
 En 27 inciden 64 de las 1001 filas. Las 133 palabras parciales dan 931 palabras completas al rellenar el hueco. Hay 345 conjuntos mínimos de fallos. La transversal más pequeña tiene 26 filas. De este modo se pueden exigir las **937 filas que evitan el 27 y cualesquiera 25 de las otras 64**. Se obtiene una lista que satisface las 962 a la vez. La elección de la lista puede depender de esas 25 filas.
 
 Hay una mejora incluso respecto a la mejor selección de conjuntos disjuntos que se encontró para este punto, con 21 en la muestra ampliada. El [resultado para 554](ternas.md) permite elegir filas sin restricción de incidencia. La presente garantía de 962 sí requiere esa restricción. [Reproducción y límites](../review/2026-12-21-grados.md).
+
+## Rigidez de la lista sin el 4
+
+Sea $S=[79]\setminus\{4\}$ y consideremos esta partición $w$ de $S$. El punto indica la posición omitida.
+
+```text
+502.223604014616551304314453522063621201606445352243132556260130341165065432010
+```
+
+Las 971 filas enteramente contenidas en $S$ son válidas. Las posiciones 3, 5 y 6 tienen el mismo color. Por eso la fila $(3,4,5,6)$ impide completar la lista **incluso con un color nuevo**.
+
+**Resultado asistido por ordenador.** Escojamos dos clases distintas de $w$. Si una coloración válida de $S$ con siete colores conserva esas clases salvo en dos posiciones en total como máximo, coincide con $w$ salvo renombrado. Conservar significa aquí que cada punto prescrito de la primera clase recibe un color fijo y cada punto prescrito de la segunda otro color fijo distinto. No se restringe dónde más se pueden utilizar esos dos colores.
+
+**Justificación.** Los tamaños de las clases, en orden de 0 a 6, son $12,11,12,11,10,11,11$. Para la pareja $i,j$ y tamaños $n_i,n_j$ hay $\binom{n_i+n_j}{2}$ formas de dejar dos puntos libres. Sumando para $i<j$ hay 4988 casos. Si la lista conserva más posiciones basta soltar dos arbitrarias que incluyan las excepciones. Podemos llamar 0 y 1 a los colores prescritos. [Dos enumeraciones](../review/2026-12-21-grados.md#la-lista-sin-el-4) dan exactamente la partición mostrada en cada uno de los 4988 casos. El cotejo renombra colores, sin invertir el intervalo.
+
+**Consecuencia para $S$.** Cualquier otra partición válida en siete colores difiere de $w$ en al menos 13 posiciones, cualquiera que sea el renombrado. En efecto, si $e_i$ cuenta las diferencias en la clase $i$ de $w$, entonces $e_i+e_j\ge3$ para todo $i\ne j$. Si el menor es 0, los otros seis suman al menos 18. Si es 1, suman al menos 12. Si es al menos 2, el total es al menos 14.
+
+**Consecuencia para las 79 posiciones.** Se necesitan al menos **18 cambios en los puntos de $S$** para una solución completa. Se escribe un 3 en el hueco y se descartan con [dos métodos](../proofs/un-fallo.md#cuántas-cifras-habría-que-cambiar-a-la-vez) todas las soluciones a distancia como máximo 18 de esa lista completa. Una solución que cambiara a lo sumo 17 puntos de $S$ estaría dentro de ese radio, pues en el 4 solo puede añadir una diferencia. Esta comprobación es independiente de la de los dos colores fijados. Ambas conclusiones se trasladan al hueco 76 por inversión.
+
+Nada aquí descarta otra partición de $S$ más lejana ni que otra lista permita reponer el hueco.

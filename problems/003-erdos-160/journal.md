@@ -785,3 +785,9 @@ Con tramos de 52 de otras 81 339 salidas y los controles [reaparecieron ocho cla
 **H95, nivel 1.** Se añadieron los candidatos de O, P y la marca móvil. La [selección de grupos](review/2026-12-21-554.md) da una garantía para [554 progresiones](proofs/ternas.md). La [selección de condiciones](proofs/causas.md) alcanza 2635, de las que 50 son necesarias en cualquier obstrucción. Esto último implica 14 alternativas por parejas fuera de las 32 filas imprescindibles. Se rechazó una estimación espuria de 2747 por mezclar dos índices de restricciones. Los verificadores detectaron la discrepancia y se regeneraron los datos desde las palabras.
 
 Las dos implementaciones de cada control y las 95 tareas de Lean aceptaron los datos definitivos. [Controles negativos](review/2026-12-21-554.md#intentos-de-refutación). Queda repetir desde los paquetes y determinar si siete colores sirven para las 1001 filas a la vez.
+
+## 21 de diciembre de 2026 · La lista que omite el 4
+
+**H92 y H96, nivel 1.** Al fijar dos clases salvo dos puntos se obtiene la [misma partición](proofs/incidencias.md#rigidez-de-la-lista-sin-el-4) en las 4988 plantillas, por dos algoritmos. Otra partición de los 78 puntos necesita 13 diferencias al menos. Una solución de todo el intervalo requeriría al menos 18 diferencias en esos 78 puntos, por las dos comprobaciones del radio 18 con el cuarto punto repuesto en el color 3. [Tiempos, controles y límites](review/2026-12-21-grados.md#la-lista-sin-el-4). El ensayo con una única clase prescrita se cortó, de modo que siguen abiertas su rigidez y la unicidad sin prescripciones.
+
+Para buscar listas distintas vamos a comparar movimientos en posiciones sin conflicto con el criterio de escoger solo las involucradas en fallos.
