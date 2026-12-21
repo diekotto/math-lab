@@ -917,3 +917,9 @@ Para siete, el [doble recuento](review/2026-12-21-escalas.md#siete-colores) da m
 ## 21 de diciembre de 2026 · Pausa de la partida 003
 
 Pausa solicitada para atender otras prioridades. [Resumen para volver](reanudar.md), [registro del cálculo](review/2026-12-21-paso4.md) y [hoja de ruta](roadmap.md). El objetivo original sigue abierto. Los 84 casos a un fallo y la distancia mínima de 18 están documentados. Antes de pausar se había lanzado el recorrido A de los intervalos de 65 para las 17 marcas de paso cuatro. A terminó en 23 min 20 s. Las [970 huellas](experiments/paso4-65.txt) suman 9 671 545 listas de 65. Se verificaron la copia comprimida y los nueve controles. B y las ampliaciones quedan pendientes para la reanudación. El máximo con esas marcas sigue entre 72 y 78. Los borradores son locales, sin envío a terceros ni revisión especializada.
+
+## 21 de diciembre de 2026 · Demostración parcial entregada y partida en pausa
+
+Tras la preparación del borrador, el participante confirmó la [entrega a Erdős Problem a Day](review/2026-12-21-problemaday.md). **Nivel 1, comprobada** según la [verificación local](review/2026-12-21-564.md). Para cualquier selección de hasta 564 progresiones se pueden usar siete colores, con una coloración que puede depender de la selección. La prueba también cubre los subconjuntos propios de los 79 puntos e identifica 36 progresiones obligatorias en cualquier obstrucción. Sigue abierto si una misma coloración satisface las 1001 progresiones.
+
+Quedamos a la espera del dictamen, sin aceptación ni publicación confirmadas. Registrar la respuesta cuando llegue. Se aplaza la decisión de cómputo y se conserva el [punto de reanudación](reanudar.md) para cuando se solicite volver a la búsqueda.

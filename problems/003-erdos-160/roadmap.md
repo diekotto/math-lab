@@ -141,7 +141,7 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-21 · [Distinguir los máximos 32, 30 y 28](proofs/traslados.md) y [verificar los traslados de todas las progresiones del patrón](review/2026-12-21-traslados.md).
 - [x] 2026-12-21 · [Cotejar en nueve plantillas las 45 828 listas de 65 y preparar la comparación por huellas](review/2026-12-21-paso4.md#control-previo).
 - [x] 2026-12-21 · [Archivar el recorrido A de 65 con 970 huellas y 9 671 545 listas](review/2026-12-21-paso4.md#estado-al-pedir-la-pausa).
-- [ ] **Siguiente jugada** · [Al retomar, ejecutar B y cotejar por plantilla los intervalos de 65 de las 17 marcas de paso cuatro](review/2026-12-21-paso4.md#reanudación). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [ ] [Al retomar la búsqueda, ejecutar B y cotejar por plantilla los intervalos de 65 de las 17 marcas de paso cuatro](review/2026-12-21-paso4.md#reanudación). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 - [x] 2026-12-21 · [Obligar a tres apariciones de cada color en 71](proofs/dos-marcas.md#de-73-a-71). [Dos comprobaciones y deducción en Lean](review/2026-12-20-dos-marcas.md#las-ocho-plantillas-para-71).
 - [x] 2026-12-20 · [Clasificar las 21 parejas en todos los intervalos hasta 79](proofs/complementos.md). [Dieciocho marcas](proofs/dieciocho.md) de 69 a 75 con [prueba completa en Lean](lean/Erdos160/Dieciocho.lean).
 - [x] 2026-12-20 · [Representar grafos en subconjuntos sin colores prescritos](proofs/complejidad.md). [Controles con 63 grafos](review/2026-12-20-complejidad.md#contrastes-pequeños).
@@ -152,6 +152,9 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 Una búsqueda interrumpida, un mínimo de un fallo o el agotamiento de una familia dejan la pregunta abierta. Para concluir que siete son imposibles necesitamos una prueba completa, por ejemplo una traducción justificada a SAT y un certificado de imposibilidad verificable de forma independiente.
 
 ## 4. Verificar y preparar la entrega
+
+- [x] 2026-12-21 · [Entrega de la demostración parcial a Erdős Problem a Day](review/2026-12-21-problemaday.md) confirmada por el participante.
+- [ ] **Siguiente jugada** · Cuando llegue la respuesta, registrar el dictamen y revisar las observaciones sobre la demostración. Si se publica, comprobar el enlace y la fecha.
 
 - [x] 2026-12-19 · [Equivalencia en Lean para todo tamaño y toda paleta](lean/Erdos160/Problema.lean) y [comprobación de las cuatro filas](lean/Erdos160/Restricciones.lean).
 - [x] 2026-12-19 · [Nota, revisión y reproducción desde el ZIP limpio](review/2026-12-19.md). La [prueba formal de reflexión](lean/Erdos160/Reflexion.lean) presupone la clasificación finita que se comprobó en C++.

@@ -1,6 +1,6 @@
 # Retomar la partida 003
 
-**En pausa desde el 21 de diciembre de 2026 por cambio de prioridades.** La investigación queda abierta. Para continuar, basta pedir «retomamos la 003». El hipercubo y los octógonos siguen en pausa.
+**En pausa desde el 21 de diciembre de 2026, a la espera de respuesta de Erdős Problem a Day.** Al recibirla, registrar el dictamen junto a la [entrega parcial](review/2026-12-21-problemaday.md). La decisión sobre el equipo de cálculo queda aplazada. Retomar la búsqueda solo cuando se solicite.
 
 ## Pregunta y bloqueo
 
