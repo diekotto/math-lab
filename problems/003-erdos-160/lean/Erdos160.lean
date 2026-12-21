@@ -25,3 +25,4 @@ public import Erdos160.Dobles
 public import Erdos160.Universo
 public import Erdos160.DosMarcas
 public import Erdos160.Escalas
+public import Erdos160.Planos

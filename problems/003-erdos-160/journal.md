@@ -863,3 +863,9 @@ Para siete, el [doble recuento](review/2026-12-21-escalas.md#siete-colores) da m
 **H110 y H113, nivel 1 para los controles.** [Con el orden dinámico](review/2026-12-21-coste.md) se recuperan 180 clases de 33, 28 de 34 y las 99 de 53, con cinco, cinco y seis colores respectivamente. En 53 la estimación de 250 millones de nodos se compara con los 247 786 619 del recorrido exacto. En 79 la estimación más baja de la tabla es de $2,92\cdot10^{13}$ nodos. Las dos mediciones de ese orden extrapolan 136 y 159 días a un núcleo. Se mantiene la decisión de no contratar cómputo ni iniciar la búsqueda exhaustiva completa.
 
 **H115 y H118, tanteos.** Las [mediciones de velocidad](review/2026-12-21-coste.md#dos-ensayos-de-velocidad) favorecen escoger el sitio con instrucciones vectoriales en el control de 53. En cambio, crecer solo por ambos extremos multiplica el número de nodos. La próxima comprobación aprovecha los pesos para las plantillas con 18 marcas.
+
+## 21 de diciembre de 2026 · Una progresión cualquiera en un intervalo de hasta 79
+
+**H119, H121 y H123, nivel 1.** Se ha comprobado el [criterio de ocho colores](proofs/prescripciones.md) para todas las prescripciones de hasta cuatro colores en una progresión. Los 80 591 619 casos compatibles, contando ubicaciones y palabras salvo renombrado, se reducen a 322 932 testigos. Se probaron [dos archivos de listas con dos programas](review/2026-12-21-prescripciones.md). Se alcanza el máximo de 20 marcas en 79 y se excluye cualquier longitud mayor. La comparación con los [antecedentes](literature.md#prescribir-una-progresión-cualquiera) es provisional. La cota uniforme de ocho necesita además la exclusión de siete del paso uno.
+
+**H124, control parcial.** [Lean](lean/Erdos160/Planos.lean) acepta el verificador de listas empaquetadas. Falta unir la cobertura de los patrones a cada testigo. Siguen en curso el contraste de los 426 interiores adicionales y la restricción de 18 marcas con siete colores.

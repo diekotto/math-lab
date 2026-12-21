@@ -113,7 +113,12 @@ struct Rellenar {
         for (int i=0; i<n; ++i) {
             int t=popcount(s.dom[i]);
             if (t==1) { usados|=s.dom[i]; continue; }
+#ifdef CENTRAR
+            t=16*t+abs(2*i+1-n)-2*s.n[i];
+            bool elegir=pos<0 || t<mejor;
+#else
             bool elegir=t<mejor;
+#endif
 #ifdef DOS_MARCAS
             if (t==mejor) elegir=abs(2*i+1-n)<abs(2*pos+1-n);
 #elif defined(GRADO_FIJO)
@@ -144,8 +149,14 @@ struct Rellenar {
 #endif
         unsigned nuevos=s.dom[pos]&~usados;
         unsigned cand=(s.dom[pos]&usados)|(nuevos & -nuevos);
-        for (; cand; cand&=cand-1) {
-            s.dom[pos]=cand & -cand;
+        while (cand) {
+            unsigned x=cand & -cand;
+#ifdef EQUILIBRAR
+            for (unsigned r=cand; r; r&=r-1)
+                if (s.fijos[countr_zero(r)]<s.fijos[countr_zero(x)]) x=r & -r;
+#endif
+            s.dom[pos]=x;
+            cand^=x;
             if (resolver(s,pos)) return true;
         }
         return false;

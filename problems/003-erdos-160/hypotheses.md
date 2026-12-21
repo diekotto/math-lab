@@ -611,3 +611,11 @@ En la muestra de 128 bloques con comienzo en 13 se proyectan unos 4330 y 5660 se
 ## Prioridad de una paridad marcada
 
 **H122.** En el paso cuatro, las 18 marcas de H120 tienen la misma paridad y solo ocupan parte de ella. ¿Conviene completar primero esa mitad? Muestrear con pesos inversos como en H110, ahora sin inversión porque las marcas ya tienen orientación. Comparar un incentivo a la paridad de la marca, el mismo incentivo a la mitad contraria y los órdenes de control. Usar la medición para escoger el orden y contrastar el conjunto exacto de soluciones en casos pequeños antes de ampliar.
+
+## Escoger primero el color menos usado
+
+**H123.** Los testigos de ocho colores de H119 se pueden verificar sin conocer el método que los encontró. Para los casos más lentos, ¿sirve probar primero el color que menos aparece entre los ya fijados? Las restricciones se activan al repetir una cifra, así que las opciones menos frecuentes podrían producir menos conflictos. Comparar bajo el mismo tope de nodos, guardar y comprobar las listas, y no interpretar un corte como prueba negativa.
+
+## Comprobar muchas coloraciones con una sola operación
+
+**H124.** ¿Se puede verificar H119 y H121 con el núcleo de Lean sin depender de un recuento externo? Representar varias listas con tres enteros, uno por dígito binario del color, reservando 80 bits por lista y enmascarando los extremos. Verificar de forma abstracta que cada bloque codifica una coloración válida y que conserva las cifras prescritas. Agrupar patrones de un mismo tamaño por los dos márgenes que permiten y por cuánto pueden crecer por cada extremo. Para cada grupo comprobar las ubicaciones que quedan. Probar primero el rendimiento en una parte representativa del catálogo y contrastar el recuento con los dos verificadores externos. Si la cobertura queda fuera del núcleo, declarar de forma explícita qué falta comprobar.

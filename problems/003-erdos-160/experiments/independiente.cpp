@@ -23,7 +23,7 @@ constexpr int N = 76;
 constexpr int N = 79;
 #endif
 using Estado = array<unsigned, N>;
-#ifdef CONTROL_73
+#if defined(CONTROL_73) || defined(CENTRAR)
 constexpr bool porGrado = false;
 #else
 constexpr bool porGrado = true;
@@ -67,7 +67,11 @@ bool completar(Estado s, int nuevo = -1) {
     for (int i=0; i<N; ++i) {
         int n=popcount(s[i]);
         if (n==1) usados |= s[i];
-        if (n>1 && (n<mejor || (porGrado && n==mejor && filas[i].size()>filas[pos].size()))) {
+        if (n<=1) continue;
+#ifdef CENTRAR
+        n=16*n+abs(2*i+1-N);
+#endif
+        if (pos<0 || n<mejor || (porGrado && n==mejor && filas[i].size()>filas[pos].size())) {
             pos=i;
             mejor=n;
         }

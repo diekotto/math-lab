@@ -1537,3 +1537,21 @@ gtimeout -k 2 62 "$tmp/estimar" 53 6 125000 113220 1350000 < "$tmp/una"
 gtimeout -k 2 263 "$tmp/estimar" 53 6 1 1 0 < "$tmp/una"
 gtimeout -k 2 390 "$tmp/estimar" 79 7 63020 113314 35000000000 < "$tmp/opciones"
 ```
+
+## Prescribir una progresión cualquiera
+
+Desde la carpeta del problema, con Python 3.13, C++20 y las aserciones habilitadas. El primer comando de generación produce los testigos por la salida estándar. Si se dispone del archivo de la nota puede omitirse. Los verificadores necesitan únicamente la biblioteca estándar de su lenguaje y gzip. [Demostración](../proofs/prescripciones.md) · [Controles y tiempos](../review/2026-12-21-prescripciones.md).
+
+```bash
+set -euo pipefail
+tmp=$(mktemp -d)
+gtimeout -k 2 1560 python3 experiments/prescripciones.py --generar > "$tmp/prescripciones.txt.gz"
+gtimeout -k 2 350 python3 experiments/prescripciones.py "$tmp/prescripciones.txt.gz"
+c++ -O3 -std=c++20 -Wall -Wextra -Werror experiments/contrastar-prescripciones.cpp -o "$tmp/revisar"
+gzip -dc "$tmp/prescripciones.txt.gz" | gtimeout -k 2 120 "$tmp/revisar" > "$tmp/cuentas"
+awk '{a+=$2; b+=$3; c+=$4; d+=$5} END {print a,b,c,d}' "$tmp/cuentas"
+```
+
+Por orden, la tabla del [contraste](contrastar-prescripciones.cpp) indica longitud del intervalo, ubicaciones con palabra internamente válida, las compatibles con las ternas, casos finales antes de reflejar y testigos. Las sumas esperadas son `199372714 80591619 644419 322932`. En 79 la fila es `79 8082901 3183795 552670 276619`. Se vuelve a comprobar que hay 671 patrones con ubicación en 20 sitios y ninguno de longitud mayor en 79.
+
+El [generador](prescripciones.py) llama a [desigualdades](desigualdades.cpp) con `-DTEST -DCENTRAR -DEQUILIBRAR`. Se ordenan los dominios no unitarios con el tercer criterio del [estimador](../review/2026-12-21-coste.md#árbol-que-se-mide) y los colores permitidos por frecuencia creciente entre las posiciones fijadas. El archivo descomprimido tiene una lista de cifras por línea en el orden de longitud del patrón, palabra normalizada lexicográfica, paso y margen izquierdo. El margen derecho queda determinado. No se suprimen los ceros iniciales. La comprobación permite cualquier testigo válido en cada línea.
