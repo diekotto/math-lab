@@ -140,7 +140,8 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-21 · [Exigir seis colores en las 87 progresiones de 26](proofs/escalas26.md) y [verificar dos patrones con ocho](review/2026-12-21-escalas26.md) en las 243 ubicaciones.
 - [x] 2026-12-21 · [Distinguir los máximos 32, 30 y 28](proofs/traslados.md) y [verificar los traslados de todas las progresiones del patrón](review/2026-12-21-traslados.md).
 - [x] 2026-12-21 · [Cotejar en nueve plantillas las 45 828 listas de 65 y preparar la comparación por huellas](review/2026-12-21-paso4.md#control-previo).
-- [ ] **Siguiente jugada** · [Al retomar, cotejar por plantilla los intervalos de 65 de las 17 marcas de paso cuatro](review/2026-12-21-paso4.md#reanudación). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-21 · [Archivar el recorrido A de 65 con 970 huellas y 9 671 545 listas](review/2026-12-21-paso4.md#estado-al-pedir-la-pausa).
+- [ ] **Siguiente jugada** · [Al retomar, ejecutar B y cotejar por plantilla los intervalos de 65 de las 17 marcas de paso cuatro](review/2026-12-21-paso4.md#reanudación). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 - [x] 2026-12-21 · [Obligar a tres apariciones de cada color en 71](proofs/dos-marcas.md#de-73-a-71). [Dos comprobaciones y deducción en Lean](review/2026-12-20-dos-marcas.md#las-ocho-plantillas-para-71).
 - [x] 2026-12-20 · [Clasificar las 21 parejas en todos los intervalos hasta 79](proofs/complementos.md). [Dieciocho marcas](proofs/dieciocho.md) de 69 a 75 con [prueba completa en Lean](lean/Erdos160/Dieciocho.lean).
 - [x] 2026-12-20 · [Representar grafos en subconjuntos sin colores prescritos](proofs/complejidad.md). [Controles con 63 grafos](review/2026-12-20-complejidad.md#contrastes-pequeños).

@@ -18,7 +18,7 @@ Queda una frontera concreta. Con siete colores globales y solo cuatro en 17 tér
 
 ## Al volver
 
-**Empezar por el [registro del paso cuatro](review/2026-12-21-paso4.md).** Contiene los controles, el estado del primer recorrido, los archivos y el comando de contraste. Verificar los resultados de 65 antes de ampliar. En 72 se deben recuperar al menos las 47 clases conocidas. El resultado solo cerraría este caso con marcas.
+**Empezar por el [registro del paso cuatro](review/2026-12-21-paso4.md).** A terminó las 970 plantillas y produjo 9 671 545 listas de 65. Ejecutar B y comparar las [970 huellas de A](experiments/paso4-65.txt) antes de ampliar. Se conserva la salida de A en el Mac. En 72 se deben recuperar al menos las 47 clases conocidas. El resultado solo cerraría este caso con marcas.
 
 Tras ese contraste, la prioridad de la partida sigue siendo decidir 79. Si aparece una candidata, conservar los ceros iniciales y ejecutar `node experiments/verificar.mjs "$lista"` desde esta carpeta con Node 24. Exigir cero fallos, luego comprobarla en [Lean](lean/Erdos160/Problema.lean) y revisar la [condición de victoria](README.md#cómo-ganamos). Para una respuesta negativa exigir cobertura total independiente.
 
