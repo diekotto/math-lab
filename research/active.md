@@ -1,10 +1,14 @@
-# Partida activa · 003 · Siete colores para 79
+# Partidas en pausa
+
+## En pausa · 003 · Siete colores para 79
 
 21 de diciembre de 2026 · [Erdős 160](../problems/003-erdos-160/README.md) · [Hoja de ruta](../problems/003-erdos-160/roadmap.md) · [Diario](../problems/003-erdos-160/journal.md) · [Antecedentes](../problems/003-erdos-160/literature.md) · [Otros candidatos](candidates.md)
 
 **¿Bastan siete colores para que cada progresión aritmética de cuatro términos entre 1 y 79 tenga al menos tres colores?** Ganamos con una lista válida o con una prueba de imposibilidad. El problema general queda fuera de esta partida.
 
-**[Caso libre en curso](../problems/003-erdos-160/roadmap.md#3-si-la-construcción-se-atasca).** Las [84 formas comprobadas](../problems/003-erdos-160/proofs/un-fallo.md#un-único-fallo-monocromo) dejan un fallo entre 1001 y cada una exige al menos 18 cambios. Cualquier obstrucción necesitaría [al menos 565 filas](../problems/003-erdos-160/proofs/ternas.md), incluidas [treinta y seis concretas](../problems/003-erdos-160/lean/Erdos160/Obstruccion.lean). La [clasificación bajo reflexión](../problems/003-erdos-160/proofs/reflexion.md) da máximo 74 y máximo impar 71. [Nota y verificación](../problems/003-erdos-160/review/2026-12-20-reflexion.md) pendientes de revisión humana. Una solución de 79 tendría que [carecer de simetrías afines no triviales módulo 79](../problems/003-erdos-160/proofs/afines.md).
+**[Para retomar la 003](../problems/003-erdos-160/reanudar.md)** · Pausa por cambio de prioridades. El [registro de las 17 marcas de paso cuatro](../problems/003-erdos-160/review/2026-12-21-paso4.md) deja el cálculo y su siguiente comprobación. El máximo con esas marcas sigue entre 72 y 78. El [patrón fijo de cinco colores en 28 lugares](../problems/003-erdos-160/proofs/traslados.md) pertenece a la línea con ocho colores disponibles.
+
+**[Caso libre abierto](../problems/003-erdos-160/roadmap.md#3-si-la-construcción-se-atasca).** Las [84 formas comprobadas](../problems/003-erdos-160/proofs/un-fallo.md#un-único-fallo-monocromo) dejan un fallo entre 1001 y cada una exige al menos 18 cambios. Cualquier obstrucción necesitaría [al menos 565 filas](../problems/003-erdos-160/proofs/ternas.md), incluidas [treinta y seis concretas](../problems/003-erdos-160/lean/Erdos160/Obstruccion.lean). La [clasificación bajo reflexión](../problems/003-erdos-160/proofs/reflexion.md) da máximo 74 y máximo impar 71. [Nota y verificación](../problems/003-erdos-160/review/2026-12-20-reflexion.md) pendientes de revisión humana. Una solución de 79 tendría que [carecer de simetrías afines no triviales módulo 79](../problems/003-erdos-160/proofs/afines.md).
 
 **Subconjuntos.** [Todo subconjunto propio](../problems/003-erdos-160/proofs/omisiones.md) admite siete colores. Los [grupos impares](../problems/003-erdos-160/review/2026-12-21-564.md) garantizan 564 progresiones. El [enunciado conjunto en Lean](../problems/003-erdos-160/lean/Erdos160/Obstruccion.lean) [se comprobó sin premisas externas](../problems/003-erdos-160/review/2026-12-21-564.md#prueba-formal). Falta una lista común para todo el intervalo o su exclusión. [Hasta 30 minutos por ejecución local](../problems/003-erdos-160/journal.md#20-de-diciembre-de-2026--recorridos-exteriores), sin cuota acumulada ni AWS.
 

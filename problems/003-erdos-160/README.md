@@ -4,7 +4,7 @@
 
 19 de diciembre de 2026 · [Hoja de ruta](roadmap.md) · [Diario](journal.md) · [Fuentes](literature.md) · [Ficha de Erdős 160](../../research/erdos/problems/0160.md#valoración)
 
-**Partida en curso.** [Hipótesis y controles](hypotheses.md) · [Experimentos](experiments/README.md) · [Revisión de los certificados](review/2026-12-21-564.md)
+**[En pausa desde el 21 de diciembre de 2026 · Resumen para retomar](reanudar.md)** · [Hipótesis y controles](hypotheses.md) · [Experimentos](experiments/README.md) · [Revisión de los certificados](review/2026-12-21-564.md)
 
 **El caso libre sigue abierto.** Tenemos **84 formas de acertar 1000 de 1001 progresiones**. A las [48 iniciales](proofs/variantes.md) se añaden [doce con fallos de paso 4 u 11](proofs/un-fallo.md#doce-variantes-adicionales), [una de paso 10](proofs/un-fallo.md#la-lista-de-paso-diez), [seis de pasos 15 y 7](proofs/un-fallo.md#dos-familias-al-reponer-una-marca), [seis de paso 13](proofs/un-fallo.md#la-familia-de-paso-trece), [ocho de pasos 6 y 20](proofs/un-fallo.md#de-80-a-79), [una de paso 12](proofs/un-fallo.md#el-paso-doce) y [dos con una fila monocroma de paso 19](proofs/un-fallo.md#un-único-fallo-monocromo). Entre todas hay dieciocho filas fallidas salvo inversión. Una solución tendría que cambiar al menos 18 posiciones de cada una de las 84. Si se parte de las cuatro variantes de 78 ya publicadas, cualquier inserción exige al menos 13 cambios de las cifras antiguas.
 

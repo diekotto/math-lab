@@ -913,3 +913,7 @@ Para siete, el [doble recuento](review/2026-12-21-escalas.md#siete-colores) da m
 ## 21 de diciembre de 2026 · Por qué volver a 65
 
 **H136 y H137, control de la muestra.** Para precisar el máximo de 17 términos de paso cuatro con cuatro colores locales y siete globales, se puede recortar cualquier ejemplo a sus 65 lugares entre primera y última marca. [Los dos programas de la muestra](review/2026-12-21-paso4.md#control-previo) coincidieron en 45 828 listas de las nueve plantillas y 32 933 clases. El prototipo que separaba los 48 lugares libres fue más lento. Se conserva [la comparación por huellas](experiments/paso4.py) para que el contraste completo sea independiente del orden de ramificación. El control de nueve plantillas no mueve la cota de 72 a 78.
+
+## 21 de diciembre de 2026 · Pausa de la partida 003
+
+Pausa solicitada para atender otras prioridades. [Resumen para volver](reanudar.md), [registro del cálculo](review/2026-12-21-paso4.md) y [hoja de ruta](roadmap.md). El objetivo original sigue abierto. Los 84 casos a un fallo y la distancia mínima de 18 están documentados. Antes de pausar se había lanzado el recorrido A de los intervalos de 65 para las 17 marcas de paso cuatro. Se deja concluir dentro del corte de 29 minutos y se reserva B para cuando se retome la partida. Los borradores son locales, sin envío a terceros ni revisión especializada.
