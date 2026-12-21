@@ -18,7 +18,7 @@
 - [x] 21 de diciembre de 2026 · [H5 para todos los cortes que dejan al menos dos marcas por lado](proofs/cortes.md).
 - [x] 21 de diciembre de 2026 · [Revisión de la cuenta de ternas y de los cortes de Singer](review/2026-12-21-cortes.md).
 - [x] 21 de diciembre de 2026 · [Excluir todos los cortes salvo uno y permitir desplazamientos de la ventana](proofs/ventana.md).
-- [ ] Verificar de forma independiente la ampliación de la ventana.
+- [x] 21 de diciembre de 2026 · [Revisión independiente y criterio de paridad para el corte restante](review/2026-12-21-ventana.md).
 - [ ] **Siguiente jugada** · Estudiar si el corte de una sola marca que queda puede funcionar en la construcción asintótica.
 - [ ] Medir si los cortes y las restricciones del centro permiten avanzar más allá del control.
 - [ ] Estudiar [H3](hypotheses.md#h3--rigidez-en-reglas-densas) para desplazamientos libres y comprobar qué aporta la optimalidad exacta.

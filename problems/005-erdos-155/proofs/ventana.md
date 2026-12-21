@@ -32,7 +32,7 @@ Definimos $x_j=(T^j-1)/(T-1)$ para $j\ge0$. Se cumple $x_0=0$, $x_1=1$ y $x_T\le
 $$
 \frac{x_T\log_2 q}{\sqrt q}\le\frac{\log_2 q}{(T-1)\sqrt R}\longrightarrow0.
 $$
-Las marcas $x_j$ con $0\le j\le T$ están en $A$ por la invariancia de $S$ bajo multiplicación por 2.
+Siempre que $x_j\le H$, se tiene $x_j\in A$ porque $(1+(T-1)x_j)y=T^jy$ y $S$ es invariante bajo multiplicación por 2. Esto incluye $0\le j\le T$ y $x_{T+1}>T^T>H$ para $r$ grande.
 
 ## Excluir marcas exteriores accidentales
 
@@ -67,7 +67,7 @@ $$
 
 Si $B\subset[-H,L+H]$ y contiene una marca exterior a $D$ módulo $v$, se aplica la [pérdida de Davis](rigidez.md#1-representaciones-enteras). El argumento por franjas mantiene la cota $1/8-o(1)$ porque $H/v\to0$. Se restan las $q+1-m=o(m)$ bajas que ya hay en $A$.
 
-Si en cambio se suponen a lo sumo $T$ bajas sin fijar ventana, se tiene $T=o(m)$. Por la [reducción a la extensión periódica](rigidez.md#3-conclusión-y-alcance) también aquí todo $B$ debe quedar en $D+v\mathbb Z$ a partir de cierto término.
+Si en cambio se suponen a lo sumo $T$ bajas sin fijar ventana, se tiene $T=o(m)$. Por la [reducción a la extensión periódica](rigidez.md#3-conclusión-y-alcance) también aquí todo $B$ debe quedar en $D+v\mathbb Z$ a partir de cierto término. Si no fuera uniforme, se aplicaría la reducción a una subsucesión de contraejemplos.
 
 Veamos que un $B$ periódico con $\min B\ge-H$ es imposible en ambos casos. No tiene marcas negativas. Sea $u=|B\setminus A|$, todas ellas a la derecha de $L$. Se cumple $|A\setminus B|=u+1$. Si $u=0$, una sola baja no ahorra tres unidades. Si $u\ge1$, con $h=\max B-L$ se necesita $\min B\ge h+3$.
 
@@ -75,6 +75,16 @@ Veamos que un $B$ periódico con $\min B\ge-H$ es imposible en ambos casos. No t
 - Si $h>H$, solo queda el segundo caso del teorema. Entonces $u+1\le T$ y $x_{u+1}\le H<\min B$.
 
 En ambos casos faltarían al menos $u+2$ marcas. Esta contradicción prueba los dos primeros puntos. Para el tercero, el [teorema de los cortes de Singer](cortes.md) excluye los cortes con dos marcas por cada lado. Borrar la segunda y trasladar la primera perdería a lo sumo dos marcas sin salir por la izquierda. Borrar la penúltima y trasladar el prefijo equivale, tras restar $P$, a sustituir la última por $L-P$, de donde $P>L+H$ por el segundo punto.
+
+## El corte que queda, medido dentro de la regla
+
+Escribimos $d=L-a_{m-3}$ y llamamos $e$ a la menor distancia par mayor que 2 medida desde $L$ hacia dentro. Sea $l_1$ la primera distancia a la izquierda de 0 en $D+v\mathbb Z$. Entonces
+$$
+e=2l_1+2,\qquad
+\text{el último corte es posible}\ \Longleftrightarrow\ e\le 2d-4.
+$$
+
+En efecto, $x\mapsto 2x-s\equiv L+2x-2\pmod v$ permuta $D$ por la invariancia de $S$ bajo duplicación. Por distribución, $l_1=O(v\log v/\sqrt q)=o(s)$. La imagen de $-l_1$ es $L-2l_1-2$ en $A$, y toda marca de $A$ a distancia par $j>2$ tiene preimagen periódica $-(j-2)/2$. Se sigue la igualdad y el [criterio de los dos cortes](cortes.md#3-aplicación-a-los-extremos-1-y-2) da la equivalencia. Si $d$ es par, $e=d$ y el corte funciona porque $d\ge4$. Para que quede bloqueado hace falta que $d$ sea impar y $e\ge2d-2$.
 
 ## Ejemplo de radio finito
 
