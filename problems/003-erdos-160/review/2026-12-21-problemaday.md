@@ -2,7 +2,9 @@
 
 21 de diciembre de 2026 · [Formulario](https://erdosproblemaday.com/submit) · [Guía, paso 6](https://erdosproblemaday.com/guide) · [Nota](../paper/subsets.md) · [Verificación local](2026-12-21-564.md)
 
-Preparado para revisión humana. Sin envío. La guía pide que el participante redacte la versión final. Revisar la declaración de comprobaciones personales y elegir el crédito y el consentimiento antes del envío. La referencia [2] del borrador público usa el número del archivo fuente. El identificador de la revista es [iis:2612.00620v2](https://isitsolved.com/journal/2612.00620/seven-colours-suffice-for-any-358-four-term-progressions).
+**Entregado el 21 de diciembre de 2026 según confirmación del participante.** Pendiente de dictamen. Se conserva el borrador de preparación. La versión exacta enviada y el consentimiento de publicación no constan aquí. Al recibir respuesta, registrar el dictamen y, si se publica, comprobar el enlace y la fecha. Se mantiene el nivel 1.
+
+La referencia [2] del borrador público usa el número del archivo fuente. El identificador de la revista es [iis:2612.00620v2](https://isitsolved.com/journal/2612.00620/seven-colours-suffice-for-any-358-four-term-progressions).
 
 ## Erdős problem number
 
