@@ -55,17 +55,19 @@ def comprobar(archivo):
         pesos.append(f'⟨{p}, {int(w)}, {ids[0]}, {ids[1]}⟩')
     limite = max(carga.values())
     print(len(lineas), suma, limite, (suma-1)//limite, len(fijas))
-    assert suma > 2486*limite and len(fijas) == 32
-    assert sum(isinstance(x, tuple) for x in fijas) == 6
+    assert suma > 2623*limite and len(fijas) == 44
+    assert sum(isinstance(x, tuple) for x in fijas) == 8
     familias = {x: set() for x in fijas}
     for f in filas:
         for x in conflictos(f, '0'*79):
             if x in familias:
                 familias[x].add(f)
-    assert Counter(map(len, familias.values())) == {1: 22, 2: 10}
-    assert len(set.union(*(s for s in familias.values() if len(s) == 1))) == 20
-    assert len(set.union(*familias.values())) == 40
-    casos = [f'({regla(x)}, {int(fijas[x])})' for x in sorted(fijas, key=regla)]
+    assert Counter(map(len, familias.values())) == {1: 30, 2: 14}
+    assert len(set.union(*(s for s in familias.values() if len(s) == 1))) == 28
+    assert len(set.union(*familias.values())) == 54
+    # Lean elige la primera condición compatible con cada familia de filas.
+    orden = sorted(fijas, key=lambda x: (len(familias[x]), regla(x)))
+    casos = [f'({regla(x)}, {int(fijas[x])})' for x in orden]
     return tabla(pesos), tabla(casos)
 
 

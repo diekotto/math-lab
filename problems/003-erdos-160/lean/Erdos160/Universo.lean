@@ -91,19 +91,20 @@ theorem exacto (r : Regla) : r ∈ universo ↔ Pertenece r := by
 open Pesos
 
 theorem verificadas :
-    (obligatorias.filter fun r => r.2.1 == r.2.2.1).length = 26 ∧
+    (obligatorias.filter fun r => r.2.1 == r.2.2.1).length = 36 ∧
     ∀ e ∈ ejemplos, e.1 ∈ universo ∧ ¬ Cumple (valor ⟨0,e.2,[],[]⟩) e.1 := by
   decide +kernel
 
 /-- La terna (a,a+d,a+2d) obliga a usar una de las filas (a-d,d) y (a,d). -/
 def compartidas : List Fila :=
-  [(33,5),(34,5),(36,5),(37,5),(26,13),(28,13),(20,17),(21,17),(25,17),(26,17)]
+  [(33,5),(34,5),(36,5),(37,5),(31,8),(33,8),(26,13),(28,13),(20,17),(21,17),(25,17),(26,17)]
 
 def opciones (r : Fila) : List Fila := [(r.1-r.2,r.2),r]
 
 def individuales : List Fila :=
   [(2,25),(3,25),(53,2),(21,2),(61,1),(16,1),(32,1),(45,1),(46,1),(31,1),
-   (14,18),(12,18),(14,17),(15,17),(40,7),(19,7),(12,4),(56,4),(8,11),(39,11)]
+   (14,18),(12,18),(14,17),(15,17),(40,7),(19,7),(12,4),(56,4),(8,11),(39,11),
+   (10,10),(40,10),(14,15),(21,15),(17,7),(42,7),(3,13),(38,13)]
 
 def familias := individuales.map (fun r => [r]) ++ compartidas.map opciones
 
@@ -112,7 +113,7 @@ private def muestra (rs : List Fila) : Muestra :=
   ⟨1, (e.map Prod.snd).getD 0, rs.map numero⟩
 
 theorem separadas :
-    individuales.length = 20 ∧ compartidas.length = 10 ∧ familias.flatten.Nodup ∧
+    individuales.length = 28 ∧ compartidas.length = 12 ∧ familias.flatten.Nodup ∧
     ∀ r ∈ familias.flatten, 1 ≤ r.1 ∧ 1 ≤ r.2 ∧ r.1+3*r.2 ≤ 79 := by decide +kernel
 
 private theorem cubiertas : ∀ rs ∈ familias, Grupos.Comprobada (muestra rs) := by

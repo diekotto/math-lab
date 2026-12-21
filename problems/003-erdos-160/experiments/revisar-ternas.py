@@ -31,7 +31,7 @@ def revisar(archivo):
         grupos.append(f'⟨{muestras[0]}, [{", ".join(muestras[1:])}], {claves(union)}⟩')
     b = max(carga.values())
     print(demanda, b, (demanda-1)//b)
-    assert demanda > 518*b
+    assert demanda > 551*b
     return '[' + ',\n   '.join(grupos) + ']'
 
 

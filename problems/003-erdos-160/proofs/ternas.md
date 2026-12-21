@@ -1,14 +1,14 @@
-# Siete colores para cualquier selección de 518 progresiones
+# Siete colores para cualquier selección de 551 progresiones
 
-**Teorema.** Cualquier familia de hasta 518 progresiones aritméticas ordinarias de cuatro términos en $\{1,\ldots,79\}$ admite una coloración de las 79 posiciones con siete colores en la que cada progresión elegida usa al menos tres. Se puede escoger la coloración entre las del [certificado](../experiments/ternas.txt) y sus inversas.
+**Teorema.** Cualquier familia de hasta 551 progresiones aritméticas ordinarias de cuatro términos en $\{1,\ldots,79\}$ admite una coloración de las 79 posiciones con siete colores en la que cada progresión elegida usa al menos tres. Se puede escoger la coloración entre las del [certificado](../experiments/ternas.txt) y sus inversas.
 
 ## Descartar cinco listas
 
 Escribimos $F(w)$ para el conjunto de filas en que falla una lista $w$. Una obstrucción es una familia de progresiones para la que ninguna coloración sirve. Por tanto debe cortar cada $F(w)$.
 
-La línea 140 del certificado contiene cinco listas. Escribiendo las filas como pares de comienzo y paso, sean
+La línea 104 del certificado contiene cinco listas. Escribiendo las filas como pares de comienzo y paso, sean
 
-$$A=(4,11),\quad B=(10,5),\quad C=(4,2),\quad D=(5,10),\quad E=(17,2).$$
+$$A=(13,13),\quad B=(39,8),\quad C=(9,11),\quad D=(25,18),\quad E=(2,4).$$
 
 En orden, los conjuntos de fallos de esas listas son
 
@@ -26,19 +26,19 @@ El redondeo hacia arriba da la demanda $b_g=\lceil m_g/2\rceil$. El argumento ad
 
 | Listas por grupo | 1 | 3 | 5 | 7 | 9 | 11 | 13 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Grupos guardados | 105 | 111 | 147 | 80 | 24 | 8 | 1 |
+| Grupos guardados | 89 | 98 | 140 | 108 | 41 | 9 | 1 |
 | Demanda | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 
-Cada grupo tiene un peso entero positivo $p_g$. A los 476 grupos les añadimos sus inversos con el mismo peso. La fila $(a,d)$ se refleja en $(80-a-3d,d)$. Si es fija, ambas copias contribuyen. Dentro de un grupo cada fila de la unión recibe el peso una sola vez. Así la carga total de una fila es $L(r)=\sum_{g:r\in U_g}p_g$.
+Cada grupo tiene un peso entero positivo $p_g$. A los 486 grupos les añadimos sus inversos con el mismo peso. La fila $(a,d)$ se refleja en $(80-a-3d,d)$. Si es fija, ambas copias contribuyen. Dentro de un grupo cada fila de la unión recibe el peso una sola vez. Así la carga total de una fila es $L(r)=\sum_{g:r\in U_g}p_g$.
 
 Si $R$ descarta todas las listas del certificado en ambos sentidos, al intercambiar las sumas obtenemos
 
-$$518\,429\,900=\sum_g p_g b_g
+$$551\,645\,694=\sum_g p_g b_g
 \le \sum_g p_g|R\cap U_g|
 =\sum_{r\in R}L(r)
 \le |R|\cdot 1\,000\,000.$$
 
-Los dos valores numéricos se comprueban directamente. Para $|R|\le518$ hay contradicción. La prueba mejora la [cuenta individual de 451](subfamilias.md), la [cuenta con ternas de 470](../review/2026-12-20-ternas.md), los [grupos anteriores de 502](../review/2026-12-20-grupos.md) y el [certificado de 514](../review/2026-12-20-514.md). Queda abierta la existencia de una obstrucción de cualquier tamaño entre 519 y 1001. La coloración puede depender de $R$.
+Los dos valores numéricos se comprueban directamente. Para $|R|\le551$ hay contradicción. La prueba mejora la [cuenta individual de 451](subfamilias.md), la [cuenta con ternas de 470](../review/2026-12-20-ternas.md), los [grupos anteriores de 502](../review/2026-12-20-grupos.md), el [certificado de 514](../review/2026-12-20-514.md) y el [de 518](../review/2026-12-20-518.md). Queda abierta la existencia de una obstrucción de cualquier tamaño entre 552 y 1001. La coloración puede depender de $R$.
 
 ## Auditoría
 
@@ -48,4 +48,4 @@ Desde la carpeta del problema ejecutar `node experiments/ternas.mjs` y `python3 
 
 [Grupos.garantia](../lean/Erdos160/Grupos.lean) sirve para grupos no vacíos. Los lemas de cota inferior y superior cuentan las incidencias, incluso si la entrada tiene filas repetidas. La prueba abarca la lectura directa y la inversa. Para acelerar la comprobación de cada fila se verifica primero, sobre las $7^4$ cuádruplas de colores, que el test de tres colores implica el criterio por eliminación de duplicados.
 
-[Grupos.subfamilias](../lean/Erdos160/Ternas.lean) aplica esa cuenta a las 476 entradas. Se comprueba por reducción en el núcleo que las excepciones cubren todos los fallos, que las uniones bastan, que cada fila aparece como excepción a lo sumo dos veces por grupo y que se cumple la desigualdad estricta. [Obstruccion.lean](../lean/Erdos160/Obstruccion.lean) elimina repeticiones antes de aplicar la cota y reúne las tres condiciones necesarias. El enunciado solo emplea números naturales y operaciones de listas. [Reproducción](../paper/subsets.md) · [Revisión interna](../review/2026-12-20-518.md).
+[Grupos.subfamilias](../lean/Erdos160/Ternas.lean) aplica esa cuenta a las 486 entradas. Se comprueba por reducción en el núcleo que las excepciones cubren todos los fallos, que las uniones bastan, que cada fila aparece como excepción a lo sumo dos veces por grupo y que se cumple la desigualdad estricta. [Obstruccion.lean](../lean/Erdos160/Obstruccion.lean) elimina repeticiones antes de aplicar la cota y reúne las tres condiciones necesarias. El enunciado solo emplea números naturales y operaciones de listas. [Reproducción](../paper/subsets.md) · [Revisión interna](../review/2026-12-21-551.md).

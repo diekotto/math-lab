@@ -4,7 +4,7 @@
 
 19 de diciembre de 2026 · [Hoja de ruta](roadmap.md) · [Diario](journal.md) · [Fuentes](literature.md) · [Ficha de Erdős 160](../../research/erdos/problems/0160.md#valoración)
 
-**Partida en curso.** [Hipótesis y controles](hypotheses.md) · [Experimentos](experiments/README.md) · [Revisión de los certificados](review/2026-12-20-518.md)
+**Partida en curso.** [Hipótesis y controles](hypotheses.md) · [Experimentos](experiments/README.md) · [Revisión de los certificados](review/2026-12-21-551.md)
 
 **El caso libre sigue abierto.** Tenemos **73 formas de acertar 1000 de 1001 progresiones**. A las [48 iniciales](proofs/variantes.md) se añaden [doce con fallos de paso 4 u 11](proofs/un-fallo.md#doce-variantes-adicionales), [una de paso 10](proofs/un-fallo.md#la-lista-de-paso-diez), [seis de pasos 15 y 7](proofs/un-fallo.md#dos-familias-al-reponer-una-marca) y [seis de paso 13](proofs/un-fallo.md#la-familia-de-paso-trece). Entre todas hay catorce filas fallidas salvo inversión. Una solución tendría que cambiar al menos 18 posiciones de cada una de las 73. Si se parte de las cuatro variantes de 78 ya publicadas, cualquier inserción exige al menos 13 cambios de las cifras antiguas.
 
@@ -12,7 +12,7 @@
 
 **Color solitario en un tramo de 53.** La [longitud total máxima es 65 y hay cuatro listas máximas](proofs/solitarias.md). Por tanto, en una solución de 79 cada uno de los 27 tramos de 53 contendría al menos dos veces cada uno de los siete colores. [Dos enumeraciones y prueba condicional en Lean](review/2026-12-20-solitarias.md#auditoría-formal). [Nota y guía](paper/singletons.md) · [Reproducción desde cero](review/2026-12-20-solitarias.md#reproducción-del-paquete). Se pueden [identificar las ocho orientaciones en tres preguntas adaptativas o cuatro fijas](proofs/solitarias.md#tres-preguntas-adaptativas-o-cuatro-fijas).
 
-**Condiciones elementales.** Cada progresión se puede descomponer en siete condiciones. [Cualquier selección de 2486 de las 6266 distintas](proofs/causas.md) admite siete colores. Una obstrucción necesitaría al menos 2487 e incluiría 32 condiciones concretas. Si usamos filas completas, además de las veinte obligatorias del primer certificado hay que incluir al menos una fila de cada una de diez parejas disjuntas. [Prueba en Lean](lean/Erdos160/Universo.lean) · [Verificadores](review/2026-12-20-2486.md) · [Nota](paper/conditions.md).
+**Condiciones elementales.** Cada progresión se puede descomponer en siete condiciones. [Cualquier selección de 2623 de las 6266 distintas](proofs/causas.md) admite siete colores. Una obstrucción necesitaría al menos 2624 e incluiría 44 condiciones concretas. Si usamos filas completas, además de las 28 obligatorias hay que incluir al menos una fila de cada una de doce parejas disjuntas. [Prueba en Lean](lean/Erdos160/Universo.lean) · [Verificadores](review/2026-12-21-551.md) · [Nota](paper/conditions.md).
 
 [Cambios y desplazamientos](proofs/capas.md) también dieron 22 formas en que fallan dos progresiones por la misma terna de posiciones. [Controles de los recorridos](review/2026-12-20-capas.md).
 
@@ -30,9 +30,9 @@ Cada uno de los 27 tramos de 53 de una solución de 79 [tendría que diferir en 
 
 **En un intervalo de 80.** [Siete colores bastan para cualquier subconjunto de hasta 77 posiciones](proofs/ochenta.md), para 3147 de las 3160 omisiones dobles y para 54 omisiones simples. Las 13 parejas pendientes forman un grafo sin triángulos. [Lean](lean/Erdos160/Ochenta.lean) · [Nota](paper/eighty.tex) · [Reproducción](paper/eighty.md).
 
-**Selecciones de filas.** [Cualquier selección de 518 de las 1001 progresiones](proofs/ternas.md) admite siete colores. Una obstrucción necesitaría al menos 519 filas distintas, utilizar las 79 posiciones y contener [veintiocho progresiones concretas](proofs/un-fallo.md). La lista puede depender de la selección. El [teorema conjunto en Lean](lean/Erdos160/Obstruccion.lean) recoge las tres condiciones.
+**Selecciones de filas.** [Cualquier selección de 551 de las 1001 progresiones](proofs/ternas.md) admite siete colores. Una obstrucción necesitaría al menos 552 filas distintas, utilizar las 79 posiciones y contener [veintiocho progresiones concretas](proofs/un-fallo.md). La lista puede depender de la selección. El [teorema conjunto en Lean](lean/Erdos160/Obstruccion.lean) recoge las tres condiciones.
 
-Desde esta carpeta, `bash paper/verify-subsets.sh` reproduce la [nota de subconjuntos](paper/subsets.tex) y sus [comprobaciones](paper/subsets.md) sin búsqueda. [La reproducción en limpio](review/2026-12-20-518.md#reproducción-del-paquete) pasó los dos verificadores de la prueba de 518. Sigue pendiente la revisión externa.
+Desde esta carpeta, `bash paper/verify-subsets.sh` reproduce la [nota de subconjuntos](paper/subsets.tex) y sus [comprobaciones](paper/subsets.md) sin búsqueda. [La revisión](review/2026-12-21-551.md#prueba-formal) cubre los dos certificados. Sigue pendiente la revisión externa.
 
 **Resultado parcial exacto.** Si leer la lista al revés equivale a renombrar los colores, la mayor longitud con siete colores es **74**, con 32 formas. Para longitudes impares el máximo es **71**, con tres formas. Las 35 quedan bloqueadas por ambos extremos. En 78 y 79 con esa condición hacen falta **ocho**. [Prueba en español](proofs/reflexion.md) · [Nota en inglés](paper/reflection.tex) · [Cómo reproducirla](paper/README.md).
 

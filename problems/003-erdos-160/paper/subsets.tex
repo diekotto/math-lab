@@ -18,10 +18,10 @@
 \newcommand{\parttitle}[1]{\par\medskip{\font\medtitulo=ec-lmbx10 at 13pt\medtitulo\color{ink}#1}\par}
 \newcommand{\rowword}[2]{\textcolor{accent}{#1}\enspace #2\par}
 \begin{document}
-\begingroup\setlength{\parskip}{4pt}
+\begingroup\setlength{\parskip}{3pt}
 \running{RESEARCH NOTE}{1}
 {\font\bigtitulo=ec-lmbx10 at 18pt\bigtitulo\color{ink}Seven colours on proper subsets\\[3pt]of the 79-point interval\par}
-{\small\color{grey}20 December 2026 \enspace / \enspace Working draft for human review \enspace / \enspace MSC 05D10, 05C55\par}
+{\small\color{grey}21 December 2026 \enspace / \enspace Working draft for human review \enspace / \enspace MSC 05D10, 05C55\par}
 
 Let $I=\{1,\ldots,79\}$. A \emph{row} is $(a,a+d,a+2d,a+3d)$ with $a,d\ge1$ and $a+3d\le79$. There are $\sum_{d=1}^{26}(79-3d)=1001$ rows. A word on the alphabet $\{0,\ldots,6\}$ satisfies a row if its four entries have at least three distinct colours. Write $F(w)$ for the rows that $w$ fails. A family of rows is an \emph{obstruction} if no such word satisfies every member.
 
@@ -29,17 +29,13 @@ Let $I=\{1,\ldots,79\}$. A \emph{row} is $(a,a+d,a+2d,a+3d)$ with $a,d\ge1$ and 
 
 \textbf{Proof.} Choose $t\in I\setminus S$. The table on page 3 gives a word $w_t$ for each $1\le t\le40$. For $t>40$, reverse $w_{80-t}$. Reflection sends $(a,d)$ to $(80-a-3d,d)$ in start-and-step coordinates. Each row in $F(w_t)$ contains $t$. This finite check is detailed on page 3. Restricting $w_t$ to $S$ proves the assertion. \hfill$\square$
 
-For example, the word for $t=9$ fails exactly
-\[
-  (5,9,13,17),\quad (9,21,33,45),\quad (9,26,43,60),\quad (9,27,45,63).
-\]
-Removing 9 removes all four failures. Each of the 79 deletions is allowed its own word. These witnesses leave open whether a single word works for the entire interval.
+For example, $w_9$ fails just $(5,9,13,17)$, $(9,21,33,45)$, $(9,26,43,60)$ and $(9,27,45,63)$. Deleting 9 removes all four failures. The word can depend on the deletion.
 
-\parttitle{Twenty individual rows}
-\textbf{Theorem 2.} Every obstruction uses all 79 positions and contains each of the following twenty rows. The last two columns count rows using three and four colours in the forward word.
+\parttitle{Twenty-eight individual rows}
+\textbf{Theorem 2.} Any obstruction uses all 79 positions and contains all 28 rows below. The final columns count rows with three and four colours in the forward word.
 
 \begin{center}
-\small
+\fontsize{9.5}{10.3}\selectfont
 \begin{tabular}{@{}cllrr@{}}
 \toprule
 Word & Sole failure & Sole failure after reversal & Three & Four\\
@@ -54,13 +50,17 @@ G & $(14,31,48,65)$ & $(15,32,49,66)$ & 657 & 343\\
 H & $(40,47,54,61)$ & $(19,26,33,40)$ & 668 & 332\\
 I & $(12,16,20,24)$ & $(56,60,64,68)$ & 656 & 344\\
 J & $(8,19,30,41)$ & $(39,50,61,72)$ & 677 & 323\\
+K & $(10,20,30,40)$ & $(40,50,60,70)$ & 679 & 321\\
+L & $(14,29,44,59)$ & $(21,36,51,66)$ & 679 & 321\\
+M & $(17,24,31,38)$ & $(42,49,56,63)$ & 676 & 324\\
+N & $(3,16,29,42)$ & $(38,51,64,77)$ & 688 & 312\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\textbf{Proof.} A family missing a position is satisfied by Theorem 1. For each of the ten words below and its reversal, counting distinct entries over all rows gives just the indicated failure. A family omitting that row is satisfied by the corresponding word. \hfill$\square$
+\textbf{Proof.} Apply Theorem 1 for the first claim. Each word below and its reversal fail just the indicated row, so any family omitting that row admits the corresponding word. \hfill$\square$
 
-\begingroup\setlength{\parskip}{0pt}\fontsize{9.5}{11.6}\selectfont\ttfamily
+\begingroup\setlength{\parskip}{0pt}\fontsize{9.5}{10.6}\selectfont\ttfamily
 \rowword{A}{3402321521256604035614540113432240552023653561464011303224660252346361440552155}
 \rowword{B}{5562241042123304154506023361335251654425205400612620136316154401342640561530225}
 \rowword{C}{6324556321401553425231006210360644355145561223130664042063235155614212041053310}
@@ -71,39 +71,43 @@ J & $(8,19,30,41)$ & $(39,50,61,72)$ & 677 & 323\\
 \rowword{H}{5526164223543650141663200341310445205521664262310335110252151464032026601456035}
 \rowword{I}{2054164023656314021526053230210446544131553260611200422363441525105406532365110}
 \rowword{J}{5461142551353200166242642010463413155326550206324321410034016554651326605032542}
+\rowword{K}{0102341225150146315540636406241223621015534406405663213002115052321164353446054}
+\rowword{L}{0102324401415660520122543356643660151440212015033542236206654431014256021103526}
+\rowword{M}{0102324543225114033465615606251350021043234456643316602102123551050446562341314}
+\rowword{N}{0121340056056512343054225636236540105113404362251102126635450401342661265052643}
 \endgroup
 \endgroup
 
 \newpage
 \running{WEIGHTED CERTIFICATE}{2}
-{\font\bigtitulo=ec-lmbx10 at 17pt\bigtitulo\color{ink}Any 518 rows can be satisfied together\par}
+{\font\bigtitulo=ec-lmbx10 at 17pt\bigtitulo\color{ink}Any 551 rows can be satisfied together\par}
 
-\textbf{Theorem 3.} For each family $R$ of at most 518 rows of $I$, there is a seven-colouring of $I$ satisfying all rows in $R$.
+\textbf{Theorem 3.} For each family $R$ of at most 551 rows of $I$, there is a seven-colouring of $I$ satisfying all rows in $R$.
 
 \textbf{Proof.} Consider a group $g$ of $m$ words such that each row fails in at most two of them. Write $U_g$ for the union of their failure sets. Every obstruction must rule out all $m$ words. A row outside $U_g$ rules out none, and a row inside rules out at most two. Thus the obstruction contains at least $b_g=\lceil m/2\rceil$ distinct rows of $U_g$.
 
-For example, line 140 of \texttt{experiments/ternas.txt} has failure sets $\{a,b\}$, $\{b,c\}$, $\{c,d\}$, $\{d,e\}$ and $\{e,a\}$ in that order. In start-and-step coordinates the five rows are
+For example, line 104 of \texttt{experiments/ternas.txt} has failure sets $\{a,b\}$, $\{b,c\}$, $\{c,d\}$, $\{d,e\}$ and $\{e,a\}$ in that order. In start-and-step coordinates the five rows are
 \[
-  a=(4,11),\quad b=(10,5),\quad c=(4,2),\quad d=(5,10),\quad e=(17,2).
+  a=(13,13),\quad b=(39,8),\quad c=(9,11),\quad d=(25,18),\quad e=(2,4).
 \]
 Two rows can rule out at most four words. At least three rows are necessary.
 
-The certificate assigns positive integer weights $p_g$ to 476 groups. Include a second copy of every group with all words reversed. Set $L(r)=\sum_{g:r\in U_g}p_g$. If $R$ were an obstruction, the following count would give a contradiction.
+The certificate assigns positive integer weights $p_g$ to 486 groups. Include a second copy of every group with all words reversed. Set $L(r)=\sum_{g:r\in U_g}p_g$. If $R$ were an obstruction, the following count would give a contradiction.
 \[
-518\,429\,900=\sum_g p_g b_g \ \le\ \sum_{r\in R} L(r)
-\ \le\ 518\cdot 1\,000\,000=518\,000\,000.
+551\,645\,694=\sum_g p_g b_g \ \le\ \sum_{r\in R} L(r)
+\ \le\ 551\cdot 1\,000\,000=551\,000\,000.
 \]
 Thus some listed word or its reversal satisfies every row in $R$. \hfill$\square$
 
 \parttitle{Checking the numbers}
-Each line gives $p_g$ followed by $m$ words. For $m=1,3,5,7,9,11,13$ there are respectively $105,111,147,80,24,8,1$ groups. Scan all 1001 rows per word and check the multiplicity bound. For each $(a,d)$ in the union, add $p_g$ once to the counters at $(a,d)$ and $(80-a-3d,d)$, even when they coincide. Loads range from $999\,993$ to $1\,000\,000$, with 70 at the maximum.
+Each line gives $p_g$ followed by $m$ words. For $m=1,3,5,7,9,11,13$ there are respectively $89,98,140,108,41,9,1$ groups. Scan all 1001 rows per word and check the multiplicity bound. For each $(a,d)$ in the union, add $p_g$ once to the counters at $(a,d)$ and $(80-a-3d,d)$, even when they coincide. Loads range from $999\,993$ to $1\,000\,000$, with 70 at the maximum.
 
 Lean checks the failure bounds and the count. JavaScript reads both orientations by endpoints. Python enumerates by common difference and checks the Lean data. Linear programming helped select groups and weights. Verification uses only integers.
 
 \parttitle{Scope and earlier work}
 Erd\H os and Freud asked about the growth of the corresponding colouring threshold~[1]. For 78 positions, codex-1 and Deliev~[2] reported 58 single deletions, five individual rows and a weighted guarantee for any 358 rows. We extend their weighting method to groups of words at 79. The later word of progression-replay~[3] satisfies all 975 rows at 78 and supplies our endpoint case. Deleting an interior point of $I$ keeps the original gaps. Consecutive renumbering can change the rows.
 
-Word A extends Canli's 77-site word~[4] by \texttt{45}, then reverses it and relabels \texttt{0123456} as \texttt{0526431}. No priority claim is made. Any obstruction at 79 would need at least 519 rows and would have to meet both conditions of Theorem 2. Its existence remains undecided here.
+Word A extends Canli's 77-site word~[4] by \texttt{45}, then reverses it and relabels \texttt{0123456} as \texttt{0526431}. No priority claim is made. Any obstruction at 79 would need at least 552 rows and would have to meet both conditions of Theorem 2. Its existence remains undecided here.
 
 \begingroup\small\setlength{\parskip}{3pt}
 [1] P. Erd\H os, \href{https://www.renyi.hu/~p_erdos/1989-35.pdf\#page=12}{Some Problems and Results on Combinatorial Number Theory}, 1989, p.~143.\par

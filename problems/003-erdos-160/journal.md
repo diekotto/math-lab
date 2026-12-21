@@ -749,3 +749,9 @@ En cualquier intervalo válido de longitud al menos 66 con siete colores, todos 
 **H86, nivel 1 para los seis ejemplos.** Ignorar las filas que tocan 4 y reponer su color ha dado [otras seis clases con un único fallo](proofs/un-fallo.md#la-familia-de-paso-trece). Las 73 formas resisten correcciones arbitrarias de hasta 17 símbolos por dos recorridos externos. [Las 28 filas necesarias](lean/Erdos160/Obstruccion.lean) se han comprobado en Lean sin esa hipótesis. [Semilla, controles y límite del cálculo](review/2026-12-21-reponer.md#el-hueco-sin-marca). No queda probado que sean las únicas familias ni que el mínimo sea uno.
 
 **Siguiente comprobación.** Volver a completar las ventanas de las listas casi válidas. Las únicas parejas de 80 sin ejemplo por el momento son $(2,3)$, $(3,78)$ y $(78,79)$.
+
+## 21 de diciembre de 2026 · De 518 a 551
+
+**H77, nivel 1.** Se ha comprobado que [cualesquiera 551 progresiones](proofs/ternas.md) y, por separado, [cualesquiera 2623 condiciones](proofs/causas.md) admiten siete colores. Se usaron las listas hasta N, incluyendo las pruebas de marca fija. [La auditoría](review/2026-12-21-551.md) registra las dos lecturas independientes y la corrección del testigo para la fila de comienzo 21 y paso 2. La prueba formal impone 28 filas y una elección en cada una de doce parejas disjuntas. Las dos garantías permiten una lista distinta para cada selección. Sigue faltando una lista que sirva para las 1001.
+
+**Siguiente comprobación.** Repetir ambas verificaciones desde sus paquetes limpios y determinar cuántas filas exigiría una obstrucción en cada posición.

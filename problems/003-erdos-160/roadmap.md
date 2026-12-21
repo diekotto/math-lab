@@ -103,7 +103,7 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-20 · [Clasificar los cuatro máximos de 65 con un color solitario en un tramo de 53](proofs/solitarias.md). [Recuentos y alcance formal](review/2026-12-20-solitarias.md).
 - [x] 2026-12-20 · [Comparar tres desempates y comprobar la lista K](review/2026-12-20-alternativas.md). [Veintidós progresiones necesarias](lean/Erdos160/Obstruccion.lean).
 - [x] 2026-12-20 · [Verificar las 2486 condiciones en limpio con máscaras](review/2026-12-20-2486.md#reproducción-del-paquete). Pasaron los dos núcleos en 775,94 s.
-- [ ] [Comprobar las cargas con los nuevos ejemplos](hypotheses.md#volver-a-calcular-los-pesos).
+- [x] 2026-12-21 · [Comprobar las cargas con los nuevos ejemplos](review/2026-12-21-551.md#prueba-formal). Lean acepta las [551 progresiones](proofs/ternas.md) y las [2623 condiciones](proofs/causas.md).
 - [x] 2026-12-21 · [Contrastar la anticipación de un segundo cambio](review/2026-12-20-alternativas.md#anticipar-un-segundo-cambio). El desempate aleatorio alcanza más finales con tres fallos o menos por segundo en 79.
 - [x] 2026-12-21 · [Deducir la clasificación de 65 sin la hipótesis de las listas de seis colores](review/2026-12-20-solitarias.md#retirar-la-segunda-hipótesis).
 - [x] 2026-12-21 · [Distinguir las ocho lecturas de 65 con tres consultas adaptativas o cuatro fijas](proofs/solitarias.md#tres-preguntas-adaptativas-o-cuatro-fijas). [Verificación en Lean](lean/Erdos160/Comparaciones.lean).
