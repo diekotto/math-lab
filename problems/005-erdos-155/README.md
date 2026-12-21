@@ -16,4 +16,4 @@ Sea $F(N)$ el máximo tamaño de un conjunto de Sidon en $\{1,\ldots,N\}$. Para 
 
 **Reglas densas.** La [rigidez dentro del intervalo](proofs/rigidez.md) excluye una estrategia basada solo en la densidad asintótica y un número sublineal de cambios interiores. El [ejemplo de 121 marcas](proofs/rigidez.md#4-ejemplo-finito-con-desplazamiento-libre) distingue permitir y prohibir desplazar la ventana.
 
-**Intervalos sin fallos.** [218 valores desde 586](proofs/intervalos.md) verificados en Lean. En 585 hay fallo si y solo si los diámetros óptimos de 28 y 29 son respectivamente 585 y 587. Toda posible regla de 29 en esa frontera [realiza las distancias 1 a 99](proofs/ausencia.md), verificado en Lean.
+**Intervalos sin fallos.** [218 valores desde 586](proofs/intervalos.md) verificados en Lean. En 585 hay fallo si y solo si los diámetros óptimos de 28 y 29 son respectivamente 585 y 587. Toda posible regla de 29 en esa frontera [realiza las distancias 1 a 99](proofs/ausencia.md), verificado en Lean. [Dos comprobaciones por ordenador](proofs/sumas.md) llegan hasta 105 y reproducen la exclusión conocida del diámetro 585.
