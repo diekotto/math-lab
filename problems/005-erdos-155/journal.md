@@ -53,3 +53,9 @@ El control sin suponer huecos ausentes excluye 585 y reproduce así [Badaoui y V
 En un tanteo de 586 limitado al primer perfil se cortó el recorrido al superar 250000 visitas a una profundidad sin agotar siquiera ese perfil. El tiempo de ese tanteo no permite estimar el recorrido completo por extrapolación lineal. La siguiente jugada es reforzar la poda y medir su alcance antes de plantear un cálculo mayor. Para decidir 585 importa el diámetro 587 con huecos 1 y 2, no basta excluir 586.
 
 La [revisión adversarial de 22492d4](review/2026-12-21-proyeccion.md) ha confirmado los recuentos, los cortes, los nueve finales y el control positivo de 623. Se detalló el límite de la suma de las terceras posiciones. Antes de plantear un cálculo mayor pasamos a [cortes circulares](hypotheses.md#h4--cortes-circulares), una vía que se aplica también con índices arbitrariamente grandes.
+
+## 21 de diciembre de 2026 · Cortes y suma de huecos consecutivos
+
+**Nivel 1 · [arcos](proofs/arcos.md).** Si $A$ es un óptimo de $m$ marcas con salto 2, todo entero $P$ entre $L+1$ y $L+2{,}5001m-9/2$ debe ser suma de dos de sus distancias positivas. La simple cuenta de los arcos de orden dos daría coeficiente $5/2$. La nueva cota se obtiene con siete órdenes y un cuadrado de módulo. En la recta, al menos $\lfloor m/10^{12}\rfloor$ marcas tienen a sus vecinas separadas por más de $2{,}5001m$. En esos cortes se precisa dónde ha de aparecer la colisión, incluso sin suponer la regla modular. Se perdió el control de la media al descartar los huecos enormes. Se recuperó contando las diferencias que quedan hasta el orden $10^6$.
+
+[Control local](experiments/arcos.py) con Python 3.15.3 y fracciones, 1322 reglas, 5656 círculos válidos y 49304 cambios de corte. El argumento es analítico. No resuelve la existencia de un corte libre ni mejora por sí solo el primer valor pendiente de 585. Pendientes revisión y prioridad.

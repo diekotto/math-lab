@@ -13,7 +13,8 @@
 - [x] 21 de diciembre de 2026 · [Acotar los posibles extremos y las distancias obligatorias de 29 marcas](proofs/ausencia.md).
 - [x] 21 de diciembre de 2026 · [Excluir la ausencia de distancias hasta 105 y reproducir la cota de Badaoui y Vaughan](proofs/sumas.md).
 - [x] 21 de diciembre de 2026 · [Revisión independiente de las 105 distancias](review/2026-12-21-proyeccion.md).
-- [ ] **Siguiente jugada** · [H4](hypotheses.md#h4--cortes-circulares) para controlar los fallos aislados con independencia del tamaño.
+- [x] 21 de diciembre de 2026 · [H4 y la cota de los dos huecos](proofs/arcos.md).
+- [ ] **Siguiente jugada** · Revisar el argumento de siete órdenes y medir qué imponen varias colisiones simultáneas.
 - [ ] Medir si los cortes y las restricciones del centro permiten avanzar más allá del control.
 - [ ] Estudiar [H3](hypotheses.md#h3--rigidez-en-reglas-densas) para desplazamientos libres y comprobar qué aporta la optimalidad exacta.
 - [x] 21 de diciembre de 2026 · [Revisión independiente de las extensiones a índices pequeños, la rigidez y los contraejemplos](review/2026-12-21-rigidez.md).
