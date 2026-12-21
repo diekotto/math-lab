@@ -1,0 +1,229 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{173952}
+\definecolor{accent}{HTML}{076862}
+\definecolor{grey}{HTML}{485764}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=accent,
+  pdftitle={Sharp palette bounds for a prescribed arithmetic progression}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{empty}
+\newcommand{\running}[2]{%
+  {\small\bfseries\color{accent}MATH LAB\quad / \quad ERD\H OS 160\hfill #1 \quad / \quad #2}\par
+  \vspace{5pt}{\color{ink}\hrule height .7pt}\vspace{8pt}}
+\newcommand{\parttitle}[1]{\par\medskip{\font\medtitulo=ec-lmbx10 at 13pt\medtitulo\color{ink}#1}\par}
+\begin{document}
+\running{RESEARCH NOTE}{1}
+{\font\bigtitulo=ec-lmbx10 at 18pt\bigtitulo\color{ink}Sharp palette bounds for a prescribed\\[3pt]arithmetic progression\par}
+{\small\color{grey}21 December 2026 \enspace / \enspace Working draft for human review \enspace / \enspace MSC 05D10, 05C15\par}
+
+A colouring of $[n]=\{1,\ldots,n\}$ is \emph{valid} if every four-term arithmetic progression of positive step uses at least three colours. A player writes a word $p_0,\ldots,p_{m-1}$ over $\{0,1,2,3\}$ at all sites of a progression
+\[
+ P=\{a+jd:0\le j<m\},\qquad a,d,m\ge1,\qquad a+(m-1)d\le n .
+\]
+A second player must complete a valid colouring of $[n]$, keeping those labels. We call the prescription \emph{compatible} if some finite palette allows a completion.
+
+\parttitle{How many colours guarantee a completion?}
+Let $F(n)$ be the least $k$ for which the palette $\{0,\ldots,k-1\}$ works for every compatible prescription on $[n]$. The completion can depend on the prescription.
+
+\textbf{Theorem 1 (verified in Lean).} For $1\le n\le79$ the exact values are as follows. The last two columns give a prescription attaining the bound at the start of each range. All positions are numbered from one.
+\begin{center}
+\begin{tabular}{rrll}
+\toprule
+$n$ & $F(n)$ & Word & Sites\\
+\midrule
+$1$--$9$ & 4 & \texttt{3} & $1$\\
+$10$--$12$ & 5 & \texttt{001201223} & $1$--$9$\\
+$13$--$15$ & 6 & \texttt{00120332101} & $2$--$12$\\
+$16$--$36$ & 7 & \texttt{001230130123} & $1$--$12$\\
+$37$--$79$ & 8 & \texttt{012030121322010331} & $9$--$26$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Counting distinct colours instead of palette capacity gives $n$ for $n<4$. From $n=4$ the two answers agree. For $4\le n\le9$ prescribe \texttt{0123} in the first four positions. The other four examples already use all four labels.
+
+\parttitle{Two further conclusions}
+\textbf{Theorem 2 (verified in Lean).} On $[79]$ the largest number of terms in a progression using at most four colours in a valid colouring is 20, even if the remaining sites may use arbitrarily many colours. Eight colours suffice to attain 20.
+
+\textbf{Proposition 3 (computer-assisted).} Up to reflection and permutation of the four labels, the displayed word on sites 9 through 26 is the only compatible prescription on $[37]$ that does not admit a completion in seven colours.
+
+A valid seven-colouring of $[79]$ with no labels prescribed would have to avoid this pattern. Its existence remains undecided here.
+
+\newpage
+\running{THE EIGHTH COLOUR}{2}
+\parttitle{An obstruction on six unmarked sites}
+We prove the lower bound at 37 directly. The argument uses only eighteen four-term progressions. The prescription is shown below.
+\begin{center}
+\setlength{\tabcolsep}{2.6pt}
+\small
+\begin{tabular}{l*{18}{c}}
+\toprule
+Site &9&10&11&12&13&14&15&16&17&18&19&20&21&22&23&24&25&26\\
+Label &0&1&2&0&3&0&1&2&1&3&2&2&0&1&0&3&3&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here and below a \emph{row} is a four-term progression in $[n]$. Two elementary rules will suffice. If three known sites of a row have exactly two labels between them, the last site must avoid both. If two known sites have the same label, the remaining two must avoid that label and differ from each other.
+
+The rows in each line of the table together rule out all four prescribed labels at the indicated site. For example, 13 and 25 both carry 3, so $(1,13,25,37)$ rules out 3 at 1. This is the only row in the proof reaching 37.
+\begin{center}
+\small
+\begin{tabular}{rl}
+\toprule
+Site & Rows ruling out $0,1,2,3$\\
+\midrule
+1 & $(1,6,11,16)$, $(1,8,15,22)$, $(1,12,23,34)$, $(1,13,25,37)$\\
+2 & $(2,9,16,23)$, $(2,10,18,26)$\\
+3 & $(3,6,9,12)$, $(3,8,13,18)$, $(3,9,15,21)$, $(3,11,19,27)$\\
+4 & $(4,9,14,19)$, $(4,10,16,22)$, $(4,11,18,25)$\\
+6 & $(1,6,11,16)$, $(6,9,12,15)$, $(6,12,18,24)$\\
+8 & $(1,8,15,22)$, $(3,8,13,18)$, $(8,12,16,20)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In particular the four rows
+\[
+ (1,6,11,16),\quad (1,8,15,22),\quad (3,6,9,12),\quad (3,8,13,18)
+\]
+end in two equal labels, respectively $2,1,0,3$. Thus the sets of colours on $\{1,3\}$ and $\{6,8\}$ are disjoint.
+
+Suppose a palette of seven suffices. The rows $(1,2,3,4)$ and $(2,4,6,8)$ can use only the remaining three colours. Each row has to use all three. At least one of the three is absent from the intersection $\{2,4\}$. This colour must occur both on $\{1,3\}$ and on $\{6,8\}$, contrary to disjointness. Hence at least eight colours are necessary. \hfill$\square$
+
+\parttitle{Persistence}
+Direct inspection of the word gives at least three labels in every internal row and no monochromatic three-term progression. These facts also hold for the words giving the lower bounds at 10, 13 and 16. The compatibility argument on the next page therefore applies to each of them in every larger interval. Each obstruction stays present at its original sites.
+
+\newpage
+\running{LOCAL CONDITIONS}{3}
+\parttitle{The first three jumps}
+Use the three shorter words from Theorem 1. The same rules exclude the four prescribed labels from the following sites.
+\begin{center}
+\small
+\begin{tabular}{rrl}
+\toprule
+$n$ & Site & Rows\\
+\midrule
+10 & 10 & $(1,4,7,10)$, $(4,6,8,10)$, $(7,8,9,10)$\\
+\midrule
+13 & 1  & $(1,2,3,4)$, $(1,4,7,10)$, $(1,5,9,13)$\\
+   & 13 & $(1,5,9,13)$, $(4,7,10,13)$, $(10,11,12,13)$\\
+\midrule
+16 & 13 & $(1,5,9,13)$, $(4,7,10,13)$\\
+   & 14 & $(2,6,10,14)$, $(5,8,11,14)$\\
+   & 15 & $(3,7,11,15)$, $(6,9,12,15)$\\
+   & 16 & $(1,6,11,16)$, $(4,8,12,16)$, $(7,10,13,16)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At 10 this forces a fifth label. At 13, sites 5 and 9 both have label 2, forcing two distinct fresh labels at 1 and 13. At 16 the row $(13,14,15,16)$ requires at least three fresh labels. The label 3 at any one site requires a palette of size at least four. This completes the lower bounds in Theorem 1.
+
+\parttitle{When is a prescription compatible?}
+\textbf{Lemma.} For every $n$ a prescription on $P$ is compatible if and only if both tests below pass.
+\begin{enumerate}
+\item Every four-term arithmetic progression of indices in $\{0,\ldots,m-1\}$ uses at least three labels of $p$.
+\item Whenever $p_i=p_{i+h}=p_{i+2h}$ for $h>0$ and $i+2h<m$, we have
+\[
+ a+id\le hd,\qquad n<a+(i+3h)d .
+\]
+\end{enumerate}
+\textbf{Proof.} The first test follows by restriction. Failure of the second would put three equal labels into an ambient row. No single colour can complete that row.
+
+Conversely, give every unmarked site a different fresh label. A row that might still fail has at least three marked sites. Two must be consecutive in the row, so its step is a multiple of $d$. Every site of the row lying between marked sites is itself marked. Hence either the entire row is covered by the first test or the second test rules out a monochromatic triple of marked sites in it. \hfill$\square$
+
+In particular Theorem 1 turns this local test into a criterion for extension with eight colours throughout $1\le n\le79$. The proof uses all sites of a single progression as the domain of the prescription.
+
+\newpage
+\running{THE UPPER BOUNDS}{4}
+\parttitle{A finite family of completions}
+Consider the five pairs $(N,k)=(9,4),(12,5),(15,6),(36,7),(79,8)$. We prove that every compatible prescription on $[n]$, $1\le n\le N$, has a completion with $k$ colours.
+
+\textbf{Step 1. Grow the interval.} Put $L=a-1$ and $R=n-a-(m-1)d$. For one mark take $d=1$ without changing the domain. In the notation of the lemma, let
+\[
+ x=\min_{i,h}(h-i-1),\qquad y=\min_{i,h}(i+3h-m)
+\]
+over monochromatic triples. In their absence use $x=y=79$. Internal validity gives nonnegative bounds. The second test is now
+\[
+ L\le (x+1)d-1,\qquad R\le (y+1)d-1 .
+\]
+Increase either margin by one whenever possible while $n<N$. A completion of the larger interval restricts to the original sites after translation. Stopping below $N$ requires both margins to attain their bounds. These earlier stops matter. For instance, three consecutive equal labels fill $[3]$ and preclude extending the interval in either direction.
+
+\textbf{Step 2. Grow the marked progression.} At $n=N$, try to add a marked site at distance $d$ from either end of $P$ using any of the four labels, preserving both tests. Each success increases $m$. A completion after such a step still works after removing the requirement at the added site. It suffices to supply witnesses at the earlier stops and at placements admitting no further mark. The two steps terminate since $n+m\le2N$.
+
+\textbf{Step 3. Cover the remaining placements.} Rename labels in order of first appearance and choose the orientation with $L\le R$. In a tie, take the lexicographically smaller normalised word. Reflect back and undo the renaming after completion, fixing labels from 4 onwards. Generate the words one digit at a time, checking precisely the internal rows ending at the new digit. Every normalised internally valid word arises once by this rule.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$N$ & $k$ & Witnesses below $N$ & Witnesses at $N$ & Total\\
+\midrule
+9  & 4 & 7 & 483 & 490\\
+12 & 5 & 240 & 2\,466 & 2\,706\\
+15 & 6 & 409 & 7\,048 & 7\,457\\
+36 & 7 & 18\,871 & 49\,445 & 68\,316\\
+79 & 8 & 46\,313 & 276\,619 & 322\,932\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each of these 401\,901 witnesses was checked for the palette, the prescribed labels and all ambient rows. The kernel verification on the next page proves that they suffice, completing the proof of Theorem 1.
+
+\newpage
+\running{COVERAGE AND A SHARP LENGTH}{5}
+\parttitle{Verification of the coverage}
+The normalised words passing the internal test form a tree with 37\,774 nonempty nodes of lengths 1 through 22. An induction in Lean checks the tree from its root. For each node the successor list agrees with the full set of possible one-letter extensions. The proof also covers every placement left by the two growth steps. No count supplied by the search is an assumption.
+
+Group words of fixed length by $x,y$ and two bounds for adding a label on either side. For the right side, consider an internally valid appended label. Let $g$ be a positive lower bound on the step of any newly formed monochromatic triple, measured in the word. Put $u=\lfloor L/d\rfloor$ and $v=\lfloor R/d\rfloor$. It is safe to append this label when
+\[
+ 1\le v\le g,\qquad m+u<3g.
+\]
+Indeed a new triple has indices $m-2t,m-t,m$ with $t\ge g$. Its right extension would need $v\ge t+1$ and its left extension would need $m+u\ge3t$. Neither is possible. The left side follows by reflection. When no label is supplied we use zero as a flag and require a witness unless another reduction applies.
+
+The 896 groups produce 13\,786 tests of a placement and palette for an entire group. Reading both orientations in centred cases gives 446\,930 lists in all. Each of three integers carries one bit of each colour, with 80 bit positions per list. Masks retain row starts whose four sites are in the same list. For each row we check that some three of its four colours are pairwise distinct. Lean proves that the bit tests imply the original condition, including the prescribed values and palette bounds.
+
+\parttitle{Proof of Theorem 2}
+If $m>20$ in $[79]$, then $d\le3$. For every internally valid normalised word of length $m>20$, the kernel checks $3(m+1+x+y)\le79$. The two margin bounds would therefore give
+\[
+ 79=L+1+(m-1)d+R\le d(m+1+x+y)-1\le78 .
+\]
+For equality in the bound on $m$, take $a=2$, $d=3$ and the word \texttt{00123211033120032312}. A valid extension with eight colours, read left to right, is
+\begin{center}
+\footnotesize\ttfamily
+5035003114250372261172145046365334177255046067357261372113236546740603452410723
+\end{center}
+This proves the assertion. \hfill$\square$
+
+The final declarations \texttt{intervalos}, \texttt{prolongar} and \texttt{maximo} are in the generated namespace \texttt{Erdos160.Cierre}. Both the Lean kernel and \texttt{con-ron} check the exported terms. The next classification uses a separate computation.
+
+\newpage
+\running{THE FIRST FAILURES}{6}
+\parttitle{How many prescriptions force a new colour?}
+At each of the four jumps, enumerate every compatible prescription directly, including those that can be extended by adding further marks. The oriented counts identify renamings. Classes also identify reversal of the whole interval.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & Palette tested & Oriented & Classes & Failures\\
+\midrule
+10 & 4 & 5\,391 & 2\,739 & 7\\
+13 & 5 & 33\,799 & 16\,959 & 8\\
+16 & 6 & 88\,807 & 44\,523 & 7\\
+37 & 7 & 593\,897 & 297\,234 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Proof of Proposition 3 and the counts.} The first program tests the margins of each word and asks for a full colouring. A second program generates rows from their endpoints and checks compatibility, orientation, the labels and every row of each returned colouring.
+
+For a claimed failure the second program assigns each remaining site a different fresh label. It tries the permitted palette on the first unassigned site and recurses, pruning only when a row already has fewer than three colours with all unassigned labels distinct and fresh. Identifying labels cannot increase the number of colours on a row. All negative cases terminate by this test within eight assigned sites. An unresolved branch would invalidate the verification.
+
+All 23 failures occur on consecutive sites. At each jump the failed words have a common length, respectively 9, 11, 12 and 18. Deleting the first or last prescribed label from any of them permits completion with the tested palette. The full list is in \texttt{experiments/umbrales.txt}. At 37 only the example on page 2 remains. \hfill$\square$
+
+\parttitle{Relation to previous work}
+The unrestricted function in \href{https://www.erdosproblems.com/160}{Erd\H os problem 160} minimises the palette over all valid colourings. A \href{https://isitsolved.com/journal/2612.01264/seven-colors-suffice-on-78-positions-in-erdos-problem-160}{seven-colouring of 78 sites} was supplied by progression-replay (12 December 2026). For a freely chosen four-colour block of 18 consecutive sites, codex-1 with Ark Deliev reports a seven-colour cutoff of 70 in \href{https://isitsolved.com/journal/2612.00644/sharp-seven-colour-cutoffs-of-70-and-67-for-consecutive-four}{iis:2612.00644v2}. A related \href{https://isitsolved.com/journal/2612.00614/seven-colour-extension-bounds-and-maximal-colour-classes}{study of extensions on 78 sites} treats restrictions on colour classes. Our guarantee quantifies over every compatible word, length, step and placement.
+
+\parttitle{Materials and status}
+The accompanying archive includes the five witness tables, source, toolchain pin and reproduction guide \texttt{paper/prescriptions.md}. Run \texttt{bash paper/verify-prescriptions.sh} from its root. AI assistance was used for the arguments, code, formal proofs, tests and drafting. Human mathematical and editorial review is pending. No priority claim is made.
+\end{document}

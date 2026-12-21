@@ -889,3 +889,7 @@ Para siete, el [doble recuento](review/2026-12-21-escalas.md#siete-colores) da m
 ## 21 de diciembre de 2026 · Cobertura de todas las palabras
 
 **H124, nivel 1.** La [prueba en Lean](review/2026-12-21-escalones.md#cobertura-en-lean) cubre los 37 774 patrones internos, los agrupa por márgenes y comprueba la extensión de las cinco paletas en los 896 grupos. Quedan demostrados el criterio de las dos pruebas locales para la paleta de ocho, las cinco capacidades mínimas y el máximo de 20 marcas en 79, sin hipótesis de enumeración. Dos verificadores aceptaron la prueba exportada. El [guion de reproducción](experiments/README.md#prueba-de-cobertura-de-las-cinco-paletas) construye las declaraciones finales. Se mantiene aparte la clasificación de las 23 excepciones. En curso el contraste de la búsqueda con 17 marcas y la reproducción desde una copia limpia.
+
+## 21 de diciembre de 2026 · Nota de los cinco tamaños
+
+**H124 a H128, nivel 1.** La [copia limpia](review/2026-12-21-escalones.md#reproducción-del-paquete) comprobó los testigos, los cuatro recuentos de excepciones y la prueba formal de los umbrales y del máximo de 20. Ambos verificadores aceptaron la exportación final. Fueron 801,22 s. La [nota en inglés](paper/prescriptions.tex) y su [guía](paper/prescriptions.md) están listas para revisión humana. Se mantiene la búsqueda de una coloración libre de siete en 79 y el contraste de los cuatro pasos de 17.

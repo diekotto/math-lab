@@ -133,6 +133,7 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-21 · [Comparar los dos recorridos con dieciocho posiciones en progresión](review/2026-12-21-escalas18.md). [Máximos y 65 clases en 72](proofs/escalas18.md).
 - [x] 2026-12-21 · [Determinar los cinco escalones](proofs/escalones.md) y [clasificar los fallos en los cuatro saltos](review/2026-12-21-escalones.md#las-23-excepciones). [Ejemplos en Lean](lean/Erdos160/Escalones.lean).
 - [x] 2026-12-21 · [Comprobar el catálogo completo en Lean](review/2026-12-21-escalones.md#cobertura-en-lean). La tabla de cinco tamaños y el máximo de 20 ya no tienen premisas de cálculo.
+- [x] 2026-12-21 · [Reproducir la nota de los cinco tamaños desde cero](review/2026-12-21-escalones.md#reproducción-del-paquete). [Datos y comandos](paper/prescriptions.md).
 - [ ] **Siguiente jugada** · [Contrastar los cuatro pasos de las 17 marcas](hypotheses.md#diecisiete-posiciones-marcadas). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 - [x] 2026-12-21 · [Obligar a tres apariciones de cada color en 71](proofs/dos-marcas.md#de-73-a-71). [Dos comprobaciones y deducción en Lean](review/2026-12-20-dos-marcas.md#las-ocho-plantillas-para-71).
 - [x] 2026-12-20 · [Clasificar las 21 parejas en todos los intervalos hasta 79](proofs/complementos.md). [Dieciocho marcas](proofs/dieciocho.md) de 69 a 75 con [prueba completa en Lean](lean/Erdos160/Dieciocho.lean).
