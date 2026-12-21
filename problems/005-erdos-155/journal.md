@@ -87,3 +87,7 @@ La [revisión de a0bf292](review/2026-12-21-ventana.md) validó los cuantificado
 Los [recortes mixtos](experiments/repartos.py) dejan tres de esos pares. La igualdad en 71 permite 172 repartos en el modelo, todos con testigos locales. Esto mejora los 59 de Yu, desde 1, con dos programas de enumeración en C++ y un contraste en Python, sin prueba del nuevo número en Lean. Quedan la prioridad, la revisión independiente y la finitud de los fallos. Siguiente paso, usar las desigualdades de sumas para una cantidad variable de fallos.
 
 En la [revisión de d7a4ac5](review/2026-12-21-cuatro.md) un tercer recorrido que empieza por la derecha reprodujo los trece pares. La clasificación de los repartos se verificó aparte. Adaptamos el verificador de los repartos a Python 3.9.6.
+
+## 21 de diciembre de 2026 · La escala de una separación media
+
+[Borrador de H7](proofs/energia.md). Para dos reglas con diferencias disjuntas, el método de ventana triangular de Cintioli se puede promediar sobre ambas. Si la cota anterior es precisa hasta orden lineal, el error cuadrático queda acotado en unidades de la separación media. Estudiamos el coste cerca de ambos extremos y la variación del recuento en el centro. La identidad propuesta aporta otro $8/9$ de término lineal, incluso para una sola regla. Para bloques de $t$ fallos con $F(N_1)\ge2t-1$ se obtendría $8t^2-(32/3)t^{3/2}+(64/9-o(1))t$. Pendiente de revisión independiente, de contraste bibliográfico adicional y de precisar el resto.
