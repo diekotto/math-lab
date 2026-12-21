@@ -831,3 +831,7 @@ Se comprobarán dos cuestiones separadas. Para volver al caso libre, medir una p
 ## 21 de diciembre de 2026 · Reproducción de las repeticiones
 
 **H102, nivel 1.** El [ZIP limpio](review/2026-12-21-dobles.md#reproducción-del-paquete) reprodujo las 179 clases por dos vías. Se aceptó la exportación formal en los dos verificadores. El recorrido más largo duró 28 min 24 s. Se mantiene la salvedad de la cobertura externa y sigue en curso la redistribución de seis colores de H105.
+
+## 21 de diciembre de 2026 · Reproducción de 564 y 2678
+
+**H103, nivel 1.** Ambos [paquetes limpios](review/2026-12-21-564.md#reproducción-de-los-paquetes) pasaron los dos controles de los datos y los dos de las pruebas formales. El primero tardó 1020,60 s y el segundo 842,12 s. Las exportaciones incluyen las dos progresiones monocromas para las que se necesita una condición de cada fila. No se ha enviado ninguna versión. Sigue en curso la búsqueda de una lista con siete colores para las 1001 progresiones juntas.
