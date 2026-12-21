@@ -10,7 +10,7 @@ $$P=\{a+jd:0\le j<m\}, \qquad a,d\ge1,\qquad a+(m-1)d\le n.$$
 
 La prescripción es una palabra $p_0,\dots,p_{m-1}$ con etiquetas de 0 a 3. Una coloración es válida si cada progresión de cuatro términos de paso entero positivo usa al menos tres colores. Las posiciones libres pueden repetir los colores prescritos.
 
-**Teorema asistido por ordenador.** Son equivalentes las tres afirmaciones siguientes.
+**[Teorema comprobado en Lean](../review/2026-12-21-escalones.md#cobertura-en-lean).** Son equivalentes las tres afirmaciones siguientes.
 
 1. Se puede completar la palabra a una coloración válida de $[n]$ con una paleta finita.
 2. Se cumplen estas dos pruebas locales. Cada progresión de cuatro índices dentro de la palabra usa al menos tres colores. Para cada terna monocroma $p_i=p_{i+h}=p_{i+2h}$ de paso $h>0$ con $i+2h<m$ se tiene

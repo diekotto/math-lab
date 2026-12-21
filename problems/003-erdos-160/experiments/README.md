@@ -1606,3 +1606,15 @@ gtimeout -k 2 360 python3 experiments/umbrales.py
 ```
 
 [Umbrales](umbrales.py) comprueba además todas las prescripciones compatibles de longitudes de intervalo 10, 13, 16 y 37, sin pasar antes a un patrón mayor. Se lee el catálogo de [23 excepciones](umbrales.txt). Un punto representa una cifra libre. En la salida figuran la capacidad de la paleta, la longitud del intervalo, el número de casos internos, los compatibles, las clases después de la inversión y las que no admiten completarse con esa paleta. [Auditoría y cifras](../review/2026-12-21-escalones.md).
+
+## Prueba de cobertura de las cinco paletas
+
+Desde la carpeta del problema, con Lean 4.37.1 y los requisitos de [los cinco escalones](#los-cinco-escalones).
+
+```bash
+gtimeout -k 2 1700 bash paper/verify-prescriptions.sh
+```
+
+[El guion](../paper/verify-prescriptions.sh) lee `paper/output/prescriptions4.txt.gz`, las variantes 5, 6, 7 y `paper/output/prescriptions.txt.gz` para ocho. Regenera en un directorio temporal cualquier tabla que falte. Comprueba las cinco en Python y C++ y compara las [23 excepciones](umbrales.txt). [Certificar](certificar.py) escribe en el mismo directorio los módulos de datos de Lean. Los cuatro números de control son 37 774 palabras normalizadas, 896 grupos, 13 786 combinaciones de grupo, paleta y ubicación, y 446 930 listas contando las orientaciones centrales repetidas.
+
+La compilación ordinaria de la biblioteca demuestra la reducción. **Ejecutar el guion es imprescindible para obtener las conclusiones sin la premisa de cobertura.** Se espera que los tres teoremas de `Erdos160.Cierre` usen solo `propext`, `Classical.choice` y `Quot.sound`. Se exportan junto a los ejemplos de necesidad y de 20 marcas. Los dos últimos comandos vuelven a comprobar la misma prueba con `leanchecker` y `con-ron --verified`. [Qué se verifica](../review/2026-12-21-escalones.md#cobertura-en-lean).

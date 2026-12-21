@@ -77,6 +77,8 @@ Para cada pareja $(N,k)$ de la tabla siguiente se hace el [mismo argumento de pr
 
 El total de testigos es 401 901, contando las paletas por separado. La columna de casos compatibles cuenta posiciones y palabras salvo permutación de etiquetas, antes de reflejar. Los totales de esa columna se solapan. [Generación y verificadores](../experiments/README.md#los-cinco-escalones).
 
+La [prueba formal](../review/2026-12-21-escalones.md#cobertura-en-lean) verifica la suficiencia, la necesidad y la cobertura completa. La tabla de $F(n)$ es independiente de los recuentos de la sección siguiente.
+
 ## Clasificación en la primera longitud de fallo
 
 Hay otro resultado asistido por ordenador. En cada frontera se enumeran **todas** las prescripciones compatibles a esa longitud, incluso cuando admiten marcas adicionales. Se cuentan hasta inversión y permutación de nombres.

@@ -28,3 +28,4 @@ public import Erdos160.Escalas
 public import Erdos160.Planos
 public import Erdos160.Escalas18
 public import Erdos160.Escalones
+public import Erdos160.Clasificar
