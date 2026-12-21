@@ -14,7 +14,7 @@ $$
 $$
 Para una sola baja, los residuos ausentes incluyen ambos signos de al menos $(1/5-o(1))m$ diferencias entre la marca borrada y las restantes.
 
-**Aplicación a $k=3$.** En un fallo con $m$ marcas, al quitar el extremo del hueco 2 queda una regla óptima de $n=m-1$ marcas. Si hay una sucesión infinita de fallos, $m$ tiende a infinito y $L\sim m^2$ por la asintótica de [Erdős, §2](https://hrj.episciences.org/125/pdf#page=4). En efecto $F(L+1)=m$ y $F(N)\sim\sqrt N$. Esta regla de $n$ marcas no puede ser circular con periodo $P\le n^2-(3/5+\epsilon)n$ para ningún $\epsilon>0$ fijo a partir de cierto índice. En efecto el arco de cierre $P-(L-2)$ en una regla circular óptima es un hueco máximo, pues cortar en uno mayor reduce el diámetro. Por tanto es al menos $P/n\ge n-1+1/n>2$ para $n\ge3$, lo que justifica $P>L$. El resultado concierne al óptimo que admite la extensión. Podría existir otro óptimo del mismo tamaño y diámetro.
+**Aplicación a $k=3$.** En un fallo con $m$ marcas, al quitar el extremo del hueco 2 queda una regla óptima de $n=m-1$ marcas. Si hay una sucesión infinita de fallos, $m$ tiende a infinito y $L\sim m^2$ por la asintótica de [Erdős, §2](https://hrj.episciences.org/125/pdf#page=4). En efecto $F(L+1)=m$ y $F(N)\sim\sqrt N$. Esta regla de $n$ marcas no puede ser circular con periodo $P\le n^2-(3/5+\epsilon)n$ para ningún $\epsilon>0$ fijo a partir de cierto índice. Si $P\le L-2$, tomando representantes entre 0 y $P-1$ ya se obtendría una regla entera más corta. Para $P>L-2$ el arco de cierre $P-(L-2)$ en una regla circular óptima es un hueco máximo, pues cortar en uno mayor reduce el diámetro. Por tanto es al menos $P/n\ge n-1+1/n>2$ para $n\ge3$, lo que justifica $P>L$. El resultado concierne al óptimo que admite la extensión. Podría existir otro óptimo del mismo tamaño y diámetro.
 
 En [la frontera de 585](periodos.md) demostramos una versión finita sin usar el error asintótico. La condición no decide si existe la regla entera original.
 
@@ -70,16 +70,14 @@ El argumento de cuantiles prolonga la [cuenta de representaciones](rigidez.md#1-
 
 ## 4. Borrados simultáneos
 
-Para $x\ne y$, un residuo de $H_x\cap H_y$ exige $a-b\equiv x-y\bmod P$. La solución de $a-b=x-y$ sería $a=x,b=y$, excluida. En $[-L,L]$ queda a lo sumo otro representante, con una sola pareja ordenada. Por tanto $|H_x\cap H_y|\le1$.
+Cada residuo de $H_x\cup(-H_x)$ se obtiene de una diferencia de $A$ y todas sus representaciones usan $x$, pues desaparece después de quitarla. Si pertenece también al conjunto correspondiente a otra marca $y$, toda representación tiene que usar a la vez $x$ e $y$. Por tanto la intersección está contenida en $\{\pm(x-y)\bmod P\}$ y tiene a lo sumo dos elementos. No hay intersecciones triples. Esta observación procede de la revisión interna.
 
-Un residuo de $H_x\cap(-H_y)$ exige $a+b\equiv x+y\bmod P$. La suma $x+y$ permite solo $a=y,b=x$ con las exclusiones correspondientes. A lo sumo una de las otras sumas $x+y\pm P$ es posible, con hasta dos parejas ordenadas. Por tanto $|H_x\cap(-H_y)|\le3$. En conclusión los conjuntos con ambos signos para $x$ e $y$ tienen a lo sumo ocho elementos comunes.
-
-Los conjuntos de (3) siguen ausentes en $B$ para cada $x$ borrada, incluso si también se borra alguna de las marcas $a$ que los definían. Al sumar (5), restar hasta dos solapamientos por marca y hasta ocho por pareja, resulta la versión finita
+Los conjuntos de (3) siguen ausentes en $B$ para cada $x$ borrada, incluso si también se borra alguna de las marcas $a$ que los definían. Al sumar (5), restar hasta dos solapamientos por marca y hasta dos por pareja, resulta la versión finita
 $$
  |M_P(B)|\ge
- mt\left[2-\frac85\big((2-P/L)_++6\eta\big)\right]-4t^2.
+ mt\left[2-\frac85\big((2-P/L)_++6\eta\big)\right]-t^2-3t.
 $$
-Esto prueba (1). Si $B$ es de Sidon módulo $P$, sus diferencias cubren exactamente $(m-t)(m-t-1)$ residuos no nulos.
+Esto prueba (1). Para $t/m\to\alpha$ con $0<\alpha<1$, la simple cuenta $P-1-(m-t)(m-t-1)$ ya da al menos $(2\alpha-\alpha^2-o(1))m^2$. La aportación de (1) se aprecia en bajas escasas cuando esa cuenta es pequeña o negativa. Si $B$ es de Sidon módulo $P$, sus diferencias cubren exactamente $(m-t)(m-t-1)$ residuos no nulos.
 
 ## Alcance
 

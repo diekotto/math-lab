@@ -10,7 +10,7 @@ $$
 $$
 Por tanto, si las 756 diferencias orientadas de $B$ son distintas módulo $P$, necesariamente $P\ge777$. En efecto se necesita $P\ge757$ y entonces $|M_P(B)|=P-757$.
 
-En un [fallo en 585](intervalos.md#la-frontera-de-585), al quitar el extremo del hueco dos quedaría un óptimo de 28 marcas y diámetro 585 al que se aplica esta obstrucción. Quedaría excluido todo óptimo circular de periodo 757, incluso si hay más de un óptimo. No se afirma que todas las reglas óptimas sean circulares con ese periodo. El teorema tampoco presupone la optimalidad del ejemplo conocido.
+En un [fallo en 585](intervalos.md#la-frontera-de-585), al quitar el extremo del hueco dos quedaría un óptimo de 28 marcas y diámetro 585 al que se aplica esta obstrucción. Todo óptimo circular de periodo inferior a 777 quedaría excluido como recorte de ese fallo. De hecho, la [regla conocida de 28 marcas](../experiments/reglas.txt) tiene diámetro 585 y cubre los 756 residuos no nulos módulo 757. Habría por tanto **al menos dos óptimos inequivalentes** de 28 marcas, pues trasladar o reflejar conserva la propiedad modular. Para esta última deducción bastaría observar que al recorte le falta la distancia 2, que tampoco puede cubrir por su complemento $757-2>585$. La fuerza adicional de (1) es cuantificar la pérdida para cualquier baja, incluso sin suponer optimalidad.
 
 ## 1. Dos desigualdades sobre las posiciones
 
@@ -105,7 +105,7 @@ Desde la carpeta 005, con Python 3.15.3 y biblioteca estándar, sin desactivar l
 
     python3 -B experiments/periodos.py
 
-Como control del emparejamiento, se enumeran todas las reglas de diámetro 19 y de tres a siete marcas, todas las bajas y los periodos del 20 al 39. Se comprueban 44360 combinaciones por comparación con los residuos directos. El control no entra en la prueba de (1).
+Primero se contrasta el diámetro y la cobertura modular de la regla conocida. Como control del emparejamiento, se enumeran todas las reglas de diámetro 19 y de tres a siete marcas, todas las bajas y los periodos del 20 al 39. Se comprueban 44360 combinaciones por comparación con los residuos directos. El control no entra en la prueba de (1).
 
 Para regenerar los pesos con Python 3.13.18, NumPy 2.5.5 y SciPy 1.18.1,
 

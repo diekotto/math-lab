@@ -77,6 +77,10 @@ def control():
 
 
 if __name__ == "__main__":
+    linea = Path(__file__).with_name("reglas.txt").read_text().splitlines()[0]
+    regla = list(map(int, linea.split(":")[1].split()))
+    assert len(regla) == 28 and max(regla) - min(regla) == 585
+    assert {(x-y) % 757 for x in regla for y in regla if x != y} == set(range(1, 757))
     datos = list(certificados())
     print(len(datos), sum(n for _, _, n, _ in datos), min(r for *_, r in datos))
     print(control())

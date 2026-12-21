@@ -27,7 +27,8 @@
 - [x] 21 de diciembre de 2026 · [Manuscrito en inglés sobre las cotas de diámetro, cardinalidad y espaciado](paper/README.md) compilado en limpio.
 - [x] 21 de diciembre de 2026 · [Revisión independiente y correcciones del corolario 2](review/2026-12-21-manuscrito.md).
 - [x] 21 de diciembre de 2026 · [Término de un quinto desde $2^{22}$](proofs/efectiva.md) y [revisión](review/2026-12-21-efectiva.md).
-- [ ] **Siguiente jugada** · Buscar condiciones de optimalidad que excluyan el salto aislado, empezando por los extremos de las construcciones periódicas.
+- [x] 22 de diciembre de 2026 · [Pérdida modular por bajas](proofs/residuos.md), [umbral 777](proofs/periodos.md) y [revisión](review/2026-12-22-residuos.md).
+- [ ] **Siguiente jugada** · Determinar si se puede bloquear también el corte de una sola marca que queda en [H6](proofs/ventana.md), sin perder los huecos 1 y 2.
 - [ ] Medir si los cortes y las restricciones del centro permiten avanzar más allá del control.
 - [ ] Estudiar [H3](hypotheses.md#h3--rigidez-en-reglas-densas) para desplazamientos libres y comprobar qué aporta la optimalidad exacta.
 - [x] 21 de diciembre de 2026 · [Revisión independiente de las extensiones a índices pequeños, la rigidez y los contraejemplos](review/2026-12-21-rigidez.md).
