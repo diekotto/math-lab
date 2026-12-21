@@ -30,3 +30,5 @@ public import Erdos160.Escalas18
 public import Erdos160.Escalones
 public import Erdos160.Clasificar
 public import Erdos160.Escalas17
+public import Erdos160.Escalas26
+public import Erdos160.Patrones

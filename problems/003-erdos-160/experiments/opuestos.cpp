@@ -28,6 +28,10 @@ struct Estado {
 struct Arista { M a,b; };
 vector<Arista> opuestos[N][N];
 long long nodos;
+#ifdef PALETA
+static_assert(3<=PALETA && PALETA<7);
+bool marca[N];
+#endif
 
 // Solo se apila la primera prohibición de una pareja en la rama.
 struct Cambios {
@@ -87,6 +91,10 @@ bool visitar(Estado w, int nuevo=-1) {
         int t=popcount(s[i]);
         if (t==1) { usados|=s[i]; continue; }
         int v=16*t+abs(2*i+1-N);
+#ifdef PALETA
+        // Antes de la primera elección libre ya se habrán fijado todas las marcas.
+        if (marca[i]) v-=200;
+#endif
         if (v<mejor) { pos=i; mejor=v; }
     }
     if (pos<0) {
@@ -123,6 +131,10 @@ int main() {
         Estado w{};
         for (int i=0; i<N; ++i) {
             char c=linea[i];
+#ifdef PALETA
+            marca[i]=c=='*';
+            if (marca[i]) { w.dominio[i]=(1<<PALETA)-1; continue; }
+#endif
             assert(c=='.' || ('0'<=c && c<='6'));
             w.dominio[i]=c=='.' ? 127 : 1<<(c-'0');
         }

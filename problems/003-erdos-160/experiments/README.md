@@ -1645,3 +1645,27 @@ bin="$(lean --print-prefix)/bin"
 gtimeout -k 2 170 "$bin/leanchecker" --from-export "$archivo"
 gtimeout -k 2 170 "$bin/con-ron" --verified --jobs=1 "$archivo"
 ```
+
+## Progresiones de 26 términos
+
+Desde la carpeta del problema con Python 3.13, C++20, GNU timeout y Lean 4.37.1. El modo sin argumentos de [escalas26.py](escalas26.py) revisa los 26 representantes y las 243 colocaciones de los dos patrones. Los modos de búsqueda regeneran el catálogo y comprueban las exclusiones de [la auditoría](../review/2026-12-21-escalas26.md). A usa como máximo unos 300 MB de archivos temporales. B no necesita generar el archivo de palabras.
+
+~~~bash
+set -euo pipefail
+python3 experiments/escalas26.py
+gtimeout -k 2 1450 python3 experiments/escalas26.py desigualdades
+gtimeout -k 2 1650 python3 experiments/escalas26.py opuestos
+cd lean
+export LEAN_NUM_THREADS=1
+gtimeout -k 2 250 lake build Erdos160.Patrones
+archivo=$(mktemp)
+gtimeout -k 2 160 lake env leanexport Erdos160.Patrones -- \
+    Erdos160.Escalas17.{alcanzadas,limites,cinco} \
+    Erdos160.Escalas26.{alcanzadas,limites,seis} \
+    Erdos160.Patrones.{sirve17,sirve26,minimo17,minimo26} > "$archivo"
+bin="$(lean --print-prefix)/bin"
+gtimeout -k 2 170 "$bin/leanchecker" --from-export "$archivo"
+gtimeout -k 2 170 "$bin/con-ron" --verified --jobs=1 "$archivo"
+~~~
+
+Para obtener las listas de ocho se compila [desigualdades](desigualdades.cpp) con `-std=c++20 -O3 -DCENTRAR -DTEST -DEQUILIBRAR` y se le pasa `79 8` junto a una plantilla por línea con las marcas de la primera línea de cada archivo [de 17](patron17.txt) y [de 26](patron26.txt) en el orden de `ubicaciones`. Los sitios libres se escriben como puntos. Las pruebas no dependen de recuperar la misma lista.

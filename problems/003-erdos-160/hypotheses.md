@@ -651,3 +651,15 @@ En la muestra de 128 bloques con comienzo en 13 se proyectan unos 4330 y 5660 se
 ## Reducir el tiempo de verificación del paso cuatro
 
 **H132.** En lugar de recorrer todas las filas por cada cifra nueva, formar las filas por los extremos, registrar como máscaras los miembros de cada color y las parejas cuya igualdad ya está prohibida. Quitar al volver de una rama solo las prohibiciones añadidas en ella. El orden de elección de sitio debe ser el del comprobador por extremos. Se exige igualdad de nodos y listas frente a esa referencia en los controles. Contrastar la búsqueda del paso cuatro de H129 con el programa por desigualdades, que usa otro orden de elección.
+
+## Un patrón válido en cualquier ubicación
+
+**H133.** Las exclusiones H129 y H130 dan condiciones necesarias con siete colores. En el sentido contrario, ¿basta un mismo patrón de cuatro colores en 17 marcas y otro de cinco en 26, independientemente de dónde se ponga la progresión en 79, si se admiten ocho colores? Los primeros ejemplos sugieren `00120132203013211` y `00120324233144311202441003`. Exigir todas las ubicaciones, incluidas las reflejadas con el patrón en el orden original. Probar en Lean la existencia y la cobertura sin depender del método de búsqueda.
+
+## Longitud máxima con un quinto color y ocho disponibles
+
+**H134.** Para el intervalo de 79, una progresión con cinco colores tiene a lo sumo 35 lugares por el problema interior. ¿Cuánto se puede alcanzar en cada paso si dejamos ocho colores en el intervalo? Separar que una palabra sea compatible con todas las filas interiores y todas las ternas incidentes, que tenga alguna extensión y que se extienda en todas las ubicaciones. Probar la exclusión en el primer tamaño que exceda cada máximo y guardar los testigos para el inferior. Examinar también qué cambia con nueve colores.
+
+## Longitud del patrón común con cinco colores
+
+**H135.** Para cada longitud $m$ entre 1 y 79 se pide una palabra fija de a lo sumo cinco colores que, en cualquier progresión de $m$ posiciones dentro de 79, admita una extensión válida con ocho colores. ¿Es 28 la mayor longitud? Un ejemplo preliminar es `0112032344013412401123203440`. Para 29 y 30, descartar primero las palabras que fallan en alguna ubicación consecutiva. Comprobar todas las restantes en paso dos. Tratar cada tamaño mayor por separado, pues el acortamiento de una palabra por un extremo puede perder ubicaciones. Comparar con el máximo cuando se permite cambiar la palabra en función de la ubicación.

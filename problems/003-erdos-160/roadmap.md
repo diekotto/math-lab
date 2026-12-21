@@ -135,7 +135,8 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-21 · [Comprobar el catálogo completo en Lean](review/2026-12-21-escalones.md#cobertura-en-lean). La tabla de cinco tamaños y el máximo de 20 ya no tienen premisas de cálculo.
 - [x] 2026-12-21 · [Reproducir la nota de los cinco tamaños desde cero](review/2026-12-21-escalones.md#reproducción-del-paquete). [Datos y comandos](paper/prescriptions.md).
 - [x] 2026-12-21 · [Exigir cinco colores en las 156 progresiones de 17](proofs/escalas17.md) con [dos recorridos](review/2026-12-21-escalas17.md). El máximo de paso cuatro sigue entre 72 y 78.
-- [ ] **Siguiente jugada** · [Determinar si 26 posiciones en progresión pueden utilizar solo cinco colores](hypotheses.md#progresiones-con-cinco-colores). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-21 · [Exigir seis colores en las 87 progresiones de 26](proofs/escalas26.md) y [verificar dos patrones con ocho](review/2026-12-21-escalas26.md) en las 243 ubicaciones.
+- [ ] **Siguiente jugada** · [Contrastar el límite de un patrón fijo de cinco colores con ocho disponibles](hypotheses.md#longitud-del-patrón-común-con-cinco-colores). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 - [x] 2026-12-21 · [Obligar a tres apariciones de cada color en 71](proofs/dos-marcas.md#de-73-a-71). [Dos comprobaciones y deducción en Lean](review/2026-12-20-dos-marcas.md#las-ocho-plantillas-para-71).
 - [x] 2026-12-20 · [Clasificar las 21 parejas en todos los intervalos hasta 79](proofs/complementos.md). [Dieciocho marcas](proofs/dieciocho.md) de 69 a 75 con [prueba completa en Lean](lean/Erdos160/Dieciocho.lean).
 - [x] 2026-12-20 · [Representar grafos en subconjuntos sin colores prescritos](proofs/complejidad.md). [Controles con 63 grafos](review/2026-12-20-complejidad.md#contrastes-pequeños).
