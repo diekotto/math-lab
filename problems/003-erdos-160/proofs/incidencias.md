@@ -41,3 +41,35 @@ Tomamos esa lista. Cada fila permitida que pasa por $t$ tiene, en las otras tres
 En particular, en las 73 posiciones toda obstrucción necesitaría al menos $\max(4,b_t)$ filas incidentes. La tabla de seis excepciones describe lo que aún no cubre esta prueba. No prueba que esas seis filas sean necesarias para toda obstrucción.
 
 **Comprobación independiente de la selección.** En [incidencias.txt](../experiments/incidencias.txt) cada línea da el punto y las 79 cifras. [`node experiments/incidencias.mjs`](../experiments/incidencias.mjs) lee los 326 registros y comprueba 644 casos al incluir las inversiones hasta el centro. Recorre directamente las filas, verifica la incidencia y rechaza cualquier repetición de una fila fallida dentro de un mismo grupo. No se presupone que los grupos sean máximos. La tabla es un certificado directo fuera de Lean. La idea de conjuntos de fallos disjuntos se usó en [iis:2612.00643v2, teorema 2](https://isitsolved.com/journal/1b6f1e069371) para los puntos 27 y 52 del intervalo de 78.
+
+## Grados mínimos por un punto
+
+Una **obstrucción** es una elección de filas para la que no hay coloración de las 79 posiciones con siete colores. Su grado en $t$ es el número de filas distintas elegidas que contienen $t$. Las siguientes cotas mejoran el criterio de disjunción. Para la otra mitad se usa $k_{80-t}=k_t$.
+
+**Teorema asistido por ordenador.** Toda obstrucción tiene grado en $t$ al menos $k_t$, con los valores siguientes en el orden de las posiciones.
+
+| Posiciones | 1.ª | 2.ª | 3.ª | 4.ª | 5.ª | 6.ª | 7.ª | 8.ª | 9.ª | 10.ª |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 a 10 | 5 | 5 | 6 | 1 | 5 | 6 | 5 | 7 | 6 | 8 |
+| 11 a 20 | 6 | 10 | 12 | 13 | 11 | 17 | 13 | 16 | 18 | 17 |
+| 21 a 30 | 19 | 18 | 22 | 21 | 23 | 24 | 26 | 23 | 21 | 22 |
+| 31 a 40 | 23 | 22 | 22 | 22 | 22 | 22 | 22 | 21 | 22 | 23 |
+
+En particular, en **77 de los 79 puntos** se pueden exigir todas las filas que evitan el punto y cuatro cualesquiera de las que lo contienen. Para 4 y 76 la tabla solo prueba la posibilidad de exigir todas las filas que los evitan.
+
+**Demostración.** En el bloque $t$ del [certificado](../experiments/grados.txt) cada palabra tiene el punto $t$ vacío. Todas las filas que lo evitan ya usan tres colores o más. Rellenamos el hueco de cada palabra de las siete maneras. Para cada resultado $w$ anotamos $F(w)$, que es un subconjunto de las filas que contienen $t$. Mantenemos un representante de cada conjunto mínimo por inclusión. Si $A\subseteq B$, tocar $A$ ya obliga a tocar $B$.
+
+Llamemos $\mathcal F$ a la familia de esos conjuntos mínimos. Una transversal de $\mathcal F$ es una elección de filas que toca todos sus miembros. Cualquier obstrucción debe incluir una transversal entre sus filas por $t$. Para descartar transversales de tamaño inferior a $k_t$ se aplica la equivalencia siguiente. Para $A\in\mathcal F$ y $r\ge1$,
+
+$$\tau(\mathcal F)\le r\quad\Longleftrightarrow\quad
+\exists f\in A,\quad \tau(\{B\in\mathcal F:f\notin B\})\le r-1,$$
+
+donde $\tau$ es el tamaño mínimo de una transversal. En un sentido se toma una fila que toque $A$ y en el otro se añade la fila elegida. Una familia vacía necesita cero filas. Si quedan conjuntos y no quedan elecciones, la respuesta es negativa. Si ya hay más de $r$ conjuntos disjuntos, se puede detener la rama, pues hacen falta filas distintas para tocarlos.
+
+La [comprobación en Python](../experiments/grados.py) da respuesta negativa para $r=k_t-1$ en los 40 bloques. Una [segunda en JavaScript](../experiments/grados.mjs) separa las alternativas de incluir o excluir una fila hasta agotar los casos. Ambos lectores comprueban además una transversal de tamaño $k_t$ en la cabecera de cada bloque. Esto establece el umbral exacto **para las palabras de ese bloque**. Una transversal del bloque podría admitir otra palabra ajena a él. No se afirma que exista una obstrucción ni que tenga esos grados.
+
+### Caso de 27 y 53
+
+En 27 inciden 64 de las 1001 filas. Las 133 palabras parciales dan 931 palabras completas al rellenar el hueco. Hay 345 conjuntos mínimos de fallos. La transversal más pequeña tiene 26 filas. De este modo se pueden exigir las **937 filas que evitan el 27 y cualesquiera 25 de las otras 64**. Se obtiene una lista que satisface las 962 a la vez. La elección de la lista puede depender de esas 25 filas.
+
+Hay una mejora incluso respecto a la mejor selección de conjuntos disjuntos que se encontró para este punto, con 21 en la muestra ampliada. El [resultado para 551](ternas.md) permite elegir filas sin restricción de incidencia. La presente garantía de 962 sí requiere esa restricción. [Reproducción y límites](../review/2026-12-21-grados.md).

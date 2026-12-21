@@ -763,3 +763,9 @@ En cualquier intervalo válido de longitud al menos 66 con siete colores, todos 
 **H88, nivel 1 con cálculo externo.** Halladas [seis particiones adicionales de 77](proofs/interiores77.md#seis-clases-más) y comprobado que forman tres componentes sin salida al redistribuir dos grupos de colores. Las 25 clases acumuladas no pueden compartir con una solución de 79 ni un solo bloque de 21. [Controles y plantillas](review/2026-12-20-interiores77.md#seis-clases-más). No se ha clasificado el conjunto de todas las palabras de longitud 77.
 
 **Siguiente comprobación.** Medir el número de filas necesarias por punto en 79 al variar los colores en las listas de un hueco. Estudiar por separado el 4.
+
+## 21 de diciembre de 2026 · Cuántas filas pasan por cada punto
+
+**H10, H85 y H91, nivel 1 con cálculo externo.** En 77 puntos se pueden conservar cuatro filas incidentes cualesquiera además de todas las que los evitan. En 27 y 53 se pueden conservar 25. [Tabla y prueba](proofs/incidencias.md#grados-mínimos-por-un-punto). La redistribución de colores mejoró la cota del 23 y el 57 de 21 a 22. [Dos comprobaciones](review/2026-12-21-grados.md) certifican los umbrales exactos de las palabras de cada bloque. No se suponen óptimos para todas las listas posibles.
+
+**Siguiente comprobación.** En 4 y 76 solo se consiguió una partición por punto. Determinar qué parte de la palabra obliga a conservarla entera y buscar otra que evite el trío de igualdades.

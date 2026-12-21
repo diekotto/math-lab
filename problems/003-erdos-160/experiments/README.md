@@ -1283,3 +1283,14 @@ c++ -std=c++20 -O3 -Wall -Wextra independiente.cpp -o "$tmp/independiente"
 gtimeout -k 2 1340 "$tmp/desigualdades" 79 7 < "$tmp/prueba"
 gtimeout -k 2 1670 "$tmp/independiente" "$tmp/prueba"
 ```
+
+## Grados por punto
+
+Desde la carpeta del problema, con Node.js 24.17.0 y Python 3.13 con aserciones habilitadas.
+
+```bash
+node --single-threaded experiments/grados.mjs
+python3 experiments/grados.py
+```
+
+[Grados](grados.txt) tiene 40 bloques. Cada cabecera indica $t$ y una transversal de filas con códigos $100d+a$ separados por comas. Las líneas siguientes son palabras de 79 caracteres. El punto representa el hueco en $t$. Cada programa acepta otra ruta de entrada como único argumento. Las columnas de salida son el punto, las palabras, los conjuntos mínimos de fallos y el tamaño de la transversal mínima. Python inserta antes de los conjuntos mínimos el número de filas que contienen el punto. La línea 27 debe dar 133 palabras, 345 conjuntos mínimos y 26 filas necesarias. [Prueba](../proofs/incidencias.md#grados-mínimos-por-un-punto) y [auditoría](../review/2026-12-21-grados.md).

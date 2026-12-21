@@ -477,3 +477,19 @@ En la muestra de 128 bloques con comienzo en 13 se proyectan unos 4330 y 5660 se
 ## Tres parejas al borde de 80
 
 **H88.** Para las tres parejas restantes basta estudiar $(2,3)$ y $(3,78)$ por simetría. Dejan sin huecos, respectivamente, 77 y 74 posiciones seguidas. ¿Pueden las ventanas de las listas casi válidas de 79 completar esos tramos y después resolver el resto? Repetir el crecimiento por ambos extremos desde los testigos de 79, recoger cualquier interior de 77 desconocido y aprovechar las ventanas de 75 para la marca en 4. Como control, recuperar una pareja ya resuelta y las cuatro lecturas de 78 salvo reflexión y renombrado.
+
+## Cambiar la marca al estancarse
+
+**H89.** Introducir temporalmente un color nuevo al dejar de mejorar, devolver luego el mejor color habitual y repetir con otra posición. Comparar una marcha continua, reinicios desde el mejor estado sin marca y marcas móviles al azar o en las filas fallidas. Mantener las semillas y el máximo de cambios. Control en 53 con seis colores, prueba en 79 con siete y auditoría directa después de quitar la marca. Separar las listas nuevas de las recuperaciones por renombrado o inversión.
+
+## Tramos comunes entre las búsquedas de 79 y 80
+
+**H90.** Un intento para 80 con huecos en 2 y 3 deja un tramo de 77, y los huecos en 3 y 78 dejan uno de 74. Reunir sus ventanas de 48 con las de los nuevos intentos de 79. ¿Se alcanza una solución o alguna clase nueva de un fallo al completar cada ventana hasta 79 permitiendo como mucho una fila fallida? Comparar por inversión y renombrado con las 73 clases. El mismo programa debe recuperar todas las clases de control si sus palabras están en la entrada.
+
+## Redistribuir varios colores sin tocar un hueco
+
+**H91.** Fijar una posición omitida y elegir varias clases de color. Redistribuir simultáneamente sus puntos con los mismos nombres respetando todas las progresiones que evitan el hueco. Reponer los siete colores en cada lista así obtenida. Si ninguno da una solución, comprobar cuántos conjuntos mínimos de fallos nuevos se consiguen y si aparece una marca válida para el 4. Controlar el algoritmo quitando un extremo y recuperando las cuatro listas conocidas de 78. Comparar por separado con los 22 093 representantes de H85.
+
+## Rigidez del hueco en 4
+
+**H92.** En el único ejemplo de la muestra que sirve al retirar 4, los puntos 3, 5 y 6 tienen el mismo color. Por eso ni un color extra repone el 4. Fijadas dos clases cualesquiera, permitir a las restantes posiciones todos los colores, incluidos los dos fijados. Si aun así la palabra queda determinada salvo renombrado, soltar puntos prescritos. Probar cada caso por dos enumeraciones y exigir que ambas devuelvan el ejemplo de partida. Buscar en particular si una sola clase basta. La rigidez bajo condiciones parciales no prueba unicidad sin ellas.

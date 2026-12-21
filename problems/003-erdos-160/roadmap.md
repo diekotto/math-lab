@@ -112,7 +112,8 @@ Proponemos elegir los colores de las posiciones 2 a 78 y mirar qué se puede pon
 - [x] 2026-12-21 · [Confirmar la familia N](review/2026-12-21-reponer.md#el-hueco-sin-marca). [73 clases y 28 fallos distintos contando inversas](proofs/un-fallo.md#la-familia-de-paso-trece).
 - [x] 2026-12-21 · [Subir a 64 los puntos y a 3157 las parejas en 80](review/2026-12-20-ochenta.md#tres-parejas-pendientes). La comprobación en limpio duró 283,18 s.
 - [x] 2026-12-21 · [Incorporar seis clases más de 77](proofs/interiores77.md#seis-clases-más). Los [dos programas](review/2026-12-20-interiores77.md#seis-clases-más) rechazan 11 911 plantillas en 79.
-- [ ] **Siguiente jugada** · [Revisar el número de filas necesarias por cada posición de 79](hypotheses.md#muchas-listas-para-una-posición). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
+- [x] 2026-12-21 · [Acotar el número de filas por punto](proofs/incidencias.md#grados-mínimos-por-un-punto). Dos [verificadores](review/2026-12-21-grados.md) confirman un mínimo de 26 para cualquier obstrucción en los puntos 27 y 53.
+- [ ] **Siguiente jugada** · [Determinar cuánto puede cambiar la lista que omite el 4](hypotheses.md#rigidez-del-hueco-en-4). [Límite por ejecución](journal.md#20-de-diciembre-de-2026--recorridos-exteriores).
 - [x] 2026-12-21 · [Obligar a tres apariciones de cada color en 71](proofs/dos-marcas.md#de-73-a-71). [Dos comprobaciones y deducción en Lean](review/2026-12-20-dos-marcas.md#las-ocho-plantillas-para-71).
 - [x] 2026-12-20 · [Clasificar las 21 parejas en todos los intervalos hasta 79](proofs/complementos.md). [Dieciocho marcas](proofs/dieciocho.md) de 69 a 75 con [prueba completa en Lean](lean/Erdos160/Dieciocho.lean).
 - [x] 2026-12-20 · [Representar grafos en subconjuntos sin colores prescritos](proofs/complejidad.md). [Controles con 63 grafos](review/2026-12-20-complejidad.md#contrastes-pequeños).
