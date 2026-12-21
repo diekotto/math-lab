@@ -8,7 +8,7 @@ Probamos la alternativa de la [sección 2 de la prueba de las cadenas](cadenas.m
 | Bose–Chowla | $\mathbb F_{q^2}^\times$, $v=q^2-1$ | $\vartheta+\mathbb F_q$, $\vartheta\notin\mathbb F_q$ |
 | Ruzsa | $\mathbb F_p\times\mathbb F_p^\times$, $v=p(p-1)$, $p$ primo | $(u,u)$ para $u\ne0$, con suma en la primera coordenada y producto en la segunda |
 
-Todos son de Sidon en el grupo. Para Singer se probó en [la construcción](rigidez.md#2-cómo-imponer-los-dos-huecos). Para Bose–Chowla una igualdad de productos de dos marcas identifica la suma y el producto de los parámetros gracias a la independencia de $1,\vartheta$. Para Ruzsa se leen directamente la suma y el producto. Esos dos datos identifican la pareja sin ordenar.
+Todos son de Sidon en el grupo. Para Singer el argumento de [la construcción](rigidez.md#2-cómo-imponer-los-dos-huecos) se aplica en toda característica. La forma traza de $E/K$ es no degenerada por separabilidad, incluso en característica tres. Por tanto la traza es un funcional no nulo y, para $\xi\notin K$, los funcionales $\operatorname{Tr}$ y $\operatorname{Tr}(\xi\,\cdot)$ son independientes. Sus núcleos se cortan en una recta, de donde la unicidad de la diferencia. Para Bose–Chowla una igualdad de productos de dos marcas identifica la suma y el producto de los parámetros gracias a la independencia de $1,\vartheta$. Para Ruzsa se leen directamente la suma y el producto. Esos dos datos identifican la pareja sin ordenar.
 
 Al deshacer el cambio de índice $i\mapsto\lambda i+\beta$, con $\lambda$ unidad, la igualdad de una colisión modular sigue siendo de la misma forma. Llamaremos exterior a la imagen de $x$ en el modelo de la tabla. En una frecuencia entera $h$, el cambio afín solo introduce un factor constante de módulo uno y cambia un carácter generador por otro elevado a $h$.
 
@@ -45,7 +45,12 @@ Escribimos $X(z)=\vartheta+z$ y tomamos la forma $K$-lineal $l$ con $l(1)=0$, $l
 $$
  l(X\vartheta/\delta)+s\,l(X/\delta)=1.
 $$
-El denominador $l(X/\delta)$ no es idénticamente nulo. Si se anula para un parámetro de $K$, se tiene $X/\delta\in K^\times$ y la ecuación exigiría $X=\delta$, imposible. La fórmula da una transformación fraccionaria $\tau(z)=s$ definida sobre $K$, no constante por la misma unicidad al intercambiar los sumandos. Su cuadrado es la identidad. Estas identidades de funciones racionales pueden comprobarse en todos salvo un número acotado de puntos de $K$, dado que los grados son acotados y $q$ crece.
+El denominador $l(X/\delta)$ no es idénticamente nulo. Si se anula para un parámetro de $K$, se tiene $X/\delta\in K^\times$ y la ecuación exigiría $X=\delta$, imposible. La fórmula da una transformación fraccionaria $\tau(z)=s$ definida sobre $K$, no constante por la misma unicidad al intercambiar los sumandos. Su cuadrado es la identidad. En efecto, para $\delta=d+e\vartheta$ con $e\ne1$, $T=\operatorname{Tr}(\vartheta)$ y $N=\operatorname{Norm}(\vartheta)$, se obtiene
+$$
+ \tau(z)=\frac{dz-d^2+(1-e)(dT+eN)}{ez-d},\qquad
+ \phi(z)=z+(1-e)\frac{z^2+Tz+N}{ez-d}.
+$$
+Basta igualar las dos coordenadas de $(\vartheta+z)(\vartheta+s)=\delta(\vartheta+\phi(z))$. La matriz de $\tau$ tiene traza cero y determinante $(e-1)\operatorname{Norm}(\delta)\ne0$.
 
 Si $\tau$ es la identidad estamos en la diagonal. En otro caso, con $Y(z)=\vartheta+\tau(z)$, el parámetro del resultado es
 $$
