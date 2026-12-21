@@ -9,3 +9,11 @@
 - [Normas de entrega](https://erdosproblemaday.com/submit). El responsable y Claude revisan el envío. El dictamen se hace público con consentimiento. No acredita revisión por matemáticos especialistas.
 
 Se buscaron «Erdős problem 155 Sidon», «F(n+k) Sidon», «Golomb ruler length gaps», «spacing bounds» y «difference triangle sets» en buscador, [aiXiv](https://aixiv.online/problems/erdos-155) y OEIS. No se encontró una resolución. Pueden existir trabajos con otra notación o sin indexar. Novedad pendiente.
+
+## Reglas densas y rigidez · 21 de diciembre de 2026
+
+- Mészáros, Rónyai y Szabó, [Singer difference sets and the projective norm graph](https://page.mi.fu-berlin.de/szabo/PDF/singer.pdf#page=3), versión del 15 de agosto de 2019, §1.2. Leída la construcción clásica de Singer por clases de traza cero. Damos [el argumento](proofs/rigidez.md#2-cómo-imponer-los-dos-huecos) para el caso usado.
+- [Erdős, §2](https://hrj.episciences.org/125/pdf#page=4) recuerda la cota superior $F(N)\le\sqrt N+O(N^{1/4})$ con Turán. Basta para comparar longitudes en razón. No se usa un término secundario óptimo.
+- [Difference constraints, rigidity, and windows for finite Sidon sets](https://hexagonmath.org/pdf/2612.01079v1), 10 de diciembre de 2026. Consultados el resumen y el pasaje sobre Singer y subgrupos. La rigidez del resumen concierne al número de igualdades ternarias rotas al cambiar etiquetas respecto de un mapa afín. Nuestro recuento busca igualdades enteras para **cada** punto exterior al conjunto en su intervalo.
+
+Consultas «Singer difference sets cyclic Sidon sets intervals maximality», «perfect difference sets maximal Sidon interval», «Sidon rigidity maximal shift close maximum» y «Sidon Ruzsa saturated triples». Hay una literatura distinta de conjuntos de Sidon maximales por inclusión de tamaño pequeño. Falta comparar a fondo las cotas de representaciones lineales antes de defender la novedad.

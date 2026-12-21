@@ -13,3 +13,5 @@ Sea $F(N)$ el máximo tamaño de un conjunto de Sidon en $\{1,\ldots,N\}$. Para 
 **Nivel 1.** Yu da separación al menos 12 entre dos fallos desde 64 y 29 entre el primero y el tercero. Obtenemos [12 y 35 desde 1](proofs/separacion.md) y una [obstrucción a mover una marca](proofs/cambio.md) en una regla sin optimalidad. Estos límites parciales no deciden la finitud.
 
 👤 **Defensa humana** · [Erdős Problem a Day](https://erdosproblemaday.com/submit) admite parciales y publica el dictamen con consentimiento. La verificación local y la revisión interna se registran por separado.
+
+**Reglas densas.** La [rigidez dentro del intervalo](proofs/rigidez.md) excluye una estrategia basada solo en la densidad asintótica y un número sublineal de cambios interiores. El [ejemplo de 121 marcas](proofs/rigidez.md#4-ejemplo-finito-con-desplazamiento-libre) distingue permitir y prohibir desplazar la ventana.
