@@ -79,3 +79,13 @@ A las primeras 1141 clases se añaden [68 disjuntas](../experiments/recortes75.t
 La justificación es que cualquier plantilla de la unión parte de una sola lista de uno de los dos grupos. Las enumeraciones de ese grupo ya probaron todas las posibilidades de completar la plantilla, incluso si una de ellas hubiera coincidido con una lista del otro. El paso de 75 a 79 por los extremos es el mismo de arriba.
 
 Para reproducir el catálogo adicional, las semillas `4686866156755958981` y `3486998609965252829` dan listas con tres fallos en 79. Se toman sus 37 tramos válidos de 46 y se completan en 75 de todas las formas. Eso da 31 clases. La primera iteración por tres colores aporta 37 clases más. En la segunda no se añade ninguna. Se verifican por separado las 68 completas, su cierre, el uso de los siete colores en todos los tramos y la ausencia de prolongaciones. [Controles y recuentos](../review/2026-12-20-recortes.md#el-cierre-de-las-68) · [Comandos](../experiments/README.md#reconstruir-los-extremos).
+
+## Otras 426 clases y 1270 tramos
+
+Las [426 clases de 75](../experiments/hueco75.txt) obtenidas con el [experimento del hueco en cuatro](../review/2026-12-21-hueco75.md) forman una tercera familia cerrada por la operación anterior. Sus 1270 tramos de 53 son distintos de los 5349 anteriores. La unión de las tres familias contiene **1635 clases de 75 y 6619 tramos de 53**. Se representan hasta inversión y permutación de colores.
+
+Al prolongar por cualquiera de los extremos y eliminar duplicados, las 426 clases dan sucesivamente 31, 3, 0 y 0 en longitudes de 76 a 79. Las tres de 77 ya se conocían. La unión de los tres catálogos da 212, 20, 4 y 0. Por la [misma prueba de cierre](#cierre-en-75), cada uno de los 27 tramos de 53 de una eventual solución de 79 tendría al menos cinco diferencias frente a **cada uno** de los 6619.
+
+**Aplicación a la posición 4.** Consideremos una lista de siete colores que satisfaga las 971 filas ajenas al 4. Si un tramo de 53 entre los puntos 5 y 79 conserva las posiciones de tres colores de cualquiera de esos 6619 tramos, los 75 lugares de 5 a 79 pertenecen al catálogo. En ambas orientaciones probamos todas las asignaciones a 3, 2 y 1. Solo se recupera [la partición conocida](incidencias.md#rigidez-de-la-lista-sin-el-4) en los 78 lugares, salvo cambio de nombres. Los puntos 3, 5 y 6 tienen el mismo color.
+
+Así, para conservar además la fila $(3,4,5,6)$ hay que evitar todas esas coincidencias en las últimas 75 posiciones. La conclusión vale también por inversión en el 76. Siguen sin decidirse la posibilidad de exigir esas 972 filas y la de exigir las 1001.

@@ -20,7 +20,7 @@
 
 [Cambios y desplazamientos](proofs/capas.md) también dieron 22 formas en que fallan dos progresiones por la misma terna de posiciones. [Controles de los recorridos](review/2026-12-20-capas.md).
 
-Cada uno de los 27 tramos de 53 de una solución de 79 [tendría que diferir en al menos cinco posiciones de cualquiera de los 5349 tramos del catálogo](proofs/tramos.md#otras-68-clases-y-418-tramos), incluso por inversión y renombrado. [Primer grupo](review/2026-12-20-tramos.md) · [Segundo grupo](review/2026-12-20-recortes.md#el-cierre-de-las-68).
+Cada uno de los 27 tramos de 53 de una solución de 79 [tendría que diferir en al menos cinco posiciones de cualquiera de los 6619 tramos del catálogo](proofs/tramos.md#otras-426-clases-y-1270-tramos), incluso por inversión y renombrado. [Primer grupo](review/2026-12-20-tramos.md) · [Segundo grupo](review/2026-12-20-recortes.md#el-cierre-de-las-68) · [Tercer grupo y hueco en cuatro](review/2026-12-21-hueco75.md).
 
 **Prueba a mano.** [Estas dos tablas de 21 progresiones](proofs/siete.md) fuerzan nueve colores entre 71 y 79 con veinte marcas y entre 63 y 79 con veintidós. Cada patrón admite ocho si se libera una sola marca. [Lean](lean/Erdos160/Siete.lean) comprueba todo el enunciado sin hipótesis de búsqueda. [Nota](paper/seven.tex) · [Guía](paper/seven.md) · [Revisión](review/2026-12-20-siete.md).
 

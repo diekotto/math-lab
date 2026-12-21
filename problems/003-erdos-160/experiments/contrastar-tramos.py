@@ -2,7 +2,7 @@
 
 import sys
 from gzip import open as descomprimir
-from itertools import combinations
+from itertools import combinations, product
 from pathlib import Path
 from subprocess import check_output
 from tempfile import TemporaryDirectory
@@ -54,15 +54,29 @@ def bordes(n, izquierda):
         yield (0, j//3, 2*j//3, j) if izquierda else (n-1-j, n-1-2*j//3, n-1-j//3, n-1)
 
 
-def revisar(recortes):
+def comprobar_hueco(palabras):
+    filas = [(a, (2*a+b)//3, (a+2*b)//3, b) for a in range(3) for b in range(a+3, 79, 3)]
+    filas = [f for f in filas if 3 not in f]
+    prefijos = [''.join(t)+'.' for t in product('0123456', repeat=3)]
+    listas = (p+v for w in palabras for v in (w, w[::-1]) for p in prefijos)
+    casos = [w for w in listas if all(len({w[a], w[b], w[c], w[d]}) >= 3 for a, b, c, d in filas)]
+    unica, = casos
+    assert unica[2] == unica[4] == unica[5]
+
+
+def revisar(grupo):
     with descomprimir(Path(__file__).with_name('tramos75.txt.gz'), 'rt') as f:
         palabras = f.read().split()
-    if recortes:
+    if grupo:
+        nuevas = Path(__file__).with_name(grupo+'75.txt').read_text().split()
+        if grupo == 'hueco':
+            palabras += Path(__file__).with_name('recortes75.txt').read_text().split()
+            comprobar_hueco(palabras + nuevas)
         previas = set(map(clave, palabras))
-        palabras = Path(__file__).with_name('recortes75.txt').read_text().split()
+        palabras = nuevas
         assert previas.isdisjoint(map(clave, palabras))
     catalogo = set(map(clave, palabras))
-    assert len(palabras) == len(catalogo) == (68 if recortes else 1141)
+    assert len(palabras) == len(catalogo) == {'': 1141, 'recortes': 68, 'hueco': 426}[grupo]
     for w in palabras:
         assert len(w) == 75 and set(w) == set('0123456')
         assert all(len({w[a], w[(2*a+b)//3], w[(a+2*b)//3], w[b]}) >= 3
@@ -78,7 +92,7 @@ def revisar(recortes):
     assert all(len(w) == 75 and set(w) == set('0123456') for w in unicas)
     assert set(map(clave, unicas)) == catalogo
     print(len(salida), 'salidas,', len(catalogo), 'particiones')
-    cantidades = [0]*4 if recortes else [181, 17, 4, 0]
+    cantidades = {'': [181, 17, 4, 0], 'recortes': [0]*4, 'hueco': [31, 3, 0, 0]}[grupo]
     for n, esperado in enumerate(cantidades, 76):
         palabras = ampliar(palabras)
         print(n, len(palabras))
@@ -88,6 +102,6 @@ def revisar(recortes):
 
 
 if __name__ == '__main__':
-    if not __debug__ or sys.argv[1:] not in ([], ['recortes']):
-        raise SystemExit('Ejecutar con aserciones. Se admite la opción recortes.')
-    revisar(len(sys.argv) == 2)
+    if not __debug__ or sys.argv[1:] not in ([], ['recortes'], ['hueco']):
+        raise SystemExit('Uso con aserciones: contrastar-tramos.py [recortes | hueco]')
+    revisar(sys.argv[1] if len(sys.argv) == 2 else '')

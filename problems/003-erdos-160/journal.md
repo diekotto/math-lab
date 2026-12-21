@@ -869,3 +869,9 @@ Para siete, el [doble recuento](review/2026-12-21-escalas.md#siete-colores) da m
 **H119, H121 y H123, nivel 1.** Se ha comprobado el [criterio de ocho colores](proofs/prescripciones.md) para todas las prescripciones de hasta cuatro colores en una progresión. Los 80 591 619 casos compatibles, contando ubicaciones y palabras salvo renombrado, se reducen a 322 932 testigos. Se probaron [dos archivos de listas con dos programas](review/2026-12-21-prescripciones.md). Se alcanza el máximo de 20 marcas en 79 y se excluye cualquier longitud mayor. La comparación con los [antecedentes](literature.md#prescribir-una-progresión-cualquiera) es provisional. La cota uniforme de ocho necesita además la exclusión de siete del paso uno.
 
 **H124, control parcial.** [Lean](lean/Erdos160/Planos.lean) acepta el verificador de listas empaquetadas. Falta unir la cobertura de los patrones a cada testigo. Siguen en curso el contraste de los 426 interiores adicionales y la restricción de 18 marcas con siete colores.
+
+## 21 de diciembre de 2026 · La fila que toca el 4 y los 6619 tramos
+
+**H114 y H116, tanteos.** Las 48 520 entradas con la posición 4 marcada llegaron a un fallo para la familia de 972 filas. [Probar las tres cifras de la izquierda](review/2026-12-21-hueco75.md#búsqueda-de-puntos-de-partida) fue más rápido al final. No se concluye que sea imposible salvar la fila $(3,4,5,6)$.
+
+**H117, nivel 1.** Se encontraron 200 clases adicionales de 75 y otras 226 al conservar tres colores. [Dos recorridos](review/2026-12-21-hueco75.md#cierre-y-control-del-hueco) recuperan las 426 y excluyen ampliarlas a 78. Los [6619 tramos en total](proofs/tramos.md#otras-426-clases-y-1270-tramos) de los tres grupos exigen cinco diferencias en cada ventana de una posible solución de 79. Si los lugares 5 a 79 pertenecen a los grupos, con el 4 vacío solo se recupera una partición. Sigue pendiente cubrir palabras ajenas a ellos. Próximo control, las 18 marcas de H120.

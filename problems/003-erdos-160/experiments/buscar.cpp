@@ -85,7 +85,12 @@ void preparar() {
     for (int d = 1; 3*d < N; ++d)
         for (int i = 0; i + 3*d < N; ++i) {
             Fila f{i, i+d, i+2*d, i+3*d};
+#ifdef FILA_CUATRO
+            assert(marca && omitido==3 && N==79);
+            if (find(f.begin(),f.end(),omitido)!=f.end() && (i!=2 || d!=1)) continue;
+#else
             if (!marca && find(f.begin(),f.end(),omitido)!=f.end()) continue;
+#endif
             if (otro>=0 && find(f.begin(),f.end(),otro)!=f.end()) continue;
             if (libre && i%13==0 && d%13==0) continue;
             for (int j = 0; j < 4; ++j) {
@@ -666,10 +671,11 @@ struct Busqueda {
 #endif
 #ifdef DESVIO
             static_assert(DESVIO>0 && DESVIO<=1000);
-            assert(!simetria && !libre && columna.empty() && omitido<0);
+            assert(!simetria && !libre && columna.empty() && (omitido<0 || marca));
             if (foco<0 && minimo>=0 && minimo<499 && azar(1000)<DESVIO) {
                 int alternativas=0;
                 for (int z=0; z<N; ++z) {
+                    if (z==omitido) continue;
                     int x=w[z];
                     U p=puntos[z]+extra[z];
                     int antes=coste(p,x);
@@ -837,8 +843,12 @@ int main(int argc, char **argv) {
     int periodo = argc >= 6 ? stoi(argv[5]) : 257;
     assert(periodo > 0);
     assert(semilla && repeticiones > 0 && pasos > 0);
+#ifdef FILA_CUATRO
+    assert(filas.size()==972);
+#else
     if (libre) assert(filas.size()==total-(N==79?5:3));
     else assert(omitido<0 || marca ? filas.size()==total : filas.size()<total);
+#endif
 #ifdef COBERTURA
     assert(!longitud && !libre && columna.empty() && inicial.empty());
     U base = semilla;

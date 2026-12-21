@@ -1555,3 +1555,16 @@ awk '{a+=$2; b+=$3; c+=$4; d+=$5} END {print a,b,c,d}' "$tmp/cuentas"
 Por orden, la tabla del [contraste](contrastar-prescripciones.cpp) indica longitud del intervalo, ubicaciones con palabra internamente válida, las compatibles con las ternas, casos finales antes de reflejar y testigos. Las sumas esperadas son `199372714 80591619 644419 322932`. En 79 la fila es `79 8082901 3183795 552670 276619`. Se vuelve a comprobar que hay 671 patrones con ubicación en 20 sitios y ninguno de longitud mayor en 79.
 
 El [generador](prescripciones.py) llama a [desigualdades](desigualdades.cpp) con `-DTEST -DCENTRAR -DEQUILIBRAR`. Se ordenan los dominios no unitarios con el tercer criterio del [estimador](../review/2026-12-21-coste.md#árbol-que-se-mide) y los colores permitidos por frecuencia creciente entre las posiciones fijadas. El archivo descomprimido tiene una lista de cifras por línea en el orden de longitud del patrón, palabra normalizada lexicográfica, paso y margen izquierdo. El margen derecho queda determinado. No se suprimen los ceros iniciales. La comprobación permite cualquier testigo válido en cada línea.
+
+## Las 426 clases de 75 y el hueco en cuatro
+
+Desde `experiments/`, con Python 3.13 y C++20. Las dos primeras ejecuciones comprueban por separado el [tercer grupo](hueco75.txt). La tercera reproduce además la búsqueda de sus primeras 200 clases y las 226 que se obtienen a partir de ellas.
+
+```bash
+set -euo pipefail
+gtimeout -k 2 1200 python3 hueco75.py
+gtimeout -k 2 1200 python3 contrastar-tramos.py hueco
+gtimeout -k 2 1650 python3 hueco75.py origen
+```
+
+[Resultado y alcance](../proofs/tramos.md#otras-426-clases-y-1270-tramos) · [Controles y parámetros](../review/2026-12-21-hueco75.md)
