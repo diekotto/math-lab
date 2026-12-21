@@ -69,7 +69,7 @@ La [búsqueda de certificados](../proofs/decision.md) termina exactamente si hay
 
 En el corte en 7, con cola individual, la [comparación de todos los histogramas hasta 121 etiquetas](../proofs/separacion.md) tiene un certificado entero. Con perfiles fijados hay además un [criterio por ciclos](../proofs/cruces.md). En 111 ya se exige alguna colisión en 11, así que el corte en 7 no puede seguir siendo exacto sin cambios.
 
-**Próxima comprobación.** Para el carácter módulo 3, decidir si la optimalidad permite elegir los dígitos en una ganadora de modo que no haya ningún ciclo dirigido entre las parejas marcadas. Empezar por las marcas cerradas al tomar múltiplos de un solo divisor de $M_k$. Un ciclo en una codificación no basta. Hay que permitir los cambios de dígitos que conserven las particiones en todos los periodos efectivos. Es el primer caso de la [condición de signos](../proofs/modulos.md#5-para-los-residuos-basta-estudiar-un-solo-cociente-de-mersenne). El objetivo general exige además tratar otros caracteres, la posible escasez de índices y los empates.
+**Próxima comprobación.** El [criterio de paridad](../proofs/ternario.md) decide las marcas de un solo divisor para el carácter módulo 3 si se conservan los $g_{ij}$. En diez etiquetas una tabla óptima tiene un ciclo inevitable y otra con las mismas particiones efectivas lo elimina. Buscar una condición para cambiar los $g_{ij}$ manteniendo solo esas particiones y satisfacer los signos en alguna ganadora. El objetivo general exige además tratar marcas con varios generadores, otros caracteres, la posible escasez de índices y los empates.
 
 ## Plan de ejecución
 

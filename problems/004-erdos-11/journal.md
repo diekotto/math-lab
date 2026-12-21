@@ -125,3 +125,24 @@ Autorizada la entrega conjunta con publicación nominal. La siguiente jugada mat
 ## 21 de diciembre de 2026 · Recepción de la entrega conjunta
 
 El formulario confirmó a las 13:09 CET que [xr4w3h](https://erdosproblemaday.com/submission/xr4w3h) quedó en cola. [Campos enviados y comprobaciones](review/2026-12-21-entrega-conjunta.md) de la versión `9b754f6`. Al llegar el dictamen se revisarán su alcance y la publicación. Se mantiene el nivel 1 para los óptimos de 25 y 26 y el nivel 2 para la mejora sobre R ya publicada.
+
+## 21 de diciembre de 2026 · A5, máximo general y límites de la realización
+
+**Pregunta.** ¿Podemos devolver una lista óptima y un certificado que termine para cada $k$, incluso si hay empates? ¿Puede no existir el máximo para la base 2? **A5 sigue abierto.** Los avances de esta sesión son de **nivel 1**. La [recepción de la entrega de 25 y 26](review/2026-12-21-entrega-conjunta.md) corresponde al trabajo anterior.
+
+**Resultados exactos.** Con el [criterio de parada](proofs/decision.md), el [transporte por ciclos](proofs/cruces.md) y el [certificado entero de separación](proofs/separacion.md) se ha llegado a óptimos globales de [1 a 37](proofs/finalistas.md) y [38 a 43](proofs/convexidad7.md). El [equilibrio condicional de bloques](proofs/equilibrio.md) da 42, 60 y 84 sin enumerar las parejas de perfiles. Las pruebas no acotan la amplitud del rival. La separación al corte 7 llega a 121 etiquetas en el modelo individual, que ya es inalcanzable en 111. Las [amplitudes mínimas](proofs/amplitud.md) de 25 y 26 son 62 y 46. Ningún óptimo de 26 contiene uno de 25.
+
+**Resultados generales.** La [aproximación relativa](proofs/aproximacion.md) entrega para cada $k,b$ un fallo a lo sumo $1+2^{-b}$ veces el ínfimo. Se han acotado la [pérdida en cajas](proofs/cajas.md) y la [tasa principal de las consecutivas y del óptimo](proofs/asintotica.md). La búsqueda exacta por histogramas termina si y solo si se alcanza el supremo y todas las tablas ganadoras de A2 comparten firma. Otra búsqueda se estabiliza con un número acotado de cambios sin detectar el último. Las identidades entre productos de Euler que podrían requerirse para empates de firmas distintas siguen sin decidirse.
+
+**Intentos de realización.** La [frecuencia positiva](proofs/realizacion.md) y la existencia de una sola lista son afirmaciones diferentes. Los [cocientes primos](proofs/cocientes-primos.md), [las escalas](proofs/escalas.md) y [las ventanas de Fourier](proofs/fases.md) dan condiciones suficientes u obstrucciones necesarias. No se han demostrado las hipótesis de distribución. Exigir todas las tablas fuerza una [restricción por subgrupos](proofs/subgrupos.md). Para una sola tabla se han [reducido las consultas aritméticas](proofs/compatibilidad.md) y [acotado los módulos de obstrucción](proofs/modulos.md) bajo una cota uniforme de frecuencia. En una variante que conserva los órdenes ordinarios y cambia levantamientos módulo cuadrados no hay máximo en 25. No es una refutación en la base 2.
+
+**Intentos locales.** La lista R requiere [dos sustituciones para mejorar y tres para ganar](proofs/intercambios.md). No sale por cambios individuales ni encadenando empates. Con etiquetas fijas se conserva la altura de A2. La [equivalencia para una posición libre](proofs/extensiones.md) muestra qué exigiría poder completar cualquier prefijo. Con dos fijas, la distancia tiene que ser suma o diferencia de dos índices de Mersenne libres de cuadrados. Están comprobadas las distancias hasta 591. En [el carácter módulo 3](proofs/ternario.md) las marcas de un divisor se resuelven por ecuaciones de paridad con los $g$ fijados. Los 5470 controles coinciden con la enumeración. En 10 una tabla óptima obliga a cambiar algo más que los dígitos ternarios para romper un ciclo.
+
+**Reproducción.** [Revisión, controles negativos y límites de Lean](review/2026-12-21-a5.md) · [Fuentes y lagunas](literature.md). En una copia limpia pasaron 88 pruebas y los dos verificadores de Lean aceptaron la exportación de A5 con 4230 declaraciones incluidas sus dependencias. Se rechazaron también los seis controles negativos. Desde la raíz, el segundo comando requiere python-flint 0.9.0 para verificar los 260 primos de las listas largas.
+
+~~~bash
+bash problems/004-erdos-11/review/verifica-a5.sh
+python3 -B problems/004-erdos-11/experiments/intercambios.py
+~~~
+
+**Siguiente comprobación.** Buscar una condición para cambiar los $g_{ij}$ sin alterar las particiones en los periodos efectivos que permita satisfacer los signos de una ganadora. Separar el caso de un solo divisor del de varias marcas mínimas y mantener abierta la cuestión de los empates. No se ha hecho una nueva entrega.
