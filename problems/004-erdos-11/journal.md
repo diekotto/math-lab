@@ -121,3 +121,7 @@ bash problems/004-erdos-11/review/verifica-a4.sh
 ~~~
 
 Autorizada la entrega conjunta con publicación nominal. La siguiente jugada matemática sigue siendo [A5](rutas/optimos.md#de-a4-a-a5).
+
+## 21 de diciembre de 2026 · Recepción de la entrega conjunta
+
+El formulario confirmó a las 13:09 CET que [xr4w3h](https://erdosproblemaday.com/submission/xr4w3h) quedó en cola. [Campos enviados y comprobaciones](review/2026-12-21-entrega-conjunta.md) de la versión `9b754f6`. Al llegar el dictamen se revisarán su alcance y la publicación. Se mantiene el nivel 1 para los óptimos de 25 y 26 y el nivel 2 para la mejora sobre R ya publicada.

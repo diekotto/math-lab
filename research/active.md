@@ -6,6 +6,8 @@
 
 **[Entrega de 25 · PARTIAL](https://erdosproblemaday.com/submission/7fa8wy).** El dictamen del 21 de diciembre confirma la mejora frente a R y deja sin verificar la optimalidad global. La [nota conjunta](../problems/004-erdos-11/paper/fixed-exponents.md) añade una comprobación exhaustiva para 25 y 26. Pendientes revisión humana y novedad. La conjetura general sigue abierta.
 
+**[Entrega conjunta recibida](../problems/004-erdos-11/review/2026-12-21-entrega-conjunta.md).** El 21 de diciembre quedó en cola con referencia `xr4w3h`. Al recibir el dictamen, comprobar su alcance y el acceso público.
+
 **Ruta A · [A4 comprobado](../problems/004-erdos-11/review/2026-12-21-a4.md).** [Óptimo global para 26 y criterio de empate](../problems/004-erdos-11/proofs/optimo26.md). La lista B reduce los fallos un 52,77413245 % frente a las 26 consecutivas. Al retomar, [A5 · generalidad](../problems/004-erdos-11/rutas/optimos.md#de-a4-a-a5). Siguen abiertas la realización de un patrón ganador con una lista fija para cada tamaño y la terminación del [comparador](../problems/004-erdos-11/proofs/comparador.md) en todos los empates. También quedan [B · crecimiento](../problems/004-erdos-11/rutas/crecimiento.md) y [C · coberturas](../problems/004-erdos-11/rutas/coberturas.md).
 
 ## En pausa · 003 · Siete colores para 79
