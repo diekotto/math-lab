@@ -1,13 +1,13 @@
 # El coste de los extremos y del centro
 
-**Teorema candidato.** Fijemos enteros $p,\gamma\ge1$. Sean $A_1,\ldots,A_p$ conjuntos de $n$ marcas reales cada uno. En toda la familia, cada intervalo $[a,a+1)$ contiene a lo sumo $\gamma$ diferencias positivas internas, contando pares con multiplicidad. Si $D$ es la media de los $p$ diámetros, entonces
+**Teorema.** Fijemos enteros $p,\gamma\ge1$. Sean $A_1,\ldots,A_p$ conjuntos de $n$ marcas reales cada uno. En toda la familia, cada intervalo $[a,a+1)$ contiene a lo sumo $\gamma$ diferencias positivas internas, contando pares con multiplicidad. Si $D$ es la media de los $p$ diámetros, entonces
 $$
 \liminf_{n\to\infty}
 \frac{(\gamma/p)D-n^2+(4\sqrt2/3)n^{3/2}}{n}\ \ge\ \frac{16}{9}. \tag{1}
 $$
 La afirmación vale para cualquier sucesión de tales familias con $n\to\infty$. No se afirma que el límite inferior sea finito.
 
-Para una regla entera ordinaria, $p=\gamma=1$. [Cintioli, teorema 1.6](../literature.md#energía-de-las-reglas) da $8/9$ en el lado derecho, con un control explícito del resto. Usamos sus perfiles de borde y su ventana triangular. Estimamos la parte de la norma cuadrática que se pierde al aplicar Cauchy. La hipótesis de pocas diferencias en intervalos cortos se usa dos veces sobre **pares disjuntos**. La norma se acota por abajo en **regiones disjuntas**.
+Para una regla entera ordinaria, $p=\gamma=1$. [Cintioli, teorema 1.6](../literature.md#energía-de-las-reglas) da $8/9$ en el lado derecho, con un control explícito del resto. Usamos sus perfiles de borde y su ventana triangular. Estimamos la parte de la norma cuadrática que se pierde al aplicar Cauchy. En la desigualdad (5) los pares de los extremos y los del centro son disjuntos. La norma se acota por abajo en **regiones disjuntas**.
 
 ## 1. La identidad de energía
 
@@ -29,7 +29,7 @@ L(u)=1+O(\rho^u)\quad (u\to+\infty),\qquad
 L(0-)=\mathrm e-1,\qquad L(0+)=\mathrm e-2,
 \quad 0<\rho<1.
 $$
-Los límites laterales se dan en (4.6) y a continuación de (4.9). La identidad de la integral se sigue del coste firmado (4.8) y la cola (4.7). Definimos
+Tomamos en cada semieje abierto el representante de (4.6), con cualquier valor acotado en cero. Para $u>0$ integrar la cota (3.2) contra $1-t$ en $0<t<1$ da $|L(u)-1|\le(\mathrm e-1)\rho^{\lfloor u\rfloor}/2$ para todo $u>0$, con $\rho=1-\mathrm e^{-1}$. Los límites laterales se dan a continuación de (4.9). La identidad de la integral se sigue del coste firmado (4.8) y la cola (4.7). Definimos
 $$
 w_W(x)=W^{-1}w(x/W),\qquad
 f_j(x)=\sum_{y\in X_j}w_W(y-x),\qquad
@@ -51,7 +51,7 @@ En las sumas sobre pares se exige que ambas marcas pertenezcan al conjunto indic
 $$
 \overline{\|R_j\|_2^2}
 \le n+cN-2\lambda n+\lambda^2(\overline s+cN)+o(1)
-=\lambda^2 B_n-c^2+o(1). \tag{3}
+=\lambda^2 B_n-c^2-c^3/N+o(1). \tag{3}
 $$
 En particular $B_n$ está acotado por abajo y cada norma es $O(1)$. De $|n-\lambda\|T_j\|_2^2|\le\|R_j\|_2\|T_j\|_2$ se deduce $s_j=n+O(N)$. Para (1) basta probar que el límite inferior de la energía media de los $R_j$ es al menos $8/9$.
 
@@ -89,7 +89,7 @@ $$
 $$
 Fijemos un radio $K$ en cada extremo. Para $n$ grande, los pares de una misma zona de radio $K$ y los pares del centro son disjuntos. Los pares de los extremos tienen peso $1/(pn)$ porque $(2/n)/(2p)=1/(pn)$. Para funciones continuas no negativas de soporte compacto pasamos al límite en las medidas producto de las zonas truncadas. La diagonal y los bordes tienen masa límite cero. Aplicamos (2) y luego dejamos crecer $K$. Así se obtiene (5).
 
-Sea $\tau=\mathcal L_{[0,\infty)}-\sigma$ la diferencia entre la medida de Lebesgue y la medida de pares del centro. Para $Z$ un conjunto de marcas denotamos por $C_h^Z(x)$ el número de ellas en $(x,x+h]$. Para $h>0$ fijo, al integrar el cuadrado de este recuento, cada par a distancia $u$ aporta $2(h-u)_+$. Por tanto
+Sea $\tau$ la medida de densidad $1-d\sigma/du$ respecto de Lebesgue en $[0,\infty)$. La dominación en (5) asegura que está bien definida. Para $Z$ un conjunto de marcas denotamos por $C_h^Z(x)$ el número de ellas en $(x,x+h]$. Para $h>0$ fijo, al integrar el cuadrado de este recuento, cada par a distancia $u$ aporta $2(h-u)_+$. Por tanto
 $$
 V(h):=\lim_n\frac{1}{pn}\sum_j\int_{-h}^{s_j}(C_h^{Y_j}(x)-h)^2\,dx
 =h-2\int_0^h(h-u)\,d\tau(u)\ge0. \tag{6}
@@ -154,6 +154,13 @@ $$
 \le \mathbb E_e\int_0^\infty(1-H_e(u))\,du .
 $$
 Se llega a $8/9$ de energía adicional en (3). Como $c^2=8/9$, queda demostrado (1).
+
+**Condición de igualdad.** Si a lo largo de una sucesión el cociente de (1) tiende a $16/9$, toda subsucesión límite de los perfiles tiene igualdad en Cauchy. Entonces $g_e=(3/2)\sqrt{1-H_e}$ en casi todo punto y en todos los extremos. Al integrar hasta alcanzar uno obtenemos
+$$
+1-H_e(x)=(1-3x/4)_+^2,\qquad
+g_e(x)=\tfrac32(1-3x/4)_+.
+$$
+Los términos (4) y (10) valen respectivamente $8/15$ y $16/45$. Como todos los límites son el mismo, la convergencia de los perfiles vale en la sucesión entera. No sabemos si hay reglas que alcancen ese desarrollo.
 
 ## Para los fallos de Erdős 155
 
