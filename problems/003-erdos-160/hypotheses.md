@@ -573,3 +573,15 @@ En la muestra de 128 bloques con comienzo en 13 se proyectan unos 4330 y 5660 se
 ## Prolongar todas las prescripciones de diecinueve
 
 **H112.** Ya hay una sola palabra de 19 cifras que se prolonga en las 136 ubicaciones con ocho colores. ¿Qué ocurre si se prescribe una palabra cualquiera con cuatro colores? Comprobar si la validez interna y la ausencia de tres posiciones del mismo color en una progresión de cuatro términos de 79 son suficientes para prolongarla con ocho. Para cada plantilla sobreviviente hace falta un testigo o una exclusión contrastada. Verificar por separado que las 136 ubicaciones con sus dos sentidos quedan cubiertas por el catálogo de plantillas.
+
+## Escoger el sentido antes de completar la palabra
+
+**H113.** H110 mide todo el árbol, salvo permutaciones de etiquetas. ¿Podemos escoger una sola orientación aun cuando el orden de las posiciones dependa de las cifras? Leer desde el centro hacia fuera alternando izquierda y derecha y comparar con la lectura reflejada. Renombrar por separado según primera aparición. Parar al primer par sin asignar o en la primera diferencia definitiva. Una diferencia decidida no puede cambiar al completar. Contrastar el número de clases en longitudes pares e impares y recuperar las 99 de 53 con seis colores. Comparar después las estimaciones con la búsqueda sin orientación y la de H25.
+
+## Salvar la fila que toca el hueco en cuatro
+
+**H114.** La única lista conocida sin el punto 4 fuerza una terna monocroma en 3, 5 y 6. ¿Se puede conservar además la fila $(3,4,5,6)$? Bastaría una lista válida de 75 para los lugares de 5 a 79 que pueda prolongarse con 3, 2 y 1 evitando esa terna. Empezar por el catálogo de 75 en ambos sentidos, reconstruir todas las entradas compatibles y contar las que llegan a cada nivel de prolongación. Si las conocidas no bastan, orientar la búsqueda de nuevas listas hacia las condiciones que sobreviven en cada nivel. Aceptar solo palabras verificadas en todas las filas por extremos.
+
+## Acelerar la elección de posición
+
+**H115.** El recuento de H113 permite comparar dos implementaciones con el mismo árbol. Para el criterio de 16 por color disponible, penalización del doble de la distancia al centro y descuento de dos por desigualdad registrada, ¿se puede puntuar por grupos de dieciséis posiciones en el Mac? Trabajar con bytes y comprobar los límites antes de optimizar. Comparar la posición elegida con el cálculo escalar en cada nodo de controles pares e impares. Comprobar el total de nodos y las clases en 53 antes de extrapolar. Si no mejora el tiempo, conservar únicamente la referencia.
