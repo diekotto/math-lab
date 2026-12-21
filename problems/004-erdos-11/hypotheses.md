@@ -27,3 +27,24 @@
 **Intento de refutación.** En las seis clases módulo 6 hay como mínimo dos cincos si ninguna supera cinco. Intentar que ninguna terna de residuos elimine nueve etiquetas. Si resulta imposible, contar las ternas de nueve, controlar las de ocho y buscar un rival con mejor distribución en el resto. Contrastar la cota relajada con una lista explícita y comprobar todas sus diferencias.
 
 **Resultado.** [A4 comprobado](review/2026-12-21-a4.md). Si se aspira a igualar el testigo, las seis ternas de nueve son inevitables. Tres histogramas sobreviven incluso al empate en las 216 ternas de ocho. El [desempate por momentos](proofs/optimo26.md#6-el-desempate-por-momentos) resuelve la familia restante. El cambio de 44 por 464 conserva todo el histograma y empeora el fallo por una colisión en 11. Con una cola de individuales, igualar esa tabla sí es necesario y suficiente para ser óptimo en 26.
+
+## A5 · Qué hace falta para todo tamaño
+
+**Objetivo.** Para cada $k$ entregar con terminación probada una lista óptima y una prueba de su optimalidad, o refutar la afirmación general. Es suficiente realizar una de las configuraciones ganadoras. Una hipótesis aritmética pendiente o un algoritmo que solo estabiliza su respuesta dejan A5 abierto.
+
+1. **Realización.** Fijar para cada pareja el factor $g$ de A2. Si la diferencia es $g n$, cada periodo $d$ que no divide a $g$ prohíbe un múltiplo de $d/\gcd(d,g)$ en $n$. Buscar una condición de densidad que permita evitar todas las prohibiciones simultáneamente. Intentar romper la propuesta con el patrón de cuatro etiquetas, la lista B y el cambio de 44 por 464.
+2. **Comparación.** Convertir la comparación de histogramas en una prueba de signo que termine también en los empates. Separar coincidencias de tablas y posibles cancelaciones entre productos de Euler. Comprobar si basta certificar el máximo sin ordenar a todos los perdedores.
+3. **Controles.** Empezar por ejemplos pequeños deterministas y los testigos de 25 y 26. Mantener fuera las búsquedas intensivas. Acreditar por separado los lemas generales y los cálculos de tamaños concretos.
+
+**Resultados y objeciones.** [Revisión de A5](review/2026-12-21-a5.md).
+
+- **¿Basta construir un óptimo añadiendo un exponente al anterior?** No. [25 y 26 son incompatibles](proofs/amplitud.md). También falla la monotonía de la amplitud mínima.
+- **¿Basta la estructura de los órdenes ordinarios para pasar de los cortes al máximo?** No. Al cambiar solo los levantamientos locales se puede perder el máximo en 25. Falta un argumento específico para los periodos reales.
+- **¿Basta realizar todas las tablas?** Sí para la existencia, pero esa exigencia implica [condiciones aritméticas fuertes](proofs/subgrupos.md). La [compatibilidad de una sola ganadora](proofs/compatibilidad.md) y [la distribución de sus cocientes primos](proofs/fases.md) requieren menos información en algunos casos.
+- **¿Basta que se estabilicen las comparaciones de cortes?** No se deduce una parada detectable. Se ha [acotado el número de cambios](proofs/decision.md) y se han [separado todos los histogramas del corte 7](proofs/separacion.md) hasta la capacidad individual. Falta controlar los empates al cambiar de corte.
+- **¿Qué queda si no se decide la igualdad?** La [aproximación relativa](proofs/aproximacion.md) termina para todo tamaño y tolerancia. Los óptimos [hasta 43](proofs/convexidad7.md) y en [60 y 84](proofs/equilibrio.md) sí tienen certificados exactos.
+
+- **¿Bastan los movimientos individuales?** La [condición de cobertura](proofs/intercambios.md#2-qué-exige-una-ganadora-en-una-base-auxiliar) es necesaria. No basta. R no permite mejorar mediante cambios individuales ni pasando por empates. Con dos sustituciones mejora y con tres se alcanza el máximo.
+- **¿Ayuda dejar fija parte de la lista?** La altura se conserva, pero [continuar desde cualquier conjunto fijo](proofs/extensiones.md) exige una condición de valores simultáneos de cocientes de Mersenne. Ya para dos fijas importa el conjunto de sumas y diferencias de índices con $2^n-1$ libre de cuadrados.
+
+**Hipótesis de trabajo.** Una ganadora podría permitir romper los [ciclos de signos obligados](proofs/modulos.md#5-para-los-residuos-basta-estudiar-un-solo-cociente-de-mersenne) mediante una nueva elección de códigos que preserve todas las particiones efectivas. Para intentar refutarlo, empezar por el carácter módulo 3 y marcar las parejas cuyo $g_e$ sea múltiplo de un divisor dado de $M_k$. El modelo de marcas es una prueba combinatoria. Afirmar que una arista está marcada en la criba real exigiría además controlar infinitos primos.

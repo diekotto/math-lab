@@ -25,9 +25,14 @@ Para $p>Y$ el **modelo relajado** trata cada etiqueta como un bloque individual.
 
 ### Cómo se acredita una cola individual
 
-Para cada $d>0$ distinto se comprueba que ningún $p>Y$ cumple $p^2\mid 2^d-1$. Si $d=2e$ usamos $(2^e-1)(2^e+1)$, dos factores impares coprimos. En otro caso usamos $e=d$. Se retiran todas las potencias de los primos explícitos. Se prueba cada divisor impar restante en orden creciente mientras su cubo no supere el resto. Si aparece dos veces se rechaza. Si aparece una, se divide. Un compuesto no puede dividir el resto después de haber retirado sus factores primos. Al salir quedan a lo sumo dos factores primos con multiplicidad. Basta descartar un cuadrado perfecto distinto de 1.
+Para cada $d>0$ distinto se comprueba que ningún $p>Y$ cumple $p^2\mid 2^d-1$. Se retiran todas las potencias de los primos explícitos. El cálculo de A5 conserva la prueba de A3 para los pares y aprovecha los órdenes para los impares.
 
-La división de prueba se limita a $e\le64$ por coste. Superarlo deja la cola sin certificar. El exponente original puede ser arbitrariamente grande. Esta limitación de la implementación solo afecta al intento de demostrar la ausencia de otras colisiones.
+- Para $d=2e$ usamos $(2^e-1)(2^e+1)$, dos factores impares coprimos. En cada uno se prueban los divisores impares desde 3.
+- Para $d$ impar se toma, por cada divisor propio $t\mid d$, el máximo común divisor $w$ del resto actual con $2^t-1$. Se divide el resto por $w$, se comprueba que el resultado es coprimo con $w$ y se exige recursivamente el certificado de $t$ al mismo corte. Esto garantiza que cada trozo retirado es libre de cuadrados y que no repite ningún factor de los demás. Todo factor primo $p$ que queda al final tiene orden ordinario $d$ porque ningún divisor propio sirve. Así $d\mid p-1$ y, al ser $d$ impar, $2d\mid p-1$. Basta probar $1+2d,1+4d,\ldots$
+
+Se prueban los divisores en orden creciente mientras su cubo no supere el resto. Si aparece dos veces se rechaza. Si aparece una, se divide. Un compuesto no puede dividir el resto después de haber retirado sus factores primos, todos ellos en la sucesión usada. Al salir quedan a lo sumo dos factores primos con multiplicidad. Basta descartar un cuadrado perfecto distinto de 1.
+
+Por coste, el código de división de prueba se limita a $d\le128$ para $d$ par y $d\le87$ para $d$ impar. Superar ese límite deja la cola sin certificar en esta función. La [búsqueda por etapas](decision.md#2-búsqueda-sin-tener-que-construir-el-entero-gigante-de-a2) admite además la cota trivial de tamaño para diferencias arbitrarias. Para $Y=7$ hay una [prueba independiente en Lean](../lean/Erdos11/Cola109.lean) en todo el intervalo $1\le d\le109$. En 110 ya hay una colisión en 11.
 
 ## 2. Momentos
 

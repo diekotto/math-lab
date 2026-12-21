@@ -8,7 +8,7 @@
 
 **[Entrega conjunta recibida](../problems/004-erdos-11/review/2026-12-21-entrega-conjunta.md).** El 21 de diciembre quedó en cola con referencia `xr4w3h`. Al recibir el dictamen, comprobar su alcance y el acceso público.
 
-**Ruta A · [A4 comprobado](../problems/004-erdos-11/review/2026-12-21-a4.md).** [Óptimo global para 26 y criterio de empate](../problems/004-erdos-11/proofs/optimo26.md). La lista B reduce los fallos un 52,77413245 % frente a las 26 consecutivas. Al retomar, [A5 · generalidad](../problems/004-erdos-11/rutas/optimos.md#de-a4-a-a5). Siguen abiertas la realización de un patrón ganador con una lista fija para cada tamaño y la terminación del [comparador](../problems/004-erdos-11/proofs/comparador.md) en todos los empates. También quedan [B · crecimiento](../problems/004-erdos-11/rutas/crecimiento.md) y [C · coberturas](../problems/004-erdos-11/rutas/coberturas.md).
+**Ruta A · [A5 en curso](../problems/004-erdos-11/rutas/optimos.md#de-a4-a-a5).** [Óptimos globales de 1 a 43, 60 y 84](../problems/004-erdos-11/review/2026-12-21-a5.md) y [aproximación relativa para todo tamaño](../problems/004-erdos-11/proofs/aproximacion.md). Siguen abiertas la existencia de una lista óptima por tamaño y la certificación de eventuales empates entre firmas distintas. Los [intercambios individuales se atascan en R](../problems/004-erdos-11/proofs/intercambios.md). Al retomar, intentar romper los [ciclos de signos módulo 3](../problems/004-erdos-11/proofs/modulos.md#5-para-los-residuos-basta-estudiar-un-solo-cociente-de-mersenne) en una tabla ganadora. Quedan [B · crecimiento](../problems/004-erdos-11/rutas/crecimiento.md) y [C · coberturas](../problems/004-erdos-11/rutas/coberturas.md).
 
 ## En pausa · 003 · Siete colores para 79
 

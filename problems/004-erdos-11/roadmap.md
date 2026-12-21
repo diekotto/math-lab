@@ -15,7 +15,12 @@
 - [x] 21 de diciembre de 2026 · [A4 · Óptimo en 26](proofs/optimo26.md). La lista B alcanza la cota universal. [Criterio de empate](proofs/optimo26.md#7-cuándo-hay-empate) y [reproducción en limpio](review/2026-12-21-a4.md).
 - [x] 21 de diciembre de 2026 · [Enumerar los rivales de 25 y 26](experiments/global_check.py) sin asumir las dos clasificaciones a mano. [Cobertura y límites](paper/fixed-exponents.md).
 - [x] 21 de diciembre de 2026 · [Entrega parcial conjunta recibida](review/2026-12-21-entrega-conjunta.md). Pendientes el dictamen y la comprobación de la página pública.
-- [ ] **Siguiente jugada** · [A5 · Generalidad](rutas/optimos.md#de-a4-a-a5). Estudiar la realización simultánea de un patrón ganador en los periodos efectivos y la terminación del comparador en los empates.
+- [x] 21 de diciembre de 2026 · [Caracterizar la parada del certificado](proofs/decision.md), acotar los cambios de respuesta y [decidir todos los empates del modelo individual al 7](proofs/separacion.md) hasta 121 etiquetas.
+- [x] 21 de diciembre de 2026 · [Certificar los óptimos de 1 a 37](proofs/finalistas.md), [38 a 43](proofs/convexidad7.md), [60 y 84](proofs/equilibrio.md) y [las amplitudes mínimas de 25 y 26](proofs/amplitud.md).
+- [x] 21 de diciembre de 2026 · [Caracterizar la frecuencia positiva](proofs/realizacion.md) y deducir [obstrucciones necesarias](proofs/escalas.md) si faltara algún máximo. [Prueba para una tabla fija](proofs/fases.md).
+- [x] 21 de diciembre de 2026 · [Aproximación relativa para todo tamaño](proofs/aproximacion.md), [pérdida por acotar los exponentes](proofs/cajas.md) y [tasa principal de las consecutivas y del óptimo](proofs/asintotica.md). [Controles y límites de A5](review/2026-12-21-a5.md).
+- [x] 21 de diciembre de 2026 · [Sustituciones mínimas para R](proofs/intercambios.md), [criterio de extensión con exponentes fijos](proofs/extensiones.md) y [cota condicional de los módulos de obstrucción](proofs/modulos.md).
+- [ ] **Siguiente jugada** · [A5 · Generalidad](rutas/optimos.md#de-a4-a-a5). Estudiar si una ganadora permite romper los ciclos de signos módulo 3 conservando las particiones efectivas. Siguen pendientes la realización en general y la certificación de los posibles empates de firmas distintas.
 - [ ] [A6 · Verificación](rutas/optimos.md#plan-de-ejecución) · Auditar la cobertura y las desigualdades del certificado general.
 
 Quedan propuestas [B · crecimiento](rutas/crecimiento.md) y [C · coberturas](rutas/coberturas.md). No dependen de acabar A.

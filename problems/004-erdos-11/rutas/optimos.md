@@ -1,6 +1,6 @@
 # A · Elegir las mejores k potencias
 
-[Partida 004](../README.md) · [Hoja de ruta](../roadmap.md) · 68/100 · [A1](../review/2026-12-21-a1.md), [A2](../review/2026-12-21-a2.md), [A3](../review/2026-12-21-a3.md) y [A4](../review/2026-12-21-a4.md) comprobados · A5 pendiente
+[Partida 004](../README.md) · [Hoja de ruta](../roadmap.md) · 68/100 · [A1](../review/2026-12-21-a1.md), [A2](../review/2026-12-21-a2.md), [A3](../review/2026-12-21-a3.md) y [A4](../review/2026-12-21-a4.md) comprobados · [A5 en curso](../review/2026-12-21-a5.md)
 
 **Pregunta.** Dado cualquier entero $k\ge1$, ¿podemos producir un conjunto $A$ de $k$ exponentes positivos distintos que maximice $D(A)$ entre todos los conjuntos de ese tamaño? $D(A)$ es la densidad relativa entre impares positivos de los $n$ para los que algún $n-2^a$, con $a\in A$, es positivo y libre de cuadrados.
 
@@ -48,7 +48,28 @@ Se recuperó la [optimalidad de 25](../proofs/optimo.md) usando su clasificació
 
 El [criterio de empate en 26](../proofs/optimo26.md#7-cuándo-hay-empate) separa dos problemas. Uno es realizar el histograma ganador sin colisiones adicionales. El otro es justificar que la igualdad de densidades exige la misma tabla. En 26 lo segundo funciona porque al final hay dominación simultánea de momentos. Con momentos cruzados ese argumento ya no decide.
 
-Primero estudiar una condición suficiente para levantar un patrón de A2 a exponentes enteros preservando solo los periodos $d_p$. Para cada pareja, las congruencias exigidas fuerzan que la diferencia sea múltiplo del mínimo común múltiplo de los periodos en que debe chocar. Hay que evitar que entre un periodo nuevo al satisfacer todas las parejas a la vez. Comprobar la condición con B y con la [falsa igualdad al cambiar 44 por 464](../review/2026-12-21-a4.md#objeciones-y-controles). Después quedará probar la terminación en general, incluidos los empates. No se presupone que baste con repetir la clasificación de seis celdas.
+**21 de diciembre de 2026 · [Balance de A5](../review/2026-12-21-a5.md).** La generalidad sigue abierta. Tenemos dos vías exactas para tamaños concretos y un algoritmo de aproximación para cualquier tamaño.
+
+- **Óptimos sin cota de amplitud para los rivales.** Se ha certificado la respuesta para [1 a 37](../proofs/finalistas.md), [38 a 43](../proofs/convexidad7.md) y [60 y 84](../proofs/equilibrio.md). Las consecutivas vuelven a ganar en 30, 36, 42 y 43 después de perder en 25. [Una lista óptima de 26 nunca contiene una de 25](../proofs/amplitud.md). Sus amplitudes mínimas son 46 y 62, respectivamente.
+- **Todo tamaño con tolerancia.** Se puede [aproximar el fallo en términos relativos](../proofs/aproximacion.md) con exponentes de $O(k(\log k+b))$ bits para una tolerancia $2^{-b}$. Para $k$ fijo, la [mejor lista en una caja de lado $X$](../proofs/cajas.md) tiene exceso relativo de fallo $O_k((X\log X)^{-2})$. Hay también una [cota computable de la pérdida de elegir las consecutivas](../proofs/asintotica.md) y una tasa principal común al crecer $k$.
+
+### Realización
+
+En una pareja con dato $g$ basta que la diferencia y $g$ tengan el mismo mínimo común múltiplo de los periodos efectivos que los dividen. La alteración de 44 a 464 en B cambia ese dato en la pareja con 24 por el periodo 110. El [criterio de frecuencia](../proofs/realizacion.md) caracteriza cuándo hay muchos representantes y el [argumento con cocientes primos](../proofs/cocientes-primos.md) permite que sean escasos. Exigir todas las tablas implicaría, entre otras cosas, infinitos índices primos de Mersenne libres de cuadrados. Para ganar basta una tabla máxima.
+
+Si faltara un máximo, los índices primos válidos de ciertos cocientes de Mersenne tendrían que presentar [escasez o concentración en un subgrupo](../proofs/escalas.md). La [obstrucción por subgrupos](../proofs/subgrupos.md) es necesaria para entender el problema más fuerte de todas las tablas. La [reducción a consultas por pareja](../proofs/compatibilidad.md) y la [obstrucción de Fourier](../proofs/fases.md) permiten centrarse en una tabla ganadora. No hemos resuelto las cuestiones de distribución que exigen. La [variante que cambia los levantamientos](../proofs/amplitud.md#4-una-variante-en-la-que-el-supremo-no-se-alcanza) muestra que conservar solo los órdenes ordinarios no garantiza un máximo.
+
+Al [fijar parte de los exponentes](../proofs/intercambios.md) se conserva la altura de A2 para las parejas con al menos una etiqueta libre. La lista R requiere dos sustituciones para mejorar y tres para ganar. Aceptar empates no permite escapar con sustituciones de una en una. Optimizar siempre dejando una sola posición libre [equivale a una condición sobre formas lineales](../proofs/extensiones.md) que ya implica infinitos índices primos de Mersenne libres de cuadrados. Para el objetivo original podemos elegir también los exponentes que servirían de partida.
+
+Si la frecuencia uniforme de índices primos válidos $\theta$ es mayor que $1/3$, la falta de un máximo obliga a [una obstrucción por un carácter cuadrático de módulo acotado](../proofs/modulos.md#5-para-los-residuos-basta-estudiar-un-solo-cociente-de-mersenne). Debe afectar a varias parejas en **todas** las ganadoras. No hemos probado la cota sobre $\theta$, ni excluido esa obstrucción.
+
+### Comparación y parada
+
+La [búsqueda de certificados](../proofs/decision.md) termina exactamente si hay representante óptimo y todas las tablas ganadoras de A2 tienen la misma firma racional. Se admiten empates entre perdedores sin decidirlos. Otra búsqueda se estabiliza con un número acotado de cambios sin detectar el último. Si hubiese empates máximos con firmas distintas, una prueba de las identidades necesarias también serviría.
+
+En el corte en 7, con cola individual, la [comparación de todos los histogramas hasta 121 etiquetas](../proofs/separacion.md) tiene un certificado entero. Con perfiles fijados hay además un [criterio por ciclos](../proofs/cruces.md). En 111 ya se exige alguna colisión en 11, así que el corte en 7 no puede seguir siendo exacto sin cambios.
+
+**Próxima comprobación.** Para el carácter módulo 3, decidir si la optimalidad permite elegir los dígitos en una ganadora de modo que no haya ningún ciclo dirigido entre las parejas marcadas. Empezar por las marcas cerradas al tomar múltiplos de un solo divisor de $M_k$. Un ciclo en una codificación no basta. Hay que permitir los cambios de dígitos que conserven las particiones en todos los periodos efectivos. Es el primer caso de la [condición de signos](../proofs/modulos.md#5-para-los-residuos-basta-estudiar-un-solo-cociente-de-mersenne). El objetivo general exige además tratar otros caracteres, la posible escasez de índices y los empates.
 
 ## Plan de ejecución
 

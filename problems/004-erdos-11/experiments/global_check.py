@@ -34,17 +34,17 @@ def arithmetic():
         assert 0 < q < unit and (i < 16 or 140*q < unit)
 
 
-def layouts(k):
-    for cols in combinations_with_replacement(product(range(7), repeat=2), 3):
+def layouts(k, max_cell=6):
+    for cols in combinations_with_replacement(product(range(max_cell+1), repeat=2), 3):
         if sum(map(sum, cols)) == k and cols <= tuple(sorted((b, a) for a, b in cols)):
             yield tuple(a for a, b in cols) + tuple(b for a, b in cols)
 
 
-def profiles(cells, line, cap, slots):
+def profiles(cells, line, cap, slots, max_union=7):
     r = tuple(cells[i] if i in line else 0 for i in range(6))
     excess = max(0, sum(r)-cap)
     blocks = [b for b in product(*(range(v+1) for v in r)) if 2 <= sum(b) <= excess+1
-              and all(d+sum(b)-v <= 7 for d, v in zip(cells, b))]
+              and all(d+sum(b)-v <= max_union for d, v in zip(cells, b))]
     blanks = ((0,)*6,)*(slots-min(cap, sum(r)))
 
     def fill(start, left, budget):

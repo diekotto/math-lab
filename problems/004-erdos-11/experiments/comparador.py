@@ -232,27 +232,42 @@ def comparar_modelos(h, g, corte=7, hasta=4000):
     return "indeterminado"
 
 
-def _sin_cuadrados(v, corte):
+def _retirar(v, corte):
     for p in _primos(corte):
         while v % p == 0:
             v //= p
-    p = corte + 1 + corte % 2
+    return v
+
+
+def _sin_cuadrados(v, paso):
+    p = 1+paso
     while p**3 <= v:
         if v % p == 0:
             v //= p
             if v % p == 0:
                 return False
-        p += 2
+        p += paso
     return v == 1 or isqrt(v)**2 != v
 
 
 @cache
 def _individual(d, corte):
-    # Dos factores impares coprimos para d par. Acotamos el exponente de cada factor.
-    e = d if d % 2 else d//2
-    if e > 64:
+    if d % 2 == 0:
+        if d > 128:
+            return False
+        x = 2**(d//2)
+        return all(_sin_cuadrados(_retirar(v, corte), 2) for v in (x-1, x+1))
+    if d > 87:
         return False
-    return _sin_cuadrados(2**e-1, corte) and (d % 2 == 1 or _sin_cuadrados(2**e+1, corte))
+    v = _retirar(2**d-1, corte)
+    # Retirar todos los órdenes propios. Los primos restantes son 1 módulo 2d.
+    for t in range(1, d):
+        if d % t == 0:
+            w = gcd(v, 2**t-1)
+            v //= w
+            if gcd(v, w) != 1 or not _individual(t, corte):
+                return False
+    return _sin_cuadrados(v, 2*d)
 
 
 def verificar_testigo(a, h, corte=7):
