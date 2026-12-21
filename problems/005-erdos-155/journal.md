@@ -23,3 +23,9 @@ H1 falla para los recortes estudiados. Con separaciones 16 y 19 sobrevive el [ej
 **Nivel 1 · [Rigidez interior](proofs/rigidez.md).** En una familia de longitud asintóticamente óptima con huecos 1 y 2, cualquier acortamiento de tres unidades con una marca menos dentro del intervalo original pierde al menos una fracción $1/32-o(1)$ de las marcas. El punto delicado era distinguir congruencia e igualdad entera. La suma de (1) lo hace para todo conjunto perfecto de diferencias cíclicas. Permitir desplazamientos deja los cambios de ventana en la extensión periódica como posibilidad para cambios sublineales. Falta revisión independiente.
 
 **Nivel 1 · [Ejemplo de 121](proofs/rigidez.md#4-ejemplo-finito-con-desplazamiento-libre).** Verificado con `python3 experiments/singer.py` (Python 3.15.3). El mínimo de 45 ternas por punto prohibido impone al menos 12 bajas en el intervalo. Permitir desplazamiento reduce el mínimo a exactamente cinco. Por ello la diferencia entre las dos formulaciones de H3 es material. No hay conclusión acerca de los óptimos exactos. Siguiente comprobación, buscar una obstrucción con desplazamiento libre o explicar por qué la construcción no la da.
+
+## 21 de diciembre de 2026 · Prueba formal y revisión independiente
+
+**Nivel 1 · [Lean 4.37.1](review/2026-12-21-lean.md).** El proyecto formaliza el criterio general, los casos 1 y 2, el criterio del salto de 2 y las cotas 12 y 35 para todo $N\ge1$. Se detuvo la reducción monolítica a los dos minutos. Dividir la misma comprobación en ramas verificadas por el núcleo permitió completar el proyecto en limpio. No se asume el resultado de los programas Python. El resto del trabajo sigue separado de este certificado.
+
+La [revisión adversarial de 73cc21c](review/2026-12-21-rigidez.md) reprodujo los cálculos finitos y no dejó objeciones de validez sobre la rigidez. Se precisó el cuantificador eventual para la ventana desplazada. Quedan la novedad y el control del fallo aislado.

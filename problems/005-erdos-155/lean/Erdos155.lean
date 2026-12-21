@@ -1,0 +1,148 @@
+module
+public import Erdos155.Cobertura
+public import Erdos155.Pequenos
+
+@[expose] public section
+namespace Erdos155
+
+def Fallo (n : Nat) := 1 ≤ n ∧ F n + 2 ≤ F (n+3)
+
+structure Final (n m : Nat) : Prop where
+  tam : 3 ≤ m
+  ant : J (m-1) = n+1
+  ult : J m = n+3
+
+theorem fallo_iff (n : Nat) : Fallo n ↔ ∃ m, Final n m := by
+  constructor
+  · rintro ⟨pos,salto⟩
+    have base : J 1 ≤ 1 := testigo (fun _ => 0) (by decide)
+    have uno := umbral.mp (Nat.le_trans base pos)
+    have a : ¬ J (F n+2-1) ≤ n := fun le => by have := umbral.mp le; omega
+    have b := umbral.mpr salto
+    have c := dos (F n+2) (by omega)
+    exact ⟨F n+2,by constructor <;> omega⟩
+  · rintro ⟨m,h⟩
+    have lo := indice (m-1)
+    have f : ¬ m-1 ≤ F n := fun le => by have := umbral.mpr le; have := h.ant; omega
+    have g := umbral.mp (Nat.le_of_eq h.ult)
+    have := h.tam
+    have := h.ant
+    exact ⟨by omega,by omega⟩
+
+private theorem mono {i j : Nat} (h : i ≤ j) : J i ≤ J j := by
+  rcases Nat.eq_or_lt_of_le h with e|lt
+  · exact e ▸ Nat.le_refl _
+  · exact Nat.le_of_lt (anterior lt)
+
+private theorem ancho (m : Nat) (hm : 5 ≤ m) : J (m-2) + 5 ≤ J m := by
+  obtain ⟨a,b,h,l,r⟩ := extremos m 2 hm
+  have := h.origen
+  have := h.huecos (by decide)
+  have := h.izq.crece 1 2 (by decide) (by decide)
+  have := h.der.crece 1 2 (by decide) (by decide)
+  have := h.izq.unica 0 1 1 2 (by decide) (by decide) (by decide) (by decide)
+  have := h.der.unica 0 1 1 2 (by decide) (by decide) (by decide) (by decide)
+  have := h.disj 0 2 0 2 (by decide) (by decide) (by decide) (by decide)
+  have := h.disj 0 1 1 2 (by decide) (by decide) (by decide) (by decide)
+  have := h.disj 1 2 0 1 (by decide) (by decide) (by decide) (by decide)
+  have := h.disj 0 1 0 2 (by decide) (by decide) (by decide) (by decide)
+  have := h.disj 0 2 0 1 (by decide) (by decide) (by decide) (by decide)
+  have := l 2 (by decide)
+  have := r 2 (by decide)
+  omega
+
+private theorem indices {n m k j : Nat} (h : Final n m) (g : Final k j)
+    (lt : n < k) : m+2 ≤ j := by
+  have := h.ult
+  have := g.ult
+  have := h.ant
+  have := g.ant
+  have := h.tam
+  have mj : m < j := Nat.lt_of_not_ge fun ge => by have := mono ge; omega
+  by_cases e : j = m+1
+  · have jj : 5 ≤ j := by
+      by_cases hj : j ≤ 7
+      · have := bajos j (by omega) hj; omega
+      · omega
+    have c := ancho j jj
+    rw [show j-2 = m-1 by omega] at c
+    rw [show j-1 = m by omega] at *
+    omega
+  · omega
+
+private theorem aplica {n m k j r d : Nat} (h : Final n m) (g : Final k j)
+    (hr : 1 ≤ r) (hj : 2*r+1 ≤ j) (sep : m+r ≤ j+1)
+    (ok : excluye r d = true) : n + d ≤ k + 1 := by
+  have := g.ant
+  have := g.ult
+  obtain ⟨a,b,hp,l,u,ha,hb⟩ := orienta j r hr hj (by omega)
+  have := mono (show m-1 ≤ j-r by omega)
+  have := h.ant
+  have := l r (Nat.le_refl _)
+  have := u r (Nat.le_refl _)
+  apply Nat.le_of_not_gt
+  intro gt
+  exact contra hp hr ha hb (by omega) (by omega) ok
+
+theorem dos_fallos {n k : Nat} (f : Fallo n) (g : Fallo k) (lt : n < k) :
+    n + 12 ≤ k := by
+  obtain ⟨m,h⟩ := (fallo_iff n).mp f
+  obtain ⟨j,u⟩ := (fallo_iff k).mp g
+  have := indices h u lt
+  have := h.tam
+  have hj : 7 ≤ j := by
+    by_cases small : j ≤ 7
+    · have := bajos j (by omega) small
+      have := u.ant
+      have := u.ult
+      omega
+    · omega
+  have := aplica h u (by decide) (by omega) (by omega) cuatro
+  omega
+
+theorem tres_fallos {n k l : Nat} (f : Fallo n) (g : Fallo k) (t : Fallo l)
+    (nk : n < k) (kl : k < l) : n + 35 ≤ l := by
+  obtain ⟨m,h⟩ := (fallo_iff n).mp f
+  obtain ⟨j,u⟩ := (fallo_iff k).mp g
+  obtain ⟨i,w⟩ := (fallo_iff l).mp t
+  have := indices h u nk
+  have := indices u w kl
+  have := h.tam
+  by_cases hi : 11 ≤ i
+  · have := aplica h w (by decide) hi (by omega) seis
+    omega
+  · have ocho : 8 ≤ j := by
+      by_cases small : j ≤ 7
+      · have := bajos j (by omega) small
+        have := u.ant
+        have := u.ult
+        omega
+      · omega
+    have tres : m = 3 := by
+      by_cases ge : 4 ≤ m
+      · have := bajos m ge (by omega)
+        have := h.ant
+        have := h.ult
+        omega
+      · omega
+    have := mono (show m ≤ 3 by omega)
+    have c : J 3 ≤ 4 := testigo (fun z => [0,1,3][z]!) (by decide +kernel)
+    have d : 46 ≤ J 10 := contar 10 (by decide)
+    have := mono (show 10 ≤ i by omega)
+    have := h.ult
+    have := w.ult
+    omega
+
+#print axioms maxSidon
+#print axioms completo
+#print axioms unoDos
+#print axioms tres
+#print axioms fallo_iff
+#print axioms orienta
+#print axioms cuatro
+#print axioms seis
+#print axioms contra
+#print axioms dos_fallos
+#print axioms tres_fallos
+
+end Erdos155
