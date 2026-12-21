@@ -857,3 +857,9 @@ Para siete, el [doble recuento](review/2026-12-21-escalas.md#siete-colores) da m
 ## 21 de diciembre de 2026 · Nota sobre las progresiones de longitud 19
 
 **H109, H111 y H112, nivel 1.** [Reproducción desde cero](review/2026-12-21-escalas.md#reproducción-del-paquete) con las fuentes del paquete de [la nota](paper/scales.md). Se verificaron los cuatro límites, las 39 clases y el criterio de ocho colores, con las dependencias externas indicadas. Sin publicación ni revisión especializada. Se investiga si el criterio sigue valiendo para otras longitudes de la progresión y para intervalos más cortos.
+
+## 21 de diciembre de 2026 · Coste de decidir la orientación
+
+**H110 y H113, nivel 1 para los controles.** [Con el orden dinámico](review/2026-12-21-coste.md) se recuperan 180 clases de 33, 28 de 34 y las 99 de 53, con cinco, cinco y seis colores respectivamente. En 53 la estimación de 250 millones de nodos se compara con los 247 786 619 del recorrido exacto. En 79 la estimación más baja de la tabla es de $2,92\cdot10^{13}$ nodos. Las dos mediciones de ese orden extrapolan 136 y 159 días a un núcleo. Se mantiene la decisión de no contratar cómputo ni iniciar la búsqueda exhaustiva completa.
+
+**H115 y H118, tanteos.** Las [mediciones de velocidad](review/2026-12-21-coste.md#dos-ensayos-de-velocidad) favorecen escoger el sitio con instrucciones vectoriales en el control de 53. En cambio, crecer solo por ambos extremos multiplica el número de nodos. La próxima comprobación aprovecha los pesos para las plantillas con 18 marcas.

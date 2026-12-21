@@ -585,3 +585,29 @@ En la muestra de 128 bloques con comienzo en 13 se proyectan unos 4330 y 5660 se
 ## Acelerar la elección de posición
 
 **H115.** El recuento de H113 permite comparar dos implementaciones con el mismo árbol. Para el criterio de 16 por color disponible, penalización del doble de la distancia al centro y descuento de dos por desigualdad registrada, ¿se puede puntuar por grupos de dieciséis posiciones en el Mac? Trabajar con bytes y comprobar los límites antes de optimizar. Comparar la posición elegida con el cálculo escalar en cada nodo de controles pares e impares. Comprobar el total de nodos y las clases en 53 antes de extrapolar. Si no mejora el tiempo, conservar únicamente la referencia.
+
+## Probar las tres cifras de la izquierda antes del extremo derecho
+
+**H116.** Para la plantilla de H114, tomar un tramo válido dentro de 5 a 79 en cualquiera de los dos sentidos y prolongarlo hacia la izquierda hasta 5. Antes de completar el extremo derecho probar las posiciones 3, 2 y 1 con el 4 libre y descartar la terna de un color en 3, 5 y 6. ¿Cuánto se ahorra al anteponer esta prueba? Contrastar las listas obtenidas con la construcción de 75 más el añadido final de las tres cifras, en ejemplos plantados y con una longitud menor. Comprobar si permite partir de tramos más cortos. Al llegar a 79 probar las siete opciones del 4 en las 1001 filas.
+
+## De las listas recuperadas en 75 al intervalo completo
+
+**H117.** Las búsquedas de H114 dan clases de 75 fuera del catálogo de H70. Al completar por los dos extremos y al conservar tres colores cualesquiera de sus tramos, ¿hay nuevas listas de 77 a 79? Comprobar cada lista directamente, distinguir las que ya se conocían y repetir la prueba del hueco en cuatro sobre las clases adicionales. Determinar por separado si la familia obtenida se cierra al proyectar a tramos de 53.
+
+## Contabilizar la poda a distancia
+
+**H118.** El coste de elegir la posición parece pequeño frente al de propagar cada asignación. ¿Cuánto se pierde si se olvidan las desigualdades entre dos lugares todavía libres y se aplica la regla completa al fijar el tercero de la fila? Ensayar una representación por máscaras de colores y otro recorrido que extienda únicamente los dos extremos de un tramo central. Estimar por importancia el número de nodos y el trabajo por nodo antes de decidir si compensa. Comprobar la cuenta en longitudes pares e impares y detectar si un orden compartido por inversión pudiera perder alguna solución.
+
+## Prolongar una progresión de longitud arbitraria
+
+**H119.** Para 79 posiciones, ¿siguen bastando los dos controles de H112 si se prescribe una progresión de cualquier longitud con cuatro colores como máximo? La prueba para una longitud grande no garantiza el resultado para las menores, porque una palabra admisible puede no prolongarse ni un paso con cuatro colores. Contar primero todos los patrones máximos por inclusión sobre su propia recta de paso fijo. Si caben, construir prolongaciones de ocho colores solo para ellos y comprobar por separado la cobertura de todas las palabras menores. Buscar activamente casos donde hagan falta nueve.
+
+**H120.** Para siete colores, ¿a partir de qué longitud todos los pasos caben solo si se usan al menos cinco colores? En una longitud menor que 79 puede haber ejemplos con 18 o 17 términos marcados. Medir por paso cuántas plantillas hay y el trabajo de extenderlas. Un solo ejemplo en un intervalo más corto no resuelve el caso de 79. Como control, recuperar el máximo publicado de 70 con 18 posiciones consecutivas.
+
+## Intervalos más cortos que 79 con prescripción
+
+**H121.** Para el criterio de ocho colores de H119, ¿se pueden cubrir de una vez todos los intervalos de longitud 1 a 79? Si una terna monocroma impide añadir posiciones al intervalo, no basta restringir desde 79. Para un patrón y un paso dados, calcular por separado cuánto se puede añadir a cada lado sin que falle la condición local. Cuando la suma de esos márgenes no permite llegar a 79, basta construir una lista para los dos márgenes máximos a la vez. Comprobar la reducción enumerando las colocaciones de forma independiente, incluidas las palabras que solo caben en intervalos más cortos.
+
+## Prioridad de una paridad marcada
+
+**H122.** En el paso cuatro, las 18 marcas de H120 tienen la misma paridad y solo ocupan parte de ella. ¿Conviene completar primero esa mitad? Muestrear con pesos inversos como en H110, ahora sin inversión porque las marcas ya tienen orientación. Comparar un incentivo a la paridad de la marca, el mismo incentivo a la mitad contraria y los órdenes de control. Usar la medición para escoger el orden y contrastar el conjunto exacto de soluciones en casos pequeños antes de ampliar.

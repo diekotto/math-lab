@@ -1519,3 +1519,21 @@ gtimeout -k 2 1700 bash paper/verify-scales.sh
 ```
 
 Para regenerar los testigos positivos, compilar `desigualdades.cpp` con `-std=c++20 -O3 -DGRADO`. Pasar en orden los moldes de `plantillas(79, d, list(palabras()))` para $d=1,2,3,4$. Invocar el binario con `79 8` y un solo molde por la entrada estándar. Guardar una línea de 79 cifras por molde y comprimir con gzip. Basta cualquier lista que respete las marcas y las filas. El archivo comprimido se verifica por su contenido. El [chequeo de Lean](../paper/verify-scales.sh) vuelve a generar todos los patrones, en los dos sentidos, y comprueba sus propias listas de ocho colores junto con los demás teoremas de [Escalas](../lean/Erdos160/Escalas.lean).
+
+## Medir la búsqueda libre
+
+Desde `experiments` con Apple Clang 21 y GNU timeout. [Algoritmo, simetrías y límites](../review/2026-12-21-coste.md). El [estimador](estimar.h) recibe longitud, paleta, repeticiones, semilla y umbral del peso. Cada línea de entrada da $A,B,F$ y un indicador de inversión. El corte cero recorre el árbol completo. En 79 con siete colores cualquier acierto se imprime y detiene la búsqueda. La salida ordinaria da esos cuatro parámetros y, por orden, la estimación de nodos, su error estándar, las visitas reales, las hojas reales, los segundos medidos, los días extrapolados y la razón entre el máximo individual y la media. Las secuencias pseudoaleatorias de la biblioteca de C++ pueden variar entre plataformas.
+
+```bash
+set -euo pipefail
+tmp=$(mktemp -d)
+c++ -O3 -std=c++20 -Wall -Wextra -Werror -DESTIMAR desigualdades.cpp -o "$tmp/estimar"
+printf '13 0 0 1\n13 2 1 1\n16 2 0 1\n19 2 1 1\n16 2 0 0\n' > "$tmp/opciones"
+printf '16 2 0 1\n' > "$tmp/una"
+"$tmp/estimar" 33 5 1 5 0 < "$tmp/opciones"
+"$tmp/estimar" 34 5 1 5 0 < "$tmp/opciones"
+"$tmp/estimar" 34 5 110000 11331 7000 < "$tmp/opciones"
+gtimeout -k 2 62 "$tmp/estimar" 53 6 125000 113220 1350000 < "$tmp/una"
+gtimeout -k 2 263 "$tmp/estimar" 53 6 1 1 0 < "$tmp/una"
+gtimeout -k 2 390 "$tmp/estimar" 79 7 63020 113314 35000000000 < "$tmp/opciones"
+```

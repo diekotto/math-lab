@@ -192,6 +192,9 @@ struct Rellenar {
     }
 };
 
+#ifdef ESTIMAR
+#include "estimar.h"
+#else
 int main(int argc, char **argv) {
     assert(argc==3);
     Rellenar e(stoi(argv[1]),stoi(argv[2]));
@@ -235,3 +238,4 @@ int main(int argc, char **argv) {
 #endif
 #endif
 }
+#endif
