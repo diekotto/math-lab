@@ -512,7 +512,7 @@ node --single-threaded experiments/ochenta.mjs
 bash paper/verify-80.sh
 ```
 
-[El primer control](ochenta.mjs) lee las 366 entradas directamente de [Lean](../lean/Erdos160/Ochenta.lean). Cada palabra tiene 80 cifras, con ceros iniciales implícitos. Se comprueban las 1027 progresiones por extremos y se cotejan los índices cubiertos. Una segunda cuenta elige una lista y verifica las filas supervivientes, por comienzo y paso, para cada una de las 82 160 formas de retirar tres puntos. La segunda orden incluye la primera, construye la prueba formal y vuelve a comprobar la exportación. [Alcance](../proofs/ochenta.md) · [Guía de la entrega](../paper/eighty.md).
+[El primer control](ochenta.mjs) lee las 181 entradas directamente de [Lean](../lean/Erdos160/Ochenta.lean). Cada palabra tiene 80 cifras, con ceros iniciales implícitos. Se comprueban las 1027 progresiones por extremos y se cotejan los índices cubiertos. Una segunda cuenta elige una lista y verifica las filas supervivientes, por comienzo y paso, para cada una de las 82 160 formas de retirar tres puntos. La segunda orden incluye la primera, construye la prueba formal y vuelve a comprobar la exportación. [Alcance](../proofs/ochenta.md) · [Guía de la entrega](../paper/eighty.md).
 
 ## Clasificación con seis colores
 
@@ -1266,4 +1266,20 @@ gtimeout -k 2 80 python3 -c 'from saltos import ene, capas; print(list(capas([en
 gtimeout -k 2 80 python3 -c 'from saltos import ene, caminos; print(list(caminos([ene])))'
 gtimeout -k 2 850 python3 -c 'from saltos import paso13, canon, distancia; distancia(set(map(canon, paso13())), "distancia")'
 gtimeout -k 2 850 python3 -c 'from saltos import paso13, canon, distancia; distancia(set(map(canon, paso13())), "contrastar-distancia")'
+```
+
+## Seis clases más de 77
+
+Desde `experiments` con Python 3.13, C++20 y GNU timeout. Usar un directorio nuevo. [Otros77](otros77.py) contiene las seis palabras y comprueba los repartos. Las dos comprobaciones finales deben excluir las 11 911 plantillas. [Resultados](../review/2026-12-20-interiores77.md#seis-clases-más).
+
+```bash
+set -euo pipefail
+tmp=$(mktemp -d)
+gtimeout -k 2 210 python3 otros77.py nuevas
+python3 otros77.py nuevas "$tmp"
+cat "$tmp/pares" "$tmp/bloques" > "$tmp/prueba"
+c++ -std=c++20 -O3 -Wall -Wextra -DGRADO desigualdades.cpp -o "$tmp/desigualdades"
+c++ -std=c++20 -O3 -Wall -Wextra independiente.cpp -o "$tmp/independiente"
+gtimeout -k 2 1340 "$tmp/desigualdades" 79 7 < "$tmp/prueba"
+gtimeout -k 2 1670 "$tmp/independiente" "$tmp/prueba"
 ```

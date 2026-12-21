@@ -755,3 +755,11 @@ En cualquier intervalo válido de longitud al menos 66 con siete colores, todos 
 **H77, nivel 1.** Se ha comprobado que [cualesquiera 551 progresiones](proofs/ternas.md) y, por separado, [cualesquiera 2623 condiciones](proofs/causas.md) admiten siete colores. Se usaron las listas hasta N, incluyendo las pruebas de marca fija. [La auditoría](review/2026-12-21-551.md) registra las dos lecturas independientes y la corrección del testigo para la fila de comienzo 21 y paso 2. La prueba formal impone 28 filas y una elección en cada una de doce parejas disjuntas. Las dos garantías permiten una lista distinta para cada selección. Sigue faltando una lista que sirva para las 1001.
 
 **Siguiente comprobación.** Repetir ambas verificaciones desde sus paquetes limpios y determinar cuántas filas exigiría una obstrucción en cada posición.
+
+## 21 de diciembre de 2026 · Tres parejas de huecos y seis clases de 77
+
+**H79, H84, H86 y H88, nivel 1.** Al extender las listas por los dos extremos se alcanzan [64 puntos y 3157 parejas cubiertas en 80](proofs/ochenta.md). Al no formar triángulo las tres parejas restantes se mantiene la garantía para todos los subconjuntos de hasta 77. [Comprobación de los 82 160 tríos y de los teoremas de Lean](review/2026-12-20-ochenta.md#tres-parejas-pendientes) desde una copia limpia. En 79 se sabe [poner una marca en 8 y 9](review/2026-12-21-reponer.md), y falta el 4 y su reflejo.
+
+**H88, nivel 1 con cálculo externo.** Halladas [seis particiones adicionales de 77](proofs/interiores77.md#seis-clases-más) y comprobado que forman tres componentes sin salida al redistribuir dos grupos de colores. Las 25 clases acumuladas no pueden compartir con una solución de 79 ni un solo bloque de 21. [Controles y plantillas](review/2026-12-20-interiores77.md#seis-clases-más). No se ha clasificado el conjunto de todas las palabras de longitud 77.
+
+**Siguiente comprobación.** Medir el número de filas necesarias por punto en 79 al variar los colores en las listas de un hueco. Estudiar por separado el 4.

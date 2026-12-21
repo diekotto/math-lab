@@ -1,6 +1,6 @@
 # Seven colours on every 77-point subset of the 80-point interval
 
-Working draft for human review, 20 December 2026. The [note](eighty.tex) gives a finite result related to Erdős problem 160. The 13 exceptional pairs record the limits of this certificate. They may also admit seven colours. We have no conclusion for 79 consecutive points.
+Working draft for human review, 21 December 2026. The [note](eighty.tex) gives a finite result related to Erdős problem 160. The three exceptional pairs record the limits of this certificate. They may also admit seven colours. We have no conclusion for 79 consecutive points.
 
 ## Reproduction
 
@@ -15,11 +15,11 @@ The first command is a quick independent check. The second includes it and also 
 
 ## What to check
 
-[Ochenta.lean](../lean/Erdos160/Ochenta.lean) encodes 366 records in `datos`. A record consists of two indices and an integer. Pad it to 80 decimal digits with leading zeroes. Position 1 is the leftmost digit. Equal indices represent a single omission. Every failed progression must touch at least one of the recorded indices.
+[Ochenta.lean](../lean/Erdos160/Ochenta.lean) encodes 181 records in `datos`. A record consists of two indices and an integer. Pad it to 80 decimal digits with leading zeroes. Position 1 is the leftmost digit. Equal indices represent a single omission. Every failed progression must touch at least one of the recorded indices.
 
 In namespace `Erdos160.Ochenta`, read `ColoreaEn` against the definition on page 1. The proof uses positive steps and original positions. Theorems `sinUno` and `sinDos` cover omissions outside `restantes` and `pendientes`, respectively. Theorem `recuentos` checks sizes, uniqueness and bounds on the indices. Theorem `sinTres` takes any ordered triple of missing indices. The proof of the graph step is `sinTriangulo`.
 
-[The independent checker](../experiments/ochenta.mjs) verifies each record using the two endpoints of a progression. It then tries every three-point deletion, chooses a record and checks all surviving progressions by start and step. It also recovers the 26 and 13 exceptions directly from the record keys. To test a different file pass its path as the first argument.
+[The independent checker](../experiments/ochenta.mjs) verifies each record using the two endpoints of a progression. It then tries every three-point deletion, chooses a record and checks all surviving progressions by start and step. It also recovers the 16 and three exceptions directly from the record keys. To test a different file pass its path as the first argument.
 
 ## Status
 

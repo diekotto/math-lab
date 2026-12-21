@@ -1,6 +1,6 @@
-# Diecinueve clases de 77 y dos formas de bloquear una extensión
+# Veinticinco clases de 77 y dos formas de bloquear una extensión
 
-El primer cálculo incluye 17 clases. La [sexta componente](#sexta-componente) añade otras dos y se comprueba por separado.
+El primer cálculo incluye 17 clases. La [sexta componente](#sexta-componente) añade dos. Las [tres últimas componentes](#seis-clases-más) añaden otras seis. Se comprueban por separado.
 
 **Resultado asistido por ordenador.** Las [17 listas](../experiments/interiores77.txt) válidas de 77 posiciones se distribuyen en cinco familias al permitir redistribuciones de colores en dos grupos de tamaños 2 y 5 o de tamaños 3 y 4. Desde las 17, ninguna sucesión de estos movimientos seguida de dos ampliaciones por los extremos da una solución de 79. Se desconocen las demás componentes que pueda haber en 77.
 
@@ -69,3 +69,20 @@ La segunda procede de una búsqueda sin posiciones prefijadas. Al cambiar única
 Para los grupos de 2 y 5 resultan 31 marcas, 20 con una clase y 11 con las dos. Para 3 y 4 hay 55 marcas, 40 y 15 respectivamente. [Los dos completadores](../review/2026-12-20-interiores77.md#sexta-componente) dan exactamente los pares de marca y resultado que producen las dos listas. Esto prueba el cierre y, como ninguna coincide con las 17 anteriores, la separación. Fijar por separado dos colores da un caso particular del reparto de 2 y 5. Ninguna de las dos admite prolongación a 78 por los extremos.
 
 Al intentar conservar dos clases en 79 hay 32 patrones y 96 colocaciones. Para los tramos de 21 hay 59 patrones y 3481 colocaciones. Ninguna de estas 3577 plantillas tiene ampliación válida en 79. Las comprobaciones son externas a Lean.
+
+## Seis clases más
+
+Se obtuvieron las seis palabras siguientes al crecer desde tramos de 49. Cada una satisface las 950 filas de 77 y ninguna admite añadir un extremo. Son distintas de las 19 anteriores, incluso identificando inversión y renombrado.
+
+```text
+01120130403526454252331612643450031004552164516326211345462205300543316012563
+01120130403526654252331612643450031004552164516326211345462205300543316012563
+01202345530026641102354624451016533160103224660154645325230211053463314060450
+01202345530026641102354624451016533160103224660154645325230211053463314065450
+01202345530026641102354624451016533160103224660154645325230211053463315060450
+01223424051163014546625413325330601205560644504461312362254116035520032446140
+```
+
+Con cualquiera de los dos repartos de nombres, los índices en esta tabla se agrupan en $\{1,2\}$, $\{3,4,5\}$ y $\{6\}$. Para 2 y 5 hay 93 plantillas de las cuales 66 dan una palabra, 21 dan dos y seis dan tres. Para 3 y 4 hay 165 con recuentos 125, 35 y cinco. La [doble enumeración](../review/2026-12-20-interiores77.md#seis-clases-más) da exactamente esos resultados sin añadir palabras. Se puede pasar de una palabra a otra dentro de su componente. Una cadena de tales repartos no permite salir del catálogo.
+
+A las restricciones sobre 79 se añaden 96 patrones de dos clases y 197 de bloques de 21. Al contemplar todos los desplazamientos resultan 288 y 11 623 plantillas, respectivamente. Ambos métodos las rechazan. En total las **25 clases en nueve componentes** excluyen 364 patrones de dos colores y 545 patrones de 21 posiciones de cualquier solución de 79. Sigue abierta la existencia de otras componentes de 77.
