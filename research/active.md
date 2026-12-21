@@ -1,4 +1,10 @@
-# Partidas en pausa
+# Partida activa y partidas en pausa
+
+## 004 · Las mejores 25 potencias de dos
+
+21 de diciembre de 2026 · [Erdős 11](../problems/004-erdos-11/README.md) · [Hoja de ruta](../problems/004-erdos-11/roadmap.md) · [Diario](../problems/004-erdos-11/journal.md)
+
+**Óptimo para 25 exponentes positivos comprobado localmente.** [Prueba](../problems/004-erdos-11/proofs/optimo.md) y [contrastes](../problems/004-erdos-11/review/2026-12-21.md). Pendientes revisión humana y novedad. La conjetura general sigue abierta. No se ha enviado nada de la 004.
 
 ## En pausa · 003 · Siete colores para 79
 

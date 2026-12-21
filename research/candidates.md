@@ -1,5 +1,15 @@
 # Nueva partida
 
+## J · Las mejores 25 potencias de dos · Erdős 11 · 48/100
+
+**Elegido el 21 de diciembre de 2026** · [Partida 004](../problems/004-erdos-11/README.md) · [Revisión del tablero](../problems/004-erdos-11/literature.md)
+
+👤 **Defensa humana** · [Erdős Problem a Day](https://erdosproblemaday.com/submit) revisa la prueba con asistencia de IA y ofrece publicar el dictamen con consentimiento.
+
+¿Qué 25 exponentes positivos distintos maximizan la proporción de impares que, al restar alguna potencia de dos elegida, dejan un entero positivo libre de cuadrados? El [envío de Rakhmanov](https://erdosproblemaday.com/submission/xrfmpb) deja abierto el óptimo en 25. Primero, reproducir los histogramas. Ganamos con una lista y una prueba de optimalidad sobre exponentes sin límite, que es lo que dificulta la búsqueda. [Resultado local](../problems/004-erdos-11/proofs/optimo.md).
+
+## Selección del 18 de diciembre
+
 Revisión del 18 de diciembre de 2026 · [Partida activa](active.md) · [Cómo se comprueba y registra cada resultado](sources.md)
 
 Recomiendo **G** por la pregunta matemática. Para pasar directamente de un fichero a una clasificación automática, elegiría **H**. Para que el propio catálogo publique una mejora comprobada, **I**. En los tres casos se puede verificar el resultado localmente antes de decidir si lo compartimos.
