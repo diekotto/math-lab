@@ -1,6 +1,6 @@
 # A · Elegir las mejores k potencias
 
-[Partida 004](../README.md) · [Hoja de ruta](../roadmap.md) · 68/100 · [A1](../review/2026-12-21-a1.md) y [A2](../review/2026-12-21-a2.md) comprobados · A3 pendiente
+[Partida 004](../README.md) · [Hoja de ruta](../roadmap.md) · 68/100 · [A1](../review/2026-12-21-a1.md), [A2](../review/2026-12-21-a2.md) y [A3](../review/2026-12-21-a3.md) comprobados · A4 pendiente
 
 **Pregunta.** Dado cualquier entero $k\ge1$, ¿podemos producir un conjunto $A$ de $k$ exponentes positivos distintos que maximice $D(A)$ entre todos los conjuntos de ese tamaño? $D(A)$ es la densidad relativa entre impares positivos de los $n$ para los que algún $n-2^a$, con $a\in A$, es positivo y libre de cuadrados.
 
@@ -32,7 +32,13 @@ Para cada primo auxiliar $q<k$ repartimos las etiquetas por los dígitos origina
 
 Cada pareja queda descrita por un entero $g_{ij}$ divisor de $M_k=\prod_{q<k,\ q\ \mathrm{primo}} q^{\lfloor(k-2)/(q-1)\rfloor}$. En el patrón choca en el primo de criba $p$ exactamente cuando $d_p\mid g_{ij}$. Para 25, el límite $M_{25}$ pasa de 193 cifras en el borrador a 26. Sigue siendo inviable construir $2^{M_{25}}-1$. Los primos sin colisiones también afectan a la densidad.
 
-**Qué queda.** Por el teorema chino del resto, cada corte admite una lista exacta. Para alcanzar $S_k$ con una lista fija hay que igualar las particiones de algún patrón ganador en **todos los periodos** $d_p$. Exigirlo para todo módulo descartaría [testigos válidos ya con cuatro etiquetas](../proofs/digitos.md#7-dos-límites-de-la-realización). Antes de buscar esa lista, A3 debe certificar comparaciones y detectar cuándo las cotas no bastan. Dos intervalos solapados no certifican un empate.
+**Qué queda.** Por el teorema chino del resto, cada corte admite una lista exacta. Para alcanzar $S_k$ con una lista fija hay que igualar las particiones de algún patrón ganador en **todos los periodos** $d_p$. Exigirlo para todo módulo descartaría [testigos válidos ya con cuatro etiquetas](../proofs/digitos.md#7-dos-límites-de-la-realización).
+
+## A3 · Comparador comprobado
+
+**21 de diciembre de 2026.** El [comparador](../experiments/comparador.py) acepta listas o patrones de A2. Para contrastar un testigo con rivales relajados hay que certificar la tabla y la cola del testigo. Los [tres pasos](../proofs/comparador.md) son dominación por momentos, acotación de la diferencia con los cocientes y comparación de intervalos de fallo. Si ninguna prueba decide se devuelve «indeterminado».
+
+Se recuperó la [optimalidad de 25](../proofs/optimo.md) usando su clasificación previa. [Dos cálculos](../review/2026-12-21-a3.md) sitúan la reducción de fallos de A frente a R cerca del 58,613829 %. Para A4 falta construir el candidato y cubrir todos los rivales de 26. La terminación en todos los empates sigue en A5.
 
 ## Plan de ejecución
 

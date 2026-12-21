@@ -66,3 +66,19 @@ La aportación de A1 es un control reutilizable del modelo truncado. Incluso con
 **Contrastes.** [Lean](lean/Erdos11.lean) comprueba el refinamiento, el límite de los módulos con colisión, la realización, los periodos y la inyección de fallos finitos. Dos comprobadores aceptaron la exportación en limpio. Pasaron 14 pruebas de Python, incluidas las 351 combinaciones de cuatro etiquetas y la [fórmula con $k$ productos comunes](proofs/digitos.md#qué-queda-de-la-parte-infinita) truncada hasta 7. Se reprodujeron los controles anteriores de 25. [Comandos, versiones, objeciones y alcance](review/2026-12-21-a2.md). Sin cómputo externo, revisión humana ni afirmación de novedad.
 
 **Límite.** El paso a densidad y el criterio de mejora estricta se justifican por escrito. Una lista óptima debe reproducir las particiones de algún patrón ganador en los periodos efectivos. El [contraejemplo mínimo en cuatro etiquetas](proofs/digitos.md#7-dos-límites-de-la-realización) muestra por qué exigir todos los módulos sería demasiado. Falta saber si siempre se alcanza el supremo. Al retomar, [A3 · comprobar el comparador con el certificado de 25](roadmap.md#generalización).
+
+## 21 de diciembre de 2026 · A3 · Comparador
+
+**Pregunta.** ¿Cómo comparar dos listas o patrones de igual tamaño sin dar por buena una relajación ni confundir una cota inconcluyente con un empate?
+
+**Nivel 1 · comprobación local.** El [comparador](experiments/comparador.py) conserva los primos sin capacidad suficiente y contrasta primero los momentos y después los cocientes. Cuando ambos se cruzan, [acota el fallo absoluto](proofs/comparador.md#4-si-todavía-se-cruzan-las-cotas) contando las asignaciones de primos distintos y corrigiendo golpes repetidos. Distingue la cola individual probada de una relajación favorable al rival. La división de prueba tiene un límite explícito de coste. Se puede obtener «indeterminado» sin que haya empate.
+
+**Resultado.** Recuperadas las cotas del [certificado de 25](experiments/certifica25.py) y los mínimos sobre 1800 casos. De 666 pares de histogramas distintos, 477 se deciden por momentos y 189 por cocientes. El testigo reduce los fallos de la lista del revisor entre el 58,61382933 % y el 58,61382936 %. El [contraste por productos de Euler](experiments/contraste25.py) confirma el intervalo y las 666 decisiones. Ambos métodos reproducen también la comparación publicada entre los primeros 25 y el cambio del 25 por el 27. [Antecedentes y alcance de la búsqueda](literature.md#comparación-certificada-de-a3--21-de-diciembre-de-2026).
+
+**Revisión.** Se rechazó el histograma adulterado y se reprodujo el cruce sin decidir. Se corrigieron tres coeficientes copiados a mano en Lean y se añadió la comparación automática de sus dos filas con el recuento directo. Pasaron 27 pruebas, los controles negativos y la comprobación de siete resultados de [Lean](lean/Erdos11/Comparador.lean). La estimación de la cola y la clasificación de las seis celdas siguen dependiendo de la demostración escrita y del cálculo. [Evidencia, límites y comprobación en limpio](review/2026-12-21-a3.md).
+
+~~~bash
+bash problems/004-erdos-11/review/verifica-a3.sh
+~~~
+
+**Al retomar.** [A4 · óptimo en 26](roadmap.md#generalización). Verificar antecedentes, medir una muestra pequeña y proponer límite de parada antes de ampliar el cálculo. No se ha iniciado la búsqueda de 26. Siguen abiertos los empates generales y la realización exacta. Sin envío ni afirmación de prioridad.

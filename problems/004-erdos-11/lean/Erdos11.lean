@@ -1,5 +1,6 @@
 module
 
+public import Erdos11.Comparador
 public import Erdos11.Digitos
 public import Erdos11.Fallos
 public import Erdos11.Modulos

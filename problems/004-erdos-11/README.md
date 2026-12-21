@@ -18,7 +18,7 @@ Para un conjunto A de 25 enteros positivos distintos, D(A) es la densidad relati
 
 Las tres preguntas son independientes del dictamen sobre 25. Una lista fija siempre deja infinitos fallos. Resolver A por sí sola no cerraría B ni C.
 
-**Avance en A.** Para cada tamaño, el [supremo se reduce a finitos patrones](proofs/digitos.md). La [parte finita se ha comprobado en Lean](review/2026-12-21-a2.md). Falta decidir las comparaciones y demostrar si siempre hay una lista que alcance ese valor.
+**Avance en A.** Para cada tamaño, el [supremo se reduce a finitos patrones](proofs/digitos.md). La [parte finita se ha comprobado en Lean](review/2026-12-21-a2.md). El [comparador de A3](proofs/comparador.md) reproduce el certificado de 25 y [acota la reducción de fallos frente al revisor](review/2026-12-21-a3.md) en torno al 58,613829 %. Falta decidir todos los empates y demostrar si siempre hay una lista que alcance el supremo.
 
 ## Ficha inicial
 

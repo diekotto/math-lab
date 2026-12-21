@@ -6,7 +6,7 @@
 
 **Óptimo para 25 exponentes positivos comprobado localmente.** [Prueba](../problems/004-erdos-11/proofs/optimo.md) y [contrastes](../problems/004-erdos-11/review/2026-12-21.md). Pendientes revisión humana y novedad. La conjetura general sigue abierta. No se ha enviado nada de la 004.
 
-**Ruta A · [A2 comprobado](../problems/004-erdos-11/review/2026-12-21-a2.md).** El [supremo para cada tamaño](../problems/004-erdos-11/proofs/digitos.md) es el máximo de finitos patrones. Cada corte se puede realizar con una lista. Al retomar, [A3 · comparador](../problems/004-erdos-11/roadmap.md#generalización) con el certificado de 25 como control. Falta comparar siempre, incluidos los empates, y alcanzar el máximo con una lista fija. Siguen definidas [B · crecimiento](../problems/004-erdos-11/rutas/crecimiento.md) y [C · coberturas](../problems/004-erdos-11/rutas/coberturas.md).
+**Ruta A · [A3 comprobado](../problems/004-erdos-11/review/2026-12-21-a3.md).** El [comparador](../problems/004-erdos-11/proofs/comparador.md) recupera el certificado de 25 y detecta cuándo las cotas no deciden. Al retomar, [A4 · óptimo en 26](../problems/004-erdos-11/roadmap.md#generalización). Actualizar antecedentes y estimar el coste antes de ampliar el cálculo. Siguen abiertas la terminación en todos los empates y la realización del [máximo entre patrones](../problems/004-erdos-11/proofs/digitos.md) con una lista fija. También quedan [B · crecimiento](../problems/004-erdos-11/rutas/crecimiento.md) y [C · coberturas](../problems/004-erdos-11/rutas/coberturas.md).
 
 ## En pausa · 003 · Siete colores para 79
 
