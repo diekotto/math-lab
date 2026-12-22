@@ -2,7 +2,7 @@
 
 **Pregunta.** ¿Existe una regla de Sidon de 29 marcas en los enteros $0,\ldots,587$? Al restar la primera marca se puede exigir $0$ y un diámetro exacto $L$. Por [la identidad de las filas](ausencia.md), $1242L\ge726167$ y $L\ge585$. Basta por tanto cubrir tres longitudes.
 
-Para el paso tres en $N=585$ basta la búsqueda más pequeña de diámetro 587 con huecos 1 y 2, por [los umbrales](separacion.md). El objetivo adicional sobre las 29 marcas exige los demás huecos y longitudes. Aquí no se supone la optimalidad de las 28 marcas.
+Para el paso tres en $N=585$ basta la búsqueda más pequeña de diámetro 587 con huecos 1 y 2, por [los umbrales](separacion.md). En efecto, al quitar un extremo y ganar al menos dos unidades en [la regla de 28 marcas y diámetro 585](intervalos.md#la-frontera-de-585) se tiene $F(585)\ge27$. Un fallo da entonces al menos 29 marcas en diámetro 587 y los dos huecos indicados. Si hubiera más de 29, se conservan las dos primeras, las dos últimas y otras 25. El objetivo adicional sobre las 29 marcas exige los demás huecos y longitudes. Aquí no se supone la optimalidad de las 28 marcas.
 
 ## Las restricciones
 
@@ -61,3 +61,66 @@ python3 -B experiments/lotes.py barrido 587 1 2 512 5
 ~~~
 
 El [control de diámetro 585](../experiments/resultados/barrido-585-0-0-4.txt) repartido de esta manera reproduce las 110 ramas, las dos configuraciones de veinte marcas, una con nueve posiciones individuales posibles y ninguna extensión. Los controles de ausencias 105 y 115 en 587, con todos los huecos, reproducen 7 y 65745 configuraciones respectivamente. Los controles no son una conclusión sobre 587 sin ausencias.
+
+## Contraste por diferencias absolutas
+
+[El segundo programa](../experiments/contraste_barrido.cpp) usa el orden $7,8,9,4,6,5$. Parte del mismo argumento de excesos pero cambia el algoritmo.
+
+- En vez de generar sumas y repartirlas, recorre las cuatro coordenadas de los perfiles dentro de $p_1\le10$, $p_2\le28$, $p_3\le64$. Son cotas uniformes de la primera desigualdad. En particular $p_3\le36+\lfloor(2887-82)/74\rfloor-11=62$. Calcula el presupuesto por el producto de los pesos con el término derecho y trata todas las diferencias absolutas al insertar cada par. Las filas de consumos se codifican solo hasta el índice 9. Para cada par de distancia $t$ y pertenencia $e\in\{0,1\}$ el coste es $(h-t)_++e(t-h)$.
+- Al colocar 7, 8 y 9 se comprueban respectivamente 2, 3 y 6 combinaciones de las filas que anulan las demás variables. Para cada posición se recorre el intervalo permitido por las cotas individuales y después se comprueba su coste total. No se usa convexidad ni se mantiene la máscara del primer programa.
+- Al llegar a catorce se forman desde cero las tablas de diferencias y sumas y sus reflejadas. Se descartan las posiciones $y$ si hay $p\in P$ con $y-p\in P-P$ o si $2y\in P+P$, con $P$ el conjunto actual. Son exactamente las obstrucciones individuales. Para las posiciones derechas se usan distancias desde la derecha. Se exigen las nueve posiciones individuales centrales y la suma mínima de diez huecos. A partir de aquí se filtran pares de las seis nuevas posiciones que colisionarían con las diferencias o sumas de las catorce primeras.
+- En la comprobación de veinte se reconstruyen explícitamente las $6\cdot14+\binom62=99$ diferencias nuevas, una por una. Para el centro se vuelve a comprobar cada diferencia en lugar de actualizar máscaras de exclusión. Al recorrer las extensiones crecientes se verifica hasta la última posición que deja sitio para las marcas que faltan.
+
+### Otras proyecciones
+
+Las variables $x,y,z$ de antes se eligen ahora en orden $x,z,y$. Se pueden comprobar los siguientes cortes sumando las desigualdades con los pesos no negativos que aparecen en los numeradores. Con $u$ antes de elegir $x$, deben ser no positivos $u_1+2u_i+u_6$ para $i=3,4$ y $3u_1+4u_2+5u_6$. Para $i=3,4$ se exige
+$$
+\frac{2u_0+u_1+3u_i}{8}\le x\le-\frac{u_1+u_i+2u_5}{2},\qquad
+\frac{5u_0+u_1+3u_2}{20}\le x\le-\frac{2u_1+u_2+5u_5}{5}.
+$$
+
+Tras elegir $x$ y actualizar el término derecho a $r$,
+$$
+\max\{r_3,r_4,r_0+r_2,(r_2+r_5)/2,(2r_2+r_6)/3\}
+\le z\le\min\{-(2r_0+r_1)/3,-r_1-2r_5,-(r_1+r_6)/2\}.
+$$
+Con $z$ elegido quedan las mismas cotas para $y$ que en el primer programa. No hace falta que los cortes de los dos métodos sean equivalentes. Basta la necesidad de cada uno. La aritmética de las filas del contraste es de 32 bits. Las tablas de presencia solo se consultan en los intervalos acotados del problema.
+
+### Controles
+
+Se conserva la interfaz. Las cuatro cifras tras el número de ramas del lote son los accesos a 4, 6, 5 y las configuraciones que satisfacen todas las desigualdades. Las cuentas intermedias pueden cambiar. Las tres últimas columnas tienen el mismo significado.
+
+~~~bash
+set -euo pipefail
+c++ -mcpu=native -std=c++20 -O3 -Wall -Wextra -Werror -pedantic experiments/contraste_barrido.cpp -o /tmp/erdos155-contraste
+/tmp/erdos155-contraste 585 586 0 0 0 1
+/tmp/erdos155-contraste 587 105 0 0 0 1
+/tmp/erdos155-contraste 587 115 0 0 0 1
+python3 -B experiments/lotes.py contraste_barrido 586 0 0 16 1
+~~~
+
+| $L$ | $d$ | Veinte marcas | Nueve opciones individuales | Suma de control de los dos recorridos |
+|---|---|---|---|---|
+| 585 | 586 | 2 | 1 | 3566638113326602497 |
+| 587 | 105 | 7 | 2 | 11634433201912918023 |
+| 587 | 115 | 65745 | 9076 | 8801536793388377574 |
+
+La coincidencia de las sumas por sí sola no prueba igualdad de conjuntos. Los programas comparten la reducción matemática y cada uno agota su propio árbol.
+
+## Hasta el diámetro 586
+
+Los dos recorridos terminan sin testigo en diámetro 586 con todos los huecos. Las cuentas finales coinciden. El resultado $G(29)\ge587$ se deduce también de $G(28)=585$ borrando un extremo. La aportación de este cálculo es una comprobación independiente de la cota sin el recorrido distribuido de 28 marcas. No decide por sí sola el valor de $F(588)$.
+
+| $L$ | Perfiles | Ramas | Siete desigualdades finales | Veinte marcas | Nueve opciones | Suma de control |
+|---|---|---|---|---|---|---|
+| 585 | 7 | 110 | 199 | 2 | 1 | 3566638113326602497 |
+| 586 | 709 | 115897 | 390755217 | 6668815 | 740854 | 4068731949830252910 |
+
+[Primer recorrido](../experiments/resultados/barrido-586-0-0-16.txt) · [Segundo recorrido](../experiments/resultados/contraste_barrido-586-0-0-16.txt) · [Verificación de las cuentas](../experiments/comprobar_barrido.py).
+
+~~~bash
+python3 -B experiments/lotes.py contraste_barrido 585 0 0 4 2
+python3 -B experiments/comprobar_barrido.py 585 586
+~~~
+
+El comprobador de las cuentas forma las dos ternas de coordenadas positivas de cada extremo y contrasta sus diferencias sin usar las máscaras de C++. Requiere que estén **todos** los lotes, una fila por lote, con los parámetros y la versión de su fuente. Comprueba los perfiles y el acuerdo de las últimas cuatro columnas y de los totales tras el índice 7. Validar ficheros ya calculados no sustituye volver a ejecutar los recorridos.

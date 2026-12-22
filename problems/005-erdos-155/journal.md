@@ -313,3 +313,7 @@ La [versión por lotes](proofs/barrido.md) incorpora los límites de las tres ú
 ## 22 de diciembre de 2026 · La separación sin la unicidad de Shearer
 
 **Nivel 1 · [H39](proofs/cinco.md#ambos-diámetros-libres).** El [recorrido de revisión](review/2026-12-22-cinco.md) cubre ambos diámetros hasta 122 y las 1368315723 primeras listas sin usar el resultado externo. Queda la separación 121 para cualquier selección de cinco fallos. El siguiente ensayo elige el tope 125 y calcula los menores topes que admitirían las parejas supervivientes, si las hay.
+
+## 22 de diciembre de 2026 · Todos los huecos en diámetro 586
+
+**Nivel 1 · [Cota de 587](proofs/barrido.md#hasta-el-diámetro-586).** Los dos árboles cubren los 709 perfiles y las 115897 parejas del índice 7 en 16 lotes. Coinciden en las 6668815 configuraciones de veinte marcas, las 740854 con nueve posiciones individuales, la suma de control y la ausencia de regla de 29. El comprobador rechazó la tabla del segundo recorrido cuando solo tenía 15 lotes y pasó con los 16. Las ejecuciones tardaron 316 y 364 segundos de reloj con un trabajador cada una, a la vez que otras pruebas. Esta cota se conocía por el óptimo de 28 marcas. Aquí se reproduce sin usar esa dependencia. El orden 7, 8, 9, 6, 5, 4 del contraste daba el mismo resultado en las muestras pero con muchas más elecciones antes del último par. Se conservó 7, 8, 9, 4, 6, 5. Falta el diámetro 587 para H31 y el contraste de todos sus huecos.
