@@ -52,7 +52,8 @@
 - [x] 22 de diciembre de 2026 · [Ventanas en torno a combinaciones racionales y exponentes con pocos bits](proofs/rotaciones.md) y [revisión independiente](review/2026-12-22-rotaciones.md).
 - [x] 22 de diciembre de 2026 · [Pérdida de periodo en función del tamaño](proofs/parametros.md) y [revisión independiente](review/2026-12-22-parametros.md).
 - [x] 22 de diciembre de 2026 · [Umbral de la mitad para dos traslaciones](proofs/dos-copias.md) y [revisión independiente](review/2026-12-22-conica.md).
-- [ ] **Siguiente jugada** · Estudiar la correlación de un sumando y el resultado en H16 cuando las altas están en una copia reflejada.
+- [x] 22 de diciembre de 2026 · [Altas en una curva de grado acotado](proofs/curvas.md) y [revisión independiente](review/2026-12-22-curvas.md).
+- [ ] **Siguiente jugada** · Estudiar el caso de las altas dispersas que queda en H16 y H38.
 - [ ] Excluir o realizar los desplazamientos que quedan en [H28](proofs/grado.md#3-pasar-a-las-reglas-enteras).
 - [ ] Estudiar [H3](hypotheses.md#h3--rigidez-en-reglas-densas) para desplazamientos libres y comprobar qué aporta la optimalidad exacta.
 - [x] 21 de diciembre de 2026 · [Revisión independiente de las extensiones a índices pequeños, la rigidez y los contraejemplos](review/2026-12-21-rigidez.md).
