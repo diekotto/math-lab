@@ -3,7 +3,7 @@
 **Resultados con comprobación finita.**
 
 1. $G(29)\ge586$, sin usar el óptimo de 28. Es una reproducción por otra vía de la [cota de Badaoui y Vaughan](../literature.md#diámetro-585-y-distancias-obligatorias). Con la construcción de diámetro 585 de 28 marcas da $F(586)=28$.
-2. Toda regla de 29 marcas y diámetro a lo sumo 587 realiza las distancias $1,\ldots,105$. Este enunciado mejora el [certificado en Lean hasta 99](ausencia.md). Ninguno de los dos resultados decide si hay fallo en $N=585$.
+2. Toda regla de 29 marcas y diámetro a lo sumo 587 realiza las distancias $1,\ldots,105$. Este enunciado mejora el [certificado en Lean hasta 99](ausencia.md). El [recorrido ampliado](#ampliación-hasta-115) alcanza 115 por diferencias. Ninguno de estos resultados decide si hay fallo en $N=585$.
 
 Se han implementado dos comprobaciones, por sumas y por diferencias. Comparten la reducción algebraica. No se atribuye prioridad ni se presenta el cálculo de esta página como prueba formal.
 
@@ -53,7 +53,7 @@ Se prueban ambas marcas de cada pareja contra las sumas con repetición de las y
 
 ## Comprobación por diferencias
 
-[proyeccion.cpp](../experiments/proyeccion.cpp) fija directamente los dos lados de los índices $7,9,8,6,5,4$. No usa el sistema despejado ni enumera los excesos. Cada diferencia conocida $z$ consume al menos $(z-h_s)_+$ si está en la fila y $(h_s-z)_+$ en caso contrario. Aquí se pueden **sumar** los consumos de todos los pares conocidos. En efecto,
+[proyeccion.cpp](../experiments/proyeccion.cpp) fija directamente los dos lados de los índices $7,9,8,4,5,6$. No usa el sistema despejado ni enumera los excesos. Cada diferencia conocida $z$ consume al menos $(z-h_s)_+$ si está en la fila y $(h_s-z)_+$ en caso contrario. Aquí se pueden **sumar** los consumos de todos los pares conocidos. En efecto,
 $$
 S_s-\binom{s+1}2
 =\sum_{z\ \mathrm{incluida}}(z-h_s)_+
@@ -87,4 +87,40 @@ c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic experiments/proyeccion.cpp -o
 | 585 | Sin restricción extra | 7 | 104233 | 40843 | 622 | 68 | 2 |
 | 587 | Falta una entre 1 y 105 | 9 | 231571 | 103483 | 3810 | 517 | 7 |
 
-El segundo número impreso es la distancia ausente máxima usada para la deducción. En la primera fila se usa 586, que queda automáticamente fuera de la regla. Los dos recorridos terminan sin extensión. Los recuentos tras las podas son distintos porque estas comprueban condiciones necesarias diferentes. El primer recorrido tardó unos 28 segundos en total y el segundo medio segundo de CPU, sin contar la compilación. No se amplió la búsqueda completa a diámetro 586 ni a 587 sin la hipótesis de ausencia.
+El segundo número impreso es la distancia ausente máxima usada para la deducción. En la primera fila se usa 586, que queda automáticamente fuera de la regla. Los dos recorridos terminan sin extensión. Los recuentos tras las podas son distintos porque estas comprueban condiciones necesarias diferentes. El primer recorrido tardó unos 28 segundos en total y la versión inicial del segundo medio segundo de CPU, sin contar la compilación. No se amplió la búsqueda completa a diámetro 586 ni a 587 sin la hipótesis de ausencia.
+
+## Ampliación hasta 115
+
+**Proposición.** Toda regla de 29 marcas de diámetro a lo sumo 587 realiza las 115 primeras distancias positivas. No se suponen huecos exteriores concretos ni la optimalidad de 28. En particular, el hipotético fallo en $N=585$ requiere todas esas distancias.
+
+### Presupuesto y extremos
+
+Supongamos que falta alguna $d\le115$. En la identidad anterior cambiamos $105$ por $115$. La suma adicional exigida es
+$$
+ 19\cdot14+9\cdot18+8\cdot43+18\cdot61=1870.
+$$
+Quedan $2887-1870=1017<1242$ unidades. Por tanto el diámetro debe ser exactamente 587. Reflejamos para que $a_1<b_1$. Se cumplen $p_1\ge3$, $2p_2\ge21$, $p_2+p_3\ge36$ por los tamaños 2, 6 y 8. La condición a comprobar ahora es
+$$
+ 383(p_1-3)+82(2p_2-21)+74(p_2+p_3-36)\le1017.
+$$
+Se recorre $p_1\le3+\lfloor1017/383\rfloor$. Tras restar la primera penalización, con resto $R$, se recorre $p_2\le\lfloor(21+\lfloor R/82\rfloor)/2\rfloor$. Tras la segunda, con resto $R'$, se recorre $p_3\le36+\lfloor R'/74\rfloor-p_2$. Se prueban las dos listas estrictamente crecientes y las doce diferencias internas distintas. Quedan 102 perfiles para $(a_1,b_1)=(1,2)$, tres para $(1,3)$ y uno para $(2,3)$. Esta vez sería incorrecto fijar 1 y 2 por la paridad de la segunda fila.
+
+### Límites antes de elegir cada pareja
+
+Se usa la [comprobación por diferencias](#comprobación-por-diferencias) con $h_s=s+\mathbf1_{s\ge115}$. En esta parte no se ejecuta la enumeración de los sistemas de sumas. Los primeros cuatro puntos de cada lado solo consumen las tres filas anteriores. Omitir sus consumos en otras filas favorece la existencia de una extensión.
+
+Para cada corte $w$ en la fase de elegir $p_i$, llamemos $U$ al producto de $w$ por el término derecho que queda en las siete desigualdades y $V$ al producto por la columna $C_i$. Las columnas posteriores se anulan. Antes de calcular los consumos nuevos ya es necesario que $Vp_i\ge U$. Partimos de $0\le p_i\le L$ porque los dos trozos no se solapan para $i\le9$. Los cocientes con $V>0$ y $U>0$ redondean hacia arriba, y con $V<0$ y $U\le0$ hacia abajo. Si $V<0<U$ la división entera da a lo sumo cero y $p_i$ es positivo. Con $V=0<U$ se descarta la rama.
+
+Si el intervalo que queda es $[l,h]$, tomamos $1\le a_i\le h-1$. Sean $m,M$ la menor y mayor opción izquierda tras los filtros individuales. Basta entonces recorrer $\max(1,l-M)\le b_i\le h-m$. Las listas son crecientes y se contrastan las parejas con la suma dentro de $[l,h]$. Se añaden los consumos, se vuelven a probar los mismos cortes y se desciende a la siguiente pareja. En la última se exigen las siete desigualdades por separado.
+
+### Resultado
+
+Con el mismo comando de C++ de la sección anterior y las aserciones habilitadas, el programa reproduce los dos controles de 2 y 7 configuraciones. La tercera línea es
+
+~~~text
+587 115 106 65745
+~~~
+
+De los 106 perfiles se llega a 65745 configuraciones de veinte marcas que pasan esos filtros. En ninguna se pueden insertar nueve marcas más entre las dos décimas. Esta última comprobación admite incluso completar la distancia supuestamente ausente. El recorrido completo tardó unos 25 segundos de CPU en un proceso local.
+
+No se deduce de esto que las 115 primeras distancias tengan que aparecer en el recorte de 28. Por ejemplo, al eliminar la última marca se pierde la distancia 2 en la orientación de un fallo.

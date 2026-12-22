@@ -16,7 +16,7 @@ using Extremo = array<int, 10>;
 using Mascara = bitset<588>;
 
 constexpr Fila pesos{2,20,6,19,9,8,18}, tamanos{57,83,108,128,132,157,175};
-constexpr Extremo orden{0,1,2,3,7,9,8,6,5,4};
+constexpr Extremo orden{0,1,2,3,7,9,8,4,5,6};
 const char* grupos[] = {
     "43211222222222222222221143210", "54322333333333333333322543210",
     "65433444444444444444336543210", "65544555555555555554456543210",
@@ -25,13 +25,18 @@ const char* grupos[] = {
 };
 const vector<Fila> cortes[] = {
     {{1,10,3,0,14,4,9},{1,10,3,14,0,4,9}},
-    {{0,2,2,1,0,0,3},{0,2,2,0,1,0,3},{2,14,0,25,0,8,9},{2,14,0,0,25,8,9}},
+    {{0,2,2,1,0,0,3},{0,2,2,0,1,0,3},{2,14,0,25,0,8,9},
+     {2,14,0,0,25,8,9}},
     {{2,5,0,0,7,8,0},{5,9,7,0,0,20,0},{0,3,4,0,0,0,5},
      {2,5,0,7,0,8,0},{0,1,0,2,0,0,1},{0,1,0,0,2,0,1}},
-    {{0,0,0,1,0,0,0},{0,0,2,0,0,0,1},{0,0,0,0,1,0,0},
-     {1,0,5,0,0,4,0},{2,5,0,0,0,8,0},{0,1,0,0,0,0,1}},
-    {{0,0,2,0,0,1,0},{0,1,0,0,0,1,0},{2,0,0,0,0,0,3},{2,0,0,0,0,3,0}},
-    {{0,1,0,0,0,0,0},{1,0,0,0,0,0,0},{0,0,1,0,0,0,0},{0,0,0,0,0,0,1},{0,0,0,0,0,1,0}}
+    {{5,1,3,0,0,0,0},{2,1,0,0,3,0,0},{2,1,0,3,0,0,0},
+     {0,1,0,0,1,2,0},{0,2,1,0,0,5,0},{0,1,0,1,0,2,0}},
+    {{0,1,0,0,1,0,0},{0,2,1,0,0,0,0},{0,1,0,1,0,0,0},
+     {0,0,1,0,0,0,2},{0,0,0,1,0,0,1},{2,0,1,0,0,0,0},
+     {0,0,0,0,0,1,0},{0,0,0,0,1,0,1},{1,0,0,1,0,0,0},
+     {1,0,0,0,1,0,0}},
+    {{0,0,0,1,0,0,0},{0,0,1,0,0,0,0},{0,0,0,0,1,0,0},
+     {0,1,0,0,0,0,0},{1,0,0,0,0,0,0},{0,0,0,0,0,0,1}}
 };
 
 int producto(const Fila& a, const Fila& b) {
@@ -75,10 +80,10 @@ struct Opcion {
 struct Prueba {
     int largo, falta, perfiles = 0, finales = 0;
     Fila umbral{}, coef[29]{};
-    Extremo a{0,1}, b{0,2};
+    Extremo a{}, b{};
 
-    vector<Opcion> opciones(int k, const Extremo& t, const Mascara& usadas, int margen) const {
-        int i = orden[k], lo = 1, hi = largo-1;
+    vector<Opcion> opciones(int k, const Extremo& t, const Mascara& usadas, int margen, int lo, int hi) const {
+        int i = orden[k];
         for (int u = 0; u < k; ++u) {
             int j = orden[u];
             if (i > j) lo = max(lo, t[j]+1);
@@ -92,20 +97,30 @@ struct Prueba {
             }
         }
         vector<Opcion> lista;
+        if (hi < lo) return lista;
+        lista.reserve(hi-lo+1);
         for (int x = lo; x <= hi; ++x) {
             Mascara nuevas;
+            bool ok = true;
+            for (int u = 0; u < k; ++u) {
+                int d = abs(x-t[orden[u]]);
+                if (usadas[d] || nuevas[d]) {
+                    ok = false;
+                    break;
+                }
+                nuevas.set(d);
+            }
+            if (!ok) continue;
             Fila coste{};
             for (int u = 0; u < k; ++u) {
                 int j = orden[u], d = abs(x-t[j]);
-                if (usadas[d] || nuevas[d]) break;
-                nuevas.set(d);
                 for (int r = 0; r < 7; ++r) {
                     int signo = dentro(r, min(i,j), max(i,j)) ? 1 : -1;
                     coste[r] += max(0, signo*(d-umbral[r]));
                 }
             }
             int total = producto(pesos, coste);
-            if (int(nuevas.count()) != k || total > margen) continue;
+            if (total > margen) continue;
             for (int r = 0; r < 7; ++r) coste[r] -= x*coef[i][r];
             lista.push_back({x,total,coste,nuevas});
         }
@@ -124,20 +139,57 @@ struct Prueba {
             return;
         }
         int i = orden[k];
-        auto izq = opciones(k, a, usadas, margen);
+        int bajo = 0, alto = largo;
+        for (const auto& w : cortes[k-4]) {
+            int u = producto(w, rhs), v = producto(w, coef[i]);
+            if (v == 0 && u > 0) return;
+            if (v > 0 && u > 0) bajo = max(bajo, (u+v-1)/v);
+            if (v < 0) alto = min(alto, u/v);
+        }
+        if (bajo > alto) return;
+        auto izq = opciones(k, a, usadas, margen, 1, alto-1);
         if (izq.empty()) return;
-        auto der = opciones(k, b, usadas, margen);
+        auto der = opciones(k, b, usadas, margen, max(1, bajo-izq.back().x), alto-izq.front().x);
         for (const auto& x : izq) for (const auto& y : der) {
+            if (x.x+y.x < bajo) continue;
+            if (x.x+y.x > alto) break;
             int resto = margen-x.coste-y.coste;
             if (resto < 0 || (x.nuevas & y.nuevas).any()) continue;
             Fila nuevo;
             for (int r = 0; r < 7; ++r) nuevo[r] = rhs[r]+x.cambio[r]+y.cambio[r];
             bool ok = true;
-            for (const auto& w : cortes[k-4]) if (producto(w, nuevo) > 0) ok = false;
+            for (const auto& w : cortes[k-4])
+                if (producto(w, nuevo) > 0) {
+                    ok = false;
+                    break;
+                }
             if (!ok) continue;
             a[i] = x.x;
             b[i] = y.x;
             busca(k+1, nuevo, usadas | x.nuevas | y.nuevas, resto);
+        }
+    }
+
+    void perfilesConHuecos(const Fila& base, int margen) {
+        int cota = (21+margen/82)/2;
+        for (a[2]=a[1]+1; a[2]<cota; ++a[2]) for (b[2]=b[1]+1; b[2]<=cota-a[2]; ++b[2]) {
+            int u = a[2]+b[2];
+            if (u < 11) continue;
+            int libre = margen-82*(2*u-21);
+            int tope = 36+libre/74-u;
+            for (a[3]=a[2]+1; a[3]<tope; ++a[3]) for (b[3]=b[2]+1; b[3]<=tope-a[3]; ++b[3]) {
+                int v = u+a[3]+b[3];
+                if (v < 36) continue;
+                Mascara usadas;
+                for (auto t : {a,b}) for (int j=1; j<4; ++j)
+                    for (int i=0; i<j; ++i) usadas.set(t[j]-t[i]);
+                if (usadas.count() != 12) continue;
+                ++perfiles;
+                Fila rhs = base;
+                for (int i=0; i<4; ++i) for (int r=0; r<7; ++r)
+                    rhs[r] -= (a[i]+b[i])*coef[i][r];
+                busca(4, rhs, usadas, libre-74*(v-36));
+            }
         }
     }
 
@@ -165,25 +217,10 @@ struct Prueba {
             assert(*min_element(w.begin(), w.end()) >= 0);
             for (int j = k+1; j < 10; ++j) assert(producto(w, coef[orden[j]]) == 0);
         }
-        assert(0 <= margen && margen < 383+82);
-        int tope = 36 + margen/74;
-        for (a[2]=2; a[2]<tope; ++a[2]) for (b[2]=3; b[2]<tope; ++b[2]) {
-            int u = a[2]+b[2];
-            if (u < 11 || 82*(2*u-21) > margen) continue;
-            for (a[3]=a[2]+1; a[3]<tope; ++a[3]) for (b[3]=b[2]+1; b[3]<tope; ++b[3]) {
-                int resto = margen-82*(2*u-21)-74*(u+a[3]+b[3]-36);
-                if (resto < 0) continue;
-                Mascara usadas;
-                for (auto t : {a,b}) for (int j=1; j<4; ++j)
-                    for (int i=0; i<j; ++i) usadas.set(t[j]-t[i]);
-                if (usadas.count() != 12) continue;
-                ++perfiles;
-                Fila rhs = base;
-                for (int i=0; i<4; ++i) for (int r=0; r<7; ++r)
-                    rhs[r] -= (a[i]+b[i])*coef[i][r];
-                busca(4, rhs, usadas, resto);
-            }
-        }
+        assert(0 <= margen && margen < 1242);
+        for (a[1]=1; a[1]<3+margen/383; ++a[1])
+            for (b[1]=a[1]+1; b[1]<=3+margen/383-a[1]; ++b[1])
+                perfilesConHuecos(base, margen-383*(a[1]+b[1]-3));
         cout << largo << ' ' << falta << ' ' << perfiles << ' ' << finales << '\n';
     }
 };
@@ -191,4 +228,5 @@ struct Prueba {
 int main() {
     Prueba{585,586}.ejecuta();
     Prueba{587,105}.ejecuta();
+    Prueba{587,115}.ejecuta();
 }
