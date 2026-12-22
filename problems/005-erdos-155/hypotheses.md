@@ -62,3 +62,9 @@ Si hay fallo en 585, orientamos la regla de 29 marcas de diámetro 587 con extre
 ## H14 · El orden de las parejas de posiciones en la frontera
 
 ¿Toda regla de 29 marcas de diámetro a lo sumo 587 contiene las distancias 1 a 115? Se intentará elevar [105](proofs/sumas.md) intercalando los índices con menos opciones entre los de mayor margen. Los pesos iniciales permiten ya otros huecos de los extremos además de 1 y 2, por lo que habrá que enumerarlos todos. Se compararán las configuraciones de veinte marcas para los controles de 585 y de 105 antes de ampliar el cálculo. Refutaría el resultado una regla de 29 sin alguna de las distancias. Una configuración de veinte marcas que no se extiende solo refutaría la suficiencia de los filtros preliminares.
+
+## H15 · Repeticiones en la cuenta de bajas
+
+Con las tres familias y cuantificadores de [H12](#h12--separación-respecto-de-las-construcciones-clásicas), ¿se puede sustituir $2/3$ por $5/8$? Si $\alpha$ es la pérdida límite, cerca de la suma $v$ las dos bajas simultáneas como sumandos exigen repetir parte de la cuenta que daba $3\alpha\ge1$. Con $\beta=1-2\alpha$, el objetivo es acreditar una fracción mínima $2\beta\alpha-\beta^2$ en las franjas finas, que daría $8\alpha^2\ge3\alpha$.
+
+Se probarán separadamente las familias de involuciones distribuidas en el grupo proyectivo y las que pertenecen a un haz de rectas con punto común. En las segundas interesa la distribución de las bajas frente a caracteres del grupo asociado al haz. Una concentración en un subgrupo de subcuerpo, un punto común fuera del grupo de las marcas o una cancelación sistemática de los caracteres al volver a los sumandos invalidarían ese paso. Hay que comprobar las excepciones incluidas las de característica dos, el orden de los límites y la transferencia desde igualdades modulares a enteras.
