@@ -43,3 +43,5 @@ Sea $F(N)$ el máximo tamaño de un conjunto de Sidon en $\{1,\ldots,N\}$. Para 
 **Arcos de cualquier orden.** El [resultado simultáneo](proofs/ordenes.md) con [pesos en las fases](proofs/fases.md) da para $1\le k<m$ un arco de $k$ huecos superior a $k(m-1)+0{,}50025m-1/2$ en todo círculo de Sidon. En la recta da una fracción explícita de arcos por encima de $(k+0{,}50025)m$. Para dos huecos, los que intervienen en el paso tres, se puede sustituir $0{,}50025$ por $0{,}501$ en ambas cotas. [Revisión independiente](review/2026-12-22-ordenes.md).
 
 **Frecuencia.** Para $0<C<4\log 2$, los $j$ con $h_j=N_t-N_{t-j+1}+2>Cj^2\log j$ llevan [al menos la proporción $2e^{-C/4}-1-o(1)$](proofs/frecuencia.md) del peso $1/j$ en una lista de $t$ fallos. [Las listas en bandas](proofs/bandas.md) se acercan al límite cuando se permiten distancias repetidas bajo la cota acumulada. [Revisión independiente](review/2026-12-22-bandas.md).
+
+**Cota cuadrática.** En algún tamaño $\sqrt t\le j\le t$ se obtiene [$h_j/j^2\ge2\log t+2{,}262033\ldots-o(1)$](proofs/raiz.md). [Ejemplo para el límite de este método](proofs/cuadratica.md) y [revisión independiente](review/2026-12-22-raiz.md).

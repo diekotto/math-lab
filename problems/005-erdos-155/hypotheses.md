@@ -164,3 +164,7 @@ Para $0<C<4\log 2$, ¿qué parte de los índices $j\le t$ cumple $h_j>Cj^2\log j
 ## H33 · Posiciones acumuladas con una cota cuadrática
 
 ¿Hay siempre un $j$ entre $\lceil\sqrt t\rceil$ y $t$ con $h_j/j^2\ge 2\log t+2{,}26-o(1)$? En [H23](proofs/escalas.md) se exigía una cota para cada $h_j$ por separado y se aplicaba Cauchy. Si todos los $h_j\le Cj^2$, la función que cuenta marcas en cada punta está por encima de una raíz cuadrada a partir de un umbral. Minimizar la energía de las ventanas de longitud $2C\lceil\sqrt t\rceil^2$ por progresiones de esa longitud. Verificar los dos saltos iniciales, la parte final donde hay pocas marcas por ventana y los recortes solapados. Si la función propuesta no tiene incrementos decrecientes a lo largo de cada progresión o se pierde un término de borde de orden constante, habrá que modificarla.
+
+## H34 · Separación logarítmica formalizada
+
+Para cada entero $u\ge1$ sea $T=4^u$. Si hay al menos $2T-1$ fallos, ¿existe entre los tamaños $j=T,T/2,\ldots,2\sqrt T$ uno con $6u h_j>(4u-1)^2j^2$? Para cada $i$ de 0 a $u-1$ usar todos los rangos $2^i\le d<2^{i+1}$ con $j=T/2^i$ en [la prueba en Lean](proofs/rangos.md). Comprobar la disjunción de los rangos, las sumas exactas de cada bloque y que la conclusión incluye el término cuadrático y los cuantificadores sobre los fallos reales. Un contraejemplo que respete las filas enteras refutaría la vía.

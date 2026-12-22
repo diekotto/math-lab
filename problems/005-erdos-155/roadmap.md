@@ -46,7 +46,8 @@
 - [x] 22 de diciembre de 2026 · [Margen uniforme para todos los órdenes y mejora para dos huecos](proofs/fases.md) con [segunda integración](review/2026-12-22-ordenes.md#pesos-en-las-fases).
 - [x] 22 de diciembre de 2026 · [Muestra y coste del caso 585](journal.md#22-de-diciembre-de-2026--cuánto-cuesta-el-caso-585). La búsqueda completa requeriría presupuesto.
 - [x] 22 de diciembre de 2026 · [Frecuencia de los tramos dispersos](proofs/frecuencia.md), [modelo en bandas](proofs/bandas.md) y [revisión independiente](review/2026-12-22-bandas.md).
-- [ ] **Siguiente jugada** · Usar las posiciones acumuladas para mejorar la constante de la cota cuadrática en la lista de fallos.
+- [x] 22 de diciembre de 2026 · [Constante para la cota cuadrática](proofs/raiz.md), [modelo](proofs/cuadratica.md) y [revisión](review/2026-12-22-raiz.md).
+- [ ] **Siguiente jugada** · Probar en Lean la separación logarítmica para bloques entre potencias de dos.
 - [ ] Intentar excluir las posiciones periódicas restantes de [H28](proofs/grado.md#3-pasar-a-las-reglas-enteras) por la órbita completa de Frobenius.
 - [ ] Estudiar [H3](hypotheses.md#h3--rigidez-en-reglas-densas) para desplazamientos libres y comprobar qué aporta la optimalidad exacta.
 - [x] 21 de diciembre de 2026 · [Revisión independiente de las extensiones a índices pequeños, la rigidez y los contraejemplos](review/2026-12-21-rigidez.md).
