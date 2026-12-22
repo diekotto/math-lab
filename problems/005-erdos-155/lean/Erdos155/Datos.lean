@@ -1,5 +1,5 @@
 module
-public import Erdos155.Pesos
+public import Erdos155.Catorce
 public import Erdos155.Construccion
 
 -- Generado con experiments/datos_lean.py.
@@ -403,7 +403,7 @@ private def filas56 : List Fila := [
   (4431, 0xCBA9888999999999999999999999999999999999888CBA9876543210),
   (2237, 0xDCBA999AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA999DCBA9876543210),
   (5778, 0xDCBAA99AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA99ADCBA9876543210)]
-theorem inf56 : 2421 ≤ J 56 := cotaDual 56 1476502 2419 filas56
+theorem inf56 : 2422 ≤ J 56 := cota56 filas56
   (by decide) (by decide +kernel) (by decide +kernel)
 
 end Erdos155

@@ -8,7 +8,7 @@ from intervalos import BASE, superiores, inferiores
 
 def datos():
     print("""module
-public import Erdos155.Pesos
+public import Erdos155.Catorce
 public import Erdos155.Construccion
 
 -- Generado con experiments/datos_lean.py.
@@ -29,6 +29,10 @@ set_option maxHeartbeats 6000000
         escala = sum(w * int(f[0], 16) for w, f in pesos)
         print(f"private def filas{m} : List Fila := [")
         print(",\n".join(f"  ({w}, 0x{f})" for w, f in pesos) + "]")
+        if m == 56:
+            print("theorem inf56 : 2422 ≤ J 56 := cota56 filas56")
+            print("  (by decide) (by decide +kernel) (by decide +kernel)\n")
+            continue
         print(f"theorem inf{m} : {l + 1} ≤ J {m} := cotaDual {m} {escala} {l - 1} filas{m}")
         print("  (by decide) (by decide +kernel) (by decide +kernel)\n")
     print("end Erdos155")

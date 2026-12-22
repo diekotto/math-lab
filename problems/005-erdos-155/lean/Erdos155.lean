@@ -140,7 +140,7 @@ theorem ventanas {n : Nat}
       (1006 ≤ n ∧ n ≤ 1050) ∨ (1100 ≤ n ∧ n ≤ 1111) ∨ (1147 ≤ n ∧ n ≤ 1173) ∨
       (1283 ≤ n ∧ n ≤ 1304) ∨ (1306 ≤ n ∧ n ≤ 1372) ∨ (1398 ≤ n ∧ n ≤ 1441) ∨
       (1508 ≤ n ∧ n ≤ 1513) ∨ (1704 ≤ n ∧ n ≤ 1738) ∨ (1805 ≤ n ∧ n ≤ 1817) ∨
-      (1888 ≤ n ∧ n ≤ 1897) ∨ (1959 ≤ n ∧ n ≤ 1979) ∨ (2374 ≤ n ∧ n ≤ 2417)) :
+      (1888 ≤ n ∧ n ≤ 1897) ∨ (1959 ≤ n ∧ n ≤ 1979) ∨ (2374 ≤ n ∧ n ≤ 2418)) :
     F (n+3) ≤ F n + 1 := by
   have paso (m : Nat) (u : J m ≤ n) (l : n+3 < J (m+2)) : F (n+3) ≤ F n + 1 := by
     have := umbral.mp u
@@ -202,6 +202,8 @@ theorem frontera : Fallo 585 ↔ J 28 = 586 ∧ J 29 = 588 := by
 
 #print axioms cotaDual
 #print axioms construye
+#print axioms cota56
+#print axioms inf56
 #print axioms ventanas
 #print axioms frontera
 #print axioms noventaNueve

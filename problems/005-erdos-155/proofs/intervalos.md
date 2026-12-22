@@ -1,6 +1,6 @@
 # Intervalos certificados para k = 3
 
-Para cada $N$ en los dieciocho intervalos cerrados siguientes, $F(N+3)\le F(N)+1$. Son **568 valores** en total. No se supone optimalidad de ninguna de las reglas conocidas. [Lean](../lean/Erdos155.lean) comprueba el enunciado `ventanas` desde la definición por diferencias.
+Para cada $N$ en los dieciocho intervalos cerrados siguientes, $F(N+3)\le F(N)+1$. Son **569 valores** en total. No se supone optimalidad de ninguna de las reglas conocidas. [Lean](../lean/Erdos155.lean) comprueba el enunciado `ventanas` desde la definición por diferencias.
 
 | $N$ | Marcas que caben en $N$ | Marcas que no caben en $N+3$ |
 |---|---|---|
@@ -22,7 +22,7 @@ Para cada $N$ en los dieciocho intervalos cerrados siguientes, $F(N+3)\le F(N)+1
 | 1805 a 1817 | 47 | 49 |
 | 1888 a 1897 | 48 | 50 |
 | 1959 a 1979 | 49 | 51 |
-| 2374 a 2417 | 54 | 56 |
+| 2374 a 2418 | 54 | 56 |
 
 Las dos primeras filas forman un único intervalo. En general bastan $G(m-2)+1\le N$ y $N+3\le G(m)$, donde $G(i)=J_i-1$ es el diámetro óptimo. Para las cotas superiores de $G$ usamos [diecinueve reglas de la tabla de Rokicki y Dogon](../experiments/reglas.txt). Sus diámetros son los inicios de las filas menos uno. Las cotas inferiores salen de la siguiente combinación de desigualdades clásicas de sumas de distancias. [Atribución y otros resultados](../literature.md#longitudes-de-28-a-35-marcas).
 
@@ -57,6 +57,16 @@ Para cada $m$ se multiplican las desigualdades por sus pesos y se suman. El coef
 | 56 | 3572963610 | 1476502 | 2420 |
 
 El certificado de 30 es más débil que el 631 de Ada Folio. Se incluye para tener una única prueba local. Para encontrar las filas, [dual.py](../experiments/dual.py) minimiza la suma de huecos no negativos con simetría por reflexión. En cada iteración ordena las distancias fraccionarias y añade restricciones violadas para grupos de las menores distancias. Obtiene pesos del dual por aproximación racional. Cada grupo asimétrico encontrado se sustituye por él y su reflejo con la mitad de peso cada uno. En las reglas simétricas la contribución permanece igual. Al volver a todos los huecos, las cargas reflejadas son iguales y se comprueban directamente. La prueba vale para reglas asimétricas y es independiente de la búsqueda numérica.
+
+## Las catorce distancias de los extremos
+
+La última fila de la tabla de pesos se mejora en una unidad hasta $G(56)\ge2421$. En diámetro 2420 quedan $1476502\cdot2420-3572963610=171230$ unidades sobre los mínimos triangulares. Los pesos de las filas de 2, 6 y 14 pares son respectivamente 488251, 100960 y 92338. Escribamos $a_i,b_i$ para la posición de índice $i$ desde cada extremo, medida hacia dentro y empezando en cero.
+
+La fila de dos pares suma $a_1+b_1$, por lo que debe valer 3. Por reflexión $a_1=1$, $b_1=2$. La de seis suma $2(a_2+b_2)$, al sumar las distancias de cada triángulo inicial. Al ser par y valer al menos 21 tiene que valer 22. Esto consume 100960 unidades. La fila de catorce debe sumar exactamente 105 y sus miembros deben ser $1,\ldots,14$. Entre ellos están las doce distancias de las primeras cuatro marcas de cada extremo.
+
+Seis enteros positivos distintos que suman 22 son $1,2,3,4,5,7$. De ahí $a_2=4$ y $b_2=7$, pues hay que partir $3,4,5,7$ en una pareja de diferencia 1 y otra de diferencia 2. Entre los números de 1 a 7 solo queda el 6. Como $b_3\le14$, la diferencia $b_3-7$ es ese 6. Así $b_3=13$ y se usan el 11 y el 13. Ahora $a_3-4$ tiene que ser al menos 8. Para $a_3=12,13,14$ se repite el 11 o el 13 entre $a_3,a_3-1$. Contradicción.
+
+La [prueba formal](../lean/Erdos155/Catorce.lean) vuelve a comprobar ambas orientaciones con las sumas de las tres filas. Para ver que toda distancia es como máximo 14, quita esa distancia y aplica la desigualdad triangular a las otras trece. El teorema `inf56` se combina con la regla de 54 marcas y diámetro 2373 para prolongar el intervalo hasta 2418. [El verificador entero](../experiments/intervalos.py) comprueba por separado la forma de las filas y las dos listas de cuatro marcas.
 
 ## La frontera de 585
 

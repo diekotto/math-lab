@@ -1,18 +1,19 @@
-# Dos diámetros más para los intervalos sin fallos
+# Tres diámetros más para los intervalos sin fallos
 
-**Proposición.** Toda regla de Golomb entera de 31 marcas tiene diámetro al menos 678. Toda regla de 35 tiene diámetro al menos 882.
+**Proposición.** Toda regla de Golomb entera de 31 marcas tiene diámetro al menos 678. Toda regla de 35 tiene diámetro al menos 882 y toda regla de 44, al menos 1445.
 
-Por tanto $F(N+3)\le F(N)+1$ también en $N=675$ y $N=879$. En efecto, caben 29 marcas en 675 y 33 en 879 por las [construcciones verificadas](intervalos.md), mientras que 31 marcas exigirían al menos 679 posiciones y 35 al menos 883. Se amplían a $586,\ldots,675$ y $860,\ldots,879$ dos de las ventanas anteriores. Son 220 valores en las cinco primeras ventanas y 570 contando las trece posteriores. Los dos añadidos dependen del cálculo de esta página. La [formalización](../lean/Erdos155.lean) cubre 568.
+Por tanto $F(N+3)\le F(N)+1$ también en $N=675,879,1442$. En efecto, caben 29 marcas en 675, 33 en 879 y 42 en 1442 por las [construcciones verificadas](intervalos.md), mientras que 31 marcas exigirían al menos 679 posiciones, 35 al menos 883 y 44 al menos 1446. Se amplían a $586,\ldots,675$, $860,\ldots,879$ y $1398,\ldots,1442$ tres de las ventanas anteriores. Son 572 valores en total contando [el refuerzo en 56](intervalos.md#las-catorce-distancias-de-los-extremos). Los tres añadidos de esta página dependen del cálculo. La [formalización](../lean/Erdos155.lean) cubre 569.
 
 ## Qué basta excluir
 
-Tomamos las [filas de pares de índices](../experiments/pesos.txt) y las cargas de [la primera prueba](intervalos.md). Como control añadimos las de [29 marcas](../experiments/pesos29.txt). Los índices empiezan en cero. Una fila de tamaño $s$ tiene suma de distancias $S_s$ y exceso entero $e_s=S_s-s(s+1)/2\ge0$. La identidad de las cargas da $\sum w_s e_s=DL-T$ si el diámetro es $L$. El programa vuelve a comprobarla. En los tres casos bajar el diámetro una unidad daría un valor negativo.
+Tomamos las [filas de pares de índices](../experiments/pesos.txt) y las cargas de [la primera prueba](intervalos.md). Como control añadimos las de [29 marcas](../experiments/pesos29.txt). Los índices empiezan en cero. Una fila de tamaño $s$ tiene suma de distancias $S_s$ y exceso entero $e_s=S_s-s(s+1)/2\ge0$. La identidad de las cargas da $\sum w_s e_s=DL-T$ si el diámetro es $L$. El programa vuelve a comprobarla. En los cuatro casos bajar el diámetro una unidad daría un valor negativo.
 
 | Marcas | $L$ | $D$ | $T$ | Margen $DL-T$ | Índices por lado $K$ |
 |---|---|---|---|---|---|
 | 29 | 585 | 1242 | 726167 | 403 | 10 |
 | 31 | 677 | 642 | 434337 | 297 | 12 |
 | 35 | 881 | 7190 | 6333027 | 1363 | 13 |
+| 44 | 1444 | 103786 | 149851961 | 15023 | 15 |
 
 Sean $a_i,b_i$ las distancias de la marca de índice $i$ desde cada extremo a ese extremo, de forma que sus posiciones ordinarias son $a_i,L-b_i$. Escribimos $p_i=a_i+b_i$. Por simetría de las filas y anulación de las columnas centrales,
 $$S_s=d_s L+\sum_{i=1}^{K-1} C_{si}p_i.$$
@@ -44,15 +45,16 @@ Para elegir cada nueva posición se parte de las dos vecinas ya fijadas de su la
 
 En cada estado se guardan las sumas con repetición, las diferencias con ambos signos entre marcas distintas y las posiciones admisibles. Al insertar $x$ se añade la marca y se retira de las posiciones posibles cada $z$ para el que $z+x$ ya es una suma, $z-x$ es una diferencia o $2z=x+t$ con $t$ en el nuevo conjunto. La primera condición quita también $x$. La segunda detecta $z+t=x+u$ con $t\ne u$. Así se comprueban todas las colisiones nuevas. Los desplazamientos de bloques de 64 bits utilizan una palabra de ceros adicional. Al insertar las dos marcas de un índice se comprueba la segunda sobre el estado que ya contiene la primera.
 
-Se enumeran todas las opciones de ambos lados que superan los filtros. En una hoja de $2K$ marcas se exige $r_s\le0$ para toda fila y se buscan las $n-2K$ marcas restantes en orden estrictamente creciente entre $a_{K-1}$ y $L-b_{K-1}$. Para 31 y 35 ni siquiera se llega a esa búsqueda. Para 29 se llega dos veces. Una sola extensión completa hace fallar una aserción. Está prohibido compilar con `NDEBUG`.
+Se enumeran todas las opciones de ambos lados que superan los filtros. En una hoja de $2K$ marcas se exige $r_s\le0$ para toda fila y se buscan las $n-2K$ marcas restantes en orden estrictamente creciente entre $a_{K-1}$ y $L-b_{K-1}$. Para 31, 35 y 44 ni siquiera se llega a esa búsqueda. Para 29 se llega dos veces. Una sola extensión completa hace fallar una aserción. Está prohibido compilar con `NDEBUG`.
 
 | $n$ | Índices después de 0, 1, 2, 3 | Estados iniciales | Estados después de cada pareja | Hojas con $r_s\le0$ |
 |---|---|---|---|---|
 | 29 | 7, 9, 8, 4, 5, 6 | 7 | 110, 1435, 10294, 18263, 2516, 2 | 2 |
 | 31 | 10, 7, 9, 8, 6, 11, 4, 5 | 14 | 3817, 179236, 4513906, 12367223, 25886123, 10056946, 48303, 0 | 0 |
 | 35 | 4, 11, 7, 10, 8, 9, 6, 5, 12 | 1 | 36, 1816, 77258, 15736, 20702, 47, 0, 0, 0 | 0 |
+| 44 | 4, 10, 8, 9, 7, 5, 11, 6, 12, 13, 14 | 1 | 1, 57, 4209, 5984, 59043, 135030, 17, 0, 0, 0, 0 | 0 |
 
-La comprobación emplea enteros de 32 bits con signo para los coeficientes. En las filas posteriores a las tres primeras, el término constante en valor absoluto más $L\sum_i |C_{si}|$ no pasa de 43000 y los cargos aceptados suman a lo sumo 1363 por fila. Los multiplicadores tienen cada entrada entre 0 y 1000, con a lo sumo diez filas y $|C_{si}|\le11$. Sus productos escalares con los lados derechos quedan por debajo de $4{,}5\cdot10^8$ en valor absoluto. Incluso antes de simplificar los nuevos multiplicadores, sus entradas son a lo sumo $2\cdot110000\cdot1000$. Los recuentos se guardan en enteros de 64 bits.
+La comprobación emplea enteros de 32 bits con signo para los coeficientes. En las filas posteriores a las tres primeras, el término constante en valor absoluto más $L\sum_i |C_{si}|$ no pasa de 120000 y los cargos aceptados suman a lo sumo 15023 por fila. Los multiplicadores tienen cada entrada entre 0 y 1000, con a lo sumo doce filas y $|C_{si}|\le12$. Sus productos escalares con los lados derechos quedan por debajo de $1{,}63\cdot10^9$ en valor absoluto. Incluso antes de simplificar los nuevos multiplicadores, sus entradas son a lo sumo $2\cdot144000\cdot1000$. Los recuentos se guardan en enteros de 64 bits.
 
 ## Reproducción
 
@@ -62,7 +64,7 @@ Desde la carpeta 005, con Apple Clang 21 y un núcleo local. Límite del ensayo 
 set -euo pipefail
 c++ -O3 -std=c++20 -Wall -Wextra -Werror -pedantic experiments/siguientes.cpp -o /tmp/ep155siguientes
 { echo 29; cat experiments/pesos29.txt; } | /tmp/ep155siguientes
-for n in 35 31; do
+for n in 35 44 31; do
     { echo "$n"; cat experiments/pesos.txt; } | /tmp/ep155siguientes
 done
 ```

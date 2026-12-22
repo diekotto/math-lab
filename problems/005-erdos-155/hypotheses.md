@@ -86,3 +86,7 @@ Para la [frontera en 585](proofs/intervalos.md#la-frontera-de-585), ¿cabe una r
 ## H19 · Otras ventanas sin fallos
 
 ¿Se puede superar la barrera de 500 valores $N\ge586$ certificados en Lean? Para aumentar el tamaño del problema lineal de [las ventanas](proofs/intervalos.md), reflejar los huecos antes de buscar los pesos. La restricción simétrica solo se empleará para descubrirlos. Los cálculos finales deben valer para reglas arbitrarias. Volver a obtener los seis certificados existentes y contrastar las construcciones con las publicadas. Invalidaría la ampliación que las cargas de los cortes de una regla asimétrica no quedaran cubiertas por el denominador, o que los intervalos contados por separado se solaparan.
+
+## H20 · Las primeras catorce distancias de los extremos
+
+¿Bastan las filas 2, 6 y 14 para elevar de 2420 a 2421 el diámetro de 56 marcas? Con margen 171230, el exceso de la fila 6 es impar, cuesta 100960 por unidad y deja menos de lo que cuesta una unidad de la fila 14. Toda regla al límite debería tener los seis primeros valores de ambos triángulos salvo el 6 y con el 7 añadido, y las catorce distancias de la fila siguiente deberían caber entre 1 y 14. Basta refutar esta posibilidad sobre las cuatro primeras marcas de cada extremo. Para 44 el margen permite una unidad extra en la fila de 14. Comprobar si se fuerzan las primeras cinco marcas y si se pueden descartar las continuaciones en el modelo de H18. Controlar por otra vía la aritmética de las filas y la indexación en los dos sentidos.

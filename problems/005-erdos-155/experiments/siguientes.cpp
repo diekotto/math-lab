@@ -242,8 +242,11 @@ template<int n, int L, int K, int M> struct Prueba {
                 for (int i=n-K; i<n; ++i) base[r] -= L*coef[i][r];
                 for (int i=K; i<n-K; ++i) assert(!coef[i][r]);
                 int limite = abs(base[r]);
-                for (int i=0; i<K; ++i) limite += L*abs(coef[i][r]);
-                assert(limite<=43000);
+                for (int i=0; i<K; ++i) {
+                    assert(abs(coef[i][r])<=12);
+                    limite += L*abs(coef[i][r]);
+                }
+                assert(limite<=120000);
                 for (int i=0; i<K; ++i) for (int j=i+1; j<K; ++j) {
                     int signo = j<=i+grupo[i] ? 1 : -1;
                     for (int d=1; d<=L; ++d)
@@ -300,10 +303,12 @@ int main() {
     static Prueba<29,585,10,7> control{{0,1,2,3,7,9,8,4,5,6}};
     static Prueba<31,677,12,8> primera{{0,1,2,3,10,7,9,8,6,11,4,5}};
     static Prueba<35,881,13,10> segunda{{0,1,2,3,4,11,7,10,8,9,6,5,12}};
+    static Prueba<44,1444,15,12> tercera{{0,1,2,3,4,10,8,9,7,5,11,6,12,13,14}};
     int caso;
     if (!(cin>>caso)) return 1;
     if (caso==29) control.ejecuta();
     else if (caso==31) primera.ejecuta();
     else if (caso==35) segunda.ejecuta();
+    else if (caso==44) tercera.ejecuta();
     else return 1;
 }
