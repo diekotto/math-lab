@@ -212,3 +212,15 @@ Para seis fallos y $D=N_6-N_1+2$ las dos listas finales de doce marcas, cuando s
 ## H44 · El programa lineal límite de Shearer
 
 Ma y Yi preguntan por una comparación analítica de su cota de distancias cortas con el programa lineal de Shearer para cualquier número de marcas por regla. ¿Se puede dar una familia de certificados duales exactos que la mejore siempre y determine también el término de orden $n^{3/2}$ para el programa límite? La suma de las diferencias de rango $s$ se puede escribir como la de rango $n-s$, lo que aprovecha a la vez las cotas superiores e inferiores. Para el segundo objetivo probar si la ventana de energía se deduce de la convexidad de su autocorrelación y tratar de construir una regla fraccionaria admisible. Una violación de las cotas superiores en los dos extremos descartaría la construcción.
+
+## H45 · Cuánto cuesta el resto en el programa de Shearer
+
+En [H44](proofs/shearer.md) la cota inferior pierde el control cuantitativo al pasar al límite en las dos puntas. Probar $O(n^{3/4})$ en ambas direcciones. Para evitar la compacidad, ensayar contra la exponencial de la igualdad y suavizar las masas a escala $W^{-1/2}$. En la construcción usar esa misma escala para $\delta$ y para $u-1/2$, con constantes distintas. Un coste no acotado al resolver el redondeo o un error cuadrático de orden $n$ en la nueva medida refutaría esta vía.
+
+## H46 · Varias frecuencias de Fourier
+
+[Ma y Yi, §6](https://arxiv.org/pdf/2608.13739#page=8) preguntan por seis y siete marcas. Las distancias ausentes son distintas, de modo que no pueden acumular toda su masa en el mínimo del coseno. Maximizar su contribución con densidad a lo sumo uno. Si se alcanza el límite con un único intervalo de distancias ausentes, comprobar la positividad de las transformadas para todas las frecuencias. Una frecuencia negativa para el intervalo extremal justificaría combinar dos o más restricciones. Distinguir las restricciones de la medida agregada de las que emplean información de cada regla.
+
+## H47 · Conservar las diferencias de cada regla
+
+Para $n$ fijo y $U\to\infty$ preguntó Kløve en 1988 si $M(I,n-1)/I$ tiene límite cuando $I\to\infty$. Comprobar si redondear todas las marcas con el mismo desplazamiento a una malla de $K+1$ puntos y dispersarlas después con desplazamientos independientes permite aproximarlo por ambos lados con cociente $1+1/K$. El redondeo debe permitir empates y cargar la mitad en la distancia cero y en la distancia máxima. Los desplazamientos independientes deben conservar las cotas de capacidad incluso al plegar las distancias negativas y hacer despreciable la carga conjunta de dos distancias fijas. Si falla esta última condición no se puede invocar el teorema de Kahn. Buscar luego certificados exactos para las dos primeras longitudes con pérdida de densidad y relacionarlos con H46.

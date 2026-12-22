@@ -10,6 +10,8 @@ Si se conserva más de media regla clásica con margen fijo, [cada otra traslaci
 
 Las [cuatro puntas](../problems/005-erdos-155/proofs/triangulos.md) dan cotas para seis a diez fallos. El [programa de Shearer](../problems/005-erdos-155/proofs/shearer.md) tiene término lineal $59/36$ tras dividir por el número de reglas. Esto cuantifica lo que se pierde respecto de la cota $16/9$ para las reglas enteras.
 
+Para reglas de un mismo tamaño fijo, se obtiene la [existencia y aproximación del límite preguntado por Kløve](../problems/005-erdos-155/proofs/limite.md). Los [certificados de malla](../problems/005-erdos-155/proofs/malla.md) para seis y siete marcas mejoran el [límite de las restricciones de Fourier](../problems/005-erdos-155/proofs/frecuencias.md). La dificultad para aplicar el límite directamente al 155 es la variación del número de marcas.
+
 ## En pausa · 004 · Las mejores 25 potencias de dos
 
 21 de diciembre de 2026 · [Erdős 11](../problems/004-erdos-11/README.md) · [Hoja de ruta](../problems/004-erdos-11/roadmap.md) · [Diario](../problems/004-erdos-11/journal.md)

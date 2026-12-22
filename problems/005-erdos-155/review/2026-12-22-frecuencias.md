@@ -1,0 +1,11 @@
+# Revisión de las restricciones de Fourier
+
+22 de diciembre de 2026 · [Prueba](../proofs/frecuencias.md) · [Comparación](../proofs/comparacion.md) · [Control racional](../experiments/comparacion.py)
+
+Un revisor en contexto nuevo contrastó el [artículo de Ma y Yi](https://arxiv.org/pdf/2608.13739#page=8) y la [observación 2 de Shearer](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v6i1r31/pdf/#page=3) con los dos modelos. Revisó 19dc243134ba, fed0aca4a851 y la versión final bd0260006594 de la primera prueba y f298c0558d85 y fc58a1031f3d de la segunda y el código, por SHA-256 abreviado.
+
+- La derivada y las cotas decimales se reprodujeron por sumas alternadas racionales. Se comprobaron los márgenes de los tramos alrededor de $3.45$ y $5.9$ y la condición global en frecuencias grandes.
+- El primer testigo usaba concentración probabilística y permitía errores de orden mayor que uno en el número de huecos. El revisor propuso dejar un solo bloque de huecos y usar dos sumas geométricas. Se obtuvo el término $\beta$ comparando con el núcleo de Dirichlet exacto y el revisor comprobó el margen $1/(20T)$ y las constantes del desarrollo. El mismo revisor propuso la prueba de la sección 5 y volvió a comprobar su versión escrita. Bastan dos candidatos si falla el redondeo del centro. Se garantiza la existencia de un óptimo en forma de bloque para diámetros grandes. Puede haber otros.
+- Para los ocho programas pequeños se contrastaron los prefijos y sufijos de las distancias ordenadas y se cancelaron las filas por marca en vez de por hueco. Los ocho óptimos y las cuatro diferencias racionales coinciden con la comprobación principal. Los certificados para seis a diez y la comparación analítica desde once fueron propuestos por el revisor de la construcción de [H44](2026-12-22-programa.md). Las dos primeras cifras de interés ya las comunicó Shearer.
+
+Sin objeciones de validez pendientes. Es una revisión interna. Permitir las restricciones de todas las frecuencias sobre el conjunto agregado de distancias es un problema relajado. La pertenencia de las distancias a reglas concretas se estudia en [la prueba con malla](../proofs/malla.md). Ninguna de las dos comprobaciones determina el límite exacto de cobertura por reglas para seis o siete marcas.
