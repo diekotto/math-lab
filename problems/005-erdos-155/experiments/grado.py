@@ -71,6 +71,7 @@ def comprobar():
     assert prod(factores) == v
     assert all(p % a for p in factores for a in range(2, isqrt(p)+1))
     beta = mul(y ^ r, potencia(y, v-1))
+    assert beta == 506429853138554644683879171814107960444440
     assert potencia(beta, v) == 1
     assert all(potencia(beta, v//p) != 1 for p in set(factores))
     assert potencia(y, Q) == y ^ 1 and traza(r) == 0
@@ -84,6 +85,7 @@ def comprobar():
     w = Q*Q-1
     s = (v//w)*((w-8*Q-1)//63)
     assert potencia(beta, v-s) == y and mul(y, beta) == y ^ r
+    assert v-s+2 == 1371845682851769869231844106059875344170879
     print(beta, v-s+2)
     positivo = marcas(beta, 2*Q**2)
     negativo = marcas(potencia(beta, v-1), Q**2)
