@@ -144,3 +144,9 @@ Tomar $b\ge3$ impar, $\ell=2^b-1$, $Q=2^k$ con $k\equiv b+1\bmod 2b$ y $q=Q^\ell
 ## H29 · Todos los cortes en un ejemplo de más de $10^{21}$ marcas
 
 Con el testigo de [H28](proofs/grado.md) en $q=2^{70}$, ¿se bloquean todos los cortes que ahorran tres unidades? La comprobación de los dos intervalos extremos solo excluye posiciones de la extensión periódica. Para las demás hay que convertir el error asintótico en una garantía explícita. Usar un polinomio trigonométrico concentrado en dos intervalos fijos y las cotas de Wan a frecuencias bajas. Un carácter que quede trivial a esas frecuencias o un coste de aproximación superior al término principal invalidaría la estimación. Comprobar la traducción de las ternas a enteros y qué desplazamientos libres cubre.
+
+## H30 · Arcos de todos los órdenes
+
+Para una regla circular con $m$ marcas, ¿hay para cada $1\le k<m$ un arco de orden $k$ de longitud superior a $k(m-1)+0{,}50025m-O(1)$? En una regla entera arbitraria intentar una fracción explícita en función de $k$ por encima de $(k+0{,}50025)m$. Interesa en particular $k=2$, el orden que interviene cuando se borra una marca, y si la cota para ese caso puede mejorarse.
+
+Si el arco máximo es corto, las leyes de longitudes para órdenes cercanos a $k$ ocupan casi uniformemente intervalos de longitud 1 al dividir por $m$. Medir la desviación respecto de una progresión aritmética dentro de dos bloques de marcas. La media de las distancias cruzadas entre desviaciones domina la media interna y esta tiene un mínimo por la unicidad de diferencias. Cuidar el caso de bloques solapados, la aplicación de la cota a órdenes que crecen con $m$ y la pérdida al truncar huecos excepcionales. Para órdenes pequeños probar directamente una suma de fases como en [H4](proofs/arcos.md). Contrastar la suavización y todas las holguras con aritmética racional.
