@@ -120,3 +120,17 @@ La estimación puntual por dos puntas solo da orden $\log H$. Aplicar la desigua
 ## H25 · Las tres primeras y las tres últimas
 
 ¿Puede una copia afín invertible de un modelo de Singer, Bose–Chowla o Ruzsa contener $0,1,a,L-d,L-2,L$ con $a,d$ acotados, para órdenes arbitrariamente grandes? Empezar por característica fija en los dos primeros modelos. Si los dos cocientes obtenidos de las ternas coinciden en un par de conjugados, su órbita entera debe caber entre las intersecciones de dos curvas de grado acotado. Una componente común refutaría esta vía. En Ruzsa buscar dos polinomios enteros con raíz común módulo el primo. Comprobar si tendrían también raíz común compleja. Contrastar las identidades y las cotas por enumeración local de modelos pequeños. Aplicar a la [ventana](proofs/ventana.md) y determinar qué sigue faltando para decidir el corte.
+
+## H26 · Una tercera distancia impar en Bose–Chowla
+
+Tomar $Q$ potencia de dos, $q=Q^\ell$ con $\ell\ge3$ impar y la recta $S$ de traza uno sobre $\mathbb F_q$. Elegir $y,z\in S$, el primero en $\mathbb F_{Q^2}$, y normalizar las marcas mediante $y(z/y)^j\in S$. Si $z/y$ es primitivo están las marcas $0,1,Q^2$. ¿Se puede forzar también $L-Q-1$ cuando la pareja de diferencia 2 termina en $L$? La condición es $y^{Q+1} z^{1-Q}\in S$. Sea $U=y^{Q+1}\in\mathbb F_Q$. Al multiplicar por los dos denominadores, la condición equivale a
+$$
+ z^{2Q}+(1+U)z^Q+Uz=0.
+$$
+Esta ecuación es lineal sobre el cuerpo primo. Intentar que tenga soluciones distintas de $0,1,y,y+1$ que permitan un paso primitivo. Para bloquear los dos cortes basta además que el arco desde $L$ a 0 sea pequeño respecto al periodo pero mayor que los dos huecos consecutivos interiores, y esté libre de marcas en las dos zonas necesarias. Si la condición implica que el paso se queda en un subgrupo propio, abandonar esta elección. Contrastar el núcleo lineal con una búsqueda directa en cuerpos pequeños.
+
+## H27 · Saltos de 2 en una familia periódica fija
+
+Para una regla cíclica $D$ de periodo $v$, definamos $G_D(m)$ como el diámetro mínimo entre los subconjuntos de $D+v\mathbb Z$ de tamaño $m$ y diámetro menor que $v$. ¿Puede ocurrir $G_D(m)-G_D(m-1)=2$ con $m$ grande, $G_D(m)$ cercano a $m^2$ y sin que se pueda salir del modelo haciendo pocos cambios? El primer ejemplo en Ruzsa con $p=199$ sugiere que el mejor intervalo de $m-1$ puntos se obtiene recortando el mejor de $m$.
+
+Comprobar todas las posiciones de arranque del periodo, y el límite de recolocación de marcas por ternas de colisión disjuntas, también fuera de la ventana original. Incrementar localmente el tamaño de los primos solo en una prueba corta con un núcleo. Para refutar una cota de pérdidas bastaría un conjunto de $m-1$ marcas, que ahorre tres unidades y conserve más posiciones de las permitidas. Hay que separar el óptimo dentro del modelo del verdadero óptimo entero.
