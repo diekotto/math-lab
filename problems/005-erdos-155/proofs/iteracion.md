@@ -24,70 +24,64 @@ $$
  P(\lambda)\ \Longrightarrow\ P(1-2\alpha+2\lambda\alpha-\lambda^2). \tag{1}
 $$
 
-## 2. Qué efectos del peso en el resultado desaparecen
+## 2. Dos marcas conservadas
 
-Escribimos $\bar g=\mathbb E_\Gamma g$. Tomemos cualquier grupo $X_0$ de altas con $|X_0|\gg q$ y las ternas modulares ordenadas $a+b=x+c$ en las que $b=\tau_x(a)$ y $c=\phi_x(a)$. Escribiremos $M$ para la media sobre $x\in X_0$ y sobre $a\in D$, con las convenciones anteriores en los términos omitidos. Para funciones $f_1,f_2$ de módulo a lo sumo uno y todo intervalo fijo $J\subset[0,1]$,
+Sea $z=1-y$, el indicador de las marcas conservadas de $D$. Supongamos $P(\lambda)$. Tomemos cualquier grupo $X_0$ de altas con $|X_0|\gg q$ y las ternas modulares ordenadas $a+b=x+c$ en las que $b=\tau_x(a)$ y $c=\phi_x(a)$. Escribiremos $M$ para la media sobre $x\in X_0$ y sobre $a\in D$, con las convenciones anteriores en los términos omitidos. Para cada rectángulo fijo $R=I_1\times I_2$, escribimos $\mathbf1_R$ para su indicador en las coordenadas $(a/v,b/v)$. El [argumento de las dos aplicaciones de positividad](cinco-octavos.md#3-las-dos-bajas-como-sumandos) da
 $$
- M\left(f_1(a)f_2(b)\mathbf1_{c/v\in J}\,(g(c)-\bar g)\right)=o(1). \tag{2}
+ M\big((y(a)-\lambda)(y(b)-\lambda)\mathbf1_R\big)\ge-o(1).
 $$
+En esa prueba solo se requiere $P(\lambda)$ y la norma de Fourier después de promediar en un haz es a lo sumo $(1+o(1))q^{1/200}\le q^{1/100}$. Al desarrollar y usar las [medias marginales](cinco-octavos.md#4-la-franja-central) obtenemos
+$$
+ M(z(a)z(b)\mathbf1_R)\ge \nu(R)-o(1),\qquad
+ d\nu=(1-\lambda^2)\,du\,dw-(1-\lambda)(d\mu(u)\,dw+du\,d\mu(w)). \tag{2}
+$$
+La medida $\nu$ puede tener signo, pero su densidad es acotada porque $\mu\le du$.
 
-En efecto, como en la [aproximación por polinomios trigonométricos](cinco-octavos.md#2-qué-distribución-se-necesita-para-los-resultados), la multiplicidad a lo sumo dos del resultado y la equidistribución de $D$ permiten aproximar el indicador, con coste arbitrariamente pequeño uniforme en los pesos. Para cada frecuencia fija se escribe
+Sea $g$ cualquiera de los pesos de $P(\lambda)$ y $\bar g=\mathbb E_\Gamma g$. La observación nueva es que para cada tal rectángulo
 $$
- e_j(c)=e_j(a)e_j(b)e_{-j}(x),\qquad e_j(z)=\exp(2\pi i jz/v).
+ M(z(a)z(b)\mathbf1_R\,g(c))=\bar g\,M(z(a)z(b)\mathbf1_R)+o(1). \tag{3}
 $$
-Las tres fases se absorben en los pesos del [lema de las palabras de seis pasos](palabras.md). Al desarrollar $g-\bar g$ solo hay caracteres no triviales y el coste por frecuencia es $O(q^{1/100-1/30})=o(1)$. Los parámetros omitidos cuestan a lo sumo $O(q^{1/100}/n)$. Se concluye tomando primero el límite en $q$ y después haciendo tender a cero el error de aproximación.
+En efecto, al desarrollar $g-\bar g$ solo hay caracteres no triviales. Se aplica el [lema de las palabras de seis pasos](palabras.md) con los dos pesos $z\mathbf1_{I_i}$ sobre los sumandos y peso constante en las altas. El coste total es $O(q^{1/100-1/30})=o(1)$. Los parámetros omitidos cuestan a lo sumo $O(q^{1/100}/n)$.
 
-También se tiene
-$$
- \langle \mathbf1_{c/v\in J}g(c)\rangle=|J|\bar g+o(1),\qquad
- M\left(\mathbf1_{c/v\in J}y(c)g(c)\right)
- =\left\langle \mathbf1_{c/v\in J}y(c)g(c)\right\rangle+o(1). \tag{3}
-$$
-La primera igualdad se obtiene por la [estimación (2) en una sola marca](haces-campos.md#3-un-carácter-en-el-parámetro-del-resultado) con la misma aproximación. La segunda usa el [segundo momento de los indicadores de representación](interseccion.md#2-dos-promedios-en-un-grupo-de-altas), válido contra cualquier peso acotado del resultado.
+## 3. Una franja que obliga a eliminar el resultado
 
-## 3. Efecto de la doble baja en una franja
-
-Supongamos $P(\lambda)$. Para cada rectángulo fijo $I_1\times I_2$, el [argumento de las dos aplicaciones de positividad](cinco-octavos.md#3-las-dos-bajas-como-sumandos) da
-$$
- M\big((y(a)-\lambda)(y(b)-\lambda)\mathbf1_{a/v\in I_1}
-                          \mathbf1_{b/v\in I_2}\big)\ge-o(1).
-$$
-En esa prueba solo se requiere $P(\lambda)$ y la norma de Fourier después de promediar en un haz es a lo sumo $(1+o(1))q^{1/200}\le q^{1/100}$. Las [medias marginales](cinco-octavos.md#4-la-franja-central) y la misma aproximación por rectángulos permiten contar en la franja centrada en 1 y de anchura $h$,
-$$
- M\big(y(a)y(b)\mathbf1_{|(a+b)/v-1|<h/2}\big)
- \ge h(2\lambda\alpha-\lambda^2)-O(h^2)-o(1). \tag{4}
-$$
-En efecto, la medida inferior para la pareja de bajas es
-$\lambda(d\mu(u)\,dw+du\,d\mu(w))-\lambda^2\,du\,dw$, no negativa por $P(\lambda)$ con peso constante. El error cuadrático es uniforme en $0<h<1$.
-
-Sea ahora $J$ un intervalo de longitud $\ell\in(0,1/2)$ con centro $s$. Usamos en (2)–(4) las altas
+Sea $J\subset[0,1]$ un intervalo de longitud $\ell\in(0,1/2)$ con centro $s$. Usamos las altas
 $$
  X_0=\{x\in X: |x/v-(1-s)|<\ell^2/2\}.
 $$
-Para $J$ fijo hay una fracción positiva de altas por el soporte pleno. Con $h=\ell-\ell^2$ las ternas de (4) son enteras y satisfacen $c/v\in J$. En consecuencia
+Para $J$ fijo hay una fracción positiva de altas por el soporte pleno. Con $h=\ell-\ell^2$, todas las ternas de la franja
 $$
- M\big(y(a)y(b)\mathbf1_{c/v\in J}\big)
- \ge \ell(2\lambda\alpha-\lambda^2)-O(\ell^2)-o(1).
+ S_h=\{(u,w)\in[0,1]^2:|u+w-1|<h/2\}
 $$
-Por (2) el mismo promedio con el peso adicional $g(c)$ es el anterior multiplicado por $\bar g$ salvo $o(1)$. Como $-o(1)\le\bar g\le1$, su cota inferior es
+son enteras y satisfacen $c/v\in J$. En ellas $y(c)\ge z(a)z(b)$, pues de conservarse los tres puntos de $D$ tendríamos una colisión en $A$. Tomemos una unión finita $E$ de rectángulos disjuntos contenidos en la franja. Usando el [segundo momento de los indicadores de representación](interseccion.md#2-dos-promedios-en-un-grupo-de-altas), válido contra cualquier peso acotado del resultado,
 $$
- (2\lambda\alpha-\lambda^2)\langle\mathbf1_{c/v\in J}g(c)\rangle-O(\ell^2)-o(1) \tag{5}
+\begin{aligned}
+ \langle \mathbf1_{c/v\in J}y(c)g(c)\rangle
+ &= M(\mathbf1_{c/v\in J}y(c)g(c))+o(1)\\
+ &\ge M(\mathbf1_E z(a)z(b)g(c))-o(1)\\
+ &=\bar g\, M(\mathbf1_E z(a)z(b))+o(1)\\
+ &\ge \bar g\,\nu(E)-o(1).
+\end{aligned}
 $$
-por (3). Este paso es donde se necesita la estimación con dos pesos libres.
+El coste de la parte negativa en la segunda línea es a lo sumo $M(g_-(c))=o(1)$ por la multiplicidad a lo sumo dos. En la tercera y la cuarta líneas se han usado (3), (2) y $\bar g\ge-o(1)$.
 
-## 4. Cierre
-
-Si $c/v\in J$, una terna modular del grupo elegido que no sea entera tiene los dos sumandos en $[0,\ell]$ o los dos en $[1-\ell,1]$ a escala $v$. Por la distribución de parejas su coste total normalizado es $O(\ell^2)+o(1)$. Para las ternas enteras se usa
+La franja tiene área $h-h^2/4$ y sus secciones tienen longitud a lo sumo $h$. Así
 $$
- 1+y(a)y(b)\le y(a)+y(b)+y(c).
+ \nu(S_h)\ge h(1-2\alpha+2\lambda\alpha-\lambda^2)-(1-\lambda^2)h^2/4.
 $$
-Multiplicamos por $\mathbf1_{c/v\in J}g(c)$, con coste $o(1)$ debido a la parte negativa, y tomamos medias. Por [la estimación (4) de cinco octavos](cinco-octavos.md#2-qué-distribución-se-necesita-para-los-resultados) cada sumando individual aporta $\alpha\langle\mathbf1_{c/v\in J}g(c)\rangle+o(1)$. El término del resultado se trata con (3) y la pareja de bajas con (5). Resulta
+Para cada $J$ fijo elegimos $E$ de modo que el área omitida sea a lo sumo $\ell^2$. Esto cuesta $O(\ell^2)$ también al integrar la densidad acotada de $\nu$. Asimismo
+$$
+ \langle\mathbf1_{c/v\in J}g(c)\rangle=\ell\bar g+O(\ell^2)+o(1).
+$$
+Para verlo, el segundo momento anterior da la misma media en las ternas salvo $o(1)$. La condición $c/v\in J$ tiene masa $\ell+o(1)$ por ese segundo momento y la equidistribución de $D$, y contiene la condición $\mathbf1_E=1$, de masa $\ell+O(\ell^2)+o(1)$ por el área y la distribución de parejas. Se sustituye una por otra a ese coste y se aplica (3) con $z$ reemplazada por la función constante uno en ambos lados. Resulta
 $$
  \langle (y(c)-(1-2\alpha+2\lambda\alpha-\lambda^2))
        \mathbf1_{c/v\in J}g(c)\rangle
  \ge-O(\ell^2)-o(1).
 $$
 Al partir $I$ en $m$ intervalos de igual longitud, sumar y pasar al límite con $m$ fijo, la pérdida total es $O(|I|^2/m)$. Los intervalos de longitud cero no aportan nada en el límite. Hacemos crecer $m$ y obtenemos (1).
+
+## 4. Cierre
 
 Partimos ahora de $\lambda_0=0$ y aplicamos sucesivamente (1) con
 $$

@@ -32,8 +32,8 @@
 - [x] 22 de diciembre de 2026 · [Hasta 14 coincidencias en periodo 757](proofs/mitad.md) y [revisión](review/2026-12-22-mitad.md).
 - [x] 22 de diciembre de 2026 · [Extensión a 115 distancias](proofs/sumas.md#ampliación-hasta-115) y [revisión del recorrido y de las posiciones centrales](review/2026-12-22-distancias.md).
 - [x] 22 de diciembre de 2026 · [Cinco octavos de coincidencias con una construcción clásica](proofs/cinco-octavos.md) y [revisión](review/2026-12-22-cinco-octavos.md).
-- [ ] **Siguiente jugada** · Estudiar [la iteración de la cota](hypotheses.md#h16--volver-a-usar-la-coincidencia-doble) con un carácter en el resultado y pesos en ambos sumandos.
-- [ ] Determinar si se puede bloquear también el corte de una sola marca que queda en [H6](proofs/ventana.md), sin perder los huecos 1 y 2.
+- [x] 22 de diciembre de 2026 · [Iteración con una palabra de seis involuciones](proofs/iteracion.md) y [revisión](review/2026-12-22-iteracion.md).
+- [ ] **Siguiente jugada** · Determinar si se puede bloquear también el corte de una sola marca que queda en [H6](proofs/ventana.md), sin perder los huecos 1 y 2.
 - [ ] Medir si los cortes y las restricciones del centro permiten avanzar más allá del control.
 - [ ] Estudiar [H3](hypotheses.md#h3--rigidez-en-reglas-densas) para desplazamientos libres y comprobar qué aporta la optimalidad exacta.
 - [x] 21 de diciembre de 2026 · [Revisión independiente de las extensiones a índices pequeños, la rigidez y los contraejemplos](review/2026-12-21-rigidez.md).
