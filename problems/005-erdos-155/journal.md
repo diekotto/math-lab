@@ -305,3 +305,7 @@ La cota de dos huecos pasa de $2{,}5001$ a $2{,}50025$ en el coeficiente lineal,
 ## 22 de diciembre de 2026 · Presupuesto de H31
 
 Se autorizó el cálculo local de 585 con **30 minutos por ejecución**, sin límite agregado, permitiendo paralelismo y memoización. También se recibió autorización para el cálculo auxiliar de diámetro 586. El Mac informa de diez núcleos lógicos. Usar lotes reanudables, comprobar los casos más pequeños y el reparto de las ramas por congruencias e insistir en la reproducción independiente. La prioridad es la pareja de huecos 1 y 2 en diámetro 587. No se contratará cálculo.
+
+## 22 de diciembre de 2026 · Reanudar desde el índice 7
+
+La [versión por lotes](proofs/barrido.md) incorpora los límites de las tres últimas sumas y los controles de simetría, signo, eliminación y margen. El control de eliminación detectó que se habían intercambiado los vectores para 8 y 9 al extraer las tablas del prototipo. Se corrigió antes de las búsquedas. En diámetro 585 dan las mismas cuentas la ejecución única y el reparto en cuatro lotes. Se reprodujeron también las 7 y 65745 configuraciones en 587 para las ausencias 105 y 115. Tras el índice 7 se cuentan 115897 ramas para 586 sin fijar huecos y 2455462 para 587 con huecos 1 y 2. Continúan los recorridos. Las ramas parciales no deciden ninguna de las dos ausencias.
