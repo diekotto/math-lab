@@ -64,6 +64,7 @@
 - [x] 22 de diciembre de 2026 · [Resto de orden tres cuartos en el programa de Shearer](proofs/resto.md) y [revisión independiente](review/2026-12-22-programa.md#resto-de-orden-tres-cuartos).
 - [x] 22 de diciembre de 2026 · [Ley de listas para el límite de Kløve](proofs/ley.md), [ley de indicadores para el programa de pares](proofs/akwei.md) y [revisión de las atribuciones](review/2026-12-22-ley.md).
 - [x] 22 de diciembre de 2026 · [Acotar el término lineal del límite de Kløve](proofs/nucleos.md) y [revisar las celdas de borde y el telescopado](review/2026-12-22-nucleos.md).
+- [x] 22 de diciembre de 2026 · [Mejorar el resto de la cota superior de Kløve con diámetros aleatorios](proofs/ponderacion.md) y [revisar la uniformidad](review/2026-12-22-nucleos.md#mayor-precisión-en-la-dirección-superior).
 - [ ] **Siguiente jugada** · Completar la búsqueda de [H31](hypotheses.md#h31--diámetro-587-sin-suponer-distancias-ausentes) por lotes de menos de 30 minutos y verificar la cobertura.
 - [ ] Estudiar el caso de las altas dispersas que queda en H16 y H38.
 - [ ] Excluir o realizar los desplazamientos que quedan en [H28](proofs/grado.md#3-pasar-a-las-reglas-enteras).

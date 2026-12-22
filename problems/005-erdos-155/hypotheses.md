@@ -236,3 +236,11 @@ Para $C_n=\lim_{I\to\infty}M(I,n-1)/I$, [H48](proofs/ley.md) da el segundo térm
 ## H50 · Usar las cotas de cardinalidad para matrices
 
 En el programa de pares de Akwei, la positividad de $\Gamma-pp^\top$ permite comparar la norma de las sumas ponderadas por $p$ con las sumas de productos escalares ponderadas por $\Gamma$. Comprobar si basta para reproducir los restos que tienden a cero y el sumando $1/5$ en la dirección superior, incluso sin las restricciones de sumas. Los puntos delicados son la contribución diagonal del recuento en los bordes, el centrado de los cuadrados y el uso de una masa real en lugar de una cardinalidad entera.
+
+## H51 · Reponer marcas que se pierden por coincidencias
+
+El redondeo de H48 puede costar media marca. Para cada posición, reponer por separado la masa perdida mediante un indicador de Bernoulli independiente. ¿Podemos compensar el debilitamiento de las correlaciones negativas de H49 reduciendo ligeramente la anchura del perfil? Objetivo $\sqrt N+cN^{1/4}-1/18-O(N^{-1/4})$ hasta con las restricciones de sumas. Para estas últimas, mezclar diámetros muy próximos y comprobar el máximo en la suma de las dos puntas. Una pérdida de orden uno en el centro que no se pueda absorber con el pequeño cambio de diámetro invalidaría esta vía.
+
+## H52 · Cambiar el peso de los núcleos
+
+En la revisión de H49 surgió una forma de conservar la cancelación al promediar con mayor precisión. Dar a los estados de cada generación peso inversamente proporcional a $M$, normalizado en la generación completa. La suma de longitudes es explícita. Comprobar si permite restar $(\sqrt2/3)\sqrt n$ del diámetro normalizado $C_n$ con resto acotado, incluyendo el efecto de los reinicios.
