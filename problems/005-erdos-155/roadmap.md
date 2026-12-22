@@ -55,6 +55,7 @@
 - [x] 22 de diciembre de 2026 · [Altas en una curva de grado acotado](proofs/curvas.md) y [revisión independiente](review/2026-12-22-curvas.md).
 - [x] 22 de diciembre de 2026 · [Cinco fallos](proofs/cinco.md) con [verificación que prescinde de la unicidad publicada](review/2026-12-22-cinco.md).
 - [x] 22 de diciembre de 2026 · [Separación 122 y clasificación de los 872 repartos](proofs/cinco.md#ampliación-y-clasificación-de-la-igualdad), [fallos anteriores](proofs/anteriores.md) y [revisión independiente](review/2026-12-22-cinco.md#ampliación-a-122-y-prolongación-de-la-pareja).
+- [x] 22 de diciembre de 2026 · [Revisar el barrido hasta 586 y recuperar con ambos programas la regla de diámetro 623](review/2026-12-22-barrido.md).
 - [ ] **Siguiente jugada** · Completar la búsqueda de [H31](hypotheses.md#h31--diámetro-587-sin-suponer-distancias-ausentes) por lotes de menos de 30 minutos y verificar la cobertura.
 - [ ] Estudiar el caso de las altas dispersas que queda en H16 y H38.
 - [ ] Excluir o realizar los desplazamientos que quedan en [H28](proofs/grado.md#3-pasar-a-las-reglas-enteras).

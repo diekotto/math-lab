@@ -321,3 +321,7 @@ La [versión por lotes](proofs/barrido.md) incorpora los límites de las tres ú
 ## 22 de diciembre de 2026 · Una sola pareja de diez marcas
 
 **Nivel 1 · [H40](proofs/cinco.md#ampliación-y-clasificación-de-la-igualdad) y [H41](proofs/anteriores.md).** El recorrido hasta 125 terminó en 801 segundos. De las tres parejas halladas, una sola sirve con los topes de 124. La cuenta por diámetros exactos 122 a 124 encontró la misma y ninguna más. Los dos diámetros pueden alcanzar como máximo 124 con el primer y último fallo distantes 122. La igualdad admite 872 repartos en el modelo de recortes. Dos índices consecutivos más de cada punta obligan a una separación de al menos 134 con cualquier fallo anterior. [Revisión independiente](review/2026-12-22-cinco.md#ampliación-a-122-y-prolongación-de-la-pareja). Pendientes la reproducción de las secciones nuevas del manuscrito y el cálculo de las 29 marcas.
+
+## 22 de diciembre de 2026 · Control positivo de H31
+
+**Nivel 1 · [Revisión del cálculo de diámetro 586](review/2026-12-22-barrido.md).** En copias temporales que permiten el diámetro 623, los dos programas recuperan las nueve marcas centrales de la regla publicada. El control funciona también con una ausencia hasta 116. Se verificaron las 406 diferencias. La revisión reconstruyó por otra vía las 3384638 ramas del índice 7 en 587. Quedan por completar y comprobar los lotes de ese diámetro.
