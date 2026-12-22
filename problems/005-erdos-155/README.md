@@ -2,6 +2,8 @@
 
 21 de diciembre de 2026 · [Ficha de partida](ficha.md) · [Hoja de ruta](roadmap.md) · [Diario](journal.md) · [Fuentes](literature.md) · [Hipótesis](hypotheses.md)
 
+**En pausa desde el 22 de diciembre de 2026.** [Estado de cierre](journal.md#pausa-de-la-partida-005) · [Reanudación de los dos barridos](proofs/barrido.md#pausa-en-diámetro-587). Siguen abiertos $N=585$ y la finitud de los fallos para $k=3$.
+
 Un conjunto de enteros es de Sidon si todas sus sumas de dos elementos, con repetición y sin importar el orden, son distintas. Equivale a que todas las diferencias positivas entre sus marcas sean distintas. Basta reordenar una igualdad no trivial para pasar de una colisión a la otra. Una regla de Golomb es un conjunto de este tipo trasladado para que empiece en cero.
 
 Sea $F(N)$ el máximo tamaño de un conjunto de Sidon en $\{1,\ldots,N\}$. Para $m\ge1$, sea $J_m$ el menor $N$ con $F(N)\ge m$. La longitud óptima para $m$ marcas es $J_m-1$. Existen reglas de todo tamaño, por ejemplo las potencias de dos trasladadas, pues la potencia de dos que divide exactamente una diferencia determina el menor de sus sumandos originales.

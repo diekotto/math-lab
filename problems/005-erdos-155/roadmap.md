@@ -66,7 +66,9 @@
 - [x] 22 de diciembre de 2026 · [Acotar el término lineal del límite de Kløve](proofs/nucleos.md) y [revisar las celdas de borde y el telescopado](review/2026-12-22-nucleos.md).
 - [x] 22 de diciembre de 2026 · [Mejorar el resto de la cota superior de Kløve con diámetros aleatorios](proofs/ponderacion.md) y [revisar la uniformidad](review/2026-12-22-nucleos.md#mayor-precisión-en-la-dirección-superior).
 - [x] 22 de diciembre de 2026 · [Restos superior e inferior para el programa de pares y las leyes de indicadores](proofs/ocupacion.md) y [revisión independiente](review/2026-12-22-ley.md#restos-para-los-dos-programas-y-la-ley).
-- [ ] **Siguiente jugada** · Completar la búsqueda de [H31](hypotheses.md#h31--diámetro-587-sin-suponer-distancias-ausentes) por lotes de menos de 30 minutos y verificar la cobertura.
+- [x] 22 de diciembre de 2026 · [Pausa solicitada](journal.md#pausa-de-la-partida-005). Guardados y comprobados los [lotes terminados de 587](proofs/barrido.md#pausa-en-diámetro-587).
+- [ ] **Siguiente jugada al retomar** · [Reanudar H31](proofs/barrido.md#pausa-en-diámetro-587) desde los lotes 402 y 208, respectivamente. Completar ambos árboles, cotejar la cobertura y revisar el resultado para $N=585$.
+- [ ] [Cerrar y revisar H43](review/2026-12-22-extensiones.md) antes de modificar las cotas para seis fallos y dos reglas.
 - [ ] Estudiar el caso de las altas dispersas que queda en H16 y H38.
 - [ ] Excluir o realizar los desplazamientos que quedan en [H28](proofs/grado.md#3-pasar-a-las-reglas-enteras).
 - [ ] Estudiar [H3](hypotheses.md#h3--rigidez-en-reglas-densas) para desplazamientos libres y comprobar qué aporta la optimalidad exacta.

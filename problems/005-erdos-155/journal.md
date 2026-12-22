@@ -363,3 +363,15 @@ El paso que faltaba para aproximar el óptimo de reglas completas era controlar 
 ## 22 de diciembre de 2026 · Cuánto puede certificar un programa de pares
 
 **Nivel 1 · [H50](proofs/matrices.md) y [H51](proofs/ocupacion.md).** La positividad de la matriz aumentada conserva el centrado y los términos diagonales. El sumando superior $1/5$ se transfiere desde $2^{22}$ y el resto asintótico es $O(N^{-1/12})$. En la otra dirección, retirar copias al discretizar costaba hasta media marca. Reponer masa por separado, rebajar el peso de los átomos y mezclar diámetros próximos permite acotar por abajo el resto con $-1/18-O(N^{-1/4})$, incluso para una distribución de subconjuntos y con sumas. [Revisión independiente](review/2026-12-22-ley.md#restos-para-los-dos-programas-y-la-ley). Es una barrera para este tipo de certificado superior. No proporciona una construcción de Sidon. Sigue abierta la posibilidad de explotar restricciones de tres o más marcas para el 155.
+
+## Pausa de la partida 005
+
+22 de diciembre de 2026 · Pausa solicitada. No quedan procesos de la partida en ejecución. No se envió ningún resultado a terceros.
+
+**Pregunta abierta.** Para $k=3$ falta decidir si hay infinitos saltos de 2 entre diámetros óptimos. Los resultados para varios fallos dejan en pie la posibilidad de saltos aislados cada vez más separados. El objetivo conceptual es aprovechar a la vez la optimalidad de la regla y la de su recorte. La [rigidez](proofs/rigidez.md) y el [ejemplo de todos los cortes bloqueados](proofs/grande.md) explican por qué densidad y huecos exteriores por sí solos no bastan para esos métodos. Se conserva la valoración inicial de dificultad, 76/100.
+
+**Nivel 1.** Separaciones acreditadas de [12 y 35](proofs/separacion.md), [71](proofs/cuatro.md), [122](proofs/cinco.md#ampliación-y-clasificación-de-la-igualdad) y [160](proofs/triangulos.md#de-seis-a-diez-fallos) para dos a seis fallos. Se volvió a comprobar el acuerdo de los dos registros de diámetros 585 y 586, que dan $G(29)\ge587$. Los [manuscritos locales](paper/README.md) quedan para revisión humana. La formalización y la revisión interna tienen el alcance indicado en cada resultado. No hay publicación ni aceptación acreditadas.
+
+**Cómputo interrumpido.** En H31 el [registro de cobertura](proofs/barrido.md#pausa-en-diámetro-587) y los lotes completos quedan en da7853a. Los trabajadores interrumpidos no aportan filas. La búsqueda principal de 587 tiene pendientes 110 de 512 lotes de huecos 1 y 2 y el contraste general 304 de 512. En [H43](review/2026-12-22-extensiones.md), d2e4c3a conserva los dos recorridos completados de diámetro exacto 163 y el segundo de 164 con topes. Se detuvo el primero de 164 sin acreditar cobertura. Quedan los controles inferiores y la revisión de las extensiones. No se eleva ninguna cota con estas salidas parciales.
+
+**Siguiente jugada al retomar.** Ejecutar los [dos comandos de H31](proofs/barrido.md#pausa-en-diámetro-587) y cotejar los archivos completos antes de concluir sobre $N=585$. Se mantiene el límite acordado de 30 minutos por ejecución local, con paralelización y reanudación. Esperar indicación para retomar la partida.
