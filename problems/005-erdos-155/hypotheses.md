@@ -116,3 +116,7 @@ $$
  \sum_{h\le H}\frac{d_M(h)^2}{h^2}\le\frac{2}{\log2}\log\log H+O(1)?
 $$
 La estimación puntual por dos puntas solo da orden $\log H$. Aplicar la desigualdad de Hardy a los recuentos de una ventana deslizante de las dos puntas truncadas en $H$ y sumar por tramos. Comprobar la pérdida en el extremo inferior de cada tramo, el solapamiento si $H\ge M/2$ y la diferencia entre medir desde cero y desde uno. Contrastar la consecuencia para una regla infinita con el primer momento ya conocido.
+
+## H25 · Las tres primeras y las tres últimas
+
+¿Puede una copia afín invertible de un modelo de Singer, Bose–Chowla o Ruzsa contener $0,1,a,L-d,L-2,L$ con $a,d$ acotados, para órdenes arbitrariamente grandes? Empezar por característica fija en los dos primeros modelos. Si los dos cocientes obtenidos de las ternas coinciden en un par de conjugados, su órbita entera debe caber entre las intersecciones de dos curvas de grado acotado. Una componente común refutaría esta vía. En Ruzsa buscar dos polinomios enteros con raíz común módulo el primo. Comprobar si tendrían también raíz común compleja. Contrastar las identidades y las cotas por enumeración local de modelos pequeños. Aplicar a la [ventana](proofs/ventana.md) y determinar qué sigue faltando para decidir el corte.
