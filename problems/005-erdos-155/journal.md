@@ -273,3 +273,7 @@ La cota de dos huecos pasa de $2{,}5001$ a $2{,}50025$ en el coeficiente lineal,
 ## 22 de diciembre de 2026 · La constante de la cota cuadrática
 
 **Nivel 1 · [H33](proofs/raiz.md).** Para algún $j$ entre $\sqrt t$ y $t$ se tiene $h_j/j^2\ge 2\log t+2{,}262033\ldots-o(1)$. La estimación con pesos decrecientes tenía sumando $2-4\log2$. A partir de $j=\lceil\sqrt t\rceil$ se usa toda la cota inferior para la cuenta de marcas en cada extremo. Se interpola linealmente entre los cuadrados de los recuentos enteros de una ventana. Esa última corrección aporta aproximadamente $0{,}08145$. El [ejemplo cuadrático](proofs/cuadratica.md) deja una diferencia de menos de $0{,}82$ entre las constantes en el modelo con repeticiones. [Revisión independiente](review/2026-12-22-raiz.md). Intentar ahora una versión formalizada con bloques de rangos entre potencias de dos.
+
+## 22 de diciembre de 2026 · La separación logarítmica en Lean
+
+**Nivel 1 · [H34](proofs/bloques.md).** Para $2\cdot4^u\le t+1$ se verifica que algún tamaño $j$ entre $4^u,4^u/2,\ldots,2^{u+1}$ cumple $6u h_j>(4u-1)^2j^2$. Otra elección mediante cocientes enteros conserva incluso el coeficiente principal 2 tras una estimación a mano por la suma armónica. En 127 fallos se obtiene $h_j>9j^2$ para alguno de nueve tamaños. [Revisión independiente y compilación en limpio](review/2026-12-22-bloques.md). Preparar la versión para revisión humana con las pruebas, el alcance exacto de Lean y la enumeración corta.

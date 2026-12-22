@@ -2,7 +2,7 @@ module
 public import Erdos155.Cobertura
 public import Erdos155.Datos
 public import Erdos155.Ausencia
-public import Erdos155.Rangos
+public import Erdos155.Bloques
 
 @[expose] public section
 namespace Erdos155
@@ -259,6 +259,76 @@ theorem tramos25y100 {t : Nat} {N : Nat → Nat} (ht : 199 ≤ t)
   simp [Rangos.cantidad,Rangos.coste,filas] at c
   omega
 
+/-- Una desigualdad para todas las colas de tamaños 4^u / 2^i, 0 ≤ i < u. -/
+theorem sumaGeometrica {u t : Nat} {N : Nat → Nat} (pu : 1 ≤ u) (ht : 2*4^u ≤ t+1)
+    (fallos : ∀ j, 1 ≤ j → j ≤ t → Fallo (N j))
+    (orden : ∀ j, 1 ≤ j → j < t → N (j+1) < N j) :
+    ((4*u-1)*4^u)^2 < 6*Rangos.gasto (4^u) (fun j => N 1 + 2 - N j) u := by
+  apply Rangos.sumaBloques pu
+  intro filas ok
+  have pos : 0 < 4^u := Nat.pow_pos (by decide)
+  apply escalasMitad (by omega) fallos orden
+  refine ⟨ok.1,fun w hw => ?_⟩
+  obtain ⟨i,j,k⟩ := ok.2 w hw
+  exact ⟨i,j,by omega⟩
+
+theorem separacionGeometrica {u t : Nat} {N : Nat → Nat} (pu : 1 ≤ u) (ht : 2*4^u ≤ t+1)
+    (fallos : ∀ j, 1 ≤ j → j ≤ t → Fallo (N j))
+    (orden : ∀ j, 1 ≤ j → j < t → N (j+1) < N j) :
+    ∃ i < u, let j := 4^u / 2^i
+             (4*u-1)^2*j^2 < 6*u*(N 1 + 2 - N j) := by
+  exact Rangos.existeBloque pu (sumaGeometrica pu ht fallos orden)
+
+/-- El parámetro S decide cuántos índices de cada salto d se usan. -/
+theorem separacionHiperbola {T S D t : Nat} {N : Nat → Nat}
+    (pos : 1 ≤ D) (tope : D ≤ T) (base : D*D ≤ S) (ht : 2*T ≤ t+1)
+    (fallos : ∀ j, 1 ≤ j → j ≤ t → Fallo (N j))
+    (orden : ∀ j, 1 ≤ j → j < t → N (j+1) < N j) :
+    ∃ d ∈ List.range' 1 D,
+      let j := min T (S/d)
+      let filas := Rangos.hiperbola T S D
+      (Rangos.cantidad filas)^2*j^2 <
+        Rangos.coste (fun i => i^2) filas * (N 1 + 2 - N j) := by
+  have ok := Rangos.validaHiperbola tope base
+  have c := escalasMitad (by omega) fallos orden (filas := Rangos.hiperbola T S D)
+    ⟨ok.1,fun w hw => by
+      obtain ⟨i,j,k⟩ := ok.2 w hw
+      exact ⟨i,j,by omega⟩⟩
+  have e : 0 < min T (S/1) := by
+    have := Nat.mul_pos pos pos
+    rw [Nat.div_one]; omega
+  have aux : 0 < Rangos.cantidad (Rangos.hiperbola T S D) ∧
+      0 < Rangos.coste (fun i => i^2) (Rangos.hiperbola T S D) := by
+    cases D with
+    | zero => omega
+    | succ D =>
+      have := Nat.mul_pos e e
+      simp only [Rangos.cantidad,Rangos.coste,Rangos.hiperbola,List.range'_succ,List.map_cons,
+        List.sum_cons,Nat.one_mul,Nat.pow_two]
+      omega
+  obtain ⟨w,hw,mag⟩ := Rangos.existeRango aux.1 aux.2 c
+  obtain ⟨d,hd,rfl⟩ := List.mem_map.mp hw
+  exact ⟨d,hd,mag⟩
+
+theorem tramos127 {t : Nat} {N : Nat → Nat} (ht : 127 ≤ t)
+    (fallos : ∀ j, 1 ≤ j → j ≤ t → Fallo (N j))
+    (orden : ∀ j, 1 ≤ j → j < t → N (j+1) < N j) :
+    ∃ j ∈ [12,14,16,18,21,25,32,42,64], 9*j^2 < N 1 + 2 - N j := by
+  obtain ⟨d,hd,h⟩ := separacionHiperbola (T:=64) (S:=128) (D:=10)
+    (by decide) (by decide) (by decide) (by omega) fallos orden
+  have a : ∀ d ∈ List.range' 1 10, min 64 (128/d) ∈ [12,14,16,18,21,25,32,42,64] := by
+    decide +kernel
+  have b : Rangos.cantidad (Rangos.hiperbola 64 128 10) ^ 2 = 314721 := by decide +kernel
+  have c : Rangos.coste (fun i => i^2) (Rangos.hiperbola 64 128 10) = 34967 := by decide +kernel
+  refine ⟨_, a d hd, ?_⟩
+  dsimp only at h
+  rw [b,c] at h
+  omega
+
+#print axioms tramos127
+#print axioms separacionHiperbola
+#print axioms sumaGeometrica
+#print axioms separacionGeometrica
 #print axioms tramos25y100
 #print axioms escalasMitad
 #print axioms escalas
