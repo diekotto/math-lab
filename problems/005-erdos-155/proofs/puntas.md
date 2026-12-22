@@ -8,7 +8,7 @@ $$
  &&(N\ge1,\ 2\le h\le N+1). \tag{1}
 \end{aligned}
 $$
-La primera fórmula con $N$ en vez de $N-1$ vale también para $N=1$. La segunda con $h$ en vez de $h-1$ cubre $h=1$. La [cota efectiva de un quinto](efectiva.md) es más fuerte cuando su argumento es al menos $2^{22}$. La [cota asintótica](incrementos.md) hace que el último sumando tienda a cero. [Umaru](../literature.md#cardinalidad-y-tercer-término) tiene una verificación formal con el sumando $4/9$ para el argumento $N$ desde $10^7$. La presente prueba de (1) es analítica.
+La primera fórmula con $N$ en vez de $N-1$ vale también para $N=1$. La segunda con $h$ en vez de $h-1$ cubre $h=1$. La [cota efectiva de un quinto](efectiva.md) es más fuerte cuando su argumento es al menos $2^{22}$. La [cota asintótica](incrementos.md) hace que el último sumando tienda a cero. [Umaru](../literature.md#cardinalidad-y-tercer-término) tiene una verificación formal con el sumando $4/9$ para el argumento $N$ desde $10^7$, y Voskresenskii la extiende en Lean a todo $N\ge0$. Lo propio aquí es solo usar $N-1$ como argumento, con desigualdad estricta, y la versión para incrementos. La presente prueba de (1) es analítica.
 
 Para la primera fórmula se toma una regla óptima de $F(N)\ge2$ marcas. Para la segunda, en una regla óptima de $F(N+h)$ marcas los primeros y los últimos $h$ enteros contienen al menos $d=F(N+h)-F(N)$ marcas cada uno. Compartirán a lo sumo un entero. Si $d\ge2$ elegimos $d$ marcas en cada uno y usamos el teorema 2 con $p=2$, $\gamma=1$. Las dos listas de diferencias son disjuntas porque ningún par está en ambos lados. Si $d\le1$ basta que $(h-1)/2\ge1/2$. Un solo paso de $F$ siempre vale cero o uno.
 

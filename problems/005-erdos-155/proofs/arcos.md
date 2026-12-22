@@ -24,7 +24,7 @@ Sea $A=\{a_0=0,\ldots,a_{m-1}=L\}$ óptima con $G(m)-G(m-1)=2$, donde $G$ es el 
   $$
   En efecto, quitamos $a_i$ y sumamos $P=L+h$ a las marcas anteriores. El diámetro resultante es $P-(a_{i+1}-a_{i-1})<L-2$. Deben coincidir dos sumas. Antes del cambio diferían en un múltiplo no nulo de $P$ de valor absoluto a lo sumo $2L<2P$. Ordenamos las dos parejas con la suma menor primero. Como la diferencia excede $L$, necesariamente $y<z$. La pareja menor ha recibido una copia más de $P$ que la mayor. Esto equivale a que el corte caiga estrictamente dentro de una de las dos parejas. También vale la implicación inversa, esas cuatro marcas impiden ese corte.
 
-La primera condición puede estar ya forzada por $P<m(m-1)+1$. La segunda especifica dónde deben caer los pares. Ninguna de las dos descarta un fallo por sí sola. En particular no se ha probado que exista un módulo libre en el intervalo indicado.
+La primera condición puede estar ya forzada por $P<m(m-1)+1$, pues ningún conjunto de $m$ marcas es circular módulo un $P\le m(m-1)$. En todos los óptimos conocidos, $m\le28$, y en la frontera hipotética $m=29$, $L=587$, todo el intervalo cumple $P\le m(m-1)$, de modo que el corolario no aporta nada en esos tamaños ([auditoría](../review/2026-12-22-auditoria/04-arcos.md)). Solo tendría contenido si $L>m^2-3{,}5m$ aproximadamente. La segunda especifica dónde deben caer los pares. Ninguna de las dos descarta un fallo por sí sola. En particular no se ha probado que exista un módulo libre en el intervalo indicado.
 
 ## Lema de distribución
 

@@ -4,7 +4,7 @@
 $$
  |D\setminus B|\ \ge\ n\left(\frac{(1-\theta)_+^2}{2e}-o(1)\right),\qquad n\to\infty. \tag{1}
 $$
-La constante $1/(2e)=0{,}183939\ldots$ mejora el $1/8$ de [Davis](../literature.md#inserciones-y-cortes). No afirmamos que sea óptima. El argumento refuerza la pérdida de la [construcción de reglas densas](rigidez.md) dentro del intervalo original y en la [ventana ampliada](ventana.md), pues allí $\theta=o(1)$ y se han descartado $o(n)$ marcas. Los traslados que permanecen en la extensión periódica no requieren introducir una marca exterior y quedan fuera de (1).
+La constante $1/(2e)=0{,}183939\ldots$ mejora el $1/8$ de [Davis](../literature.md#inserciones-y-cortes). Davis ya esboza una pérdida de la forma $(1-\theta)^2/8$ para bloques trasladados; el factor $(1-\theta)_+^2$ no es propio. No afirmamos que sea óptima. El argumento refuerza la pérdida de la [construcción de reglas densas](rigidez.md) dentro del intervalo original y en la [ventana ampliada](ventana.md), pues allí $\theta=o(1)$ y se han descartado $o(n)$ marcas. Los traslados que permanecen en la extensión periódica no requieren introducir una marca exterior y quedan fuera de (1).
 
 ## 1. Seleccionar colisiones disjuntas
 

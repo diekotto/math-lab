@@ -8,7 +8,7 @@ entonces, para todas las traslaciones no nulas módulo $v$,
 $$
                  |A\cap(D+h)|\ll \epsilon^{-3}\log^2(2/\epsilon)q^{2/3}.             \tag{1}
 $$
-La constante es absoluta. Si $A$ también es de Sidon módulo $v$, basta $\epsilon^{-2}$ en lugar de $\epsilon^{-3}\log^2(2/\epsilon)$. El umbral $1/2$ no se puede bajar uniformemente en estas familias.
+La constante es absoluta. Si $A$ también es de Sidon módulo $v$, basta $\epsilon^{-2}$ en lugar de $\epsilon^{-3}\log^2(2/\epsilon)$. En Bose–Chowla y Ruzsa el umbral $1/2$ no se puede bajar uniformemente. En Singer el periodo es impar y el ejemplo de la mitad no existe.
 
 La [cota anterior para una sola copia](iteracion.md) permite conservar hasta la proporción $(\sqrt5-1)/2+o(1)$ en una regla de tamaño asintótico $n$ con algún punto exterior. Entre $1/2+\epsilon$ y esa proporción, (1) exige que todas las demás traslaciones tengan muy pocas coincidencias, incluso si hay colisiones modulares en $A$. No se afirma (1) para cambios independientes del multiplicador.
 

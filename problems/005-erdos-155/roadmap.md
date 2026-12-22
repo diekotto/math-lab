@@ -4,7 +4,7 @@
 
 - [x] 21 de diciembre de 2026 · [Fijar la pregunta y la evidencia de victoria](README.md) y [contrastar el antecedente](literature.md).
 - [x] 21 de diciembre de 2026 · [Repetir el tanteo con dos enumeraciones y contrastar los recortes simultáneos](proofs/separacion.md).
-- [x] 21 de diciembre de 2026 · [Revisión independiente de 0569934 y comparación con dos reglas sin huecos forzados](review/2026-12-21-extremos.md).
+- [x] 21 de diciembre de 2026 · [Revisión interna de 0569934 y comparación con dos reglas sin huecos forzados](review/2026-12-21-extremos.md).
 - [x] 21 de diciembre de 2026 · [Formalizar en Lean la reducción al salto de 2 y las cotas 12 y 35](review/2026-12-21-lean.md).
 - [x] 21 de diciembre de 2026 · [Primer contraejemplo a un traslado sin optimalidad](proofs/cambio.md).
 - [x] 21 de diciembre de 2026 · [H3 dentro del intervalo y reducción a cambios de ventana para desplazamiento libre](proofs/rigidez.md).
@@ -12,19 +12,19 @@
 - [x] 21 de diciembre de 2026 · [Revisar los intervalos y probar entradas alteradas](review/2026-12-21-intervalos.md).
 - [x] 21 de diciembre de 2026 · [Acotar los posibles extremos y las distancias obligatorias de 29 marcas](proofs/ausencia.md).
 - [x] 21 de diciembre de 2026 · [Excluir la ausencia de distancias hasta 105 y reproducir la cota de Badaoui y Vaughan](proofs/sumas.md).
-- [x] 21 de diciembre de 2026 · [Revisión independiente de las 105 distancias](review/2026-12-21-proyeccion.md).
+- [x] 21 de diciembre de 2026 · [Revisión interna de las 105 distancias](review/2026-12-21-proyeccion.md).
 - [x] 21 de diciembre de 2026 · [H4 y la cota de los dos huecos](proofs/arcos.md).
 - [x] 21 de diciembre de 2026 · [Revisar los siete órdenes y corregir el intervalo del lema](review/2026-12-21-arcos.md).
 - [x] 21 de diciembre de 2026 · [H5 para todos los cortes que dejan al menos dos marcas por lado](proofs/cortes.md).
 - [x] 21 de diciembre de 2026 · [Revisión de la cuenta de ternas y de los cortes de Singer](review/2026-12-21-cortes.md).
 - [x] 21 de diciembre de 2026 · [Excluir todos los cortes salvo uno y permitir desplazamientos de la ventana](proofs/ventana.md).
-- [x] 21 de diciembre de 2026 · [Revisión independiente y criterio de paridad para el corte restante](review/2026-12-21-ventana.md).
+- [x] 21 de diciembre de 2026 · [Revisión interna y criterio de paridad para el corte restante](review/2026-12-21-ventana.md).
 - [x] 21 de diciembre de 2026 · [Separación 71 para cuatro fallos y clasificación de los 172 repartos en los recortes](proofs/cuatro.md).
-- [x] 21 de diciembre de 2026 · [Revisión independiente de la separación 71](review/2026-12-21-cuatro.md).
-- [x] 21 de diciembre de 2026 · [Argumento de energía para el término lineal](proofs/energia.md) y [revisión independiente](review/2026-12-21-energia.md).
+- [x] 21 de diciembre de 2026 · [Revisión interna de la separación 71](review/2026-12-21-cuatro.md).
+- [x] 21 de diciembre de 2026 · [Argumento de energía para el término lineal](proofs/energia.md) y [revisión interna](review/2026-12-21-energia.md).
 - [x] 21 de diciembre de 2026 · [Segunda prueba cuantitativa](proofs/traslaciones.md), [revisión](review/2026-12-21-traslaciones.md) e [inversión para cardinalidades](proofs/incrementos.md).
 - [x] 21 de diciembre de 2026 · [Manuscrito en inglés sobre las cotas de diámetro, cardinalidad y espaciado](paper/README.md) compilado en limpio.
-- [x] 21 de diciembre de 2026 · [Revisión independiente y correcciones del corolario 2](review/2026-12-21-manuscrito.md).
+- [x] 21 de diciembre de 2026 · [Revisión interna y correcciones del corolario 2](review/2026-12-21-manuscrito.md).
 - [x] 21 de diciembre de 2026 · [Término de un quinto desde $2^{22}$](proofs/efectiva.md) y [revisión](review/2026-12-21-efectiva.md).
 - [x] 22 de diciembre de 2026 · [Pérdida modular por bajas](proofs/residuos.md), [umbral 777](proofs/periodos.md) y [revisión](review/2026-12-22-residuos.md).
 - [x] 22 de diciembre de 2026 · [Pérdida de una fracción $1/(2e)$ por inserción](proofs/cadenas.md) con [revisión](review/2026-12-22-cadenas.md).
@@ -34,45 +34,50 @@
 - [x] 22 de diciembre de 2026 · [Cinco octavos de coincidencias con una construcción clásica](proofs/cinco-octavos.md) y [revisión](review/2026-12-22-cinco-octavos.md).
 - [x] 22 de diciembre de 2026 · [Iteración con una palabra de seis involuciones](proofs/iteracion.md) y [revisión](review/2026-12-22-iteracion.md).
 - [x] 22 de diciembre de 2026 · [Extensión a 568 valores formalizados](proofs/intervalos.md) y [reproducción en limpio](journal.md#22-de-diciembre-de-2026--simetría-al-buscar-pesos).
-- [x] 22 de diciembre de 2026 · [Extensión a 675 y 879](proofs/siguientes.md) con [revisión independiente](review/2026-12-22-siguientes.md).
+- [x] 22 de diciembre de 2026 · [Extensión a 675 y 879](proofs/siguientes.md) con [revisión interna](review/2026-12-22-siguientes.md).
 - [x] 22 de diciembre de 2026 · [Extensión a 569 valores en Lean y 572 en total](review/2026-12-22-ventanas.md). Se cubren 1442 y 2418.
 - [x] 22 de diciembre de 2026 · [Crecimiento en tramos intermedios](proofs/tramos.md) y [revisión de la variante con pesos](review/2026-12-22-tramos.md).
-- [x] 22 de diciembre de 2026 · [Cortes de tamaños desiguales y diámetros máximos](proofs/huecos.md), [aplicaciones](proofs/puntas.md) y [revisión independiente](review/2026-12-22-huecos.md).
-- [x] 22 de diciembre de 2026 · [Tramos simultáneos](proofs/escalas.md), [desigualdad entera en Lean](proofs/rangos.md), [media cuadrática](proofs/momentos.md) y [revisión independiente](review/2026-12-22-escalas.md).
+- [x] 22 de diciembre de 2026 · [Cortes de tamaños desiguales y diámetros máximos](proofs/huecos.md), [aplicaciones](proofs/puntas.md) y [revisión interna](review/2026-12-22-huecos.md).
+- [x] 22 de diciembre de 2026 · [Tramos simultáneos](proofs/escalas.md), [desigualdad entera en Lean](proofs/rangos.md), [media cuadrática](proofs/momentos.md) y [revisión interna](review/2026-12-22-escalas.md).
 - [x] 22 de diciembre de 2026 · [Restricciones simultáneas de dos ternas](proofs/seis-marcas.md) y [revisión de la igualdad en Singer](review/2026-12-22-seis-marcas.md).
-- [x] 22 de diciembre de 2026 · [Bajas con desplazamiento libre](proofs/periodica.md), [coste de la tercera distancia impar en la extensión cúbica](proofs/cubica.md) y [revisión independiente](review/2026-12-22-periodica.md).
+- [x] 22 de diciembre de 2026 · [Bajas con desplazamiento libre](proofs/periodica.md), [coste de la tercera distancia impar en la extensión cúbica](proofs/cubica.md) y [revisión interna](review/2026-12-22-periodica.md).
 - [x] 22 de diciembre de 2026 · [Familia de grado creciente](proofs/grado.md), [todos los cortes bloqueados en un ejemplo de más de $10^{21}$ marcas](proofs/grande.md) y [revisión](review/2026-12-22-grado.md).
-- [x] 22 de diciembre de 2026 · [Arcos de todos los órdenes](proofs/ordenes.md) y [revisión independiente](review/2026-12-22-ordenes.md).
+- [x] 22 de diciembre de 2026 · [Arcos de todos los órdenes](proofs/ordenes.md) y [revisión interna](review/2026-12-22-ordenes.md).
 - [x] 22 de diciembre de 2026 · [Margen uniforme para todos los órdenes y mejora para dos huecos](proofs/fases.md) con [segunda integración](review/2026-12-22-ordenes.md#pesos-en-las-fases).
 - [x] 22 de diciembre de 2026 · [Muestra y coste del caso 585](journal.md#22-de-diciembre-de-2026--cuánto-cuesta-el-caso-585). La búsqueda completa requeriría presupuesto.
-- [x] 22 de diciembre de 2026 · [Frecuencia de los tramos dispersos](proofs/frecuencia.md), [modelo en bandas](proofs/bandas.md) y [revisión independiente](review/2026-12-22-bandas.md).
+- [x] 22 de diciembre de 2026 · [Frecuencia de los tramos dispersos](proofs/frecuencia.md), [modelo en bandas](proofs/bandas.md) y [revisión interna](review/2026-12-22-bandas.md).
 - [x] 22 de diciembre de 2026 · [Constante para la cota cuadrática](proofs/raiz.md), [modelo](proofs/cuadratica.md) y [revisión](review/2026-12-22-raiz.md).
-- [x] 22 de diciembre de 2026 · [Dos estimaciones generales en Lean y el ejemplo de 127](proofs/bloques.md) con [revisión independiente](review/2026-12-22-bloques.md).
+- [x] 22 de diciembre de 2026 · [Dos estimaciones generales en Lean y el ejemplo de 127](proofs/bloques.md) con [revisión interna](review/2026-12-22-bloques.md).
 - [x] 22 de diciembre de 2026 · [Manuscrito de separación](paper/spacing.tex) y [revisión de la versión autónoma](review/2026-12-22-manuscrito.md).
-- [x] 22 de diciembre de 2026 · [Ventanas en torno a combinaciones racionales y exponentes con pocos bits](proofs/rotaciones.md) y [revisión independiente](review/2026-12-22-rotaciones.md).
-- [x] 22 de diciembre de 2026 · [Pérdida de periodo en función del tamaño](proofs/parametros.md) y [revisión independiente](review/2026-12-22-parametros.md).
-- [x] 22 de diciembre de 2026 · [Umbral de la mitad para dos traslaciones](proofs/dos-copias.md) y [revisión independiente](review/2026-12-22-conica.md).
-- [x] 22 de diciembre de 2026 · [Altas en una curva de grado acotado](proofs/curvas.md) y [revisión independiente](review/2026-12-22-curvas.md).
+- [x] 22 de diciembre de 2026 · [Ventanas en torno a combinaciones racionales y exponentes con pocos bits](proofs/rotaciones.md) y [revisión interna](review/2026-12-22-rotaciones.md).
+- [x] 22 de diciembre de 2026 · [Pérdida de periodo en función del tamaño](proofs/parametros.md) y [revisión interna](review/2026-12-22-parametros.md).
+- [x] 22 de diciembre de 2026 · [Umbral de la mitad para dos traslaciones](proofs/dos-copias.md) y [revisión interna](review/2026-12-22-conica.md).
+- [x] 22 de diciembre de 2026 · [Altas en una curva de grado acotado](proofs/curvas.md) y [revisión interna](review/2026-12-22-curvas.md).
 - [x] 22 de diciembre de 2026 · [Cinco fallos](proofs/cinco.md) con [verificación que prescinde de la unicidad publicada](review/2026-12-22-cinco.md).
-- [x] 22 de diciembre de 2026 · [Separación 122 y clasificación de los 872 repartos](proofs/cinco.md#ampliación-y-clasificación-de-la-igualdad), [fallos anteriores](proofs/anteriores.md) y [revisión independiente](review/2026-12-22-cinco.md#ampliación-a-122-y-prolongación-de-la-pareja).
+- [x] 22 de diciembre de 2026 · [Separación 122 y clasificación de los 872 repartos](proofs/cinco.md#ampliación-y-clasificación-de-la-igualdad), [fallos anteriores](proofs/anteriores.md) y [revisión interna](review/2026-12-22-cinco.md#ampliación-a-122-y-prolongación-de-la-pareja).
 - [x] 22 de diciembre de 2026 · [Revisar el barrido hasta 586 y recuperar con ambos programas la regla de diámetro 623](review/2026-12-22-barrido.md).
 - [x] 22 de diciembre de 2026 · [Reproducir ambos programas del manuscrito de espaciado y los 872 repartos](review/2026-12-22-manuscrito.md#ampliación-a-cinco-fallos).
-- [x] 22 de diciembre de 2026 · [Desigualdad de las cuatro puntas y separación para seis a diez fallos](proofs/triangulos.md) con [revisión independiente](review/2026-12-22-triangulos.md).
-- [x] 22 de diciembre de 2026 · [Tres términos del programa lineal de Shearer](proofs/shearer.md) y [revisión de las dos direcciones](review/2026-12-22-programa.md).
+- [x] 22 de diciembre de 2026 · [Desigualdad de las cuatro puntas y separación para seis a diez fallos](proofs/triangulos.md) con [revisión interna](review/2026-12-22-triangulos.md).
+- [ ] 22 de diciembre de 2026 · Pendiente de verificar tras la [auditoría](review/2026-12-22-auditoria/10-shearer.md) · [Tres términos del programa lineal de Shearer](proofs/shearer.md) y [revisión de las dos direcciones](review/2026-12-22-programa.md).
 - [x] 22 de diciembre de 2026 · [Existencia y aproximación del límite de Kløve](proofs/limite.md), [resto](proofs/limite-error.md), [certificados de malla](proofs/malla.md) y [dos revisiones](review/2026-12-22-limite.md).
-- [x] 22 de diciembre de 2026 · [Óptimo de las restricciones agregadas de Fourier](proofs/frecuencias.md), [comparación con Shearer](proofs/comparacion.md) y [revisión independiente](review/2026-12-22-frecuencias.md).
-- [x] 22 de diciembre de 2026 · [Resto de orden tres cuartos en el programa de Shearer](proofs/resto.md) y [revisión independiente](review/2026-12-22-programa.md#resto-de-orden-tres-cuartos).
+- [x] 22 de diciembre de 2026 · [Óptimo de las restricciones agregadas de Fourier](proofs/frecuencias.md), [comparación con Shearer](proofs/comparacion.md) y [revisión interna](review/2026-12-22-frecuencias.md).
+- [ ] 22 de diciembre de 2026 · Pendiente de verificar tras la [auditoría](review/2026-12-22-auditoria/10-shearer.md) · [Resto de orden tres cuartos en el programa de Shearer](proofs/resto.md) y [revisión interna](review/2026-12-22-programa.md#resto-de-orden-tres-cuartos).
 - [x] 22 de diciembre de 2026 · [Ley de listas para el límite de Kløve](proofs/ley.md), [ley de indicadores para el programa de pares](proofs/akwei.md) y [revisión de las atribuciones](review/2026-12-22-ley.md).
 - [x] 22 de diciembre de 2026 · [Acotar el término lineal del límite de Kløve](proofs/nucleos.md) y [revisar las celdas de borde y el telescopado](review/2026-12-22-nucleos.md).
 - [x] 22 de diciembre de 2026 · [Mejorar el resto de la cota superior de Kløve con diámetros aleatorios](proofs/ponderacion.md) y [revisar la uniformidad](review/2026-12-22-nucleos.md#mayor-precisión-en-la-dirección-superior).
-- [x] 22 de diciembre de 2026 · [Restos superior e inferior para el programa de pares y las leyes de indicadores](proofs/ocupacion.md) y [revisión independiente](review/2026-12-22-ley.md#restos-para-los-dos-programas-y-la-ley).
+- [x] 22 de diciembre de 2026 · [Restos superior e inferior para el programa de pares y las leyes de indicadores](proofs/ocupacion.md) y [revisión interna](review/2026-12-22-ley.md#restos-para-los-dos-programas-y-la-ley).
 - [x] 22 de diciembre de 2026 · [Pausa solicitada](journal.md#pausa-de-la-partida-005). Guardados y comprobados los [lotes terminados de 587](proofs/barrido.md#pausa-en-diámetro-587).
+- [x] 22 de diciembre de 2026 · [Auditoría completa](review/2026-12-22-auditoria.md): Lean recompilado, programas reejecutados, doce revisiones internas, antecedente de Voskresenskii y frases rebajadas.
 - [ ] **Siguiente jugada al retomar** · [Reanudar H31](proofs/barrido.md#pausa-en-diámetro-587) desde los lotes 402 y 208, respectivamente. Completar ambos árboles, cotejar la cobertura y revisar el resultado para $N=585$.
 - [ ] [Cerrar y revisar H43](review/2026-12-22-extensiones.md) antes de modificar las cotas para seis fallos y dos reglas.
 - [ ] Estudiar el caso de las altas dispersas que queda en H16 y H38.
 - [ ] Excluir o realizar los desplazamientos que quedan en [H28](proofs/grado.md#3-pasar-a-las-reglas-enteras).
 - [ ] Estudiar [H3](hypotheses.md#h3--rigidez-en-reglas-densas) para desplazamientos libres y comprobar qué aporta la optimalidad exacta.
-- [x] 21 de diciembre de 2026 · [Revisión independiente de las extensiones a índices pequeños, la rigidez y los contraejemplos](review/2026-12-21-rigidez.md).
+- [x] 21 de diciembre de 2026 · [Revisión interna de las extensiones a índices pequeños, la rigidez y los contraejemplos](review/2026-12-21-rigidez.md).
+- [ ] Verificar [resto.md](proofs/resto.md) y el $59/36$ resolviendo el programa de Shearer con certificado racional para $n$ de 100 a 200.
+- [ ] Leer Kløve (1988) en la fuente y confirmar la pregunta del límite.
+- [ ] Conservar un segundo programa para 675, 879 y 1442 y para la ampliación a 115.
+- [ ] Decisión humana sobre `paper/sidon.tex`: atribuciones (Voskresenskii, Chen, Akwei, Akwei–Williams, Singh) y declaración de uso de IA.
 - [ ] Contrastar novedad y preparar una versión reproducible para revisión humana.
 - [ ] Decidir si hay infinitos saltos de 2 en los umbrales reales y verificarlo contra $F$.
 

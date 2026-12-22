@@ -375,3 +375,28 @@ El paso que faltaba para aproximar el óptimo de reglas completas era controlar 
 **Cómputo interrumpido.** En H31 el [registro de cobertura](proofs/barrido.md#pausa-en-diámetro-587) y los lotes completos quedan en da7853a. Los trabajadores interrumpidos no aportan filas. La búsqueda principal de 587 tiene pendientes 110 de 512 lotes de huecos 1 y 2 y el contraste general 304 de 512. En [H43](review/2026-12-22-extensiones.md), d2e4c3a conserva los dos recorridos completados de diámetro exacto 163 y el segundo de 164 con topes. Se detuvo el primero de 164 sin acreditar cobertura. Quedan los controles inferiores y la revisión de las extensiones. No se eleva ninguna cota con estas salidas parciales.
 
 **Siguiente jugada al retomar.** Ejecutar los [dos comandos de H31](proofs/barrido.md#pausa-en-diámetro-587) y cotejar los archivos completos antes de concluir sobre $N=585$. Se mantiene el límite acordado de 30 minutos por ejecución local, con paralelización y reanudación. Esperar indicación para retomar la partida.
+
+## 22 de diciembre de 2026 · Auditoría completa
+
+**Pregunta.** ¿Es verdad, reproducible y está bien atribuido todo lo acumulado hasta `de30c06`? Nada tenía revisión humana. Las revisiones que se llamaban «independientes» eran de subagentes. La partida sigue en pausa y no se relanzó ningún barrido de 587.
+
+**Evidencia.** El [índice de la auditoría](review/2026-12-22-auditoria.md) recoge los doce informes y los comandos reproducibles de `experiments/auditoria/`.
+- **Lean.** Se recompiló en limpio. Los teoremas finales coinciden con la prosa.
+- **Programas.** Se volvieron a ejecutar todos los citados salvo 587 y H43, y sus cifras coinciden con las publicadas. Cada bloque añadió contrastes independientes. El más pesado es el buscador conjunto que confirma 122 y la pareja única de cinco fallos, en cuatro tramos de unos diez minutos.
+
+**Qué queda probado.** No se encontró ningún paso falso. Los niveles 1 registrados se mantienen con estas salvedades:
+- El resto $O(n^{3/4})$ y el $59/36$ del programa de Shearer pasan a no verificados. Solo hay numérica compatible hasta $n=80$.
+- La cota con $4/9$ para todo $N$ ya la tenía Voskresenskii en Lean (20-21 de diciembre). Lo propio es el argumento $N-1$ y la versión para incrementos.
+- La mitad superior de [akwei.md](proofs/akwei.md) es un corolario del teorema 7.7 de Akwei.
+
+**Correcciones.**
+- El corolario de [arcos](proofs/arcos.md) es vacío para $m\le29$, y las fracciones de arcos lo son por debajo de $10^{12}$ a $10^{14}$ marcas. Se dice en el README.
+- Se corrigieron [cinco](proofs/cinco.md), [barrido](proofs/barrido.md), [dos-copias](proofs/dos-copias.md), [incrementos](proofs/incrementos.md), [puntas](proofs/puntas.md), [cadenas](proofs/cadenas.md), [ordenes](proofs/ordenes.md) y [rangos](proofs/rangos.md).
+- Se corrigieron también [literature.md](literature.md), el README, `research/active.md` y la hoja de ruta.
+
+**Dudas abiertas.**
+- La pregunta original de Kløve, que no se pudo leer en la fuente.
+- La novedad frente a las tablas de Shearer posteriores a 1999.
+- Las atribuciones y la declaración de uso de IA de `paper/sidon.tex`, que quedan para decisión humana.
+
+**Siguiente comprobación.** Sigue siendo [reanudar H31](proofs/barrido.md#pausa-en-diámetro-587) cuando se pida retomar.

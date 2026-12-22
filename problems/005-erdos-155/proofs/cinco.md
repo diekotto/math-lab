@@ -1,6 +1,6 @@
 # Cinco fallos de paso tres
 
-**Proposición.** Para cinco fallos se cumple $N_5-N_1\ge121$. Hay dos pruebas. Una usa el resultado de Shearer y fija el mayor diámetro. El [segundo recorrido](#ambos-diámetros-libres) cubre los dos diámetros sin usar el resultado externo.
+**Proposición.** Para cinco fallos se cumple $N_5-N_1\ge121$. La [ampliación final](#ampliación-y-clasificación-de-la-igualdad) eleva la cota a 122. Las secciones previas dan 120 y 121. Hay dos pruebas de 121. Una usa el resultado de Shearer y fija el mayor diámetro. El [segundo recorrido](#ambos-diámetros-libres) cubre los dos diámetros sin usar el resultado externo.
 
 Sea $1\le N_1<\cdots<N_5$ con $F(N_i+3)\ge F(N_i)+2$ para cada $i$. Escribimos $m_i=F(N_i)+2$ y $G_m=J_m-1$. Usamos [los umbrales y recortes](separacion.md) y [la separación para cuatro fallos](cuatro.md). En particular $G_{m_i}=N_i+2$, $G_{m_i-1}=N_i$ y $m_{i+1}\ge m_i+2$.
 

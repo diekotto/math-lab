@@ -46,7 +46,7 @@ En el círculo tomamos los huecos cíclicos, $B=P/m^2$ y $C=\min(B,1)$. Los inte
 
 Para la recta supongamos que el número $t$ de arcos que superan el umbral cumple $t+1\le m/(10^{14}k^2)$. En particular $m\ge10^{14}k^2$. Cerramos el ciclo por un hueco artificial cero. Marcamos ese hueco y todos los huecos pertenecientes a los $t$ arcos, y ponemos a cero los marcados. Además, para cubrir los arcos que pasan por el cierre, marcamos y anulamos los $k-1$ primeros y los $k-1$ últimos huecos originales. Así $X_k\le k+1/2+c_k$. Para $C=1-10^{-6}/k$ resulta $X_k+Z\le U$.
 
-Los arcos intactos de orden $r$ son diferencias originales distintas. La proporción que toca algún hueco marcado es a lo sumo $(2k+r)(t+1)/m$ por unión de los intervalos de inicios afectados. Para 60 órdenes hasta $\max(k,29)$ la pérdida es inferior a $\delta$. Para verificar la media tomamos $K=10^7 k<m$. En los órdenes $1,\ldots,K$ hay al menos $R=mK(1-(2k+K)(t+1)/m)$ arcos intactos. Sus longitudes antes de normalizar suman por lo menos $R^2/2$. Al sumar todos los arcos obtenemos
+Los arcos intactos de orden $r$ son diferencias originales distintas. La proporción que toca algún hueco marcado es a lo sumo $(2k+r)(t+1)/m$ por unión de los intervalos de inicios afectados. Para 60 órdenes hasta $\max(k,29)$ la pérdida es inferior a $\delta$. Para verificar la media tomamos $K=10^7 k<m$. En los órdenes $1,\ldots,K$ hay al menos $R\ge mK(1-(2k+K)(t+1)/m)$ arcos intactos. Sus longitudes antes de normalizar suman por lo menos $R^2/2$. Al sumar todos los arcos obtenemos
 $$
  mB K(K+1)/2\ge R^2/(2m),\qquad
  B\ge\frac K{K+1}\left(1-\frac{(2k+K)(t+1)}m\right)^2\ge C.
@@ -210,7 +210,7 @@ $$
 $$
 Si un periodo de ese intervalo estuviese libre de colisiones, el arco de orden dos de (1) permitiría eliminar la marca intermedia y abrir el círculo con diámetro $<L-2$. Para al menos $\lfloor m/(4\cdot10^{14})\rfloor$ marcas interiores, todos los traslados por $L+j$ con $1\le j\le2{,}50025m-2$ deben quedar bloqueados por [las colisiones correspondientes al índice](arcos.md#consecuencia-para-erdős-155).
 
-El resultado se extiende a varios borrados. En un óptimo cualquiera de $m$ marcas de diámetro $G(m)$, todo periodo circular válido debe cumplir
+El resultado se extiende a varios borrados. En cualquier regla de $m$ marcas y diámetro $L$, en particular en un óptimo de diámetro $G(m)$, todo periodo circular válido debe cumplir
 $$
  P>G(m-k+1)+k(m-1)+(1/2+c_k)m-1/2,
 $$

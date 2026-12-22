@@ -2,7 +2,7 @@
 
 **Pregunta.** ¿Existe una regla de Sidon de 29 marcas en los enteros $0,\ldots,587$? Al restar la primera marca se puede exigir $0$ y un diámetro exacto $L$. Por [la identidad de las filas](ausencia.md), $1242L\ge726167$ y $L\ge585$. Basta por tanto cubrir tres longitudes.
 
-Para el paso tres en $N=585$ basta la búsqueda más pequeña de diámetro 587 con huecos 1 y 2, por [los umbrales](separacion.md). En efecto, al quitar un extremo y ganar al menos dos unidades en [la regla de 28 marcas y diámetro 585](intervalos.md#la-frontera-de-585) se tiene $F(585)\ge27$. Un fallo da entonces al menos 29 marcas en diámetro 587 y los dos huecos indicados. Si hubiera más de 29, se conservan las dos primeras, las dos últimas y otras 25. El objetivo adicional sobre las 29 marcas exige los demás huecos y longitudes. Aquí no se supone la optimalidad de las 28 marcas.
+Para el paso tres en $N=585$ basta la búsqueda más pequeña de diámetro 587 con huecos 1 y 2, por [los umbrales](separacion.md). En efecto, al quitar un extremo y ganar al menos dos unidades en [la regla de 28 marcas y diámetro 585](intervalos.md#la-frontera-de-585) se tiene $F(585)\ge27$. Además $F(585)=27$: si fuera al menos 28, un fallo exigiría $F(588)\ge30$, imposible porque $G(30)\ge630$ por el [certificado local](intervalos.md). Así todo recorte de 28 marcas de la regla del fallo tiene diámetro al menos 585. Un fallo da entonces al menos 29 marcas en diámetro 587 y los dos huecos indicados. Si hubiera más de 29, se conservan las dos primeras, las dos últimas y otras 25. El objetivo adicional sobre las 29 marcas exige los demás huecos y longitudes. Aquí no se supone la optimalidad de las 28 marcas.
 
 ## Las restricciones
 
@@ -127,7 +127,7 @@ El comprobador de las cuentas forma las dos ternas de coordenadas positivas de c
 
 ## Pausa en diámetro 587
 
-22 de diciembre de 2026. **Cálculo incompleto.** Se cerraron los dos barridos por petición de pausa. Solo se guardaron lotes terminados. Se comprobaron las cabeceras SHA-256 contra las fuentes, los parámetros, la ausencia de huecos y duplicados en los índices registrados, el tamaño de cada clase de residuos y los perfiles reconstruidos por el comprobador. Las trece parejas de huecos suman 9016 perfiles. Los porcentajes son de ramas iniciales asignadas, no de tiempo ni de probabilidad.
+22 de diciembre de 2026. **Cálculo incompleto.** Se cerraron los dos barridos por petición de pausa. Solo se guardaron lotes terminados. Se comprobaron las cabeceras SHA-256 contra las fuentes, los parámetros, la ausencia de huecos y duplicados en los índices registrados, el tamaño de cada clase de residuos y los perfiles reconstruidos por el comprobador. Las trece parejas de huecos suman 9016 perfiles. Las fracciones de cobertura se cuentan en ramas iniciales asignadas, no en tiempo ni en probabilidad.
 
 | Recorrido | Lotes terminados | Ramas iniciales cubiertas | Total |
 |---|---|---|---|

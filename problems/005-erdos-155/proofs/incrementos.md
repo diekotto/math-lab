@@ -9,7 +9,7 @@ $$
  F(N+h)-F(N)\le\sqrt{h/2}+c(h/2)^{1/4}+O(h^{-1/12}). \tag{2}
 $$
 
-En (1) el error tiende a cero. [Umaru](../literature.md#cardinalidad-y-tercer-término) tiene $4/9$ como último sumando a partir de $10^7$ con un teorema formalizado. La mejora aquí es asintótica. No damos todavía una constante explícita para el error ni un umbral de comparación. Se conserva el coeficiente de $N^{1/4}$, de modo que no se resuelve el [problema 30](https://erdosproblemaday.com/problem/30).
+En (1) el error tiende a cero. [Umaru](../literature.md#cardinalidad-y-tercer-término) tiene $4/9$ como último sumando a partir de $10^7$ con un teorema formalizado. La mejora aquí es asintótica. La [cota efectiva](efectiva.md) da el sumando $1/5$ desde $2^{22}$. Se conserva el coeficiente de $N^{1/4}$, de modo que no se resuelve el [problema 30](https://erdosproblemaday.com/problem/30).
 
 ## Inversión
 

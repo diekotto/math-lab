@@ -2,6 +2,8 @@
 
 **Antecedente.** En la [revisión de noviembre, teorema 7.7 y apéndice E](https://github.com/johnakwei/Science/blob/6142ad44cd053022990be0df695b1ce1f784d0b2/limit_vector_smoothing.pdf) Akwei ya demuestra el término de segundo orden con resto acotado, incluso con las restricciones de sumas y de Sherali–Adams. Allí se detallan los antecedentes de octubre y el [trabajo efectivo con Williams](https://doi.org/10.5281/zenodo.24015162). Aquí imponemos que la matriz proceda de una ley genuina de subconjuntos. Su prueba construye una matriz semidefinida admisible mediante el núcleo de Fejér.
 
+**Alcance tras la [auditoría](../review/2026-12-22-auditoria/11-leyes.md).** Por ese antecedente, la mitad superior de lo que sigue es un corolario inmediato de ese resultado. Lo propio es la realización de los momentos con una ley genuina de conjuntos.
+
 [John Akwei, §7.2, definición 7.2 y conjetura 7.7](https://github.com/johnakwei/Science/blob/15609b5ab23a9b5abb4e37684ce5071c7fadb6e5/The_limit_of_vector-valued_smoothing_for_Sidon_sets.pdf), en la versión examinada, pregunta por el valor $\widehat h_2(N)$ del siguiente máximo con posiciones $0,\ldots,N-1$. Se maximiza $P=\sum_i p_i$ con
 $$
        \begin{pmatrix}1&p^\top\\p&\Gamma\end{pmatrix}\succeq0,
