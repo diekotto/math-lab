@@ -49,7 +49,9 @@
 - [x] 22 de diciembre de 2026 · [Constante para la cota cuadrática](proofs/raiz.md), [modelo](proofs/cuadratica.md) y [revisión](review/2026-12-22-raiz.md).
 - [x] 22 de diciembre de 2026 · [Dos estimaciones generales en Lean y el ejemplo de 127](proofs/bloques.md) con [revisión independiente](review/2026-12-22-bloques.md).
 - [x] 22 de diciembre de 2026 · [Manuscrito de separación](paper/spacing.tex) y [revisión de la versión autónoma](review/2026-12-22-manuscrito.md).
-- [ ] **Siguiente jugada** · Intentar excluir las posiciones periódicas restantes de [H28](proofs/grado.md#3-pasar-a-las-reglas-enteras) por la órbita completa de Frobenius.
+- [x] 22 de diciembre de 2026 · [Ventanas en torno a combinaciones racionales y exponentes con pocos bits](proofs/rotaciones.md) y [revisión independiente](review/2026-12-22-rotaciones.md).
+- [ ] **Siguiente jugada** · Acotar el grado necesario para obtener a la vez todas las ventanas y una pérdida de periodo explícita en función del tamaño.
+- [ ] Excluir o realizar los desplazamientos que quedan en [H28](proofs/grado.md#3-pasar-a-las-reglas-enteras).
 - [ ] Estudiar [H3](hypotheses.md#h3--rigidez-en-reglas-densas) para desplazamientos libres y comprobar qué aporta la optimalidad exacta.
 - [x] 21 de diciembre de 2026 · [Revisión independiente de las extensiones a índices pequeños, la rigidez y los contraejemplos](review/2026-12-21-rigidez.md).
 - [ ] Contrastar novedad y preparar una versión reproducible para revisión humana.

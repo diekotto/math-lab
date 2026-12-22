@@ -281,3 +281,7 @@ La cota de dos huecos pasa de $2{,}5001$ a $2{,}50025$ en el coeficiente lineal,
 ## 22 de diciembre de 2026 · Manuscrito de separación
 
 **Nivel 1.** El [borrador autónomo](paper/spacing.tex) trata en un solo argumento los tramos de los últimos fallos, el segundo momento, las densidades, los ejemplos del modelo acumulado y las separaciones 12, 35 y 71. La [revisión en contexto nuevo](review/2026-12-22-manuscrito.md) precisó dónde se exige disjunción y qué resultados se formalizaron. Se repitió la [extracción y ejecución del programa del artículo](paper/README.md#reproducción) y la compilación aislada de ambos manuscritos. Sin envíos. Volver a los dos posibles cortes de un extremo en la [familia de grado creciente](proofs/grado.md) y estudiar la condición de traza en toda la órbita.
+
+## 22 de diciembre de 2026 · Cortes desplazados y potencias conjugadas
+
+**Nivel 1 · [H35](proofs/rotaciones.md).** La condición de traza para una marca de exponente $j$ se puede comprobar en la curva con tres conjugadas si se elige un múltiplo de $j$ con cifras pequeñas en base $Q$. Las valoraciones en el infinito descartan todas las identidades ajenas a las marcas prescritas, incluso si el multiplicador es par. Esto permite ventanas de radio $\sqrt Q/k^4$ frente al anterior $Q^{1/3}$ y excluye muchos exponentes alejados del cero. [Revisión interna](review/2026-12-22-rotaciones.md) y 302 controles de sustitución. Siguen sin excluirse los exponentes arbitrarios. La próxima comprobación es cuantificar el crecimiento de $k$ que se necesita al aumentar $b$.

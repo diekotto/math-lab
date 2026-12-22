@@ -49,3 +49,5 @@ Yu da separación al menos 12 entre dos fallos desde 64 y 29 entre el primero y 
 **Cota cuadrática.** En algún tamaño $\sqrt t\le j\le t$ se obtiene [$h_j/j^2\ge2\log t+2{,}262033\ldots-o(1)$](proofs/raiz.md). [Ejemplo para el límite de este método](proofs/cuadratica.md) y [revisión independiente](review/2026-12-22-raiz.md).
 
 **Separación logarítmica formalizada.** [Lean prueba dos desigualdades enteras](proofs/bloques.md) que dan el factor logarítmico para cualquier lista de fallos. Si hay al menos 127, existe $j$ entre nueve tamaños de 12 a 64 tal que $h_j>9j^2$. [Compilación en limpio y revisión](review/2026-12-22-bloques.md).
+
+**Qué desplazamientos quedan.** En la familia de grado creciente, $Q=2^k$, se pueden excluir a la vez [ventanas de radio $\sqrt Q/k^4$](proofs/rotaciones.md) en torno a combinaciones racionales de $Q^2$ y $Q$ de altura acotada por $k$. Se excluyen también los exponentes con una representación binaria corta con signos. [Revisión independiente](review/2026-12-22-rotaciones.md). Quedan posiciones posibles en los dos cortes extremos.
