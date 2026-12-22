@@ -37,16 +37,16 @@ En efecto una colisión con una marca del extremo y tres marcas distintas de $C$
 
 ## 3. Cómo comprobar todas las extensiones
 
-Dada la selección, sea $T$ el conjunto de sumas de dos marcas de $S$, con repetición. Una marca adicional $p$ es individualmente admisible si y solo si $2p\notin T$ y $p+a\notin T$ para todo $a\in S$. En efecto, son todas las sumas nuevas y no chocan entre sí. Las posiciones ya ocupadas tampoco pasan el test.
+Dada la selección, sea $T$ el conjunto de sumas de dos marcas de $S$, con repetición. Una marca adicional $p$ es individualmente admisible si y solo si $2p\notin T$ y $p+a\notin T$ para todo $a\in S$. En efecto, son todas las sumas nuevas y no chocan entre sí. Las posiciones ya ocupadas tampoco pasan el test. La única posición interior omitida por encima de 585 es 586, que queda excluida por $2\cdot586=585+587$.
 
 En una posible regla completa escribimos los cuatro primeros y últimos puntos hacia dentro como $(0,1,u,x)$ y $(0,2,v,y)$. Por la [desigualdad de perfiles](ausencia.md#extremos-de-un-posible-fallo),
 $$
  u\ge4,\quad v\ge5,\quad 11\le u+v\le21,\quad x+y\le62,
  \qquad 82(2(u+v)-21)+74(u+v+x+y-36)\le2887.
 $$
-Aquí $u\ge4$ y $v\ge5$ porque las distancias 1 y 2 ya se usaron. Más precisamente $x+y\le51$ por $u+v\ge11$ y la última desigualdad.
+Aquí $u\ge4$ y $v\ge5$ porque las distancias 1 y 2 ya se usaron. Al sustituir $u+v\ge11$ se obtiene $x+y\le62$. Con $u+v\ge12$ ya se tiene $x+y\le59$, luego $x,y\le52$ porque ambos son al menos 7. Para $u+v=11$ solo cabe $(4,7)$, pues $(5,6)$ repite 4 y $(6,5)$ repite 5. Las seis primeras distancias en $(4,7)$ son $1,2,3,4,5,7$, de modo que $x\ge10$, $y\ge13$ y también $x,y\le52$. El tope $x+y\le62$ se alcanza en los filtros con las parejas $(0,1,4,10)$ y $(0,2,7,52)$, para las que sobran 67 unidades en la última desigualdad.
 
-Las dos menores posiciones internas por cada lado, contando las ya seleccionadas y las admisibles de una en una, dan cotas inferiores para cada coordenada. Se puede truncar esas cotas en 53. En particular, si no se llega a una posición necesaria antes del tope, la extensión queda excluida al aplicar las desigualdades. La rutina de mínimos compara con las dos posiciones ya seleccionadas más próximas por cada lado. Basta mirar esas dos porque se busca primero el mínimo y después el siguiente, que puede saltar a lo sumo una marca seleccionada. No se aplica el límite inferior $u+v\ge11$ a las estimaciones. Se descarta solo si superan un tope superior o si la expresión creciente supera 2887.
+Las dos menores posiciones internas por cada lado, contando las ya seleccionadas y las admisibles de una en una, dan cotas inferiores para cada coordenada. Se puede truncar esas cotas en 53. Al sustituir una distancia mayor por 53 solo se debilita el filtro. El programa no exige expresamente las cotas individuales de 52. La rutina de mínimos compara con las dos posiciones ya seleccionadas más próximas por cada lado. Basta mirar esas dos porque se busca primero el mínimo y después el siguiente, que puede saltar a lo sumo una marca seleccionada. No se aplica el límite inferior $u+v\ge11$ a las estimaciones. Se descarta solo si superan un tope superior o si la expresión creciente supera 2887.
 
 Cuando pasa el filtro, se prueban todas las formas de completar hasta 29 marcas en orden creciente de las **nuevas** posiciones de $[2,584]$. Al insertar una se añaden sus sumas y al volver se deshacen. Una posición descartada por una colisión no puede recuperarse añadiendo más marcas. Se corta cuando ni siquiera contando todas las opciones individuales restantes se llega a 29. Alcanzar 29 dispararía una aserción. El mayor tamaño visitado en esta fase fue 21, que no es una cota sobre otros dominios de búsqueda.
 
