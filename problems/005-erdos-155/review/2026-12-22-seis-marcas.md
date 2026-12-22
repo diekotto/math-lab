@@ -1,0 +1,11 @@
+# Revisión de las posiciones de seis marcas
+
+22 de diciembre de 2026. Un revisor con contexto nuevo examinó la versión `ccb25fe` de la [prueba](../proofs/seis-marcas.md), los tres modelos y su relación con la [ventana](../proofs/ventana.md). Comprobó después los cambios de paridad y la nueva demostración de Ruzsa con sus consecuencias.
+
+- **Coprimalidad.** Se comprobó el punto especial en todas las características y el grado del determinante. El argumento de orden distingue las órbitas de Singer. El revisor observó las mejoras cuando $a$ es impar o $d$ es par. Se han añadido por separado y se comprueban en el [programa](../experiments/seis_marcas.py).
+- **Elección de $a$.** La primera versión no precisaba que fuera la tercera marca. Basta elegir $T+1$ directamente porque hay más de $T+1$ marcas antes de las tres últimas para $r$ grande. Con esta elección el lado derecho para $d$ es $18r-7/2+(21r-6)/(T-1)$.
+- **Ruzsa.** El primer argumento usaba partes imaginarias. El revisor comprobó por separado la norma de $z^2-1$ para $e\ge4$ y el criterio de Eisenstein para $e=3$. Se sustituyó la prueba por una sola norma de $z$ para todo $e\ge3$. La división por $(z-1)^2$ mantiene la raíz primitiva y aporta el factor $\binom a2^2$. El revisor reprodujo los 74 casos por coeficientes y los determinantes de Sylvester en valor absoluto 2299, 9792 y 39483 para $(a,e,p)$ respectivamente $(4,5,11)$, $(4,6,17)$ y $(4,7,41)$.
+- **Igualdad en Singer.** Con aritmética polinómica binaria independiente, las potencias de $Z$ de exponentes 32767, 4681, 1057 y 217 dan los códigos hexadecimales 1, 1632, 270 y 2a7f. Como $32767=7\cdot31\cdot151$, el orden es completo. Paso 860 e inverso 279 módulo 1057. Los exponentes de las seis marcas son 452, 255, 990, 439, 905 y 511. Por el determinante de los conjugados de $1,Z,Z^t$ obtuvo las 33 clases de la recta, las 1056 diferencias orientadas y las 30 primeras coordenadas de las dos órbitas.
+- **Cobertura.** Un segundo cálculo usó traza cero, la recta $z-z^q=Z-Z^q$ y el grafo modular original de Ruzsa. Reprodujo 2169, 1090 y 74 casos, con 259, 179 y 74 copias distintas tras eliminar las repeticiones.
+
+Sin objeciones pendientes a lo comprobado. No se acredita novedad ni revisión externa. La prueba no se ha formalizado. El crecimiento de la tercera distancia de la derecha no decide si se bloquea el último corte.

@@ -14,7 +14,7 @@ $$
 $$
 Para Ruzsa sobre $\mathbb F_p$,
 $$
- p\le(2d)^{a-2}(a-1)^d. \tag{2}
+ p\binom a2^2\le(2d)^{a-2}(a-1)^d. \tag{2}
 $$
 
 Por tanto $\max(a,d)$ debe crecer con el grado $f$ en las dos primeras familias, al menos como $\sqrt{3f}$ y $\sqrt f$ respectivamente. No se controla por esta vía $p$ creciente con $f$ fijo. En la tercera familia $\max(a,d)\ge (1/2-o(1))\log p/\log\log p$, pues para $b=\max(a,d)\le\log p$ se tiene $\log p\le2b\log(2\log p)$.
@@ -62,6 +62,8 @@ La multiplicación por $G$ en $K(x)[y]/(F)$ es invertible por coprimalidad y el 
 
 Para Bose–Chowla, la órbita de $X$ por la potencia $p$ tiene tamaño $2f$. Un tamaño menor dividiría $2f$ y sería a lo sumo $f$, imposible porque $p^f-1<v$. En Singer el mismo argumento da tamaño $3f$ usando $p^{3f/2}+1<v$. Además $Y=X^{-q^2}$ pertenece a otra órbita. Si estuviera en la de $X$, la clase $-1$ pertenecería al grupo de orden $3f$ generado por $p$ módulo $v$. Tendría orden dos y sería $p^{3f/2}$ con $3f$ par, excluido por la misma desigualdad. Por simetría también $(Y,X)$ es un cero común. Tras aplicar las potencias de $p$ tenemos en total al menos $6f$ primeros argumentos en Singer. Esto prueba (1).
 
+**Dos precisiones según la paridad.** Si $a$ es impar, $f_a(-1)=1$ y también se anulan $F,G$ en $(0,-1)$ y $(-1,0)$. Esto añade dos primeros argumentos fuera de las órbitas y permite aumentar el lado derecho de (1) en 2. Por otra vía, si $d$ es par podemos cancelar $z+1$ en $P,Q$ antes de formar $G$. Ahora $G(0,y)=y^{e-1}$, incompatible con $F(0,0)=1$. Se obtiene (1) sustituyendo $2d-5$ por $2d-7$ a la izquierda. Se enuncian por separado porque el argumento de la primera mejora usa dos puntos que la segunda cancelación puede quitar.
+
 ## 3. Un determinante entero para Ruzsa
 
 En el producto $\mathbb F_p\times\mathbb F_p^\times$, el origen marcado corresponde a $(u,u)$ y el paso generador es $(h,g)$ con $g$ primitivo. Para toda marca $j$ se tiene $u+jh=ug^j$. La marca 1 da $h=u(g-1)$ y por tanto $g^j=1+j(g-1)$. Hay al menos seis marcas, así que $p\ge7$.
@@ -71,24 +73,19 @@ $$
  U(z)=\frac{z^a-az+a-1}{(z-1)^2},\qquad
  V(z)=e z^{e+2}-(e+2)z^e+2.
 $$
-Para el segundo se usa $2(1-g^{-e})=e(g^2-1)$, restando las igualdades en $L,L-2,L-d$ y dividiendo por $g^{L-2}$. La matriz entera de multiplicación por $V$ módulo $U$ existe porque $U$ es mónico de grado $a-2$. Como antes, su determinante es divisible por $p$.
+Para el segundo se usa $2(1-g^{-e})=e(g^2-1)$, restando las igualdades en $L,L-2,L-d$ y dividiendo por $g^{L-2}$. Se cumple $V(1)=V'(1)=0$. Escribimos $W(z)=V(z)/(z-1)^2\in\mathbb Z[z]$. Como $g\ne1$, también $W(g)=0$ módulo $p$. La matriz entera de multiplicación por $W$ módulo $U$ existe porque $U$ es mónico de grado $a-2$. Como antes, su determinante es divisible por $p$.
 
-**No se anula sobre los complejos.** Toda raíz $z$ de $U$ cumple $|z|>1$. En efecto $f_a(z)=a$ en el disco unidad cerrado solo es posible en 1, y $U(1)=\binom a2$. Si $V(z)=0$ también,
+**No se anula sobre los complejos.** Toda raíz $z$ de $U$ cumple $|z|>1$. En efecto $f_a(z)=a$ en el disco unidad cerrado solo es posible en 1, y $U(1)=\binom a2$. Si $W(z)=0$ también, el entero algebraico $z$ tendría grado $b\le e$ y norma de valor absoluto al menos 2, ya que todos sus conjugados son raíces de $U$. Pero
 $$
- z^2-1=\frac2e(1-z^{-e}).
+ z^e(e+2-ez^2)=2.
 $$
-Se sigue que $\Re(z^2)>1$, en particular $|\Re z|>1$. Por diferencia de potencias entre $1/z$ y su conjugado,
-$$
- 2|\Re z|\,|\Im z|=\frac2e|\Im(z^{-e})|
- \le2|\Im(1/z)|=\frac{2|\Im z|}{|z|^2}.
-$$
-Esto implica $\Im z=0$. Si $z>1$, entonces $f_a(z)>a$. Solo queda $-2<z<-1$ porque $|z|^2<1+4/e<4$. Todos los conjugados algebraicos de $z$ serían también raíces comunes. El entero algebraico no nulo $z+1$ tendría norma de valor absoluto menor que 1, contradicción.
+Al tomar normas en $\mathbb Q(z)$ resulta $2^e\le2^b$, luego $b=e$. Por tanto $W/e$ sería el polinomio mínimo mónico de $z$, imposible porque tiene término independiente $2/e$ con $e\ge3$.
 
-El determinante es el producto de $V(z)$ sobre las raíces complejas de $U$, con multiplicidades. Se ve triangularizando la multiplicación por la variable, cuya matriz compañera tiene polinomio característico $U$. Usando $|V(z)|\le (2e+4)|z|^{e+2}$ y $\prod |z|=a-1$ se obtiene (2).
+El determinante es el producto de $W(z)$ sobre las raíces complejas de $U$, con multiplicidades. Se ve triangularizando la multiplicación por la variable, cuya matriz compañera tiene polinomio característico $U$. Usando $|V(z)|\le (2e+4)|z|^{e+2}$, $\prod |z|=a-1$ y $\prod |z-1|=\binom a2$ se obtiene (2).
 
 ## 4. Aplicación y control de igualdad
 
-En la [familia de la ventana](ventana.md), $a\le T+1$ porque esta última es una marca prescrita. Si $d$ es la distancia desde $L$ a la tercera marca desde la derecha, (1) implica
+En la [familia de la ventana](ventana.md), elegimos $a=T+1$ porque es una marca prescrita. Para $r$ grande se tiene $L-d\ge m-3>T+1$ al tomar las tres últimas marcas. Si $d$ es la distancia desde $L$ a la tercera marca desde la derecha, (1) implica
 $$
  d\ge\frac52+\frac{3(r+2T(3r-1))}{T-1}.
 $$

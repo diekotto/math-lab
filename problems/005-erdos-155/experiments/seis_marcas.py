@@ -71,7 +71,9 @@ def campo(p, f, k, c):
             assert cociente(s, a, 1) == cociente(t, a, 1)
             assert cociente(s, 2-d, 2) == cociente(t, 2-d, 2)
             grado = (a-2)*(2*d-5)
-            assert grado >= (6 if k == 3 else 2)*f
+            limite = (6 if k == 3 else 2)*f
+            assert grado >= limite + 2*(a % 2)
+            assert d % 2 or (a-2)*(2*d-7) >= limite
             if grado == 6*f and k == 3:
                 print("Igualdad", q, u, w, a, d, diferencias(copia, v)[2])
             casos.append(grado)
@@ -89,12 +91,14 @@ def ruzsa(p):
         for a, d in ternas(marcas, v):
             assert (pow(g, a, p)-a*g+a-1) % p == 0
             assert ((d-2)*pow(g, d, p)-d*pow(g, d-2, p)+2) % p == 0
-            assert p <= (2*d)**(a-2)*(a-1)**d
+            assert p*(a*(a-1)//2)**2 <= (2*d)**(a-2)*(a-1)**d
             casos.append((a, d))
     return len(casos)
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Ejecutar sin -O.")
     for p, f, singer, bose in [
         (2, 3, 17, 3), (2, 4, 83, 29), (2, 5, 3, 9), (3, 2, 4, 4),
         (3, 3, 41, 4), (5, 1, 7, 8), (5, 2, 8, 32), (7, 1, 12, 11),
