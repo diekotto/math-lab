@@ -1,6 +1,6 @@
 # Saltos de dos dentro de una regla periódica
 
-**Teorema asistido por ordenador.** Para cada fila de la tabla hay una regla de $m$ marcas con extremos $0,1,L-2,L$ que exige al menos las bajas indicadas para pasar a $m-1$ marcas y diámetro a lo sumo $L-3$. Se permite cambiar de ventana libremente y usar **cualesquiera enteros** como marcas nuevas.
+**Teorema asistido por ordenador.** Para cada fila de la tabla hay una regla de $m$ marcas con extremos $0,1,L-2,L$ para la cual todo conjunto de Sidon $B\subset\mathbb Z$ con $|B|=m-1$ y diámetro a lo sumo $L-3$ exige al menos las bajas indicadas. Se permite cambiar de ventana libremente y usar **cualesquiera enteros** como marcas nuevas.
 
 | $p$ | $g$ | $m$ | $L$ | Bajas como mínimo | Otro diámetro posible para $m$ |
 |---:|---:|---:|---:|---:|---:|
@@ -18,7 +18,7 @@ $$
 $$
 Es la forma normalizada de [Ruzsa](seis-marcas.md#3-un-determinante-entero-para-ruzsa), con $g$ primitivo. Tiene $p-1$ marcas y todas las diferencias orientadas de marcas distintas son distintas módulo $v$. Al comparar dos sumas iguales se recuperan la suma y el producto de los dos valores de $g^j$, y por tanto las dos marcas sin ordenar.
 
-Fijado $D$, llamamos $G_D(b)$ al menor diámetro entre las elecciones de $b$ marcas de $D+v\mathbb Z$ con diámetro menor que $v$. Todas son de Sidon. Si $D=\{z_0<\cdots<z_{n-1}\}$, prolongamos por $z_{i+n}=z_i+v$. Basta tomar marcas consecutivas desde cada inicio para obtener
+Fijado $D$, para $1\le b\le |D|$ llamamos $G_D(b)$ al menor diámetro entre las elecciones de $b$ marcas de $D+v\mathbb Z$ con diámetro menor que $v$. Todas son de Sidon. Si $D=\{z_0<\cdots<z_{n-1}\}$, prolongamos por $z_{i+n}=z_i+v$. Basta tomar marcas consecutivas desde cada inicio para obtener
 $$
  G_D(b)=\min_{0\le i<n}(z_{i+b-1}-z_i).
 $$
@@ -37,20 +37,20 @@ $$
  (p,g,m,L)=(1049,675,983,1014430),\ (1229,773,1134,1367382),\
  (1307,481,1153,1468487).
 $$
-Para estos tres últimos solo se afirma aquí el salto en el modelo.
+Para estos tres últimos no hemos medido las bajas necesarias con desplazamiento libre.
 
 La última columna de la tabla inicial se obtiene con otras reglas de Ruzsa, ahora $g^j=j\bmod p$. En orden de filas, los pares $(p,g)$ son $(191,19),(487,3),(1129,11)$ y los índices de inicio en la regla periódica son $22,432,58$ desde cero. El programa comprueba todas las diferencias modulares en las nueve reglas y los diámetros por recorrido circular. Tampoco se requiere optimalidad para las longitudes de control.
 
 ## 2. Bajas que exige cada posición
 
-Supongamos que $B$ tiene $m-1$ marcas, diámetro a lo sumo $R$ y $t=|A\setminus B|\le T$, donde $T$ es una unidad menos que la cota que se quiere probar. Tiene que conservar alguna marca, así que $B\subseteq[-R,L+R]$. Hay exactamente $t-1$ altas.
+Supongamos que $B\subset\mathbb Z$ es de Sidon y tiene $m-1$ marcas, diámetro a lo sumo $R$ y $t=|A\setminus B|\le T$, donde $T$ es una unidad menos que la cota que se quiere probar. Tiene que conservar alguna marca, así que $B\subseteq[-R,L+R]$. Hay exactamente $t-1$ altas.
 
 Recorremos cada entero $x$ del intervalo cuyo residuo sea exterior a $D$. Si $x\in B$, hay dos tipos de grupos de marcas de $A$ que obligan a una baja.
 
-1. Un singleton $\{a\}$ si $|a-x|>R$.
+1. Un grupo individual $\{a\}$ si $|a-x|>R$.
 2. Una terna $\{a,b,c\}$ con $a+b=x+c$ y las tres marcas en $[x-R,x+R]$. Se permite $a=b$. Como $x\notin A$, la igualdad de sumas es no trivial.
 
-Seleccionamos grupos **disjuntos** y llamamos $k_x$ a su cantidad y $U_x$ a su unión. Si $k_x>T$ se descarta $x$. El programa incluye todos los singleton y recorre $c$ con una tabla de las sumas $a+b$. Para elegir ternas se aplica la estructura de [las cadenas de colisiones](cadenas.md). Cada $c$ determina una sola terna y cada sumando también, pues $a-x=c-b$ determina una sola diferencia orientada. Se traza una flecha desde cada terna a la que usa su $c$ como sumando, si existe. Dos ternas distintas solo se intersectan mediante una flecha.
+Seleccionamos grupos **disjuntos** y llamamos $k_x$ a su cantidad y $U_x$ a su unión. Si $k_x>T$ se descarta $x$. El programa incluye todos los grupos individuales y recorre $c$ con una tabla de las sumas $a+b$. Para elegir ternas se aplica la estructura de [las cadenas de colisiones](cadenas.md). Cada $c$ determina a lo sumo una terna y cada sumando también, pues $a-x=c-b$ determina una sola diferencia orientada. Se traza una flecha desde cada terna a la que usa su $c$ como sumando, si existe. Dos ternas distintas solo se intersectan mediante una flecha.
 
 Se procesa primero cualquier terna sin flechas entrantes, descartando su sucesora si se elige aquella. Al quitar todas las hojas quedan ciclos dirigidos. En cada uno descartamos la primera terna y recorremos las demás, manteniendo las exclusiones de las hojas. El programa comprueba directamente que cada igualdad usada es correcta y que las ternas elegidas nunca comparten marca. Basta cualquier selección disjunta. No necesitamos que sea máxima.
 
@@ -59,7 +59,7 @@ Se procesa primero cualquier terna sin flechas entrantes, descartando su sucesor
 Entre las marcas exteriores de $B$ elegimos la última $x$ por orden creciente del par $(k_x,x)$. Existe por la sección 1. Quedan como máximo $s=T-k_x$ bajas de $A$ **fuera** de $U_x$.
 
 - **Otras altas exteriores.** Para una $y$ anterior a $x$ se exige $|x-y|\le R$ y que a lo sumo $s$ de sus grupos sean disjuntos de $U_x$. Cada uno de esos grupos cuesta una baja adicional. Sea $E_x$ el número de candidatas que pasan ambas condiciones.
-- **Altas periódicas.** Sean $b_0<\dots<b_{h-1}$ las marcas de $A\setminus U_x$. Se comprueba $h>s$. Quedan una marca de $B$ entre las primeras $s+1$ y otra entre las últimas $s+1$. Así toda alta debe pertenecer a
+- **Altas periódicas.** Sean $b_0<\dots<b_{h-1}$ las marcas de $A\setminus U_x$. Se tiene $h-s\ge m-T-2k_x\ge m-3T>0$. Quedan una marca de $B$ entre las primeras $s+1$ y otra entre las últimas $s+1$. Así toda alta debe pertenecer a
 $$
  [\max(x,b_{h-1-s})-R,\ \min(x,b_s)+R].
 $$
@@ -86,3 +86,24 @@ Desde el directorio 005, con Python 3.15.3 y Apple Clang 21.0.0, sin dependencia
 Tiempos de control 2,2 y 11,1 segundos respectivamente, con límite de 45 segundos para el segundo. La construcción en C++ genera la regla directamente por la congruencia, comprueba los extremos y vuelve a comprobar el mínimo de $m-1$ marcas. Se usa aritmética entera. El producto al generar las marcas se ensancha a 64 bits. El resto de índices, sumas y posiciones está dentro del rango de 32 bits con signo en los tamaños de la tabla.
 
 No hay límite por la izquierda ni por la derecha en el enunciado sobre $B$. Quedan abiertas la construcción de una sucesión infinita con esta rigidez y, para Erdős 155, la cuestión de los saltos de las longitudes óptimas sin restringir el modelo.
+
+## 5. Cinco grupos de cortes
+
+Las seis reglas de Ruzsa descritas en la sección 1 y el [ejemplo cúbico de 492 marcas](cubica.md) impiden a la vez todos los [cortes circulares](arcos.md) al borrar una marca interior y desplazar el prefijo en $P=L+j$, $j\ge1$, para ahorrar tres unidades. Esto incluye los dos índices extremos. La comprobación no usa las cotas de bajas del teorema.
+
+Escribimos $A=(a_0,\dots,a_{m-1})$. Al borrar $a_i$ la condición de diámetro es $j\le a_{i+1}-a_{i-1}-3$. Sea $H$ el máximo de estos límites y $c=\lfloor m/5\rfloor$. Fijamos para cada grupo un prefijo de $u$ y un sufijo de $w$ marcas que siempre quedan a izquierda y derecha del corte respectivamente.
+
+| Índice borrado | $u$ | $w$ | Límite para $j$ |
+|---|---:|---:|---:|
+| $1$ | $1$ | $m-c$ | $a_2-3$ |
+| $2\le i<c$ | $2$ | $m-c$ | $H$ |
+| $c\le i<m-c$ | $c$ | $c$ | $H$ |
+| $m-c\le i\le m-3$ | $m-c$ | $2$ | $H$ |
+| $m-2$ | $m-c$ | $1$ | $L-a_{m-3}-3$ |
+
+Para cada entero $j$ desde 1 hasta ese límite, [el control](../experiments/extremos.py) encuentra una marca $x$ del prefijo y una $y$ del sufijo para las cuales $L+j+x-y$ es una diferencia positiva interna de uno de los dos bloques fijados. Esta diferencia también es la cruzada tras el traslado, lo que prueba la colisión.
+
+    python3 -B experiments/extremos.py
+    python3 -B experiments/cubica.py
+
+El programa muestra el tamaño, $H$ y el número total de parejas $(i,j)$ que requerían exclusión. Las longitudes de dos huecos seguidos son al menos tres. El total es por tanto la suma de los límites exactos para cada índice.
