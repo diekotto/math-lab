@@ -34,6 +34,7 @@
 - [x] 22 de diciembre de 2026 · [Cinco octavos de coincidencias con una construcción clásica](proofs/cinco-octavos.md) y [revisión](review/2026-12-22-cinco-octavos.md).
 - [x] 22 de diciembre de 2026 · [Iteración con una palabra de seis involuciones](proofs/iteracion.md) y [revisión](review/2026-12-22-iteracion.md).
 - [x] 22 de diciembre de 2026 · [Extensión a 568 valores formalizados](proofs/intervalos.md) y [reproducción en limpio](journal.md#22-de-diciembre-de-2026--simetría-al-buscar-pesos).
+- [x] 22 de diciembre de 2026 · [Extensión a 675 y 879](proofs/siguientes.md) con [revisión independiente](review/2026-12-22-siguientes.md).
 - [ ] **Siguiente jugada** · Usar las filas de 6 y 14 pares de los [certificados](proofs/intervalos.md) para mejorar la cota de 56 marcas.
 - [ ] Determinar si se puede bloquear también el corte de una sola marca que queda en [H6](proofs/ventana.md), sin perder los huecos 1 y 2.
 - [ ] Medir si los cortes y las restricciones del centro permiten avanzar más allá del control.
