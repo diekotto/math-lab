@@ -124,3 +124,31 @@ python3 -B experiments/comprobar_barrido.py 585 586
 ~~~
 
 El comprobador de las cuentas forma las dos ternas de coordenadas positivas de cada extremo y contrasta sus diferencias sin usar las máscaras de C++. Requiere que estén **todos** los lotes, una fila por lote, con los parámetros y la versión de su fuente. Comprueba los perfiles y el acuerdo de las últimas cuatro columnas y de los totales tras el índice 7. Validar ficheros ya calculados no sustituye volver a ejecutar los recorridos.
+
+## Pausa en diámetro 587
+
+22 de diciembre de 2026. **Cálculo incompleto.** Se cerraron los dos barridos por petición de pausa. Solo se guardaron lotes terminados. Se comprobaron las cabeceras SHA-256 contra las fuentes, los parámetros, la ausencia de huecos y duplicados en los índices registrados, el tamaño de cada clase de residuos y los perfiles reconstruidos por el comprobador. Las trece parejas de huecos suman 9016 perfiles. Los porcentajes son de ramas iniciales asignadas, no de tiempo ni de probabilidad.
+
+| Recorrido | Lotes terminados | Ramas iniciales cubiertas | Total |
+|---|---|---|---|
+| [Principal, huecos 1 y 2](../experiments/resultados/barrido-587-1-2-512.txt) | 0 a 401 de 512 | 1 927 992 | 2 455 462 |
+| [Principal, otras doce parejas](../experiments/resultados/) | 111 de 111 | 929 176 | 929 176 |
+| [Contraste, todos los huecos](../experiments/resultados/contraste_barrido-587-0-0-512.txt) | 0 a 207 de 512 | 1 375 088 | 3 384 638 |
+
+El principal cubre en total 2 857 168 ramas. No apareció testigo en los lotes completos. La cuenta de un recorrido no se añade a la del otro. El caso $N=585$ y la exclusión del diámetro 587 siguen pendientes. Los diámetros 585 y 586 pasaron de nuevo el cotejo de las cuentas guardadas.
+
+Al retomar, desde la raíz de la partida, se pueden ejecutar en paralelo los dos comandos siguientes. Cada uno valida las filas guardadas y salta sus lotes. Mantener el número de lotes y las fuentes de los dos recorridos. El último parámetro es el número de trabajadores. El controlador acota cada ejecución a menos de 25 minutos. Repetir solo el que esté incompleto.
+
+~~~bash
+python3 -B experiments/lotes.py barrido 587 1 2 512 4
+python3 -B experiments/lotes.py contraste_barrido 587 0 0 512 4
+~~~
+
+Cuando ambos alcancen 512, ejecutar el cotejo completo. Antes del final se puede cotejar solo lo cerrado indicando los dos diámetros anteriores.
+
+~~~bash
+python3 -B experiments/comprobar_barrido.py 585 586
+python3 -B experiments/comprobar_barrido.py
+~~~
+
+La segunda orden debe rechazar este punto de pausa porque quedan lotes por hacer.
