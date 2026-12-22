@@ -5,6 +5,8 @@ $$
  c_1=0{,}00006,\qquad c_k=0{,}00025\quad(k\ge2).
 $$
 
+Con [dos tablas de ocho filas](fases.md) se mejora a $c_1=0{,}00025$ y $c_2=0{,}001$. Aquí damos la versión analítica sin tablas.
+
 **Teorema.** Sean $m$ marcas y $1\le k<m$.
 
 1. En toda regla de Sidon circular de periodo $P$ el mayor arco de orden $k$ tiene longitud

@@ -43,9 +43,9 @@
 - [x] 22 de diciembre de 2026 · [Bajas con desplazamiento libre](proofs/periodica.md), [coste de la tercera distancia impar en la extensión cúbica](proofs/cubica.md) y [revisión independiente](review/2026-12-22-periodica.md).
 - [x] 22 de diciembre de 2026 · [Familia de grado creciente](proofs/grado.md), [todos los cortes bloqueados en un ejemplo de más de $10^{21}$ marcas](proofs/grande.md) y [revisión](review/2026-12-22-grado.md).
 - [x] 22 de diciembre de 2026 · [Arcos de todos los órdenes](proofs/ordenes.md) y [revisión independiente](review/2026-12-22-ordenes.md).
-- [ ] **Siguiente jugada** · Intentar el mismo coeficiente en el primer orden con una cota directa para las fases.
+- [x] 22 de diciembre de 2026 · [Margen uniforme para todos los órdenes y mejora para dos huecos](proofs/fases.md) con [segunda integración](review/2026-12-22-ordenes.md#pesos-en-las-fases).
+- [ ] **Siguiente jugada** · Estimar en una muestra local el coste de excluir un fallo en 585 usando las restricciones de los dos extremos y el centro.
 - [ ] Intentar excluir las posiciones periódicas restantes de [H28](proofs/grado.md#3-pasar-a-las-reglas-enteras) por la órbita completa de Frobenius.
-- [ ] Medir si los cortes y las restricciones del centro permiten avanzar más allá del control.
 - [ ] Estudiar [H3](hypotheses.md#h3--rigidez-en-reglas-densas) para desplazamientos libres y comprobar qué aporta la optimalidad exacta.
 - [x] 21 de diciembre de 2026 · [Revisión independiente de las extensiones a índices pequeños, la rigidez y los contraejemplos](review/2026-12-21-rigidez.md).
 - [ ] Contrastar novedad y preparar una versión reproducible para revisión humana.
