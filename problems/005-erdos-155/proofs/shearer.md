@@ -14,9 +14,9 @@ Por $k=1$ cada hueco es al menos 1 y los diámetros son a lo sumo $D$. Las sumas
 **Teorema.** Uniformemente en $I$, incluyendo el límite para infinitas reglas,
 $$
           L_I(n)=n^2-\frac{4\sqrt2}3 n^{3/2}
-                         +\frac{59}{36}n+o(n).                 \tag{2}
+                         +\frac{59}{36}n+O(n^{3/4}).                 \tag{2}
 $$
-La [cota inferior](programa-inferior.md) y la [construcción](programa-superior.md) usan el perfil de renovación de Akwei y la medida finita de Chen en la formulación de Cintioli. Las desigualdades discretas a media unidad y las modificaciones en los extremos distinguen el tercer término.
+La [cota inferior](programa-inferior.md) y la [construcción](programa-superior.md) usan el perfil de renovación de Akwei y la medida finita de Chen en la formulación de Cintioli. El [resto cuantitativo](resto.md) usa un ensayo exponencial en las dos puntas y una perturbación simultánea del perfil. Las desigualdades discretas a media unidad y las modificaciones en los extremos distinguen el tercer término.
 
 En particular ninguna combinación de filas de (1) podrá llegar asintóticamente al coeficiente $16/9$ de [la cota para las reglas enteras](traslaciones.md), ni siquiera para una sola regla. La separación de los términos lineales es $5/36$. La construcción para (2) no garantiza reglas de Sidon.
 
@@ -37,7 +37,7 @@ Es una consecuencia directa de las filas de Shearer. Al pasar al límite en $I$,
 Si $P_n(U)$ es el máximo número de diferencias cubiertas por estas familias con $D\le U$, y $\lambda_n(U)=1-P_n(U)/U$, el coeficiente que da la relajación para la fracción no cubierta es
 $$
  \liminf_{U\to\infty}\lambda_n(U)\ \ge\ 1-\frac{\binom n2}{L_\infty(n)}
- =\frac12-\frac{2\sqrt2}{3\sqrt n}-\frac{11}{24n}+o(1/n).
+ =\frac12-\frac{2\sqrt2}{3\sqrt n}-\frac{11}{24n}+O(n^{-5/4}).
 $$
 Si el número de reglas queda acotado y $U$ crece, la fracción no cubierta tiende a uno. Para el otro caso basta tomar subsucesiones con $I\to\infty$. El desarrollo es para $n\to\infty$ después de tomar el límite inferior en $U$. Para las familias enteras se puede usar directamente $16/9$ en vez de $59/36$ en el denominador desarrollado, lo que da $-7/(18n)$ como última corrección.
 
@@ -96,7 +96,7 @@ En efecto sean $D_0(v)=\eta([0,v])$ para $v>0$ y $\eta*\widetilde\eta=\tfrac14\d
 $$
  v+2D_0(v)-2\ell_0(v)=4/3+A(v-1)
 $$
-casi por doquier. La misma identidad está en [Chen, v3, lema 8.3](https://zenodo.org/records/23273526), con su $R=2A$. La prueba usada en su fórmula (8.13) define exactamente $Z_T$. La [adenda de Cintioli](https://arxiv.org/pdf/2612.00687v3#page=30) atribuye a Akwei el perfil, salvo reflexión y traslación.
+casi por doquier. La planitud en $0<v<1$ y la desigualdad posterior ya aparecen en [Akwei, §7.3, lema 7.4](https://github.com/johnakwei/Science/blob/15609b5ab23a9b5abb4e37684ce5071c7fadb6e5/The_limit_of_vector-valued_smoothing_for_Sidon_sets.pdf). La misma identidad completa está en [Chen, v3, lema 8.3](https://zenodo.org/records/23273526), con su $R=2A$. La prueba usada en su fórmula (8.13) define exactamente $Z_T$. La [adenda de Cintioli](https://arxiv.org/pdf/2612.00687v3#page=30) atribuye a Akwei el perfil, salvo reflexión y traslación.
 
 **Escala.** Para $S\sim n$, $W=\sqrt{2S}$, $T=S/W$ y $\lambda\sim1$ sea
 $$
