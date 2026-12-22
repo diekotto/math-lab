@@ -30,7 +30,8 @@
 - [x] 22 de diciembre de 2026 · [Pérdida de una fracción $1/(2e)$ por inserción](proofs/cadenas.md) con [revisión](review/2026-12-22-cadenas.md).
 - [x] 22 de diciembre de 2026 · [Solapamiento asintótico de hasta dos tercios](proofs/interseccion.md) y [revisión](review/2026-12-22-interseccion.md).
 - [x] 22 de diciembre de 2026 · [Hasta 14 coincidencias en periodo 757](proofs/mitad.md) y [revisión](review/2026-12-22-mitad.md).
-- [ ] **Siguiente jugada** · Medir cuánto recortan las desigualdades de posición reforzadas por las distancias ya fijadas en la frontera de 585.
+- [x] 22 de diciembre de 2026 · [Extensión a 115 distancias](proofs/sumas.md#ampliación-hasta-115) y [revisión del recorrido y de las posiciones centrales](review/2026-12-22-distancias.md).
+- [ ] **Siguiente jugada** · Estudiar qué exigiría alcanzar el límite de dos tercios de coincidencias de H12 en el recorte de un fallo.
 - [ ] Determinar si se puede bloquear también el corte de una sola marca que queda en [H6](proofs/ventana.md), sin perder los huecos 1 y 2.
 - [ ] Medir si los cortes y las restricciones del centro permiten avanzar más allá del control.
 - [ ] Estudiar [H3](hypotheses.md#h3--rigidez-en-reglas-densas) para desplazamientos libres y comprobar qué aporta la optimalidad exacta.

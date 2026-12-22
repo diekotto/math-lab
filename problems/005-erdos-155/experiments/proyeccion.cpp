@@ -135,6 +135,12 @@ struct Prueba {
             for (int i = 0; i < 10; ++i)
                 if (!anade(p, m, a[i]) || !anade(p, m, largo-b[i])) return;
             ++finales;
+#ifdef EMITIR_CENTROS
+            if (falta == 115) {
+                for (int punto : p) cerr << punto << ' ';
+                cerr << '\n';
+            }
+#endif
             assert(!centro(p, m, a[9]+1, largo-b[9]));
             return;
         }
