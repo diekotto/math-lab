@@ -2,6 +2,7 @@ module
 public import Erdos155.Cobertura
 public import Erdos155.Datos
 public import Erdos155.Ausencia
+public import Erdos155.Rangos
 
 @[expose] public section
 namespace Erdos155
@@ -188,6 +189,79 @@ theorem frontera : Fallo 585 ↔ J 28 = 586 ∧ J 29 = 588 := by
     exact ⟨h.ant,h.ult⟩
   · exact fun h => ⟨29,by decide,h.1,h.2⟩
 
+private theorem incremento {T : Nat} {N : Nat → Nat}
+    (fallos : ∀ j, 1 ≤ j → j ≤ T → Fallo (N j))
+    (orden : ∀ j, 1 ≤ j → j < T → N (j+1) < N j)
+    (j : Nat) (lo : 1 ≤ j) (hi : j ≤ T) : F (N j)+2*j ≤ F (N 1+3) := by
+  induction j with
+  | zero => omega
+  | succ j ih =>
+    have u := fallos (j+1) (by omega) hi
+    by_cases hj : j = 0
+    · subst j
+      exact u.2
+    have sep := dos_fallos u (fallos j (by omega) (by omega)) (orden j (by omega) (by omega))
+    have c : F (N (j+1)+3) ≤ F (N j) :=
+      umbral.mp (Nat.le_trans (umbral.mpr (Nat.le_refl _)) (by omega))
+    have := ih (by omega) (by omega)
+    have := u.2
+    omega
+
+/-- N 1 es el último fallo, N j el j-ésimo empezando por el final. -/
+theorem escalas {T : Nat} {N : Nat → Nat}
+    (fallos : ∀ j, 1 ≤ j → j ≤ T → Fallo (N j))
+    (orden : ∀ j, 1 ≤ j → j < T → N (j+1) < N j)
+    (largo : 4*T ≤ F (N 1+3)+1)
+    {filas : List (Nat × Nat)} (ok : Rangos.Validas T filas) :
+    (2*Rangos.cantidad filas) * (2*Rangos.cantidad filas+1) ≤
+      4*Rangos.coste (fun j => N 1+2 - N j) filas := by
+  by_cases cero : T = 0
+  · cases filas with
+    | nil => simp [Rangos.cantidad]
+    | cons w ws =>
+      obtain ⟨_,_,_⟩ := ok.2 w (by simp)
+      omega
+  let m := F (N 1+3)
+  obtain ⟨a,b,par,l,u⟩ := extremos m (2*T-1) (by unfold m; omega)
+  have lim {x : Nat → Nat} (hx : Limite m (2*T-1) x)
+      (j : Nat) (lo : 1 ≤ j) (hi : j ≤ T) : x (2*j-1) ≤ N 1+2 - N j := by
+    have inc : F (N j)+2*j ≤ m := incremento fallos orden j lo hi
+    have corte := hx (2*j-1) (by omega)
+    have base : J m ≤ N 1+3 := umbral.mpr (Nat.le_refl _)
+    have ant : ¬ J (m-(2*j-1)) ≤ N j := fun le => by have := umbral.mp le; omega
+    omega
+  exact Rangos.cotas par (by omega) (lim l) (lim u) ok
+
+theorem escalasMitad {t : Nat} {N : Nat → Nat} (pos : 1 ≤ t)
+    (fallos : ∀ j, 1 ≤ j → j ≤ t → Fallo (N j))
+    (orden : ∀ j, 1 ≤ j → j < t → N (j+1) < N j)
+    {filas : List (Nat × Nat)} (ok : Rangos.Validas ((t+1)/2) filas) :
+    (2*Rangos.cantidad filas) * (2*Rangos.cantidad filas+1) ≤
+      4*Rangos.coste (fun j => N 1+2 - N j) filas := by
+  have := incremento fallos orden t pos (Nat.le_refl _)
+  have uno : 1 ≤ F (N t) := umbral.mp (Nat.le_trans
+    (testigo (m := 1) (n := 1) (fun _ => 0) (by decide)) (fallos t pos (Nat.le_refl _)).1)
+  exact escalas (fun i a b => fallos i a (by omega))
+    (fun i a b => orden i a (by omega)) (by omega) ok
+
+theorem tramos25y100 {t : Nat} {N : Nat → Nat} (ht : 199 ≤ t)
+    (fallos : ∀ j, 1 ≤ j → j ≤ t → Fallo (N j))
+    (orden : ∀ j, 1 ≤ j → j < t → N (j+1) < N j) :
+    1018586 ≤ 85*(N 1+2-N 25) + 6*(N 1+2-N 100) := by
+  let filas : List (Nat × Nat) := [(1,100),(2,100),(3,100),(4,25),(5,25),(6,25),(7,25),
+    (8,25),(9,25),(10,25),(11,25),(12,25),(13,25)]
+  have f : Rangos.Validas 100 filas := by unfold Rangos.Validas filas; decide +kernel
+  have g : Rangos.Validas ((t+1)/2) filas := by
+    refine ⟨f.1,fun w hw => ?_⟩
+    obtain ⟨i,j,k⟩ := f.2 w hw
+    exact ⟨i,j,by omega⟩
+  have c := escalasMitad (by omega) fallos orden g
+  simp [Rangos.cantidad,Rangos.coste,filas] at c
+  omega
+
+#print axioms tramos25y100
+#print axioms escalasMitad
+#print axioms escalas
 #print axioms maxSidon
 #print axioms completo
 #print axioms unoDos
