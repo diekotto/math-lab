@@ -33,19 +33,27 @@ $$
 $$
 En efecto si $x=u_j-1/2\ge0$ y $\theta=x-\lfloor x\rfloor$, las sumas son $x$ y $(x^2+x+\theta(1-\theta))/2$. Si $x<0$ ambas son cero.
 
-Para cada $d$ escogemos el índice $j\in[1,T]$ con probabilidad $\alpha_{j,d}-\alpha_{j+1,d}$ y ninguno con la probabilidad restante. Solo un número finito de $d$ tiene peso no nulo. Se puede usar el producto de estas distribuciones finitas. Para una elección, sea $I$ la lista de parejas escogidas, incluso las que tienen $d\ge2j$. Al quitar estas últimas se obtiene una colección admisible con $P\ge2\sum_I(2j-d)$. Para $W>0$,
+Elegimos un único $z$ uniforme en $(0,1]$. Para cada $d$ tomamos el mayor $j\le T$ con $\alpha_{j,d}\ge z$ si existe. La probabilidad de elegir $j$ en esa fila es $\alpha_{j,d}-\alpha_{j+1,d}$. Solo un número finito de $d$ interviene. Es un promedio finito, pues basta separar los intervalos entre valores consecutivos de los coeficientes.
+
+Sea $I$ la lista de parejas escogidas, incluso las que tienen $d\ge2j$, y sean
 $$
- 4W\sum_I(2j-d)\le 2WP\le W^2+P^2\le W^2+4\sum_I d h_j .
+ Y=\sum_I (2j-d),\qquad Z=\sum_I d h_j .
 $$
-El promedio de la primera suma sin $4W$ es $2\sum_{j,d}\alpha_{j,d}-\sum_d d\alpha_{1,d}$ y el de la última sin el factor 4 es $\sum_{j,d}(h_j-h_{j-1})d\alpha_{j,d}$. Sustituyendo (2) se obtiene
+Al quitar las parejas con $d\ge2j$ se obtiene una colección admisible con $P\ge2Y_+$. Entonces $Y_+^2\le Z$ por (1). Por sumas telescópicas y (2),
 $$
- 8W\sum u_j\le W(W+4T)+2Wu_1^2+2\sum_j (h_j-h_{j-1})u_j^2.
+\begin{aligned}
+ \mathbb EY &= 2\sum_{j,d}\alpha_{j,d}-\sum_d d\alpha_{1,d}
+             \ \ge\ 2\sum u_j-T-u_1^2/2,\\
+ \mathbb EZ &=\sum_{j,d}(h_j-h_{j-1})d\alpha_{j,d}
+             \ \le\ \tfrac12\sum_j(h_j-h_{j-1})u_j^2 .
+\end{aligned}
 $$
-Para $q$ decreciente no negativo, distinto de cero, pongamos $B=\sum_j(h_j-h_{j-1})q_j^2$. Tomamos $u_j=s q_j$ con $s=2W\sum q_j/(B+Wq_1^2)$. Resulta
+Aplicamos Jensen a $y\mapsto(y_+)^2$. Para $q$ decreciente no negativo con $q_1>0$, sustituimos $u_j=s q_j$ con $s=\sqrt{2T}/q_1$. Al dividir por $s^2/2$ queda
 $$
- 8(\sum q_j)^2\le(1+4T/W)(B+Wq_1^2).
+ 8\left(\sum q_j-\sqrt{T/2}\,q_1\right)_+^2
+ \le \sum_j(h_j-h_{j-1})q_j^2 .
 $$
-La misma elección de $W$ que en [la prueba por ventanas](escalas.md#1-dos-listas-de-marcas-y-una-sucesión-de-pesos) termina el argumento. No se requiere una familia infinita de reglas compatibles.
+Si $q_1=0$ la desigualdad es trivial. Esta prueba, simplificada en la [revisión independiente](../review/2026-12-22-escalas.md), no usa la estimación por ventanas.
 
 ## 3. Alcance de la formalización
 

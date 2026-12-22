@@ -31,14 +31,20 @@ Por $\rho>C/(16-C)$, $1+(\rho-1)/(\rho+1)>C/8$. De ahí $R/a$ queda separado de 
 
 ## 2. Si los recortes grandes se solapan
 
-Usaremos que $m\sim\sqrt M$ y el [crecimiento en tramos intermedios](tramos.md). Para cualquier $j\to\infty$ con $h_j\le Cj^2$, pasando a una subsucesión tal que $j/m\to u\in[0,1/2]$, se cumple la alternativa
+Bastan la equivalencia clásica $F(M)\sim\sqrt M$ y la [desigualdad finita de varianza (6)](tramos.md#2-las-dos-puntas-usan-la-misma-varianza). Para cualquier $j\to\infty$ con $h_j\le Cj^2$, pasando a una subsucesión tal que $j/m\to u\in[0,1/2]$, se cumple la alternativa
 $$
  \begin{cases}
  j\le(1/(2\sqrt2)+o(1))\sqrt m & \text{si }u=0,\\
  u\ge4/(C+4)&\text{si }u>0 .
  \end{cases} \tag{2}
 $$
-En efecto, para $h=h_j+1$ tenemos $M-h=N_{t-j+1}\ge1$ y $F(M)-F(M-h)\ge2j$. Si $u=0$, entonces $\sqrt M-\sqrt{M-h}=O(j^2/m)=o(j)$ y $S=\sqrt{hM^{21/80}/\sqrt M}=o(j)$ en la notación de la cota de tramos. Esta da $2j\le M^{1/4}/\sqrt2+o(j)$. Si $u>0$, basta la aproximación global $F(M-h)=\sqrt{M-h}+o(m)$, válida incluso para $M-h$ acotado. Por tanto $\sqrt{M-h}\le(1-2u+o(1))m$ y
+En efecto, para $h=h_j+1$ tenemos $M-h=N_{t-j+1}\ge1$ y $F(M)-F(M-h)\ge2j$. Si $u=0$, fijemos un real $A>0$ y elijamos $w=\lceil Aj^2\rceil$ en (6) de la prueba de tramos. Entonces $H=h+w-1\le(C+A)j^2+1=o(M)$, $J=M+w-1\sim M$ y $2H\le J$ para $M$ grande. Tenemos $mH/J=o(j)$ y $w(1-m^2/J)=o(j^2)$ para cada $A$ fijo. Por tanto
+$$
+ (2-o(1))^2j^2\le\tfrac12(1+C/A+o(1))(m+o(j^2)).
+$$
+Tras pasar los $o(j^2)$ a la izquierda, $\limsup j^2/m\le(1+C/A)/8$. Haciendo $A$ arbitrariamente grande queda el primer caso. La [cota uniforme de incrementos](tramos.md) da la misma conclusión, con más información sobre el resto.
+
+Si $u>0$, basta la aproximación global $F(M-h)=\sqrt{M-h}+o(m)$, válida incluso para $M-h$ acotado. Por tanto $\sqrt{M-h}\le(1-2u+o(1))m$ y
 $$
  Cu^2\ge\liminf h/m^2\ge1-(1-2u)^2 .
 $$

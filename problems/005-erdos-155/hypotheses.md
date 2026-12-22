@@ -108,3 +108,11 @@ Comprobar el signo de la cobertura en el tramo inicial, el resto del perfil y la
 ## H23 · Tramos que terminan en un mismo fallo
 
 Sean $N_1<\cdots<N_t$ fallos de paso tres y $h_j=N_t-N_{t-j+1}+2$. Cada punta del último óptimo tiene al menos $2j$ marcas a distancia a lo sumo $h_j$. ¿Se fuerza $h_j\ge (2-o(1))j^2\log t$ para algún $j$ entre $\sqrt t$ y $t$? Las cotas anteriores para un solo tramo dan orden $j^2$. Probar a la vez todos los recortes, usando en cada lado las marcas más cercanas y un recuento deslizante. Si los recuentos en los cortes sucesivos se pueden concentrar en el primero sin coste adicional, habrá que restringir el rango de escalas. Estudiar el perfil $j^2\log j$ para comparar con la densidad de sucesiones de Sidon infinitas. Contrastar las constantes y las hipótesis de las dos formulaciones, incluida la presencia de dos listas y dos incrementos por fallo.
+
+## H24 · Promediar los cuadrados de los incrementos de F
+
+Sea $1\le h<M$ y $d_M(h)=F(M)-F(M-h)$. ¿Se tiene uniformemente en $M>H$ la cota
+$$
+ \sum_{h\le H}\frac{d_M(h)^2}{h^2}\le\frac{2}{\log2}\log\log H+O(1)?
+$$
+La estimación puntual por dos puntas solo da orden $\log H$. Aplicar la desigualdad de Hardy a los recuentos de una ventana deslizante de las dos puntas truncadas en $H$ y sumar por tramos. Comprobar la pérdida en el extremo inferior de cada tramo, el solapamiento si $H\ge M/2$ y la diferencia entre medir desde cero y desde uno. Contrastar la consecuencia para una regla infinita con el primer momento ya conocido.

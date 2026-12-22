@@ -38,8 +38,8 @@
 - [x] 22 de diciembre de 2026 · [Extensión a 569 valores en Lean y 572 en total](review/2026-12-22-ventanas.md). Se cubren 1442 y 2418.
 - [x] 22 de diciembre de 2026 · [Crecimiento en tramos intermedios](proofs/tramos.md) y [revisión de la variante con pesos](review/2026-12-22-tramos.md).
 - [x] 22 de diciembre de 2026 · [Cortes de tamaños desiguales y diámetros máximos](proofs/huecos.md), [aplicaciones](proofs/puntas.md) y [revisión independiente](review/2026-12-22-huecos.md).
-- [ ] **Siguiente jugada** · Contar [tramos que terminan en un mismo fallo](hypotheses.md#h23--tramos-que-terminan-en-un-mismo-fallo) y precisar el efecto de las escalas.
-- [ ] Determinar si se puede bloquear también el corte de una sola marca que queda en [H6](proofs/ventana.md), sin perder los huecos 1 y 2.
+- [x] 22 de diciembre de 2026 · [Tramos simultáneos](proofs/escalas.md), [desigualdad entera en Lean](proofs/rangos.md), [media cuadrática](proofs/momentos.md) y [revisión independiente](review/2026-12-22-escalas.md).
+- [ ] **Siguiente jugada** · Determinar si se puede bloquear también el corte de una sola marca que queda en [H6](proofs/ventana.md), sin perder los huecos 1 y 2.
 - [ ] Medir si los cortes y las restricciones del centro permiten avanzar más allá del control.
 - [ ] Estudiar [H3](hypotheses.md#h3--rigidez-en-reglas-densas) para desplazamientos libres y comprobar qué aporta la optimalidad exacta.
 - [x] 21 de diciembre de 2026 · [Revisión independiente de las extensiones a índices pequeños, la rigidez y los contraejemplos](review/2026-12-21-rigidez.md).
