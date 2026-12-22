@@ -1,6 +1,6 @@
 # Cinco fallos de paso tres
 
-**Proposición.** Para cinco fallos se cumple $N_5-N_1\ge121$. Se usa un resultado previo de Shearer y una enumeración local.
+**Proposición.** Para cinco fallos se cumple $N_5-N_1\ge121$. Hay dos pruebas. Una usa el resultado de Shearer y fija el mayor diámetro. El [segundo recorrido](#ambos-diámetros-libres) cubre los dos diámetros sin usar el resultado externo.
 
 Sea $1\le N_1<\cdots<N_5$ con $F(N_i+3)\ge F(N_i)+2$ para cada $i$. Escribimos $m_i=F(N_i)+2$ y $G_m=J_m-1$. Usamos [los umbrales y recortes](separacion.md) y [la separación para cuatro fallos](cuatro.md). En particular $G_{m_i}=N_i+2$, $G_{m_i-1}=N_i$ y $m_{i+1}\ge m_i+2$.
 
@@ -65,3 +65,19 @@ c++ -mcpu=native -std=c++20 -O3 -Wall -Wextra -Werror -pedantic experiments/cinc
 | 10 | 122 | 160267282 | 0 | 134314762 | 0 |
 
 Los tres primeros casos son controles con los topes de recorte simultáneos para cada tamaño, más restrictivos que solo pedir diferencias distintas. Las dos últimas columnas de pares en la fila de diez marcas excluyen la amplitud 120. Así $N_5-N_1\ge121$. No se afirma que la amplitud 121 se pueda realizar ni que la enumeración local verifique la unicidad en diámetro 121.
+
+## Ambos diámetros libres
+
+Se puede prescindir de la unicidad y de la cota inferior de Shearer. Si $N_5-N_1\le120$ y $N_1>1$ se tienen los mismos nueve topes $H$, ya que $m_{5-s}\le m_5-2s$ implica
+$$
+G_{m-2s}\ge G_{m_{5-s}},\qquad G_{m-2s-1}\ge G_{m_{5-s}-1}.
+$$
+Fijamos $a_1=1$, $b_1=2$ y dejamos que ambos diámetros sean cualesquiera hasta 122. Se exige $a_i\le H_i$, además $a_i\le H_{i+1}-2$ para $i<9$, y todos los topes mixtos al elegir $b$. Al iniciar la izquierda se descartan las posiciones 2 y 3 porque ambas repetirían la distancia 2 de la derecha. Se prolongan las dos listas como en el recorrido por lados pero formando cada conjunto de distancias nuevas directamente por restas.
+
+Después de completar $a$, si $g$ es el hueco final de $b$ y $d$ la primera diferencia todavía libre, las 16 distancias de rango uno y dos de $b$ distintas de la inicial suman $3b_9-4-g\le3\cdot122-4-d$. Deben caber las 16 menores distancias libres. En el [contraste](../experiments/contraste_cinco.cpp) solo pasan 1234568494 de 1368315723 primeras listas. Ninguna permite una segunda lista. Los números de la [revisión independiente](../review/2026-12-22-cinco.md) se obtuvieron separando $a_2=4,5$ y $a_2\ge6$. El código conservado recorre la unión de ambas partes.
+
+~~~bash
+set -euo pipefail
+c++ -mcpu=native -std=c++20 -O3 -Wall -Wextra -Werror -pedantic experiments/contraste_cinco.cpp -o /tmp/erdos155-contraste-cinco
+/tmp/erdos155-contraste-cinco 122
+~~~

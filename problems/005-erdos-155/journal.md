@@ -309,3 +309,7 @@ Se autorizó el cálculo local de 585 con **30 minutos por ejecución**, sin lí
 ## 22 de diciembre de 2026 · Reanudar desde el índice 7
 
 La [versión por lotes](proofs/barrido.md) incorpora los límites de las tres últimas sumas y los controles de simetría, signo, eliminación y margen. El control de eliminación detectó que se habían intercambiado los vectores para 8 y 9 al extraer las tablas del prototipo. Se corrigió antes de las búsquedas. En diámetro 585 dan las mismas cuentas la ejecución única y el reparto en cuatro lotes. Se reprodujeron también las 7 y 65745 configuraciones en 587 para las ausencias 105 y 115. Tras el índice 7 se cuentan 115897 ramas para 586 sin fijar huecos y 2455462 para 587 con huecos 1 y 2. Continúan los recorridos. Las ramas parciales no deciden ninguna de las dos ausencias.
+
+## 22 de diciembre de 2026 · La separación sin la unicidad de Shearer
+
+**Nivel 1 · [H39](proofs/cinco.md#ambos-diámetros-libres).** El [recorrido de revisión](review/2026-12-22-cinco.md) cubre ambos diámetros hasta 122 y las 1368315723 primeras listas sin usar el resultado externo. Queda la separación 121 para cualquier selección de cinco fallos. El siguiente ensayo elige el tope 125 y calcula los menores topes que admitirían las parejas supervivientes, si las hay.

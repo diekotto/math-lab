@@ -53,7 +53,7 @@
 - [x] 22 de diciembre de 2026 · [Pérdida de periodo en función del tamaño](proofs/parametros.md) y [revisión independiente](review/2026-12-22-parametros.md).
 - [x] 22 de diciembre de 2026 · [Umbral de la mitad para dos traslaciones](proofs/dos-copias.md) y [revisión independiente](review/2026-12-22-conica.md).
 - [x] 22 de diciembre de 2026 · [Altas en una curva de grado acotado](proofs/curvas.md) y [revisión independiente](review/2026-12-22-curvas.md).
-- [x] 22 de diciembre de 2026 · [Cinco fallos usando la unicidad de Shearer y un recorrido propio](proofs/cinco.md).
+- [x] 22 de diciembre de 2026 · [Cinco fallos](proofs/cinco.md) con [verificación que prescinde de la unicidad publicada](review/2026-12-22-cinco.md).
 - [ ] **Siguiente jugada** · Completar la búsqueda de [H31](hypotheses.md#h31--diámetro-587-sin-suponer-distancias-ausentes) por lotes de menos de 30 minutos y verificar la cobertura.
 - [ ] Estudiar el caso de las altas dispersas que queda en H16 y H38.
 - [ ] Excluir o realizar los desplazamientos que quedan en [H28](proofs/grado.md#3-pasar-a-las-reglas-enteras).

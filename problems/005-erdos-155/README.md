@@ -12,7 +12,7 @@ Sea $F(N)$ el máximo tamaño de un conjunto de Sidon en $\{1,\ldots,N\}$. Para 
 
 **Nivel 1.** [Manuscrito de espaciado](paper/spacing.tex) · [Reproducción de la tabla](paper/README.md#reproducción) · [Revisión interna](review/2026-12-22-manuscrito.md)
 
-Yu da separación al menos 12 entre dos fallos desde 64 y 29 entre el primero y el tercero. Obtenemos [12 y 35 desde 1](proofs/separacion.md) y una [obstrucción a mover una marca](proofs/cambio.md) en una regla sin optimalidad. [Lean comprueba ambas cotas](review/2026-12-21-lean.md). Para cuatro fallos [dos recorridos dan 71 en lugar de 59](proofs/cuatro.md), con una caracterización de los repartos permitidos por los recortes en la igualdad. Para [cinco fallos la separación llega a 121](proofs/cinco.md) usando el resultado de Shearer y una enumeración. Estos límites parciales no deciden la finitud.
+Yu da separación al menos 12 entre dos fallos desde 64 y 29 entre el primero y el tercero. Obtenemos [12 y 35 desde 1](proofs/separacion.md) y una [obstrucción a mover una marca](proofs/cambio.md) en una regla sin optimalidad. [Lean comprueba ambas cotas](review/2026-12-21-lean.md). Para cuatro fallos [dos recorridos dan 71 en lugar de 59](proofs/cuatro.md), con una caracterización de los repartos permitidos por los recortes en la igualdad. Para [cinco fallos la separación llega a 121](proofs/cinco.md) con [dos comprobaciones, una independiente del resultado de Shearer](review/2026-12-22-cinco.md). Estos límites parciales no deciden la finitud.
 
 👤 **Defensa humana** · [Erdős Problem a Day](https://erdosproblemaday.com/submit) admite parciales y publica el dictamen con consentimiento. La verificación local y la revisión interna se registran por separado.
 

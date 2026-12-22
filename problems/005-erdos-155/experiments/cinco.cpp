@@ -100,5 +100,6 @@ std::uint64_t contar(int largo) {
 int main() {
     if (contar<4>(14) != 2 || contar<6>(37) != 7 || contar<8>(73) != 3)
         throw std::runtime_error("No se reproducen los controles");
-    contar<10>(122);
+    if (contar<10>(122) != 0)
+        throw std::runtime_error("Contraejemplo en la frontera de 122");
 }

@@ -192,3 +192,7 @@ Si $A$ conserva $(1/2+\epsilon)n$ marcas de $D$, ¿se cumple $|A\cap(h-D)|=o_\ep
 ## H39 · Cinco fallos
 
 ¿Se cumple $N_5-N_1\ge120$ para cinco fallos de paso tres? El teorema y la unicidad que [Shearer](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v6i1r31/pdf/#page=4) comunica para dos reglas de diez marcas parecen suficientes. Verificar los extremos de su tabla y los índices pequeños. Medir aparte si se puede independizar la prueba o mejorar el 120 exigiendo las cotas simultáneas de todos los recortes $C_j$. Una pareja de diez marcas por lado con todas las diferencias disjuntas, extremos 1 y 2 y los recortes compatibles solo refutaría la mejora por esta vía. Mantener el presupuesto de ensayos locales pequeños.
+
+## H40 · Mínimo simultáneo en las dos puntas de diez marcas
+
+Si se imponen los nueve topes de recorte usados en [H39](proofs/cinco.md) con $D$ en vez de 122, ¿qué primer $D$ admite una pareja de listas? Recorrer una sola vez todos los diámetros hasta 125 con los topes de 125 y evaluar la cota mínima de cada pareja por separado. Los topes son crecientes en $D$. Si aparecen parejas, contrastar las diferencias y comprobar qué separaciones anteriores admiten. Si no aparece ninguna, se deduce una separación de 124 entre el primer fallo y el quinto. Un testigo no resolvería la optimalidad global. Tras el contraste de 122 se estiman de 8 a 15 minutos de CPU. Se reserva un solo núcleo local para esta prueba, con un tope de 25 minutos por ejecución.
