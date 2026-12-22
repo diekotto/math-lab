@@ -228,3 +228,11 @@ Para $n$ fijo y $U\to\infty$ preguntó Kløve en 1988 si $M(I,n-1)/I$ tiene lím
 ## H48 · Una ley de reglas para la conjetura de Akwei
 
 La conjetura 7.7 de Akwei da el segundo término con resto acotado para su relajación semidefinida de Sidon. ¿Se alcanza ya con los momentos de una ley genuina de conjuntos que cumpla cada presupuesto de pares en esperanza? Una construcción de listas reales con número fijo de marcas y densidad de distancias a lo sumo uno serviría también para calcular el segundo término de $1/\alpha_n$ en [H47](proofs/limite.md). Ensayar la convolución de **todo** el perfil de Akwei con una uniforme, estratificar su parte de densidad baja en grupos de masa uno y desplazar aleatoriamente la partición en la variable de masa. Si en distancias próximas al ancho de la uniforme el déficit de pares cae antes que el exceso de los átomos, falla la construcción. Comprobar también las distancias próximas al diámetro, las colisiones al discretizar y las restricciones adicionales sobre sumas.
+
+## H49 · Compensación exacta entre leyes sucesivas
+
+Para $C_n=\lim_{I\to\infty}M(I,n-1)/I$, [H48](proofs/ley.md) da el segundo término con resto $O(n)$. ¿Puede alcanzarse un coeficiente lineal de $17/9$ como cota superior, frente a la inferior $16/9$? El exceso de densidad de pares a distancias cortas es una autocorrelación. La elección independiente de una marca por densidad de probabilidad quita exactamente la autocorrelación de esa densidad. Usar cada densidad de la primera generación como núcleo de convolución en la siguiente, y promediar para que se cancelen los excesos. Tratar por separado las celdas que cortan los extremos del soporte de cada átomo. Si esos núcleos no mantienen el soporte, la densidad o el diámetro medio bajo control, no bastará el telescopado.
+
+## H50 · Usar las cotas de cardinalidad para matrices
+
+En el programa de pares de Akwei, la positividad de $\Gamma-pp^\top$ permite comparar la norma de las sumas ponderadas por $p$ con las sumas de productos escalares ponderadas por $\Gamma$. Comprobar si basta para reproducir los restos que tienden a cero y el sumando $1/5$ en la dirección superior, incluso sin las restricciones de sumas. Los puntos delicados son la contribución diagonal del recuento en los bordes, el centrado de los cuadrados y el uso de una masa real en lugar de una cardinalidad entera.
