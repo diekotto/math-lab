@@ -297,3 +297,11 @@ La cota de dos huecos pasa de $2{,}5001$ a $2{,}50025$ en el coeficiente lineal,
 ## 22 de diciembre de 2026 · Altas en una copia reflejada y sobre curvas arbitrarias
 
 **Nivel 1 · [H38](proofs/curvas.md).** El cambio de signo da una ecuación con tres sumandos. Se ha obtenido un resultado más general para las altas en cualquier curva de grado acotado del plano de los elementos del grupo. Cada curva aporta $O_{\epsilon,d}(q^{7/8})$ altas si se conserva más de media regla con margen fijo. Para las rectas se usa H37 y para las demás componentes se demuestra un [lema de mezcla](proofs/cajas.md). La idea es evaluar la media condicionada de los dos pesos de entrada en la cuenta con tres de cuatro resultados fijados. La separación de las ramificaciones permite cualquier característica. [Revisión independiente y corrección de los inversos auxiliares](review/2026-12-22-curvas.md). No se puede ampliar el último cuadrado a todo el plano sin perder dos potencias de $q$. Estudiar qué se puede deducir de la dispersión de las altas y de la unicidad de las diferencias en las dos reglas.
+
+## 22 de diciembre de 2026 · Cinco fallos
+
+[H39](proofs/cinco.md). El resultado de unicidad de Shearer lleva a una separación de 120. Los topes simultáneos de recorte permiten excluir la igualdad. Se ensayó la prolongación alterna de las dos listas, con poco beneficio al sumar más rangos. Fijar primero la lista que termina en 122 y prolongar la otra por máscaras permite terminar en 68 segundos tras reproducir las dos, siete y tres parejas de control. Hay 160267282 y 134314762 primeras listas admisibles según la orientación. Ninguna extensión. Pendiente el contraste independiente.
+
+## 22 de diciembre de 2026 · Presupuesto de H31
+
+Se autorizó el cálculo local de 585 con **30 minutos por ejecución**, sin límite agregado, permitiendo paralelismo y memoización. También se recibió autorización para el cálculo auxiliar de diámetro 586. El Mac informa de diez núcleos lógicos. Usar lotes reanudables, comprobar los casos más pequeños y el reparto de las ramas por congruencias e insistir en la reproducción independiente. La prioridad es la pareja de huecos 1 y 2 en diámetro 587. No se contratará cálculo.

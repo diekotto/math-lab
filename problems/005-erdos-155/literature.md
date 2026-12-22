@@ -206,3 +206,7 @@ Jean Bourgain, [A modular Szemerédi–Trotter theorem for hyperbolas](https://w
 - [Stacks, §53.12](https://stacks.math.columbia.edu/tag/0C1B). Se usa esta vez la fórmula para una cubierta de la recta proyectiva sin ramificación, sobre constantes algebraicamente cerradas. Para grado $j$ daría $2g-2=-2j$, luego $j=1$.
 
 No se deduce la [cota sobre las marcas ajenas](proofs/curvas.md) de un teorema general de expansión para polinomios. No se ha descartado que el lema de mezcla se deduzca también de otros trabajos sobre funciones racionales.
+
+## Dos reglas de diez marcas
+
+22 de diciembre de 2026. Consultas «M(2,9) Shearer», «difference triangle sets two rulers 121» y «Golomb rulers disjoint differences». Leídos en el original de James B. Shearer, [Improved LP Lower Bounds for Difference Triangle Sets](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v6i1r31/pdf/#page=4), Electronic Journal of Combinatorics 6 (1999), R31, pp. 1, 4 y 5, la convención $J$ para el número de huecos, el anuncio del valor $M(2,9)=121$ por búsqueda, la afirmación de unicidad y la pareja de la tabla 2. El artículo no incluye el programa usado para justificar la unicidad. Las dos listas del óptimo tienen las distancias 1 y 2 en su interior. En [el caso de cinco fallos](proofs/cinco.md) se requieren en los extremos. No se ha encontrado una tabla previa para esta restricción con cotas simultáneas de todos los recortes.
