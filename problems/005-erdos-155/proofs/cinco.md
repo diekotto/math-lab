@@ -81,3 +81,71 @@ set -euo pipefail
 c++ -mcpu=native -std=c++20 -O3 -Wall -Wextra -Werror -pedantic experiments/contraste_cinco.cpp -o /tmp/erdos155-contraste-cinco
 /tmp/erdos155-contraste-cinco 122
 ~~~
+
+## Ampliación y clasificación de la igualdad
+
+**Teorema.** En realidad $N_5-N_1\ge122$. En caso de igualdad, sean $p=N_2-N_1$, $u=N_3-N_1$ y $v=N_4-N_1$. Se requiere
+$$
+p\in\{12,13\},\qquad 35\le u\le54,\qquad
+71+\mathbf1_{u\ge51}\le v\le92.
+$$
+Los 872 repartos pasan el modelo de recortes simultáneos de [cuatro fallos](cuatro.md#los-repartos-de-71). En este modelo se eligen por separado los extremos de cada óptimo y no se exige extenderlos a reglas completas.
+
+Para una supuesta amplitud $D-2$ las cotas del argumento de ambos diámetros libres son
+$$
+H(D)=(2,D-73,D-71,D-37,D-35,D-14,D-12,D-2,D).
+$$
+El caso $N_1=1$ daba al menos 124, de modo que basta $N_1>1$. Los topes crecen con $D$. Ejecutando el [recorrido de diámetros libres](../experiments/contraste_cinco.cpp) con 125 se obtienen 2095041176 listas izquierdas y pasan la suma de rangos 1980073408. Hay **tres** parejas. El menor $D$ admitido por sus recortes es el máximo de los términos de $C+(0,73,71,37,35,14,12,2,0)$. Los vectores ordenados por ese mínimo son
+
+| $D$ mínimo | $C_1,\ldots,C_9$ |
+|---|---|
+| 124 | 2 8 32 52 70 100 111 114 124 |
+| 125 | 2 8 25 45 76 86 98 114 125 |
+| 125 | 2 12 30 61 70 84 113 116 125 |
+
+Esto da la separación y fuerza en la igualdad, tras orientar,
+$$
+a=(0,1,5,32,52,70,100,111,114,124),\quad
+b=(0,2,8,17,42,63,75,91,98,120).
+$$
+Como $a_9=124$, se tienen $m_i=m_5-2(5-i)$ y, al quitar las nueve primeras marcas, queda un óptimo de $m_1-1$ marcas. Por $C_7,C_5,C_3$ se obtiene $p\le13$, $u\le54$ y $v\le92$. Las cotas inferiores proceden de los dos, tres y cuatro primeros fallos, incluida la condición $u\le50$ cuando $v=71$.
+
+En sentido inverso, para cualquiera de los $2(16\cdot22+4\cdot21)=872$ repartos, los topes de la quinta pareja son
+$$
+(2,122-v,124-v,122-u,124-u,122-p,124-p,122,124),
+$$
+que dominan el primer vector de la tabla. Para los dos y tres primeros fallos sirven los perfiles de recortes $(2,9,14)$ y $(2,9,17,30,37)$ de [la prueba anterior](cuatro.md), ya que $u-p\ge22$. Cuando $u\le50$ se tiene $v-u\ge21$ y sirve la segunda fila de recortes de cuatro fallos. Si $u\ge51$ entonces $v\ge72$, $v-u\ge18$ y se usan
+$$
+(0,1,9,16,26,47,60,71),\qquad(0,2,6,20,39,42,69,74)
+$$
+con vector $(2,9,20,39,47,69,74)$. Esto comprueba la suficiencia en el modelo.
+
+### Reproducción ampliada
+
+El recorrido de 125 tardó unos 801 segundos de reloj, con un núcleo y otras pruebas concurrentes. El [control de los repartos](../experiments/repartos_cinco.py) verifica las diferencias, los mínimos y todos los repartos, también los descartados.
+
+~~~bash
+set -euo pipefail
+c++ -mcpu=native -std=c++20 -O3 -Wall -Wextra -Werror -pedantic experiments/contraste_cinco.cpp -o /tmp/erdos155-contraste-cinco
+/tmp/erdos155-contraste-cinco 125 | python3 -B experiments/repartos_cinco.py
+~~~
+
+### Segunda comprobación de la cota y la unicidad
+
+El recorrido de [diámetro fijado](../experiments/cinco.cpp) acepta ahora el diámetro de la lista larga como argumento. En los tres casos se imponen los mismos topes $H(124)$, incluso para diámetros menores. Combinado con la unicidad publicada por Shearer para el máximo 121 se obtiene otra comprobación hasta $D=124$.
+
+~~~bash
+set -euo pipefail
+c++ -mcpu=native -std=c++20 -O3 -Wall -Wextra -Werror -pedantic experiments/cinco.cpp -o /tmp/erdos155-cinco
+for longitud in 122 123 124; do
+    /tmp/erdos155-cinco "$longitud"
+done
+~~~
+
+| Diámetro | Largas desde 1 | Pares | Largas desde 2 | Pares |
+|---|---|---|---|---|
+| 122 | 172811684 | 0 | 145357795 | 0 |
+| 123 | 190347603 | 0 | 178632611 | 0 |
+| 124 | 208345278 | 1 | 175830727 | 0 |
+
+La única pareja es la misma que en el barrido de ambos diámetros libres. El recuento en 122 cambia respecto al primer ensayo porque los topes intermedios son dos unidades mayores. Los tres recorridos seguidos tardaron 425 segundos de reloj con un trabajador. Hay una [restricción adicional sobre los fallos anteriores](anteriores.md) al prolongar la pareja única.

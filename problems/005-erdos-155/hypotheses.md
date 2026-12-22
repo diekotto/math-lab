@@ -196,3 +196,7 @@ Si $A$ conserva $(1/2+\epsilon)n$ marcas de $D$, ¿se cumple $|A\cap(h-D)|=o_\ep
 ## H40 · Mínimo simultáneo en las dos puntas de diez marcas
 
 Si se imponen los nueve topes de recorte usados en [H39](proofs/cinco.md) con $D$ en vez de 122, ¿qué primer $D$ admite una pareja de listas? Recorrer una sola vez todos los diámetros hasta 125 con los topes de 125 y evaluar la cota mínima de cada pareja por separado. Los topes son crecientes en $D$. Si aparecen parejas, contrastar las diferencias y comprobar qué separaciones anteriores admiten. Si no aparece ninguna, se deduce una separación de 124 entre el primer fallo y el quinto. Un testigo no resolvería la optimalidad global. Tras el contraste de 122 se estiman de 8 a 15 minutos de CPU. Se reserva un solo núcleo local para esta prueba, con un tope de 25 minutos por ejecución.
+
+## H41 · Cuánto obliga a retroceder un grupo de cinco fallos
+
+Si $N_5-N_1=122$, ¿qué ocurre con el mayor fallo que siga siendo anterior a $N_1$? Tomar la única pareja de [H40](proofs/cinco.md#ampliación-y-clasificación-de-la-igualdad) y prolongar las dos puntas en una y dos marcas, tras demostrar que siguen disjuntas en pares. El tanteo por listas crecientes apunta a $C_{10}\ge227$ y $C_{11}\ge258$. Una pareja admisible de diámetro máximo menor refutaría la vía si cumple también los topes de recorte. Comprobar por listas de distancias, dar la cuenta pequeña a mano y convertir las dos cotas en restricciones sobre los umbrales precedentes.

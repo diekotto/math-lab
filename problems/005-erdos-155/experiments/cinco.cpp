@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <iostream>
 #include <stdexcept>
+#include <string>
 
 using Bits = __uint128_t;
 constexpr Bits bit(int x) { return Bits(1) << x; }
@@ -79,12 +80,12 @@ struct Recortes {
         }
     }
 
-    std::uint64_t buscar() {
+    std::uint64_t buscar(int cota) {
         a[n-1] = largo;
         constexpr int previo[] = {0, 0, 12, 35, 71};
         limite[1] = 2;
         for (int i = 2; i < n; ++i)
-            limite[i] = largo - previo[(n+1-i)/2] - (i%2 == 0 ? 2 : 0);
+            limite[i] = cota - previo[(n+1-i)/2] - (i%2 == 0 ? 2 : 0);
         larga<2>(7 | bit(largo) | bit(largo-a[1]));
         std::cerr << n << ' ' << largo << ' ' << a[1] << ' ' << completas << ' ' << pares << '\n';
         return pares;
@@ -92,14 +93,22 @@ struct Recortes {
 };
 
 template<int n>
-std::uint64_t contar(int largo) {
-    auto total = Recortes<n>{largo,{0,1},{0,2}}.buscar();
-    return total + Recortes<n>{largo,{0,2},{0,1}}.buscar();
+std::uint64_t contar(int largo, int cota) {
+    auto total = Recortes<n>{largo,{0,1},{0,2}}.buscar(cota);
+    return total + Recortes<n>{largo,{0,2},{0,1}}.buscar(cota);
 }
 
-int main() {
-    if (contar<4>(14) != 2 || contar<6>(37) != 7 || contar<8>(73) != 3)
+int main(int argc, char** argv) {
+    if (contar<4>(14,14) != 2 || contar<6>(37,37) != 7 || contar<8>(73,73) != 3)
         throw std::runtime_error("No se reproducen los controles");
-    if (contar<10>(122) != 0)
-        throw std::runtime_error("Contraejemplo en la frontera de 122");
+    if (argc == 1) {
+        if (contar<10>(122,122) != 0)
+            throw std::runtime_error("Contraejemplo en la frontera de 122");
+        return 0;
+    }
+    int largo = std::stoi(argv[1]);
+    if (argc != 2 || largo < 122 || largo > 124)
+        throw std::invalid_argument("El diámetro debe estar entre 122 y 124");
+    if (contar<10>(largo,124) != (largo == 124))
+        throw std::runtime_error("Cambió el recuento en los topes de 124");
 }
