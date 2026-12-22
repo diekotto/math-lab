@@ -6,7 +6,7 @@ $$
 $$
 Como en la [cota de dos tercios](interseccion.md), se entiende a lo largo de toda sucesión. También se permiten intervalos de diámetro $v+o(v)$ y coincidencias modulares si hay un punto de $A$ de residuo exterior a $D$. Basta la [reducción a una ventana](interseccion.md#4-traslaciones-libres).
 
-**Aplicación a Erdős 155.** Si hay una sucesión de fallos de paso tres de índices finales $n+1$ y existe un modelo clásico de $n$ marcas, la regla óptima del tamaño anterior obtenida recortando la última marca coincide con cada modelo de ese tamaño a lo sumo en esa proporción asintótica. Valen cualesquiera traslaciones y multiplicadores invertibles. En efecto la regla grande tiene diámetro $G(n)+2<v$ para $n$ grande, cortando el modelo circular en su mayor hueco. Por cardinalidad tiene un punto exterior y al recortar no aumentan las coincidencias. Se mantiene la hipótesis de que las reglas que se comparan tienen tamaños asintóticamente iguales. No se afirma que exista un modelo de cada tamaño. El caso finito de [28 marcas módulo 757](mitad.md) se comprueba por otro método.
+**Aplicación a Erdős 155.** Escribimos $G(n)=J_n-1$ para el mínimo diámetro con $n$ marcas. Si hay una sucesión de fallos de paso tres de índices finales $n+1$ y existe un modelo clásico de $n$ marcas, la regla óptima del tamaño anterior obtenida recortando el extremo de hueco 2 coincide con cada modelo de ese tamaño a lo sumo en esa proporción asintótica. Valen cualesquiera traslaciones y multiplicadores invertibles. En efecto la regla grande tiene diámetro $G(n)+2<v$ para $n$ grande, cortando el modelo circular en su mayor hueco. Por cardinalidad tiene un punto exterior y al recortar no aumentan las coincidencias. Se mantiene la hipótesis de que las reglas que se comparan tienen tamaños asintóticamente iguales. No se afirma que exista un modelo de cada tamaño. El caso finito de [28 marcas módulo 757](mitad.md) se comprueba por otro método.
 
 ## 1. Qué hay que descontar de la cuenta anterior
 
@@ -72,7 +72,7 @@ El promedio sobre $x$ de $e_{-j}(x)e_j(\tau_x(a))$ tiende a cero en media cuadr�
 
 **Demostración de (3).** Partimos $I$ en $m$ intervalos $J$ de longitud $\ell=|I|/m$. Basta el caso $|I|>0$. Para cada $J$ con centro $s$ tomamos todas las altas que satisfacen $|x/v-(1-s)|<\ell/2$. Con $m$ fijo forman un grupo $X_0$ de tamaño comparable con $q$ por el soporte pleno. Para $c/v\in J$ tenemos $|(x+c)/v-1|\le\ell$. Si la igualdad modular no es entera, los dos sumandos están ambos en $[0,\ell]$ o ambos en $[1-\ell,1]$ a escala $v$. Por la distribución de parejas hay a lo sumo $(2\ell^2+o(1))n$ ternas así en promedio.
 
-En las demás usamos $y(a)+y(b)+y(c)\ge1$ y multiplicamos por $g(c)$. La parte negativa de $g$ solo cuesta $o(1)$ al promediar, por la multiplicidad a lo sumo dos. Como los sumandos son intercambiables, (4) da
+En las demás usamos $y(a)+y(b)+y(c)\ge1$ y multiplicamos por $g(c)$. La parte negativa de $g$ solo cuesta $4\mathbb E_\Gamma g_-+o(1)$ al promediar, por la multiplicidad a lo sumo dos y porque el exceso en la desigualdad es a lo sumo dos. Como los sumandos son intercambiables, (4) da
 $$
  \left\langle \mathbf1_{c/v\in J}\, g(c)\,(y(c)+2\alpha-1)\right\rangle
  \ge -2\ell^2-o(1).
@@ -132,9 +132,9 @@ $$
 $$
 La franja tiene área $h-h^2/4$. La longitud $w_h(u)$ de su sección satisface $0\le w_h\le h$ y $\int_0^1(h-w_h(u))\,du=h^2/4$. Así $\int w_h\,d\mu\ge h\alpha-h^2/4$. La cuenta normalizada de parejas de bajas en la franja es por tanto al menos
 $$
- h(2\beta\alpha-\beta^2)-O(h^2)-o(1). \tag{5}
+ h(2\beta\alpha-\beta^2)-(2\beta-\beta^2)h^2/4-o(1). \tag{5}
 $$
-La constante en $O(h^2)$ es absoluta. Se toma primero el límite en $q$ para $h$ fijo.
+La pérdida cuadrática es $O(h^2)$ con constante absoluta. Se toma primero el límite en $q$ para $h$ fijo.
 
 Repetimos ahora la [cuenta con sumas cercanas al periodo](interseccion.md#3-colisiones-con-suma-próxima-al-periodo). Para un entero $b\ge3$ tomamos $t_i=(i+1/2)/b$, $0\le i<b$, los intervalos abiertos $I_i$ de anchura $1/b$ centrados en $1-t_i$, y
 $$
