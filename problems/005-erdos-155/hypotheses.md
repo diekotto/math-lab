@@ -90,3 +90,11 @@ Para la [frontera en 585](proofs/intervalos.md#la-frontera-de-585), ¿cabe una r
 ## H20 · Las primeras catorce distancias de los extremos
 
 ¿Bastan las filas 2, 6 y 14 para elevar de 2420 a 2421 el diámetro de 56 marcas? Con margen 171230, el exceso de la fila 6 es impar, cuesta 100960 por unidad y deja menos de lo que cuesta una unidad de la fila 14. Toda regla al límite debería tener los seis primeros valores de ambos triángulos salvo el 6 y con el 7 añadido, y las catorce distancias de la fila siguiente deberían caber entre 1 y 14. Basta refutar esta posibilidad sobre las cuatro primeras marcas de cada extremo. Para 44 el margen permite una unidad extra en la fila de 14. Comprobar si se fuerzan las primeras cinco marcas y si se pueden descartar las continuaciones en el modelo de H18. Controlar por otra vía la aritmética de las filas y la indexación en los dos sentidos.
+
+## H21 · Cuántos fallos caben en un tramo intermedio
+
+Al aplicar [la cota por recortes](proofs/incrementos.md) a $F(N+h)-F(N)$ solo se usaron las marcas de las dos puntas de una regla óptima de $N+h$. ¿Puede usarse lo que necesita el centro para obtener
+$$
+ F(N+h)-F(N)\le (1/\sqrt 2+o(1))N^{1/4}\qquad(h=o(N^{59/80}))?
+$$
+Cada extremo tiene al menos el incremento de marcas. Para $w>h$ hay dos intervalos de posiciones de una ventana de $w$ enteros que contienen uno de los extremos completos. Comparar su contribución a la varianza con la cota determinada por todas las diferencias cortas. Si la media de la ventana llega a ser del orden del incremento, esta vía pierde información. Comprobar la disjunción de las posiciones, la diagonal, el efecto de la cota inferior conocida de $F$ y el umbral que permite escoger $w$. Contrastar con la desigualdad finita en tamaños pequeños y buscar formulaciones anteriores.
