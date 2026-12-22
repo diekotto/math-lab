@@ -2,11 +2,11 @@
 
 ## Separación de los fallos de paso tres
 
-[Manuscrito en inglés](spacing.tex) · [Antecedentes](../literature.md#varias-escalas) · [Pruebas por escalas](../proofs/escalas.md) · [Versión entera](../proofs/bloques.md) · [Cálculo para cuatro fallos](../proofs/cuatro.md) · [Revisión del texto](../review/2026-12-22-manuscrito.md)
+[Manuscrito en inglés](spacing.tex) · [Antecedentes](../literature.md#varias-escalas) · [Pruebas por escalas](../proofs/escalas.md) · [Versión entera](../proofs/bloques.md) · [Cálculo para cuatro fallos](../proofs/cuatro.md) · [Cálculo para cinco fallos](../proofs/cinco.md) · [Revisión del texto](../review/2026-12-22-manuscrito.md)
 
-El teorema 1 estudia en qué tamaños puede haber muchos fallos cerca del último. El teorema 4 cuenta a la vez los incrementos de la función extremal en todos los intervalos con un mismo final. El 5 precisa las proporciones de tamaños que deben dar intervalos dispersos. Las secciones 11 a 13 exhiben ejemplos con distancias repetidas que impiden mejorar los coeficientes principales con la sola restricción acumulada. No dan conjuntos de Sidon. El teorema 8 prueba las separaciones 12, 35 y 71 desde $N=1$.
+El teorema 1 estudia en qué tamaños puede haber muchos fallos cerca del último. El teorema 4 cuenta a la vez los incrementos de la función extremal en todos los intervalos con un mismo final. El 5 precisa las proporciones de tamaños que deben dar intervalos dispersos. Las secciones 11 a 13 exhiben ejemplos con distancias repetidas que impiden mejorar los coeficientes principales con la sola restricción acumulada. No dan conjuntos de Sidon. El teorema 8 prueba las separaciones 12, 35 y 71 desde $N=1$. El teorema 9 añade la separación 122 para cinco fallos. En la igualdad hay una única pareja de extremos y cualquier fallo anterior dista al menos 134 del primero de los cinco.
 
-La sección 3 contiene las desigualdades finitas para las que se dispone de una [prueba formal](../lean/Erdos155.lean). Lean 4.37.1 cubre también las separaciones 12 y 35. El control de 71 es una enumeración con dos recorridos en el laboratorio y una versión autónoma en la sección 15. Los resultados analíticos no necesitan la enumeración. El [informe de verificación](../review/2026-12-22-bloques.md) distingue los enunciados comprobados por Lean de sus consecuencias asintóticas.
+La sección 3 contiene las desigualdades finitas para las que se dispone de una [prueba formal](../lean/Erdos155.lean). Lean 4.37.1 cubre también las separaciones 12 y 35. El control de 71 es una enumeración con dos recorridos en el laboratorio y una versión autónoma en la sección 15. La sección 18 contiene el recorrido con los dos diámetros libres para 122. La [revisión de la ampliación](../review/2026-12-22-cinco.md) incluye otro recorrido por prefijos y las 872 posibilidades de los recortes en la igualdad. Los resultados analíticos no necesitan la enumeración. El [informe de verificación](../review/2026-12-22-bloques.md) distingue los enunciados comprobados por Lean de sus consecuencias asintóticas.
 
 ## Una cota de cardinalidad para conjuntos de Sidon finitos
 
@@ -30,17 +30,24 @@ for nombre in sidon spacing; do
 done
 ```
 
-En una instalación sin caché hay que obtener primero los paquetes de TeX. Cada fuente es autónomo e incluye la bibliografía. Se ha repetido la compilación local con cada uno por separado y se han inspeccionado las trece y dieciséis páginas, respectivamente. Los PDF se generan localmente. Para reproducir la tabla de la sección 14 del artículo de separación con Apple Clang 21 o un compilador compatible se puede extraer el código directamente del fuente.
+En una instalación sin caché hay que obtener primero los paquetes de TeX. Cada fuente es autónomo e incluye la bibliografía. Se ha repetido la compilación local con cada uno por separado y se han inspeccionado las trece y diecinueve páginas, respectivamente. Los PDF se generan localmente. Para reproducir los cálculos de las secciones 14 a 18 del artículo de separación con Apple Clang 21 o un compilador compatible se puede extraer el código directamente del fuente.
 
 ```bash
 set -euo pipefail
 mkdir -p output
-sed -n '/^\\begin{verbatim}/,/^\\end{verbatim}/p' spacing.tex | sed '1d;$d' > output/tabla.cpp
-c++ -O3 -std=c++17 -Wall -Wextra -Werror output/tabla.cpp -o output/tabla
-output/tabla
+for seccion in 15 18; do
+    tabla="output/tabla$seccion"
+    sed -n "/^\\\\parttitle{$seccion\\./,/^\\\\newpage/p" spacing.tex |
+        sed -n '/^\\begin{verbatim}/,/^\\end{verbatim}/p' | sed '1d;$d' > "$tabla.cpp"
+    c++ -mcpu=native -std=c++20 -O3 -Wall -Wextra -Werror -pedantic "$tabla.cpp" -o "$tabla"
+    "$tabla" > "$tabla.txt"
+    cat "$tabla.txt"
+done
 ```
 
-Salen 2, 11 y 13 líneas con primer valor 4, 6 y 8 respectivamente. El segundo valor es siempre 14, 37 o 73 según el grupo. El tercero tiene mínimo 17 en el grupo de seis. En el de ocho, las tres líneas que acaban en 73 dan los siete valores de la sección 15. Para contrastar hay [dos recorridos y verificación de los repartos](../proofs/cuatro.md#comprobación-finita).
+La sección 15 devuelve 2, 11 y 13 líneas con primer valor 4, 6 y 8 respectivamente. El segundo valor es siempre 14, 37 o 73 según el grupo. El tercero tiene mínimo 17 en el grupo de seis. En el de ocho, las tres líneas que acaban en 73 dan los siete valores de la sección 15. Para contrastar hay [dos recorridos y verificación de los repartos](../proofs/cuatro.md#comprobación-finita).
+
+La sección 18 devuelve tres líneas de veinte enteros. Cada línea da las dos listas de diez marcas, ordenadas por separado. Sus vectores de máximos de recortes son los de la sección 17, en otro orden. Para auditar las [tres parejas](../proofs/cinco.md#ampliación-y-clasificación-de-la-igualdad) se puede ejecutar desde aquí `python3 -B ../experiments/repartos_cinco.py < output/tabla18.txt`. El programa de la sección 18 es el cálculo más largo. En esta máquina tarda del orden de un cuarto de hora con un solo proceso. En sistemas distintos se puede omitir `-mcpu=native`.
 
 ## Responsabilidad editorial
 

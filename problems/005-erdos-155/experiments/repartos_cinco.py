@@ -11,12 +11,13 @@ if not __debug__:
 
 def verificar():
     listas = [tuple(map(int, linea.split())) for linea in stdin]
-    assert len(set(listas)) == len(listas) == 15
+    assert len(set(listas)) == len(listas) in (3, 15)
     perfiles = {n: [] for n in (4, 6, 8, 10)}
     for fila in listas:
         n = len(fila)//2
         perfiles[n].append(validar(fila[:n], fila[n:]))
-    assert [len(perfiles[n]) for n in perfiles] == [2, 7, 3, 3]
+    esperados = [0, 0, 0, 3] if len(listas) == 3 else [2, 7, 3, 3]
+    assert [len(perfiles[n]) for n in perfiles] == esperados
     incrementos = (0, 73, 71, 37, 35, 14, 12, 2, 0)
     minimos = sorted((max(x+y for x, y in zip(c, incrementos)), c) for c in perfiles[10])
     assert [d for d, _ in minimos] == [124, 125, 125]

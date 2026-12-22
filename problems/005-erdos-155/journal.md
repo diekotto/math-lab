@@ -325,3 +325,7 @@ La [versión por lotes](proofs/barrido.md) incorpora los límites de las tres ú
 ## 22 de diciembre de 2026 · Control positivo de H31
 
 **Nivel 1 · [Revisión del cálculo de diámetro 586](review/2026-12-22-barrido.md).** En copias temporales que permiten el diámetro 623, los dos programas recuperan las nueve marcas centrales de la regla publicada. El control funciona también con una ausencia hasta 116. Se verificaron las 406 diferencias. La revisión reconstruyó por otra vía las 3384638 ramas del índice 7 en 587. Quedan por completar y comprobar los lotes de ese diámetro.
+
+## 22 de diciembre de 2026 · Reproducción del artículo de separación
+
+**Nivel 1 · [Versión de diecinueve páginas](review/2026-12-22-manuscrito.md#ampliación-a-cinco-fallos).** Se extrajeron los dos programas del manuscrito y se ejecutaron íntegros con el límite de tiempo por ejecución. Se reprodujeron las tres parejas de la sección 17 y los 872 repartos. La nueva sección 19 deduce la separación con un fallo anterior. Pendiente el control de diámetro 587 y la comparación de las sumas de distancias para seis fallos.

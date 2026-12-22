@@ -18,3 +18,13 @@ El revisor recalculó $c_*=2{,}26203317939\ldots$, la contribución del redondeo
 La extracción del C++17 del texto y su ejecución dieron 2, 11 y 13 pares en el laboratorio y en la revisión. Para la prueba de 71 se comprobaron también los [dos árboles independientes y las condiciones de igualdad](../proofs/cuatro.md). Hay tres pares con $C_7\le73$ y 172 repartos realizables a nivel de los recortes. La revisión reconstruyó en limpio los ocho módulos de Lean 4.37.1 y los teoremas del módulo principal pertinentes a este trabajo. Los 18 informes de axiomas solo emplean `propext`, `Classical.choice` y `Quot.sound`. La [compilación completa](2026-12-22-bloques.md) incluye por separado las ventanas y los controles de 585.
 
 Se compiló el manuscrito de forma aislada con Tectonic 0.17.0, se revisaron las dieciséis páginas y se comprobaron los comandos de extracción de la tabla. En los dos manuscritos se separó la línea de cabecera de las letras y se verificó la composición. No quedan objeciones de fondo en esta lectura. No se ha certificado prioridad, aceptación externa ni finitud de los fallos.
+
+## Ampliación a cinco fallos
+
+El [teorema 9 y las secciones 17 a 19](../paper/spacing.tex) incorporan la clasificación de las dos puntas y el salto anterior. Se aplicaron las precisiones de la [revisión independiente de la ampliación](2026-12-22-cinco.md#ampliación-a-122-y-prolongación-de-la-pareja). Las secciones 15 y 18 se extrajeron por separado. Con los [comandos del manuscrito](../paper/README.md#reproducción), Apple Clang 21 y la optimización para el procesador local se comprobaron los siguientes resultados.
+
+- En 26,48 segundos, las 26 líneas de los tres controles de la sección 15.
+- En 1000,94 segundos, las tres parejas de la sección 18, con las dos listas libres hasta diámetro 125. Las sesenta coordenadas coinciden con las de los dos controles de diez marcas del laboratorio en el dominio común. Para el segundo control, con topes de 124, se compara solo la pareja que pasa esos topes.
+- Tanto con las tres líneas del manuscrito como con las quince de la prueba con controles previos, [el cálculo de los repartos](../experiments/repartos_cinco.py) devuelve los mínimos 124, 125, 125 y el total 872.
+
+Se repitió la compilación aislada con Tectonic 0.17.0, se revisaron las páginas modificadas y se comprobaron las instrucciones de extracción comparando los dos fuentes con los que se habían ejecutado. El manuscrito tiene ahora diecinueve páginas. La clasificación de la igualdad no implica que existan cinco fallos.

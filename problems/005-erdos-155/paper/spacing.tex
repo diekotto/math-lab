@@ -39,7 +39,7 @@ $(4\log 2-o(1))j^2\log j$. We give frequency estimates, finite
 inequalities verified in Lean and a second-moment bound for increments
 of $F$. The leading coefficients are sharp under a cumulative restriction
 on differences at the two ends of a ruler. A separate finite enumeration gives
-minimum spans of at least $12,35,71$ for two, three and four entries.
+spans of at least $12,35,71,122$ for two through five entries.
 The possibility of infinitely many isolated double increases remains open.
 
 \medskip
@@ -816,7 +816,7 @@ int main() {
 }
 
 \newpage
-\running{LIMITATIONS AND SOURCES}
+\running{ENDPOINT CONDITIONS}
 \parttitle{16. What the finite calculation implies}
 
 At every call, $i$ and $j$ are the two current lengths with $i=j$ or
@@ -847,6 +847,174 @@ the spacing results provide no exclusion of infinitely many isolated
 failures. The finite bounds for two and three failures have also been
 verified in Lean. The four-failure bound uses the enumeration above.
 
+\subt{Longer endpoint lists.}
+Write $G_j=J_j-1$. The sum of the $2j-3$ distances of ranks one and
+two in a ruler of $j\ge3$ marks is three times the diameter minus the
+two end gaps. Hence
+\[
+ 3G_j\ge(2j-3)(j-1)+3.
+\]
+At $j=9,\ldots,14$ this gives lower bounds $41,52,65,78,93,110$.
+For $8,\ldots,13$ marks the following examples give upper bounds
+$34,44,55,72,85,106$, as one can verify by listing differences.
+\[
+\begin{gathered}
+ (0,1,4,9,15,22,32,34),\quad (0,1,5,12,25,27,35,41,44),\\
+ (0,1,6,10,23,26,34,41,53,55),\quad(0,1,4,13,28,33,47,54,64,70,72),\\
+ (0,2,6,24,29,40,43,55,68,75,76,85),\\
+ (0,2,5,25,37,43,59,70,85,89,98,99,106).
+\end{gathered}
+\]
+It follows from Section 14 that $m_1\ge15$ whenever $N_1>1$.
+For five failures starting at $N_1=1$ we have $m_5\ge15$ as well.
+Since $G_{15}\ge127$, their span is at least 124.
+
+\newpage
+\running{FIVE FAILURES}
+\parttitle{17. A unique endpoint pair at the lower bound}
+
+\textbf{Theorem 9.} Five failures have span at least $122$.
+At equality write $p=N_2-N_1$, $u=N_3-N_1$, $v=N_4-N_1$. Then
+\begin{equation}\label{partfive}
+ p\in\{12,13\},\qquad 35\le u\le54,\qquad
+ 71+\ind_{u\ge51}\le v\le92.
+\end{equation}
+In the equality case every earlier failure $N_0<N_1$ satisfies $N_1-N_0\ge134$.
+
+\textit{Proof.}
+We may assume $N_1>1$ by Section 16. In particular $m=m_5\ge23$,
+so the first and last twelve marks of the final optimum share at most
+one mark. Let $D=N_5-N_1+2$. As $m_{5-s}\le m-2s$, we have
+$C_{2s}\le N_5-N_{5-s}$ and $C_{2s+1}\le N_5-N_{5-s}+2$ for
+$1\le s\le4$. Applying Theorem 8 to the first $5-s$ failures, with span zero for a single failure, gives
+\[
+  C_j\le D-e_j\quad(2\le j\le9),\qquad
+  (e_2,\ldots,e_9)=(73,71,37,35,14,12,2,0).
+\]
+Without end conditions the minimum larger diameter of two ten-mark
+rulers with distinct pooled differences is 121 by Shearer
+\cite[p.~4, Table 2]{Shearer}. We make the following calculation
+independently, imposing all the cut conditions.
+
+At $D=125$ Section 18 gives exactly three pairs. Their cut maxima and
+the values of $\max_{2\le j\le9}(C_j+e_j)$ are
+\[
+\begin{array}{c|c}
+(C_1,\dots,C_9)&\text{required }D\\\hline
+(2,8,32,52,70,100,111,114,124)&124\\
+(2,8,25,45,76,86,98,114,125)&125\\
+(2,12,30,61,70,84,113,116,125)&125 .
+\end{array}
+\]
+Consequently $D\ge124$ and at equality the only pair is
+\begin{equation}\label{unique}
+\begin{aligned}
+ a&=(0,1,5,32,52,70,100,111,114,124),\\
+ b&=(0,2,8,17,42,63,75,91,98,120).
+\end{aligned}
+\end{equation}
+Now $C_7,C_5,C_3$ give $p\le13$, $u\le54$, $v\le92$.
+The lower bounds in \eqref{partfive} follow from Theorem 8,
+including its equality case. Also $G_m-G_{m-9}=124$ because
+$a_9=124$. Thus $m=m_1+8$ and removing the first nine marks
+gives an optimal ruler with $m_1-1$ marks.
+
+All $2(16\cdot22+4\cdot21)=872$ triples in \eqref{partfive} pass
+the independent endpoint tests. Use \eqref{unique} for the fifth
+failure and the examples of Section 16 for the second and third,
+since $u-p\ge22$. For the fourth use the second row in Section 15
+when $u\le50$, as $v-u\ge21$. Otherwise $v-u\ge18$ and $v\ge72$.
+Take $(0,1,9,16,26,47,60,71)$ and $(0,2,6,20,39,42,69,74)$,
+with cut maxima $(2,9,20,39,47,69,74)$.
+
+\newpage
+\running{REPRODUCING THE FIVE-FAILURE BOUND}
+\parttitle{18. A search with both diameters free}
+
+The following C++20 program for GCC or Clang lists the pairs for $D=125$. Its first
+list starts with $0,1$ and the second with $0,2$. Initially mark
+distances 1 and 2 as used, reserving bit zero. When extending either
+list by $x$, a larger candidate $y$ becomes forbidden if $y-x$ is now
+used. This suffices. If $y-t=x-u$ with earlier marks $t,u$, then
+$y-x=t-u$ is used. At the start of the second list we check both
+$y$ and $y-2$ against all distances already used. The first list
+satisfies $a_i\le H_i$ and, for $i<9$, $a_i+2\le H_{i+1}$. On the
+second list the upper bound is $\min_j(H_{i+j}-a_j)$ over $i+j\le9$.
+All are necessary conditions. Each step discards a candidate, so at
+least $10-i$ must remain to place index $i$ and finish the list.
+{\small
+\begin{verbatim}
+#include <algorithm>
+#include <bit>
+#include <cstdint>
+#include <cstdio>
+using B = __uint128_t;
+int H[]={0,2,52,54,88,90,111,113,123,125};
+int a[10]={0,1}, b[10]={0,2};
+B upto(int x) { return (B(1)<<(x+1))-1; }
+int low(B t) {
+    if (uint64_t(t)) return std::countr_zero(uint64_t(t));
+    return 64+std::countr_zero(uint64_t(t>>64));
+}
+template<bool right,int i> void visit(B d,B m) {
+    int *p = right ? b : a, h=H[i];
+    if (right) for (int j=1; i+j<=9; ++j)
+        h=std::min(h,H[i+j]-a[j]);
+    if (!right && i<9) h=std::min(h,H[i+1]-2);
+    int n=std::popcount(uint64_t(m))+std::popcount(uint64_t(m>>64));
+    for (B t=m&upto(h); t && n>=10-i; t&=t-1,--n) {
+        int x=p[i]=low(t);
+        m&=m-1;
+        B e=d;
+        for (int j=0; j<i; ++j) e|=B(1)<<(x-p[j]);
+        if constexpr (i<9) visit<right,i+1>(e,m&~(e<<x));
+        else if constexpr (!right)
+            visit<true,2>(e,upto(125)&~(e|(e<<2)));
+        else {
+            for (int y:a) printf("%d ",y);
+            for (int y:b) printf("%d ",y);
+            puts("");
+        }
+    }
+}
+int main() { visit<false,2>(7,upto(125)&~B(15)); }
+\end{verbatim}
+}
+The initial mask excludes 2 and 3 from the first list since each
+would repeat distance 2. The shifts use indices at most 126.
+The three outputs can be checked directly against the table.
+
+\newpage
+\running{EARLIER FAILURES AND SOURCES}
+\parttitle{19. Extending the forced pair}
+
+To finish Theorem 9, let $U$ be the 90 positive differences within
+the lists in \eqref{unique}. They include 1 through 18. Append two
+marks to each list, maintaining distinct pooled differences.
+If all four new marks are at most 257, then the first new mark on
+each side is at most 238. For a list $t$ a candidate $x$ must satisfy
+$(x-t)\cap U=\varnothing$. The only left choice up to 238 is 208.
+Including the distances to 208 leaves just $227,235,237$ for the
+first new mark on the right.
+
+Using the same test for the last mark with each list's own distances
+updated, and retaining the original $U$, gives the following table.
+Each entry exhibits a common distance of the two extended lists.
+\[
+\begin{array}{c|rrrr}
+\text{left}\ \backslash\ \text{right}&227,246&227,253&235,254&237,256\\\hline
+208,245&244&245&193&193\\
+208,251&219&219&137&181
+\end{array}
+\]
+Thus $C_{11}\ge258$. For any earlier failure $N_0$, the final index
+$m_0$ satisfies $m_0\le m-10$, so
+\[
+ 258\le C_{11}\le G_m-G_{m-11}\le G_m-G_{m_0-1}=N_5-N_0+2.
+\]
+Subtracting the span $N_5-N_1=122$ gives $N_1-N_0\ge134$.
+\hfill$\square$
+
 \begingroup\small
 \renewcommand{\refname}{References}
 \begin{thebibliography}{9}
@@ -869,6 +1037,8 @@ Density of Thin Scales, and a Barrier at {\normalsize$2/\sqrt{\log 2}$}}.
 consulted 21 December 2026.
 \bibitem{Ruzsa} I. Z. Ruzsa. \href{https://doi.org/10.4064/aa-65-3-259-282}{Solving a linear equation in a set of integers I}.
 \emph{Acta Arith.} \textbf{65} (1993), 259--282.
+\bibitem{Shearer} J. B. Shearer. \href{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v6i1r31/pdf/}{Improved LP lower bounds for difference triangle sets}.
+\emph{Electron. J. Combin.} \textbf{6} (1999), R31.
 \bibitem{Yu} Y. Yu. \emph{Erd\H os Problem 155 (OEIS A003022): Spacing Bounds for
 Failure Blocks at k=3,4}. \href{https://doi.org/10.5281/zenodo.24718802}{doi:10.5281/zenodo.24718802}, 2026.
 \end{thebibliography}
