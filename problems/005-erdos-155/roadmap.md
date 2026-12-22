@@ -37,7 +37,8 @@
 - [x] 22 de diciembre de 2026 · [Extensión a 675 y 879](proofs/siguientes.md) con [revisión independiente](review/2026-12-22-siguientes.md).
 - [x] 22 de diciembre de 2026 · [Extensión a 569 valores en Lean y 572 en total](review/2026-12-22-ventanas.md). Se cubren 1442 y 2418.
 - [x] 22 de diciembre de 2026 · [Crecimiento en tramos intermedios](proofs/tramos.md) y [revisión de la variante con pesos](review/2026-12-22-tramos.md).
-- [ ] **Siguiente jugada** · Acotar el diámetro total tras [cortes en bloques desiguales](hypotheses.md#h22--cortar-una-regla-en-partes-desiguales) y aplicarlo a la forma de los extremos de varios fallos.
+- [x] 22 de diciembre de 2026 · [Cortes de tamaños desiguales y diámetros máximos](proofs/huecos.md), [aplicaciones](proofs/puntas.md) y [revisión independiente](review/2026-12-22-huecos.md).
+- [ ] **Siguiente jugada** · Contar [tramos que terminan en un mismo fallo](hypotheses.md#h23--tramos-que-terminan-en-un-mismo-fallo) y precisar el efecto de las escalas.
 - [ ] Determinar si se puede bloquear también el corte de una sola marca que queda en [H6](proofs/ventana.md), sin perder los huecos 1 y 2.
 - [ ] Medir si los cortes y las restricciones del centro permiten avanzar más allá del control.
 - [ ] Estudiar [H3](hypotheses.md#h3--rigidez-en-reglas-densas) para desplazamientos libres y comprobar qué aporta la optimalidad exacta.
