@@ -98,3 +98,9 @@ $$
  F(N+h)-F(N)\le (1/\sqrt 2+o(1))N^{1/4}\qquad(h=o(N^{59/80}))?
 $$
 Cada extremo tiene al menos el incremento de marcas. Para $w>h$ hay dos intervalos de posiciones de una ventana de $w$ enteros que contienen uno de los extremos completos. Comparar su contribución a la varianza con la cota determinada por todas las diferencias cortas. Si la media de la ventana llega a ser del orden del incremento, esta vía pierde información. Comprobar la disjunción de las posiciones, la diagonal, el efecto de la cota inferior conocida de $F$ y el umbral que permite escoger $w$. Contrastar con la desigualdad finita en tamaños pequeños y buscar formulaciones anteriores.
+
+## H22 · Cortar una regla en partes desiguales
+
+Sea $A$ una regla de $n$ marcas y diámetro $D$. ¿Es cierto que después de restar cualquier hueco $g$ queda $D-g\ge n(\sqrt n-\sqrt{17}/3)^2$ para $n$ grande? Bado y Cintioli dan coeficiente $2\sqrt2$ para $n^{3/2}$. La diferencia entre este y $2\sqrt{17}/3$ depende de poder usar el perfil de energía en el bloque mayor. En el otro bloque, incluso si tiene una sola marca, intentar una tabla lineal que cubra sin exigir demasiado diámetro.
+
+Comprobar el signo de la cobertura en el tramo inicial, el resto del perfil y la pérdida debida al carácter discreto de las distancias. Una obstrucción sería que el error del perfil en el bloque mayor anulase la ganancia en el término lineal. Intentar además una cota para varias separaciones simultáneas. Aplicar a las dos puntas de un conjunto óptimo al estudiar bloques de fallos. Controlar el signo y los casos pequeños sin ampliar el presupuesto de cálculo.

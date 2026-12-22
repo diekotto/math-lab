@@ -27,3 +27,5 @@ Sea $F(N)$ el máximo tamaño de un conjunto de Sidon en $\{1,\ldots,N\}$. Para 
 **Cardinalidad.** La [inversión](proofs/incrementos.md) da $F(N)\le\sqrt N+(2\sqrt2/3)N^{1/4}+O(N^{-1/12})$. Para $h\le N+1$ se aplica el mismo lado derecho con argumento $h/2$ al incremento $F(N+h)-F(N)$.
 
 **Estimación efectiva.** El [manuscrito](paper/README.md) incluye la [cota con sumando $1/5$](proofs/efectiva.md) desde $N\ge2^{22}$ y la versión para incrementos desde $h\ge2^{23}$. En $N=2^{30}$ excluye una marca más que la fórmula de [Umaru](literature.md#cardinalidad-y-tercer-término). [Revisión interna](review/2026-12-21-efectiva.md), sin formalización de la parte analítica.
+
+**Tramos intermedios.** Si hay al menos $(1+\varepsilon)M^{1/4}/(2\sqrt2)$ fallos en un tramo que termina en $M-3$, para $\varepsilon>0$ fijo su longitud es [al menos $(\varepsilon^2-o(1))M^{59/80}$](proofs/tramos.md). Cuando $h\sim\sqrt M$ los [pesos de coseno](proofs/suavizado.md) dan $F(M)-F(M-h)\le M^{1/4}/\sqrt2+O(M^{11/120})$. [Revisión independiente](review/2026-12-22-tramos.md).

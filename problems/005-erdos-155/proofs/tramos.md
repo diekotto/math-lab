@@ -19,7 +19,7 @@ $$
 $$
 Cuando $h=o(\sqrt M)$ es preferible [la cota por el largo de las dos puntas](incrementos.md). Cuando $\sqrt M=o(h)$ y $h=o(M^{59/80})$, (2) mejora su orden. Para $h\sim\sqrt M$ se puede mejorar el segundo término con [pesos suaves](suavizado.md).
 
-**Consecuencia para Erdős 155.** Sean $t$ los fallos de $k=3$ en $[N,N+L]$ y tomemos $M=N+L+3$, $h=L+3$. Cada fallo consume dos incrementos en los tres pasos siguientes y estos tramos de pasos son disjuntos por la [separación mínima](separacion.md). Así
+**Consecuencia para Erdős 155.** Sean $t$ los fallos de $k=3$ en $[N,N+L]$ y tomemos $M=N+L+3$, $h=L+3$. Cada fallo consume dos incrementos en los tres pasos siguientes. Por la [no consecutividad de los índices finales](separacion.md#umbrales) ningún incremento se cuenta dos veces. Así
 $$
  2t\le\sqrt M-\sqrt N+\frac B{\sqrt2}
                   +\left(\frac1{\sqrt2}+o(1)\right)S.
