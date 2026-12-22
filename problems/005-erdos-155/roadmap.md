@@ -48,8 +48,8 @@
 - [x] 22 de diciembre de 2026 · [Frecuencia de los tramos dispersos](proofs/frecuencia.md), [modelo en bandas](proofs/bandas.md) y [revisión independiente](review/2026-12-22-bandas.md).
 - [x] 22 de diciembre de 2026 · [Constante para la cota cuadrática](proofs/raiz.md), [modelo](proofs/cuadratica.md) y [revisión](review/2026-12-22-raiz.md).
 - [x] 22 de diciembre de 2026 · [Dos estimaciones generales en Lean y el ejemplo de 127](proofs/bloques.md) con [revisión independiente](review/2026-12-22-bloques.md).
-- [ ] **Siguiente jugada** · Reunir los resultados de separación de fallos en un borrador autónomo para revisión humana.
-- [ ] Intentar excluir las posiciones periódicas restantes de [H28](proofs/grado.md#3-pasar-a-las-reglas-enteras) por la órbita completa de Frobenius.
+- [x] 22 de diciembre de 2026 · [Manuscrito de separación](paper/spacing.tex) y [revisión de la versión autónoma](review/2026-12-22-manuscrito.md).
+- [ ] **Siguiente jugada** · Intentar excluir las posiciones periódicas restantes de [H28](proofs/grado.md#3-pasar-a-las-reglas-enteras) por la órbita completa de Frobenius.
 - [ ] Estudiar [H3](hypotheses.md#h3--rigidez-en-reglas-densas) para desplazamientos libres y comprobar qué aporta la optimalidad exacta.
 - [x] 21 de diciembre de 2026 · [Revisión independiente de las extensiones a índices pequeños, la rigidez y los contraejemplos](review/2026-12-21-rigidez.md).
 - [ ] Contrastar novedad y preparar una versión reproducible para revisión humana.

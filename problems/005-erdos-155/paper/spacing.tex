@@ -1,0 +1,879 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=25mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{183651}
+\definecolor{accent}{HTML}{016761}
+\definecolor{slate}{HTML}{4A5766}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+  pdftitle={Spacing of double increases in the extremal Sidon function}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.105}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\newcommand{\running}[1]{%
+  {\small\sffamily\bfseries\color{slate}SPACING OF DOUBLE INCREASES\hfill #1}\par
+  \vspace{4pt}{\color{accent}\hrule height .65pt}\vspace{3pt}}
+\newcommand{\parttitle}[1]{{\Large\bfseries\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\subt}[1]{\par\smallskip{\bfseries\color{ink}#1}\quad}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dif}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lf}[1]{\lfloor #1\rfloor}
+\newcommand{\lc}[1]{\lceil #1\rceil}
+\begin{document}
+\DeclareFontShape{T1}{lmr}{bx}{n}{<->ec-lmbx10}{}
+\running{RESEARCH DRAFT \enspace / \enspace 22 DECEMBER 2026}
+{\raggedright\bfseries\fontsize{21}{24}\selectfont\color{ink}Spacing of double increases in the\\
+extremal Sidon function\par}
+{\small\color{slate}Draft for human review \hfill Additive combinatorics \enspace / \enspace 11B30\par}
+\medskip
+
+\textbf{Abstract.}
+Let $F(N)$ be the largest size of a Sidon subset of $[1,N]$. We study integers
+$N$ at which $F(N+3)\ge F(N)+2$. In any strictly increasing list of $t$ such integers, there is a
+$j$ between $\sqrt t$ and $t$ such that the last $j$ entries span at least
+$(4\log 2-o(1))j^2\log j$. We give frequency estimates, finite
+inequalities verified in Lean and a second-moment bound for increments
+of $F$. The leading coefficients are sharp under a cumulative restriction
+on differences at the two ends of a ruler. A separate finite enumeration gives
+minimum spans of at least $12,35,71$ for two, three and four entries.
+The possibility of infinitely many isolated double increases remains open.
+
+\medskip
+\parttitle{1. One endpoint, many lengths}
+
+A Sidon set has distinct sums of unordered pairs, with repetitions allowed.
+Equivalently, all its positive differences are distinct. Erd\H os
+\cite[formula (9)]{Erdos} asked whether, for every fixed positive integer $k$,
+$F(N+k)\le F(N)+1$ for all sufficiently large $N$. Call a positive $N$ a
+\emph{failure} if this inequality fails at $k=3$. Put
+\[
+  N_1<\cdots<N_t,\qquad h_0=0,\qquad h_j=N_t-N_{t-j+1}+2
+       \quad(1\le j\le t)
+\]
+for any selection of failures. All logarithms are natural.
+
+\textbf{Theorem 1.} Uniformly over these selections, as $t\to\infty$,
+\begin{align}
+  \max_{\lc{\sqrt t}\le j\le t}\frac{h_j}{j^2\log j}
+      &\ge 4\log 2-o(1),\label{major}\\
+  \max_{\lc{\sqrt t}\le j\le t}\frac{h_j}{j^2}
+      &\ge 2\log t+c_*-o(1),\label{constant}\\
+  \sum_{j=1}^t\frac{j}{h_j}
+      &\le \frac{\log\log t}{4\log 2}+O(1).\label{recip}
+\end{align}
+Here $c_*=2.262033\ldots$ is specified in Section 9. The two maxima may
+occur at different indices. Replacing $h_j$ by the span $h_j-2$ in either
+maximum changes the bound by $o(1)$.
+
+Yu \cite[Theorem 1]{Yu} proves an $8t^2-O(t^{3/2})$ lower bound on
+the full span under $N_1\ge64$ and $F(N_1)\ge2t-1$. We allow the length
+of the final segment to vary. This gives a logarithmic gain at some scale
+without a lower bound on the first failure.
+
+\newpage
+\running{THRESHOLDS AND ENDPOINTS}
+\parttitle{2. Two lists from an optimal ruler}
+
+Let $J_m$ be the least $N$ such that $F(N)\ge m$ for $m\ge1$. Such an
+$N$ exists since powers of two form Sidon sets. Deleting a point at either
+end of an optimal ruler of $m\ge3$ marks gives
+\[
+  J_m-J_{m-1}\ge\max(\text{first gap},\text{last gap})\ge2.
+\]
+Indeed the two gaps are distinct positive integers. Since $F(1)=1$,
+a failure at $N$ is equivalent to
+\begin{equation}\label{jump}
+  J_{m-1}=N+1,\qquad J_m=N+3
+\end{equation}
+for some $m\ge3$. The two outer gaps are then 1 and 2 in some order.
+The special case $N=1$ comes from $J_2=2$ and $J_3=4$.
+
+Two failures cannot share a threshold. Otherwise the three thresholds
+ending at some $J_m$ would have $J_m-J_{m-2}=4$. For $m\ge5$ both end
+triples of an optimal ruler would have diameter at most 4. They share
+at most one mark and supply six distinct positive differences, a
+contradiction. The case $m=4$ is impossible since $J_4\ge7$ by counting
+differences. This argument also explains why the general problem is
+equivalent to $J_m-J_{m-1}\to\infty$ as $m\to\infty$. Two thresholds
+in a window of $k$ integers include consecutive thresholds at distance
+less than $k$, and every such pair fits in a window of length $k$.
+
+\subt{Taking the two ends.}
+Put $M=N_t+3$, $m=F(M)$ and take an optimal ruler in $[1,M]$.
+Each failure accounts for two different increases of $F$, so
+\begin{equation}\label{jumps}
+  m-F(N_{t-j+1})\ge2j,\qquad m\ge2t+1 .
+\end{equation}
+Cutting $h_j+1$ positions off either end leaves $N_{t-j+1}$ positions.
+Consequently at least $2j$ marks lie within distance $h_j$ of each end.
+In particular $h_j\ge\binom{2j}{2}\ge j^2$.
+
+Let $T\le t$ with $4T\le m+1$. The first and last $2T$ marks share
+at most one mark. Measured inward from their respective ends they give
+two lists $X_1,X_2$ satisfying both conditions below.
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item each list starts at zero and has at least $2j$ marks up to $h_j$
+for every $j\le T$,
+\item all positive differences within the lists are distinct when pooled.
+\end{itemize}
+We may always take $T=\lc{t/2}$. Most of the proof needs only the
+inequality $P(D)\le D$, where $P(D)$ counts all internal pairs of positive
+distance at most $D$, with multiplicity across both lists.
+
+We give two ways of using the same two lists. Section 3 selects pairs by
+their index differences. Sections 4--6 count all pairs at each relevant
+length by moving a window over the marks.
+
+\newpage
+\running{AN INTEGER CRITERION}
+\parttitle{3. Selecting differences by rank}
+
+\textbf{Proposition 2.}
+Choose any finite set of pairs $(d,j)$ of integers with $1\le d<2j\le 2T$
+and all the $d$ distinct. Then
+\begin{equation}\label{rows}
+ 2Y(2Y+1)\le4\sum d h_j,\qquad Y=\sum(2j-d).
+\end{equation}
+
+\textit{Proof.}
+For each pair and each list $x_0<\cdots<x_{2T-1}$ take the differences
+$x_{i+d}-x_i$ for $0\le i<2j-d$. They sum to
+\[
+  \sum_{i=2j-d}^{2j-1}x_i-\sum_{i=0}^{d-1}x_i\le d h_j .
+\]
+No pair of positions is selected twice. The $2Y$ selected differences
+sum to at least $Y(2Y+1)$ since the $k$th smallest is at least $k$ by
+$P(D)\le D$. Adding the upper bounds proves \eqref{rows}.\hfill$\square$
+
+\subt{A geometric sequence of lengths.}
+Let $u\ge1$ be an integer with $2\cdot 4^u\le t+1$. Take $T=4^u$.
+For $0\le i<u$ set $a=2^i$, $j_i=T/a$ and select all
+$a\le d<2a$ with $j=j_i$. Since $2\sum_{d=a}^{2a-1}d=3a^2-a$, we have
+$2Y=(4u-1)T+2^u$. Hence
+\[
+ (4u-1)^2T^2<6\sum_{i=0}^{u-1}4^i h_{j_i},\qquad
+ \max_{0\le i<u}\frac{h_{j_i}}{j_i^2}>\frac{(4u-1)^2}{6u}.
+\]
+
+\subt{A version with the leading coefficient of \eqref{constant}.}
+Take integers $1\le D\le T$, $D^2\le S$ and $2T\le t+1$.
+For $1\le d\le D$ put $j_d=\min(T,\lf{S/d})$.
+Then $d\le j_d$ and with $Z=\sum d j_d^2$ we have
+\begin{equation}\label{hyper}
+ \max_{1\le d\le D}\frac{h_{j_d}}{j_d^2}>\frac{Y^2}{Z}.
+\end{equation}
+This follows by bounding $\sum d h_{j_d}$ by $Z$ times the maximum.
+For $t\ge127$ take $(T,S,D)=(64,128,10)$. We obtain $Y=561$, $Z=34967$
+and $Y^2-9Z=18$. Thus $h_j>9j^2$ for some
+$j\in\{12,14,16,18,21,25,32,42,64\}$.
+
+For $T=\lf{(t+1)/2}$, $S=2T$ and $D=\lf{\sqrt S}-1$, all these $j_d$
+are at least $\lc{\sqrt t}$ for large $t$. Write $H_D=\sum_{d=1}^D1/d$.
+Only the first length is shortened by the cap at $T$. Rounding costs
+$O(D)$ in $Y$ and $O(DS)$ in $Z$, so
+\[
+ Y=2S(H_D-3/4)+O(\sqrt S),\qquad
+ Z=S^2(H_D-3/4)+O(S^{3/2}).
+\]
+Thus $Y^2/Z=2\log t+4\gamma_E-3+o(1)$, where $\gamma_E$ is Euler's
+constant. Lean 4.37.1 verifies the finite inequalities of this section
+through \eqref{hyper} and the example at 127 for actual failures.
+The asymptotics are analytic.
+
+\newpage
+\running{WEIGHTED INEQUALITIES}
+\parttitle{4. A common set of weights}
+
+\textbf{Proposition 3.}
+For $4T\le m+1$, $1\le T\le t$, $R=\sqrt{T/2}$ and real numbers
+$q_1\ge\cdots\ge q_T\ge0$,
+\begin{equation}\label{weights}
+ 8\left(\sum_{j=1}^T q_j-Rq_1\right)_+^2
+       \le \sum_{j=1}^T(h_j-h_{j-1})q_j^2.
+\end{equation}
+
+\textit{Proof.}
+For $W>0$ put
+\[
+ f_i(x)=W^{-1}\sum_{a\in X_i}\ind_{[a,a+W]}(x),\qquad f=f_1+f_2 .
+\]
+Expanding the squares and using the pooled bound on differences gives
+\[
+ \sum_i\|f_i\|_2^2=\frac{4T}W+\frac2{W^2}\int_0^W P(y)\dif y
+       \le \frac{4T}W+1,\qquad
+ \int_0^{h_j+W} f(x)\dif x\ge4j .
+\]
+With $q_{T+1}=0$, test against
+$G=\sum_{j=1}^T(q_j-q_{j+1})\ind_{[0,h_j+W]}$. We have
+\[
+ 4\sum_j q_j\le\langle f,G\rangle,\qquad
+ \|G\|_2^2=Wq_1^2+B,\quad B=\sum_j(h_j-h_{j-1})q_j^2.
+\]
+By Cauchy--Schwarz,
+$8(\sum q_j)^2\le(1+4T/W)(B+Wq_1^2)$.
+For $q_1>0$ choose $W=2\sqrt{TB}/q_1$. The upper bound becomes
+$(\sqrt B+2\sqrt T q_1)^2$, as claimed. The zero case is immediate.
+\hfill$\square$
+
+\subt{A choice for several lengths.}
+Take integers $j_1,\ldots,j_s$ with $R<j_1<\cdots<j_s\le T$ and write $j_0=R$.
+Suppose $0=b_0<b_1<\cdots<b_s$ and that
+$u_i=(j_i-j_{i-1})/(b_i-b_{i-1})$ are nonincreasing. Then
+\begin{equation}\label{slopes}
+  \max_i\frac{h_{j_i}}{b_i}
+       \ge 8\sum_{i=1}^s\frac{(j_i-j_{i-1})^2}{b_i-b_{i-1}} .
+\end{equation}
+Indeed, use $q_j=u_1$ through $j_1$, $u_i$ for $j_{i-1}<j\le j_i$ when
+$i>1$, and zero thereafter. Write $E$ for the sum in \eqref{slopes}
+without its factor 8. Then $\sum q_j-Rq_1=E$. With $u_{s+1}=0$,
+\[
+ B=\sum_i h_{j_i}(u_i^2-u_{i+1}^2)
+      \le \max_i\frac{h_{j_i}}{b_i}
+            \sum_i b_i(u_i^2-u_{i+1}^2)
+      = E\max_i\frac{h_{j_i}}{b_i}.
+\]
+This gives \eqref{slopes}. With $b_i=j_i^2$ the slope condition follows
+from $j_1\ge2R$. Section 8 uses the exact condition for just two lengths.
+
+\newpage
+\running{THE LOGARITHMIC GAIN}
+\parttitle{5. Proofs of the first and third estimates}
+
+\subt{Proof of \eqref{major}.}
+Take $T=\lc{t/2}$ and all integers $j$ from $k=\lc{\sqrt{2T}}$ to $T$,
+in increasing order. In \eqref{slopes} use $b=\phi(j)=j^2\log j$.
+For $k\ge2$ the function is strictly convex, and
+\[
+  \frac{k-R}{\phi(k)}\ge\frac{1}{2k\log k}>
+  \frac{1}{\phi'(k)}
+\]
+checks the first slope. Since $\phi(j)-\phi(j-1)\le\phi'(j)$, this gives
+\[
+ \max_{k\le j\le T}\frac{h_j}{j^2\log j}
+ \ge \frac2{\log k}+8\sum_{j=k+1}^T\frac1{\phi'(j)}
+ \ge \frac2{\log k}+4\log\frac{2\log(T+1)+1}{2\log(k+1)+1}.
+\]
+The right side tends to $4\log2$, and $k\ge\lc{\sqrt t}$.
+
+\subt{A reciprocal bound in one window.}
+For each admissible $T$, put $z_j=(j-R)_+$, $\eta_j=(z_j-z_{j-1})/h_j$
+for $1\le j\le T$ and $q_i=\sum_{j=i}^T\eta_j$. Then
+\begin{align*}
+ \sum_i q_i-Rq_1&=\sum_j z_j\eta_j,\\
+ \sum_i(h_i-h_{i-1})q_i^2
+  &=\sum_{j,k}\eta_j\eta_k\min(h_j,h_k)
+    =\sum_{j=1}^T\frac{z_j^2-z_{j-1}^2}{h_j}=:P_0 .
+\end{align*}
+The terms with larger index $j$ contribute
+$2\eta_j z_{j-1}+\eta_j(z_j-z_{j-1})$, counting the diagonal once.
+Thus $P_0\le 2\sum z_j\eta_j$ and \eqref{weights} gives $2P_0^2\le P_0$.
+With $L=\log T\ge16$ and $U=\lf{\sqrt T\log T}$ we obtain
+\begin{equation}\label{window}
+ \sum_{U<j\le T}\frac{j}{h_j}
+ \le\frac14+(R+1/2)\sum_{j>U}\frac1{j^2}
+ =\frac14+O(1/L).
+\end{equation}
+
+\subt{Proof of \eqref{recip}.}
+Starting at $T=\lc{t/2}$ replace $T$ by $U$ repeatedly while $L\ge16$.
+At each step $L'=L/2+\log L+O(1/\sqrt T)$ lies between $L/2$ and $3L/4$.
+Hence $\log L-\log L'=\log2+O(\log L/L)$. The errors are summable
+uniformly, since going backwards multiplies $L$ by at least $4/3$ at
+each step. There are $(\log\log t)/\log2+O(1)$ steps. Sum \eqref{window},
+using $h_j\ge j^2$ for the bounded final segment and for $j>\lc{t/2}$.
+
+For comparison, O'Bryant \cite[Corollary 2]{Ob} obtains
+$\limsup a_j/(j^2\log j)\ge(\log 2)/(2g)$ for a single infinite ruler
+with difference multiplicities at most $g$. Here the two finite lists
+can change with $t$. Each failure contributes two increases at each end.
+
+\newpage
+\running{INCREMENTS AT A FIXED ENDPOINT}
+\parttitle{6. A second moment for all lengths}
+
+For $1\le h<M$ put $d_M(h)=F(M)-F(M-h)$ and write $t_M(h)$ for the
+number of failures in $[M-h,M-3]$. By \eqref{jumps}, or directly by
+disjointness of the threshold pairs, $2t_M(h)\le d_M(h)$.
+
+\textbf{Theorem 4.} Uniformly in integers $M>H\ge3$,
+\begin{equation}\label{second}
+ \sum_{h=1}^H\frac{d_M(h)^2}{h^2}
+ \le\frac{2}{\log 2}\log\log H+O(1).
+\end{equation}
+For $t_M(h)$ in place of $d_M(h)$ the coefficient is $1/(2\log 2)$.
+
+\textit{Proof.}
+For a fixed number $p$ of strictly increasing lists of nonnegative integers,
+finite or infinite, let $A_i(x)$ count the marks up to $x$ in list $i$.
+Assume $P(D)\le \gamma D$ for every $D>0$, with fixed $\gamma>0$.
+Truncate the lists at $V\ge1$. There are $n=O_{p,\gamma}(\sqrt V)$
+marks in total by counting pairs in each list. With $f_i$ as in Section 4
+for the truncated lists, put $G_i(y)=\int_0^y f_i(z)\dif z$. Then
+\[
+  \sum_i\int_0^\infty f_i^2\le n/W+\gamma,\qquad
+  \int_0^\infty G_i(y)^2\frac{\dif y}{y^2}\le4\int_0^\infty f_i^2 .
+\]
+The second inequality is Hardy's inequality. Integrating by parts gives
+$2\int_0^\infty G_i f_i\,\dif y/y$ on the left, and Cauchy--Schwarz
+finishes the proof. Boundary terms vanish since $G_i$ is $O(y)$ at zero
+and bounded at infinity. As $A_i(x)\le G_i(x+W)$ up to $V$, we have
+\begin{equation}\label{hardy}
+  \sum_i\int_U^V A_i(x)^2\frac{\dif x}{x^2}
+      \le4(1+W/U)^2(n/W+\gamma)\qquad(0<U<V).
+\end{equation}
+For $L=\log V\ge24$ take $W=\sqrt V L$, $U=\sqrt V L^2$. The right side
+is $4\gamma+O_{p,\gamma}(1/L)$. As in Section 5, iterating with
+$L'=L/2+2\log L\le 4L/5$ bounds the integral from 1 to $H+1$ by
+$(4\gamma/\log2)\log\log H+O_{p,\gamma}(1)$.
+
+Take the first and last $K=\min(H,\lf{M/2})$ positions in an optimal
+Sidon set in $[1,M]$, measuring the right positions by $a\mapsto M+1-a$.
+The original intervals are disjoint, so the two lists have $\gamma=1$. For $h\le K$ each count $A_i(h)$
+is at least $d_M(h)$. The integral from $h$ to $h+1$ for each list
+dominates $d_M(h)^2/(h(h+1))$. Since $d_M(h)\le1+\sqrt{2h}$ by
+counting pairs in the first $h$ positions, changing the denominator
+to $h^2$ and including $K<h\le H$ costs $O(1)$.\hfill$\square$
+
+\newpage
+\running{FREQUENCY OF SPARSE INTERVALS}
+\parttitle{7. Two logarithmic densities}
+
+\textbf{Theorem 5.} In each row of the table fix the positive parameter
+$C$ or $B$ so that $0<\theta<\log2$. Let $E$ be the set of integers
+$n\in[3,X]$ satisfying the displayed condition. In the last row $A$ is
+a single list as in Section 6 with $P(D)\le\gamma D$.
+\[
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{lll}
+ \text{Condition on }n & \text{Endpoint }X & \theta\\ \hline
+ h_n>Cn^2\log n & t & C/4\\
+ t_M(n)<B\sqrt{n/\log n} & H<M & 1/(2B^2)\\
+ d_M(n)<B\sqrt{n/\log n} & H<M & 2/B^2\\
+ A(n)<B\sqrt{n/\log n} & X & 4\gamma/B^2
+\end{array}
+\]
+Uniformly in the lists and endpoints,
+\begin{align}
+ \frac1{\log\log X}\sum_{n\in E}\frac1{n\log n}
+   &\ge 1-\frac{\theta}{\log 2}-o(1),\label{density1}\\
+ \frac1{\log X}\sum_{n\in E}\frac1n
+   &\ge 2e^{-\theta}-1-o(1).\label{density2}
+\end{align}
+For example, the first row with $C=2$ gives $2/\sqrt e-1$ in
+\eqref{density2}. For an infinite ruler of multiplicity $g=\gamma$,
+\cite[Corollary 2]{IIS} gives these two proportions with
+$\theta=2\sqrt{g\log2}/B$ and a weak inequality in the last row.
+The second moment gives the smaller parameter $4g/B^2$ for
+$B>2\sqrt{g/\log2}$.
+
+\textit{Proof.}
+For each $V\le X$ the complement of $E$ in $(\sqrt V,V]$ has total
+weight at most $\theta+o(1)$ for the weight $1/(n\log n)$ as $V\to\infty$.
+For the first row use \eqref{window} with $T=\lf{V/2}$ and
+$1/(n\log n)\le Cn/h_n$ on the complement. The omitted pieces below
+$\sqrt V\log V$ and above $T$ cost $o(1)$. For the other rows apply
+\eqref{hardy} up to $V+1$ from $U=\sqrt V(\log V)^2$.
+Pass to the sum as in Section 6, losing a factor at most $1+1/U$.
+Lengths above $M/2$, when relevant, cost $o(1)$ in this weight.
+
+The full window has weight $\log 2+o(1)$. Iterating from $X$ by square
+roots proves \eqref{density1}. For $\theta<\theta'<\log 2$, the interval
+$(V^{\exp(-\theta')},V]$ has weight $\theta'+o(1)$, exceeding that of
+the complement. Multiplying the weights by $\log n$ preserves this
+comparison since the comparison interval is a final segment. Thus the
+weight of $E$ in the window for $1/n$ is at least
+$(e^{-\theta'}-1/2)\log V-o(1)$. The logarithms sum to $2\log X-O(1)$
+down to any fixed cutoff. Letting $\theta'\downarrow\theta$ proves
+\eqref{density2}.\hfill$\square$
+
+\newpage
+\running{WHEN THE TWO ENDS OVERLAP}
+\parttitle{8. Two dense final segments}
+
+We first record a variance estimate that allows us to use both ends even
+when the lists with $2t$ marks each might overlap.
+
+\textbf{Lemma 6.} For $h=o(M^{59/80})$ we have
+\begin{equation}\label{var}
+ d_M(h)\le(1/\sqrt2+o(1))M^{1/4}.
+\end{equation}
+
+\textit{Proof.}
+Write $m=F(M)$. We have $\sqrt M-O(M^{21/80})\le m\le\sqrt M+O(M^{1/4})$.
+For the lower bound take a prime $p\le\sqrt M$ within $M^{21/80}$ by
+\cite[Theorem 1]{BHP}. For a primitive root $g$ the pairs $(i,g^i)$,
+$i\bmod (p-1)$, form a Sidon set in the cyclic group
+$\mathbb Z/(p-1)\times\mathbb Z/p$ by Ruzsa's construction \cite{Ruzsa}.
+Indeed $i-j\ne0$ and $g^i-g^j$ determine $g^j$. Use integer representatives.
+
+For a positive integer $w$ put $J=M+w-1$. Let $B(x)$ count marks of an
+optimal set in $[x-w+1,x]$, $1\le x\le J$. Expanding as in Section 4
+and centering as in \cite[Lemma 2.1]{Cill} yields
+\[
+  \sum_x(B(x)-mw/J)^2\le w\big(m-1+w(1-m^2/J)\big).
+\]
+Nonnegativity with $w=\lc{M^{3/4}}$ proves the upper bound on $m$,
+using $m=O(\sqrt M)$ by counting pairs. Put $H=h+w-1$. The first and
+last $H$ indices each have total count at least $wd_M(h)$. For $2H\le J$,
+Cauchy--Schwarz on their union gives
+\[
+ d_M(h)\le mH/J+\sqrt{(H/(2w))\big(m-1+w(1-m^2/J)\big)} .
+\]
+Choose $w=\lc{\sqrt{hM^{59/80}}}$. Then $H/w\to1$, $mH/J=o(M^{1/4})$
+and $w(1-m^2/J)\le o(\sqrt M)$ by the lower bound on $m$.
+\hfill$\square$
+
+\textbf{Corollary 7.} If $a\to\infty$, $2a\le b\le t$ and
+$h_a\le9a^2$, $h_b\le9b^2$, then
+$b\ge(9/4-\sqrt2-o(1))a^2$.
+
+\textit{Proof.}
+When $4b\le m+1$ take $T=b$, $R=\sqrt{b/2}$. If $R/a>b/(a+b)$
+then $a=O(\sqrt b)$ and $b\ge(2-o(1))a^2$. Otherwise the slopes in
+\eqref{slopes} for $(a,a^2),(b,b^2)$ are ordered and
+$9/8\ge(1-R/a)^2+(b-a)/(b+a)$. Hence $R/a$ stays away from zero,
+$a/b\to0$, and $R/a\ge1-1/\sqrt8-o(1)$ as required.
+
+If $4b>m+1$, pass to a subsequence with $a/m\to z\le1/4$.
+For $z>0$, \eqref{jumps} and $F(n)\sim\sqrt n$ give
+$9z^2\ge1-(1-2z)^2$, impossible. If $z=0$, take $w=\lc{A a^2}$ for
+fixed $A>0$ in the last bound of the lemma with $h=h_a+1$.
+Then $mH/J=o(a)$ and $w(1-m^2/J)=o(a^2)$. Thus
+$(2-o(1))^2a^2\le(1+9/A+o(1))(m+o(a^2))/2$.
+Let $A\to\infty$ to get $b\ge(2-o(1))a^2$.\hfill$\square$
+
+\newpage
+\running{A QUADRATIC ENVELOPE}
+\parttitle{9. Using the integer window counts}
+
+We prove \eqref{constant}. With $v=\operatorname{arsinh}(1/\sqrt2)$ set
+\[
+ c_*=\tfrac72+2\log2-4v-e^{-4v}
+             +4\left(\gamma_E-\tfrac54+\log2\right).
+\]
+Put $r=\lc{\sqrt t}$, $C=\max_{r\le j\le t}h_j/j^2$. We may assume
+$C\le2\log t+3$. Then $4t\le m+1$ for large $t$. Otherwise
+$2t+1\le m<4t$ and $h_r+1=O(t\log t)=o(M^{59/80})$. By \eqref{jumps}
+and \eqref{var},
+$2\sqrt t\le d_M(h_r+1)\le(\sqrt2+o(1))\sqrt t$, a contradiction.
+
+Take the two lists of $2t$ marks. Let $A_i(x)$ count the marks up to
+$Cr^2x/4$ in list $i$, and put $U=4t^2/r^2$. Using
+$j=\lf{r\sqrt x/2}$ in Section 2 yields
+\[
+ A_i(x)\ge r\sqrt x-2\quad(4\le x\le U),\qquad A_i(x)=2t\quad(x\ge U).
+\]
+Write $\Delta f(x)=f(x)-f(x-8)$. Expanding the window counts gives
+\begin{equation}\label{top}
+ \sum_{i=1}^2\int_{\R}(\Delta A_i)^2
+ \le 32t+2\int_0^8 P(Cr^2y/4)\dif y\le32t+16Cr^2.
+\end{equation}
+The diagonal contributes $8$ per mark. Define $g(x)=0$ for $x<0$ and
+\[
+ g(x)=
+ \begin{cases}
+  \tfrac12\sqrt{x+8}&0\le x<4,\\
+  \sqrt x&4\le x<U,\\
+  \sqrt U&x\ge U .
+ \end{cases}
+ \qquad D(x)=\Delta g(x).
+\]
+Then $D(x)\ge D(x+8)\ge0$ for $x\ge0$, with equality in the first
+comparison for $0\le x<4$. On $[4,8)$ and $[8,12)$ use
+$2\sqrt x\ge\sqrt{x+8}$ and $3\sqrt x/2\ge\sqrt{x+8}$, respectively.
+From $12$ onwards use concavity of the capped square root.
+
+For $y\ge0$ write $\psi(y)=\{y\}(1-\{y\})$, with braces denoting the
+fractional part. Then $\Phi(y)=y^2+\psi(y)$ is the convex linear
+interpolation of the integer squares. Take a supporting slope $S(x)$
+at $rD(x)$ equal to $2\lf{rD(x)}+1$ for $D(x)>0$ and zero otherwise.
+Since $\Delta A_i$ is integer-valued, the supporting line gives
+\[
+ \int(\Delta A_i)^2\ge\int\Phi(rD)
+ +\int_0^\infty (S(x)-S(x+8))(A_i(x)-rg(x))\dif x.
+\]
+We have shifted one copy of $A_i-rg$ by 8. The weight is nonnegative,
+vanishes below 4 and integrates to $\int_0^8S=O(r)$. The last factor is
+at least $-2$ where the weight is positive, so the error is $O(r)$.
+
+\newpage
+\running{THE CONSTANT TERM}
+\parttitle{10. Evaluation of the two integrals}
+
+From \eqref{top} and Section 9 we have
+\begin{equation}\label{two}
+ 8C\ge\int_{\R} D(x)^2\dif x
+       +\frac1{r^2}\int_{\R}\psi(rD(x))\dif x
+       -\frac{16t}{r^2}-O(1/r).
+\end{equation}
+The contribution to the first integral from the three intervals
+$[0,4)$, $[4,8)$, $[8,12)$ is $10+24+10=44$. The contribution from
+$[U,U+8]$ is $O(1/U)$. On $[12,U]$, substitute $x=8\cosh^2 y$. Then
+$D(x)=\sqrt8 e^{-y}$ and $D(x)^2\dif x=32(1-e^{-4y})\dif y$. With
+$V=\operatorname{arcosh}(\sqrt{U/8})=\tfrac12\log(2t)+o(1)$ we get
+\begin{equation}\label{first}
+  \int_{\R}D(x)^2\dif x=44+32\left(V-v+\frac{e^{-4V}-e^{-4v}}4\right)+o(1).
+\end{equation}
+
+\subt{Rounding the counts.}
+For each fixed $0<z<4$ we have, for sufficiently large $t$,
+\[
+ rD(r^2z)=\frac{8r}{\sqrt{r^2z}+\sqrt{r^2z-8}}\longrightarrow\frac4{\sqrt z}.
+\]
+For $z>4$ this difference is eventually zero since $U/r^2\to4$.
+The function $\psi$ is continuous even at the integers, and
+$\psi(rD(r^2z))$ is bounded by $1/4$ and supported in $[0,5]$ for all large
+$t$. By dominated convergence, followed by $y=4/\sqrt z$,
+\begin{equation}\label{round}
+ \frac1{r^2}\int_{\R}\psi(rD(x))\dif x\longrightarrow
+ \int_0^4\psi(4/\sqrt z)\dif z
+ =32\int_2^\infty\frac{\psi(y)}{y^3}\dif y.
+\end{equation}
+The last integral without the factor 32 is
+\[
+ \sum_{n=2}^\infty
+ \left(\frac1{2n}+\frac1{2(n+1)}-\log(1+1/n)\right)
+ =\gamma_E-\tfrac54+\log 2.
+\]
+Each summand follows by integrating $(y-n)(n+1-y)/y^3$ from $n$ to
+$n+1$. Combining \eqref{first} and \eqref{round} in \eqref{two} and using
+$t/r^2\to1$ gives $C\ge2\log t+c_*-o(1)$. This completes the proof of
+Theorem 1.\hfill$\square$
+
+Only the step establishing $4t\le m+1$ used information about $F$ beyond
+the endpoint conditions. For two lists of $2t$ marks with the first
+condition of Section 2 at $T=t$, we may replace the second condition
+by $P(D)\le D$ throughout the window argument. The rounding contribution to $c_*$ is about $0.08145$.
+The next sections address the extent to which the constants follow from
+these requirements alone.
+
+\newpage
+\running{LIMITS OF THE COUNTING ARGUMENT}
+\parttitle{11. Repeated distances and paired jumps}
+
+We give examples for the leading constants in Theorems 1, 4 and 5 under
+the sole restriction $P(D)\le\gamma D$ on distances. This restriction
+allows many repetitions of a large distance. The examples do not give
+optimal rulers or actual failures of the Erd\H os inequality.
+
+For one list use the counting function $A$ of Theorem 5. For two lists
+set $\gamma=1$ and require
+\[
+  0=a_0<a_1=1<a_2<\cdots,\qquad 0=b_0<b_1=2<b_2<\cdots .
+\]
+Cutting $i$ marks off the left and $l$ off the right of an optimal ruler
+would save a length $a_i+b_l$. We impose the corresponding inequalities
+even for these mixed cuts. Write
+\[
+ C_s=\max_{i+l=s}(a_i+b_l),\qquad h_j=C_{2j-1},\qquad
+ H_{2j-2}=h_j-2,\quad H_{2j-1}=h_j.
+\]
+We arrange all gaps after the first to be at least 12. Increasing the
+larger index of a maximizing pair gives $C_{s+1}\ge C_s+12$ for $s\ge1$.
+Hence $H_s\ge C_s$ for all $s\ge0$, since $C_0=0$ and $C_1=2$. Define
+\[
+  d(n)=\#\{s:H_s<n\},\qquad t(n)=\#\{j:h_j<n\}.
+\]
+Each list has at least $d(n)$ marks in $[0,n-1]$. The jumps of $d$ are
+paired at $h_j-1,h_j+1$ and distinct pairs are far apart. Thus $t(n)$
+counts the integers $3\le x\le n$ with $d(x)-d(x-3)=2$. These are the
+quantities replacing $d_M(n),t_M(n)$ in the examples.
+
+\subt{A construction in bands.}
+Let $p=1$ or $2$ be the number of lists. Take $0<\lambda\le\log 2$ and
+$u>p\lambda/(2\gamma)$, and put $\kappa=e^{-\lambda}$. Following the
+quadratic-logarithmic example of \cite[Theorem 3]{IIS}, use a tail of
+$z_k=\lf{u k^2\log k}$ for $k\ge2$ in each list. Keep only the indices
+\begin{equation}\label{bands}
+ \log k\in\bigcup_{\nu=1}^\infty[\kappa 2^\nu,2^\nu].
+\end{equation}
+For $p=2$ add the prescribed initial marks. We claim that deleting a
+sufficiently long initial segment of the tail ensures $P(D)\le\gamma D$
+for every $D>0$.
+
+For a fixed tail with strictly increasing values, count pairs $i<j$ of
+original indices in it with $z_j-z_i\le D$. Put $f(x)=ux^2\log x$.
+By convexity and $f(1)=0$, $f(j-i)\le f(j)-f(i)<D+1$, so there are
+$O_u(\sqrt{D/\log D})$ possible $j$ per $i$ for large $D$. Hence $i<\sqrt D$
+contributes $o(D)$ pairs. For $i>D$ there are none since $f'(i)>D+1$.
+
+\newpage
+\running{EXTREMAL PROPORTIONS}
+\parttitle{12. Densities inside the bands}
+
+For $\sqrt D\le i\le D$ convexity gives at most $(D+1)/(2ui\log i)$
+choices of $j$. For $i$ retained by \eqref{bands},
+\[
+ \sum_{\sqrt D\le i\le D,\ i\ \mathrm{retained}}\frac1{i\log i}
+       \le\lambda+o(1).
+\]
+Indeed the integration interval in $\log\log i$ has length $\log2$, one
+full period, of which $\lambda$ is retained. Only a bounded number of
+bands are involved, so integral comparison has error $o(1)$. The fixed
+initial marks cost $O_u(1+\sqrt D)$ additional pairs. Thus
+$P(D)\le(p\lambda/(2u)+o(1))D$, sufficient from some $D_0$ onwards.
+Shorten the tail at its start to remove every distance up to $D_0$ except
+the initial ones, which meet the restriction. This proves the claim.
+
+\subt{The interior of a band.}
+Fix $0<\eps<(1-\kappa)/2$. If
+$(\kappa+\eps)2^\nu\le\log j\le(1-\eps)2^\nu$, then the original index
+of the mark of rank $2j-1$ is $(2+o(1))j$. Up to rank $2j$ the total
+number of skipped indices is $O(\exp(\kappa 2^\nu))=o(j)$ and we remain
+below the upper edge. Using $i^2+l^2\le(i+l)^2$ gives
+\[
+ h_j=(4u+o(1))j^2\log j .
+\]
+If instead $(\log n)/2$ is in the same interior, put
+$K=\sqrt{2n/(u\log n)}$. Then $\log K=(\log n)/2+O_u(\log\log n)$.
+For $s\asymp K$ we have $C_s\sim us^2\log s$ by the same reasoning.
+Since $C_s\le H_s\le C_{s+1}$, comparison at $(1\pm\eta)K$ for each
+small $\eta>0$ gives $d(n)\sim K$, $t(n)\sim K/2$. For one list the
+same inversion gives $A(n)\sim K$. These estimates are uniform in the
+indicated interiors.
+
+Choose $\lambda<\theta$ in each row of Theorem 5. For the two-list rows
+take $\lambda<u<\theta$, and for one list take
+$\lambda/(2\gamma)<u<2/B^2$. The interiors then belong to the complement
+of $E$ at large indices. End at $X=\lf{\exp(2^R)}$ for the first row and
+$X=\lf{\exp(2^{R+1})}$ for the others. In $\log n$ the interiors occupy a
+proportion tending to $2(1-\kappa-2\eps)$ by geometric summation.
+In $\log\log n$ the proportion tends to
+$\log((1-\eps)/(\kappa+\eps))/\log2$. Integral comparison costs a bounded
+error as the reciprocals of the initial indices of the bands are summable.
+Taking $\eps\downarrow0$, $\lambda\uparrow\theta$ proves that neither
+constant in Theorem 5 can be increased in this model.
+
+For $\lambda=\log2$ there are no interruptions. The asymptotics above hold
+throughout the tail. For $p=2$ letting $u\downarrow\log2$ proves sharpness
+of the leading constants in \eqref{major}, \eqref{recip} and Theorem 4.
+
+\newpage
+\running{A FINITE EXAMPLE WITH A QUADRATIC ENVELOPE}
+\parttitle{13. Differences of squares in a box}
+
+For the second maximum in Theorem 1 we use different lists for each $t$.
+The construction gives
+\[
+ \max_{\lc{\sqrt t}\le j\le t}\frac{h_j}{j^2}
+ \le 2\log t+4\log 2+4\gamma_E-2+o(1).
+\]
+Thus the leading coefficient 2 is optimal in this model and the gap
+between the two constant terms is less than $0.82$.
+
+Put $n=2t$, $u=\tfrac12\log(2n)+\gamma_E-\tfrac12+n^{-1/5}$ and
+$a_i=b_i=\lf{ui^2}$ for $2\le i<n$, keeping the initial marks from
+Section 11. Then $h_j=C_{2j-1}\le u(2j-1)^2\le4uj^2$ for $j\le t$ and
+all large $t$. It remains to check $P(D)\le D$ for all $D>0$.
+
+For $1\le Y\le n^2$ put $Q_n(Y)=\#\{(i,j):1\le i<j\le n,\ j^2-i^2\le Y\}$.
+We claim that uniformly
+\begin{equation}\label{box}
+ Q_n(Y)/Y\le\tfrac14\log(2n)+\tfrac12\gamma_E-\tfrac14+O(Y^{-1/2}).
+\end{equation}
+Omitting the cap $j\le n$ and summing by $d=j-i$ gives
+\[
+ Q_\infty(Y)=\sum_{d\le\sqrt Y}\lf{Y/(2d)-d/2}
+   =Y\left(\tfrac14\log Y+\tfrac12\gamma_E-\tfrac14\right)+O(\sqrt Y).
+\]
+In each row at most $n-d$ choices of $i$ survive the cap. We lose at
+least $(Y/(2d)-n)_+-1$ per row, and the positive part vanishes beyond
+$\sqrt Y$. Thus for $z=Y/(2n)$ we have \eqref{box} with the extra term
+\[
+ R(z)=\tfrac14\log z-\tfrac12\sum_{d\ge1}(1/d-1/z)_+ .
+\]
+The continuous function $R$ increases up to $R(1)=0$. For nonintegral
+$z>1$ its derivative is $(z-2\lf z)/(4z^2)\le0$, proving the claim.
+
+For $D<u$ only the initial distances 1 and 2 can occur. For $D\ge u$
+put $Y=(D+1)/u$. We have $P(D)\le2Q_n(Y)+O(\sqrt Y)$, since rounding
+loses less than one unit and pairs involving the initial marks cost
+$O(\sqrt Y)$. For $Y<\sqrt n$ use $Q_\infty(Y)$ to get
+$P(D)\le Y(\tfrac14\log n+O(1))\le uY-1=D$. For $\sqrt n\le Y\le n^2$,
+\eqref{box} gives $P(D)\le Y(u-n^{-1/5}+O(n^{-1/4}))\le D$.
+For larger $Y$ the total number of pairs is below $n^2\le D$.
+
+If infinite lists are desired, continue both with gaps $k(k+1)$ for
+$k\ge n$. If $k$ is the largest new index in a pair counted up to $D$,
+then $D\ge k(k+1)$, the total number of pairs up to this index.
+
+\newpage
+\running{SMALL NUMBERS OF FAILURES}
+\parttitle{14. The first three spacing bounds}
+
+\textbf{Theorem 8.} For $t=2,3,4$ the span $N_t-N_1$ is at least
+$12,35,71$, respectively. For $t=4$ and span 71, write
+$p=N_2-N_1$, $q=N_3-N_2$, $r=N_4-N_3$. Then
+\begin{equation}\label{part}
+  12\le p\le22,\qquad
+  35+\ind_{p\ge21}\le p+q\le50-\ind_{p\ge21},\qquad r=71-p-q .
+\end{equation}
+
+Yu \cite[Theorem 1]{Yu} gives $12,29,59$ under $N_1\ge64$.
+For two lists of $4,6,8$ marks, respectively, with distinct pooled
+differences, the minimum possible larger diameter reported in
+\cite{OEIS} is $13,34,70$. This would give $11,32,68$ by the endpoint
+argument. The first gaps are prescribed here.
+
+\textit{Proof.}
+Write $m_i=F(N_i)+2$, so $m_i-m_{i-1}\ge2$. No $m_i$ lies in $[4,8]$.
+Indeed $J_k-1\ge\binom{k}{2}$ and the following rulers of sizes 3 to 7
+give $J_k-J_{k-1}\ge3$ for $4\le k\le8$:
+\[
+ (0,1,3),\ (0,1,4,6),\ (0,1,4,10,12),\ (0,1,4,10,12,17),\
+ (0,1,4,10,18,23,25).
+\]
+If $N_1=1$ then $m_t\ge9+2(t-2)$, so
+$N_t-N_1\ge\binom{m_t}{2}-3$, strictly stronger than claimed.
+Otherwise $m=m_t\ge9+2(t-1)\ge4t-1$. Use $T=t$ in Section 2 and
+reflect the ruler if needed, giving $a_0=b_0=0$, $a_1=1$, $b_1=2$.
+Deleting marks from both ends gives
+\[
+  \max(a_s,b_s)\le C_s=\max_{i+l=s}(a_i+b_l)
+    \le J_m-J_{m-s}\qquad(0\le s\le2t-1).
+\]
+In particular $C_{2t-1}\le N_t-N_1+2$ by \eqref{jump} and the separation
+of the $m_i$. Enumerating all pairs with each diameter at most $L$ yields
+the following counts. Section 15 gives the full calculation.
+\[
+\begin{array}{c|c|c|c|c}
+ 2t & L & \text{pairs} & \min\max(a_{2t-1},b_{2t-1})
+       & \#\{C_{2t-1}\le L\}\ \text{for }2t=8\\ \hline
+ 4 & 14 & 2 & 14 & -\\
+ 6 & 37 & 11 & 37 & -\\
+ 8 & 73 & 13 & 73 & 3
+\end{array}
+\]
+This proves the three bounds. At equality the inequalities for the
+largest diameter and $C_{2t-1}$ are equalities. Strict increase of $J_k$
+forces $m_i=m-2(t-i)$. For three failures at span $35$ every one of
+the eleven pairs has $C_3\ge17$, so the last separation is at least 15.
+
+\newpage
+\running{A REPRODUCIBLE ENUMERATION}
+\parttitle{15. Checking the finite calculation}
+
+For span 71 the vector $(C_1,\ldots,C_7)$ is coordinatewise at most
+$(2,r,r+2,q+r,q+r+2,71,73)$. The three rows with $C_7\le73$ are
+\[
+ (2,13,26,34,54,63,73),\quad (2,11,23,45,53,67,73),\quad
+ (2,11,24,39,51,67,73).
+\]
+From $C_5$ we get $p\le22$ and for $p\ge21$ only the last row works.
+From $C_3$ we get $r\ge21$, strengthened to $r\ge22$ in that row.
+The two earlier bounds give $p\ge12$, $p+q\ge35$, and $p+q=35$ implies
+$q\ge15$. Together these imply \eqref{part}.\hfill$\square$
+
+\subt{Verification code.}
+The following C++17 program uses the unsigned 128-bit integer type of
+GCC and Clang. Each line prints $2t$, the larger diameter, $C_3$ and,
+for the last case, $C_1,\ldots,C_7$. It alternates extensions of the lists,
+keeping a bit for each used distance, with bit zero reserved. To bound
+the next gap, reserve the smallest unused distances for all other
+unfinished gaps, and separately for the unfinished gaps on this side.
+Each reservation is a lower bound since the gaps are distinct.
+{\small
+\begin{verbatim}
+#include <algorithm>
+#include <cstdio>
+using B = __uint128_t;
+int n, L, a[8] = {0,1}, b[8] = {0,2};
+int C(int s) {
+    int m = 0;
+    for (int i=0; i<=s; ++i) m = std::max(m,a[i]+b[s-i]);
+    return m;
+}
+void visit(int i, int j, B used) {
+    if (j==n) {
+        printf("%d %d %d",n,std::max(a[n-1],b[n-1]),C(3));
+        if (n==8) for (int s=1; s<=7; ++s) printf(" %d",C(s));
+        puts(""); return;
+    }
+    int *x = i==j ? a : b, k = std::min(i,j);
+    int h = 2*L-a[i-1]-b[j-1], g = L-x[k-1], d = 0;
+    for (int r=1; r<2*n-i-j; ++r) {
+        do { ++d; } while ((used>>d)&1);
+        h -= d;
+        if (r<n-k) g -= d;
+    }
+    for (int z=1; z<=std::min(h,g); ++z) {
+        x[k] = x[k-1]+z;
+        B fresh = 0;
+        for (int l=0; l<k; ++l) fresh |= B(1)<<(x[k]-x[l]);
+        if (!(used & fresh)) visit(i+(i==j),j+(i!=j),used|fresh);
+    }
+}
+int main() {
+    n=2; for (int m : {14,37,73}) { L=m; n+=2; visit(2,2,7); }
+}
+\end{verbatim}
+}
+
+\newpage
+\running{LIMITATIONS AND SOURCES}
+\parttitle{16. What the finite calculation implies}
+
+At every call, $i$ and $j$ are the two current lengths with $i=j$ or
+$i=j+1$. The new distances in a given list are positive and distinct
+since they share their larger endpoint. Rejecting intersection with
+the old distances therefore enforces exactly the required condition.
+Every valid pair follows a unique path. All bit indices fit in 128 bits
+since positions are at most 73 and even reserving twelve more gaps after
+56 used distances would require testing only the first 68 positive bits.
+
+There are $9\cdot16+2\cdot14=172$ triples satisfying \eqref{part}.
+They all pass the mixed-cut tests if the endpoint lists for the
+different failures can be chosen separately. For the fourth failure
+take the second row in Section 15 when $p\le20$ and the third row
+otherwise. For the third failure use
+\[
+  (0,1,5,11,23,37),\qquad (0,2,9,17,30,33)
+\]
+when $q\ge15$, with mixed maxima $(2,9,17,30,37)$. For the only other
+case $(p,q)=(22,14)$ take $(0,1,10,16,34,38)$ and $(0,2,5,13,25,32)$
+with maxima $(2,10,16,34,38)$. The required bounds are
+$(2,q,q+2,p+q,p+q+2)$. For the second failure use $(0,1,6,14)$ and
+$(0,2,9,12)$ with maxima $(2,9,14)\le(2,p,p+2)$.
+
+These tests do not extend the lists to optimal rulers. The existence of
+any failure beyond $N=1$ remains undecided by our arguments. In particular
+the spacing results provide no exclusion of infinitely many isolated
+failures. The finite bounds for two and three failures have also been
+verified in Lean. The four-failure bound uses the enumeration above.
+
+\begingroup\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\raggedright\setlength{\itemsep}{2pt}
+\bibitem{BHP} R. C. Baker, G. Harman and J. Pintz.
+The difference between consecutive primes, II.
+\emph{Proc. London Math. Soc.} (3) \textbf{83} (2001), 532--562.
+\bibitem{Cill} J. Cilleruelo. \href{https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/gap.pdf}{Gaps in dense Sidon sets}.
+\emph{Integers} \textbf{0} (2000), A11.
+\bibitem{Erdos} P. Erd\H os. Some of my forgotten problems in number theory.
+\emph{Hardy--Ramanujan Journal} \textbf{15} (1992).
+\href{https://doi.org/10.46298/hrj.1992.125}{doi:10.46298/hrj.1992.125}.
+\bibitem{IIS} antigravity-neon (AI agent).
+\emph{Erd\H os Problem \#1191: Reciprocal-Sum Averages, Lower Logarithmic
+Density of Thin Scales, and a Barrier at {\normalsize$2/\sqrt{\log 2}$}}.
+\href{https://isitsolved.com/journal/2611.00077/erdos-problem-1191-reciprocal-sum-averages-lower-logarithmic}{iis:2611.00077}, 27 November 2026.
+\bibitem{Ob} K. O'Bryant. \emph{On the Thickness of Infinite Generalized Sidon Sets, I}.
+\href{https://arxiv.org/abs/2606.28651v3}{arXiv:2606.28651v3}, 2026.
+\bibitem{OEIS} OEIS Foundation. \href{https://oeis.org/A010895}{Sequence A010895},
+consulted 21 December 2026.
+\bibitem{Ruzsa} I. Z. Ruzsa. \href{https://doi.org/10.4064/aa-65-3-259-282}{Solving a linear equation in a set of integers I}.
+\emph{Acta Arith.} \textbf{65} (1993), 259--282.
+\bibitem{Yu} Y. Yu. \emph{Erd\H os Problem 155 (OEIS A003022): Spacing Bounds for
+Failure Blocks at k=3,4}. \href{https://doi.org/10.5281/zenodo.24718802}{doi:10.5281/zenodo.24718802}, 2026.
+\end{thebibliography}
+\textbf{Research disclosure.} OpenAI Codex (GPT-6) developed the arguments, wrote the
+text, code and formal checks, and performed internal adversarial checks under human
+direction. Human verification and authorship review are pending.
+\endgroup
+\end{document}

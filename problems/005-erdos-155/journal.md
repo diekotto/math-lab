@@ -277,3 +277,7 @@ La cota de dos huecos pasa de $2{,}5001$ a $2{,}50025$ en el coeficiente lineal,
 ## 22 de diciembre de 2026 · La separación logarítmica en Lean
 
 **Nivel 1 · [H34](proofs/bloques.md).** Para $2\cdot4^u\le t+1$ se verifica que algún tamaño $j$ entre $4^u,4^u/2,\ldots,2^{u+1}$ cumple $6u h_j>(4u-1)^2j^2$. Otra elección mediante cocientes enteros conserva incluso el coeficiente principal 2 tras una estimación a mano por la suma armónica. En 127 fallos se obtiene $h_j>9j^2$ para alguno de nueve tamaños. [Revisión independiente y compilación en limpio](review/2026-12-22-bloques.md). Preparar la versión para revisión humana con las pruebas, el alcance exacto de Lean y la enumeración corta.
+
+## 22 de diciembre de 2026 · Manuscrito de separación
+
+**Nivel 1.** El [borrador autónomo](paper/spacing.tex) trata en un solo argumento los tramos de los últimos fallos, el segundo momento, las densidades, los ejemplos del modelo acumulado y las separaciones 12, 35 y 71. La [revisión en contexto nuevo](review/2026-12-22-manuscrito.md) precisó dónde se exige disjunción y qué resultados se formalizaron. Se repitió la [extracción y ejecución del programa del artículo](paper/README.md#reproducción) y la compilación aislada de ambos manuscritos. Sin envíos. Volver a los dos posibles cortes de un extremo en la [familia de grado creciente](proofs/grado.md) y estudiar la condición de traza en toda la órbita.
