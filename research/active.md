@@ -8,6 +8,8 @@
 
 Si se conserva más de media regla clásica con margen fijo, [cada otra traslación aporta a lo sumo $O(n^{2/3})$ marcas](../problems/005-erdos-155/proofs/dos-copias.md). En [cada curva de grado fijo](../problems/005-erdos-155/proofs/curvas.md) hay $O_{\epsilon,d}(n^{7/8})$ marcas ajenas. El [borrador de espaciado](../problems/005-erdos-155/paper/spacing.tex) reúne los resultados de separación y su [revisión](../problems/005-erdos-155/review/2026-12-22-manuscrito.md). Quedan abiertos los fallos aislados y el caso 585, con [presupuesto local de 30 minutos por ejecución](../problems/005-erdos-155/journal.md#22-de-diciembre-de-2026--presupuesto-de-h31). Para [cinco fallos](../problems/005-erdos-155/proofs/cinco.md) la separación llega a 122. La igualdad [fuerza una separación de 134 respecto a cualquier fallo anterior](../problems/005-erdos-155/proofs/anteriores.md).
 
+Las [cuatro puntas](../problems/005-erdos-155/proofs/triangulos.md) dan cotas para seis a diez fallos. El [programa de Shearer](../problems/005-erdos-155/proofs/shearer.md) tiene término lineal $59/36$ tras dividir por el número de reglas. Esto cuantifica lo que se pierde respecto de la cota $16/9$ para las reglas enteras.
+
 ## En pausa · 004 · Las mejores 25 potencias de dos
 
 21 de diciembre de 2026 · [Erdős 11](../problems/004-erdos-11/README.md) · [Hoja de ruta](../problems/004-erdos-11/roadmap.md) · [Diario](../problems/004-erdos-11/journal.md)

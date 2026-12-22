@@ -58,6 +58,7 @@
 - [x] 22 de diciembre de 2026 · [Revisar el barrido hasta 586 y recuperar con ambos programas la regla de diámetro 623](review/2026-12-22-barrido.md).
 - [x] 22 de diciembre de 2026 · [Reproducir ambos programas del manuscrito de espaciado y los 872 repartos](review/2026-12-22-manuscrito.md#ampliación-a-cinco-fallos).
 - [x] 22 de diciembre de 2026 · [Desigualdad de las cuatro puntas y separación para seis a diez fallos](proofs/triangulos.md) con [revisión independiente](review/2026-12-22-triangulos.md).
+- [x] 22 de diciembre de 2026 · [Tres términos del programa lineal de Shearer](proofs/shearer.md) y [revisión de las dos direcciones](review/2026-12-22-programa.md).
 - [ ] **Siguiente jugada** · Completar la búsqueda de [H31](hypotheses.md#h31--diámetro-587-sin-suponer-distancias-ausentes) por lotes de menos de 30 minutos y verificar la cobertura.
 - [ ] Estudiar el caso de las altas dispersas que queda en H16 y H38.
 - [ ] Excluir o realizar los desplazamientos que quedan en [H28](proofs/grado.md#3-pasar-a-las-reglas-enteras).
