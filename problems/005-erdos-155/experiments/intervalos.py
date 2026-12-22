@@ -22,7 +22,7 @@ def superiores():
 
 def inferiores(informe=False):
     pesos = [linea.split() for linea in (BASE / "pesos.txt").read_text().splitlines()]
-    for m in range(30, 36):
+    for m in sorted({len(fila) for _, fila in pesos}):
         total = 0
         coef = [0] * m
         for w, fila in pesos:
@@ -48,5 +48,8 @@ if __name__ == "__main__":
     u, l = dict(superiores()), dict(inferiores(informe=True))
     assert l[30] > u[29] + 2
     libres = [(u[28] + 1, l[31] - 3)]
-    libres.extend((u[m - 2] + 1, l[m] - 3) for m in range(32, 36))
+    libres.extend((u[m - 2] + 1, l[m] - 3) for m in l if m >= 32)
+    assert all(a <= b for a, b in libres)
+    assert all(b < c for (_, b), (c, _) in zip(libres, libres[1:]))
+    assert sum(b - a + 1 for a, b in libres) == 568
     print(libres, sum(b - a + 1 for a, b in libres))

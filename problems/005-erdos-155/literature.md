@@ -116,3 +116,7 @@ Se buscaron además «Sidon five eighths Singer rigidity», «intersection Sidon
 ## Los diámetros 677 y 881
 
 22 de diciembre de 2026. Consultas «Golomb 31 677 678 bound», «31 marks 677», «35 Golomb 881 882», «Palomar Ada Folio lower» y «Leaps in Bounds Golomb rulers». Se comprobó el [índice de contribuciones](https://leapsinbounds.org/contributions/) y se buscaron propuestas sobre reglas de Golomb en el [repositorio](https://github.com/daniel-munro/leaps-in-bounds/pulls?q=is%3Apr+golomb). La [propuesta 547](https://github.com/daniel-munro/leaps-in-bounds/pull/547) trata 30 marcas. No encontramos referencias específicas que acrediten cotas al menos 678 para 31 y 882 para 35. El método tiene antecedentes en los [certificados para 29 y 30](#longitudes-de-28-a-35-marcas). La cobertura de las fuentes consultadas no basta para atribuir prioridad.
+
+## Ventanas hasta 56 marcas
+
+22 de diciembre de 2026. Se volvió a leer la [tabla de Rokicki y Dogon](https://cube20.org/golomb/) y su [archivo de reglas hasta 999](https://cube20.org/golomb/rulers-all-00.zip). Se comprobaron las filas 28 a 33 y se añadieron 35 a 38, 40 a 43, 46 a 49 y 54. Solo se usa que son conjuntos de Sidon con el tamaño y diámetro indicados. La tabla no certifica que sean máximos. La [búsqueda de pesos](experiments/dual.py) adapta la de las primeras seis longitudes con los mismos antecedentes. No se ha averiguado si alguna otra fuente contiene las trece cotas en esta forma o resultados más fuertes para alguno de los tamaños.

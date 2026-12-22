@@ -2,7 +2,7 @@
 
 **Proposición.** Toda regla de Golomb entera de 31 marcas tiene diámetro al menos 678. Toda regla de 35 tiene diámetro al menos 882.
 
-Por tanto $F(N+3)\le F(N)+1$ también en $N=675$ y $N=879$. En efecto, caben 29 marcas en 675 y 33 en 879 por las [construcciones verificadas](intervalos.md), mientras que 31 marcas exigirían al menos 679 posiciones y 35 al menos 883. Se amplían a $586,\ldots,675$ y $860,\ldots,879$ dos de las ventanas anteriores. Son 220 valores en total contando las otras tres. Los dos añadidos dependen del cálculo de esta página. La [formalización](../lean/Erdos155.lean) sigue cubriendo 218.
+Por tanto $F(N+3)\le F(N)+1$ también en $N=675$ y $N=879$. En efecto, caben 29 marcas en 675 y 33 en 879 por las [construcciones verificadas](intervalos.md), mientras que 31 marcas exigirían al menos 679 posiciones y 35 al menos 883. Se amplían a $586,\ldots,675$ y $860,\ldots,879$ dos de las ventanas anteriores. Son 220 valores en las cinco primeras ventanas y 570 contando las trece posteriores. Los dos añadidos dependen del cálculo de esta página. La [formalización](../lean/Erdos155.lean) cubre 568.
 
 ## Qué basta excluir
 

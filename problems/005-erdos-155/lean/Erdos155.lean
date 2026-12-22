@@ -136,13 +136,17 @@ theorem tres_fallos {n k l : Nat} (f : Fallo n) (g : Fallo k) (t : Fallo l)
 
 theorem ventanas {n : Nat}
     (hn : (586 ≤ n ∧ n ≤ 674) ∨ (681 ≤ n ∧ n ≤ 723) ∨ (748 ≤ n ∧ n ≤ 773) ∨
-      (785 ≤ n ∧ n ≤ 825) ∨ (860 ≤ n ∧ n ≤ 878)) :
+      (785 ≤ n ∧ n ≤ 825) ∨ (860 ≤ n ∧ n ≤ 878) ∨ (988 ≤ n ∧ n ≤ 991) ∨
+      (1006 ≤ n ∧ n ≤ 1050) ∨ (1100 ≤ n ∧ n ≤ 1111) ∨ (1147 ≤ n ∧ n ≤ 1173) ∨
+      (1283 ≤ n ∧ n ≤ 1304) ∨ (1306 ≤ n ∧ n ≤ 1372) ∨ (1398 ≤ n ∧ n ≤ 1441) ∨
+      (1508 ≤ n ∧ n ≤ 1513) ∨ (1704 ≤ n ∧ n ≤ 1738) ∨ (1805 ≤ n ∧ n ≤ 1817) ∨
+      (1888 ≤ n ∧ n ≤ 1897) ∨ (1959 ≤ n ∧ n ≤ 1979) ∨ (2374 ≤ n ∧ n ≤ 2417)) :
     F (n+3) ≤ F n + 1 := by
   have paso (m : Nat) (u : J m ≤ n) (l : n+3 < J (m+2)) : F (n+3) ≤ F n + 1 := by
     have := umbral.mp u
     have : ¬ m+2 ≤ F (n+3) := fun le => Nat.not_le_of_lt l (umbral.mpr le)
     omega
-  rcases hn with h|h|h|h|h
+  rcases hn with h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h
   · by_cases c : 624 ≤ n
     · exact paso 29 (Nat.le_trans sup29 c) (Nat.lt_of_lt_of_le (by omega) inf31)
     · exact paso 28 (Nat.le_trans sup28 h.1) (Nat.lt_of_lt_of_le (by omega) inf30)
@@ -150,6 +154,19 @@ theorem ventanas {n : Nat}
   · exact paso 31 (Nat.le_trans sup31 h.1) (Nat.lt_of_lt_of_le (by omega) inf33)
   · exact paso 32 (Nat.le_trans sup32 h.1) (Nat.lt_of_lt_of_le (by omega) inf34)
   · exact paso 33 (Nat.le_trans sup33 h.1) (Nat.lt_of_lt_of_le (by omega) inf35)
+  · exact paso 35 (Nat.le_trans sup35 h.1) (Nat.lt_of_lt_of_le (by omega) inf37)
+  · exact paso 36 (Nat.le_trans sup36 h.1) (Nat.lt_of_lt_of_le (by omega) inf38)
+  · exact paso 37 (Nat.le_trans sup37 h.1) (Nat.lt_of_lt_of_le (by omega) inf39)
+  · exact paso 38 (Nat.le_trans sup38 h.1) (Nat.lt_of_lt_of_le (by omega) inf40)
+  · exact paso 40 (Nat.le_trans sup40 h.1) (Nat.lt_of_lt_of_le (by omega) inf42)
+  · exact paso 41 (Nat.le_trans sup41 h.1) (Nat.lt_of_lt_of_le (by omega) inf43)
+  · exact paso 42 (Nat.le_trans sup42 h.1) (Nat.lt_of_lt_of_le (by omega) inf44)
+  · exact paso 43 (Nat.le_trans sup43 h.1) (Nat.lt_of_lt_of_le (by omega) inf45)
+  · exact paso 46 (Nat.le_trans sup46 h.1) (Nat.lt_of_lt_of_le (by omega) inf48)
+  · exact paso 47 (Nat.le_trans sup47 h.1) (Nat.lt_of_lt_of_le (by omega) inf49)
+  · exact paso 48 (Nat.le_trans sup48 h.1) (Nat.lt_of_lt_of_le (by omega) inf50)
+  · exact paso 49 (Nat.le_trans sup49 h.1) (Nat.lt_of_lt_of_le (by omega) inf51)
+  · exact paso 54 (Nat.le_trans sup54 h.1) (Nat.lt_of_lt_of_le (by omega) inf56)
 
 theorem frontera : Fallo 585 ↔ J 28 = 586 ∧ J 29 = 588 := by
   rw [fallo_iff]

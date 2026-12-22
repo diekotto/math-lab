@@ -82,3 +82,7 @@ Para la [frontera en 585](proofs/intervalos.md#la-frontera-de-585), ¿cabe una r
 ## H18 · El siguiente entero tras la cota dual
 
 ¿Hay fallo en $N=675$ o en $N=879$? Para evitarlo basta elevar a 678 y 882 los mínimos de 31 y 35 marcas. Los [pesos de las ventanas](proofs/intervalos.md) dejan 297 y 1363 unidades de margen para 677 y 881 respectivamente. En la segunda longitud los huecos exteriores y las cuatro primeras marcas por lado parecen forzados. Agrupar por sumas opuestas, exigir los cocientes enteros y limitar las elecciones posteriores mediante las diferencias ya usadas. Si no queda ninguna asignación posible de un subconjunto de índices con esas cotas, verificar por otra enumeración. Una asignación compatible exigiría completar las marcas omitidas. Control con el caso de 29 y diámetro 585. Solo ensayos pequeños en un núcleo local.
+
+## H19 · Otras ventanas sin fallos
+
+¿Se puede superar la barrera de 500 valores $N\ge586$ certificados en Lean? Para aumentar el tamaño del problema lineal de [las ventanas](proofs/intervalos.md), reflejar los huecos antes de buscar los pesos. La restricción simétrica solo se empleará para descubrirlos. Los cálculos finales deben valer para reglas arbitrarias. Volver a obtener los seis certificados existentes y contrastar las construcciones con las publicadas. Invalidaría la ampliación que las cargas de los cortes de una regla asimétrica no quedaran cubiertas por el denominador, o que los intervalos contados por separado se solaparan.

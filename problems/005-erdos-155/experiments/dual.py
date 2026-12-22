@@ -1,4 +1,4 @@
-"""Busca cotas por sumas de distancias. El certificado se comprueba por enteros aparte."""
+"""Busca pesos por simetría. Las dos verificaciones exactas admiten reglas arbitrarias."""
 
 from fractions import Fraction
 from itertools import combinations
@@ -9,16 +9,19 @@ from scipy.optimize import linprog
 
 
 def certificado(n):
-    pares = list(combinations(range(n), 2))
-    filas = np.array([[int(i <= k < j) for k in range(n - 1)] for i, j in pares])
-    orden = np.argsort(filas.sum(1), kind="stable")
-    grupos = [orden[:i] for i in range(1, len(pares) + 1)]
-    matriz = filas[orden].cumsum(0)
-    t = np.arange(1, len(pares) + 1)
+    i, j = np.array(list(combinations(range(n), 2))).T
+    huecos = np.arange(n - 1)
+    reflejo = np.eye(n // 2, dtype=int)[np.minimum(huecos, huecos[::-1])]
+    puntos = np.vstack([np.zeros((1, n // 2), int), reflejo.cumsum(0)])
+    filas = puntos[j] - puntos[i]
+    orden = np.argsort(j - i, kind="stable")
+    grupos = [orden[:t] for t in np.flatnonzero(np.diff((j - i)[orden])) + 1] + [orden]
+    matriz = [filas[g].sum(0) for g in grupos]
+    t = np.arange(1, len(i) + 1)
     triangulos = t * (t + 1) // 2
-    cotas = triangulos
+    cotas = [triangulos[len(g) - 1] for g in grupos]
     for _ in range(200):
-        sol = linprog(np.ones(n - 1), -matriz, -cotas, bounds=(1, None), method="highs-ds")
+        sol = linprog(puntos[-1], -np.array(matriz), -np.array(cotas), method="highs-ds")
         if not sol.success:
             raise RuntimeError(sol.message)
         longitudes = filas @ sol.x
@@ -26,26 +29,32 @@ def certificado(n):
         falta = triangulos - longitudes[orden].cumsum()
         if falta.max() < 1e-6:
             break
-        indices = np.where((falta > 1e-6) & (falta >= np.r_[0, falta[:-1]])
-                           & (falta >= np.r_[falta[1:], 0]))[0]
-        grupos.extend(orden[:i+1] for i in indices)
-        matriz = np.vstack([matriz, filas[orden].cumsum(0)[indices]])
-        cotas = np.hstack([cotas, triangulos[indices]])
+        indices = np.flatnonzero((falta > 1e-6) & (falta >= np.r_[0, falta[:-1]])
+                                 & (falta >= np.r_[falta[1:], 0]))
+        for k in indices:
+            grupos.append(orden[:k + 1])
+            matriz.append(filas[grupos[-1]].sum(0))
+            cotas.append(triangulos[k])
     else:
         raise RuntimeError(f"No se estabilizó la separación para {n}")
 
-    activos = [(Fraction(float(-y)).limit_denominator(10**6), grupo)
-               for y, grupo in zip(sol.ineqlin.marginals, grupos, strict=True) if y < -1e-8]
+    activos = []
+    for y, g in zip(sol.ineqlin.marginals, grupos, strict=True):
+        if y >= -1e-9:
+            continue
+        peso = Fraction(float(-y)).limit_denominator(10**7)
+        a = np.bincount(i[g], minlength=n)
+        b = np.bincount(n - 1 - j[g], minlength=n)
+        assert np.all(j[g] <= i[g] + a[i[g]]) and np.all(j[g] <= i[g] + b[n - 1 - j[g]])
+        if np.array_equal(a, b):
+            activos.append((peso, a))
+        else:
+            activos.extend([(peso / 2, a), (peso / 2, b)])
     escala = lcm(*(peso.denominator for peso, _ in activos))
-    for peso, grupo in sorted(activos, key=lambda par: len(par[1])):
-        anchos = [0] * n
-        for k in sorted(grupo):
-            i, j = pares[k]
-            assert j == i + anchos[i] + 1
-            anchos[i] += 1
+    for peso, anchos in sorted(activos, key=lambda par: sum(par[1])):
         print(int(escala * peso), "".join("0123456789ABCDEF"[a] for a in anchos))
 
 
 if __name__ == "__main__":
-    for m in range(30, 36):
+    for m in (30, 31, 32, 33, 34, 35, 37, 38, 39, 40, 42, 43, 44, 45, 48, 49, 50, 51, 56):
         certificado(m)
